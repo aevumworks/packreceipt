@@ -8,6 +8,7 @@ import sys
 from . import __version__
 from .core import ReceiptError, compare, load_manifest, scan
 from .report import render
+from .portability import portability
 
 
 def write_text(path: Path, content: str, force: bool) -> None:
@@ -42,6 +43,8 @@ def main(argv: list[str] | None = None) -> int:
     scan_parser.add_argument("--out", required=True, type=Path)
     scan_parser.add_argument("--label", help="Public folder label (defaults to folder name).")
     scan_parser.add_argument("--force", action="store_true")
+    portability_parser = sub.add_parser("portability", help="Review conservative Unicode case and normalization collisions in a manifest.")
+    portability_parser.add_argument("manifest", type=Path)
     compare_parser = sub.add_parser("compare", help="Compare two saved manifests.")
     compare_parser.add_argument("before", type=Path)
     compare_parser.add_argument("after", type=Path)
@@ -63,6 +66,10 @@ def main(argv: list[str] | None = None) -> int:
             write_text(args.out, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", args.force)
             print(f"Scanned {len(manifest['files'])} files -> {args.out}")
             return 0
+        if args.command == "portability":
+            result = portability(load_manifest(args.manifest))
+            print(json.dumps(result, ensure_ascii=True, indent=2))
+            return int(bool(result["collision_groups"]))
         outputs = [args.html] + ([args.json_out] if args.json_out else [])
         inputs = [args.before, args.after] if args.command == "compare" else [args.manifest]
         check_outputs(outputs, inputs, args.folder if args.command == "verify" else None, args.force)

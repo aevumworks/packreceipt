@@ -67,6 +67,37 @@ The output directory must not already exist. Open these generated files:
 
 The release `.zip` includes this ready-to-open demo as well as the source, tests and `.pyz`.
 
+## Optional: review cross-platform name aliases before delivery
+
+The current source tree includes a conservative manifest-only portability
+check (not part of the published v0.1.0 zipapp):
+
+```sh
+python -m packreceipt portability ./delivery-receipt.json
+```
+
+It groups each file path and its directory prefixes using
+[Unicode canonical caseless matching](https://unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/).
+This catches distinct file names, differently spelled directory
+prefixes, and file/directory conflicts under the chosen policy.
+For example, `Art/cover.svg` and `art/logo.svg` have different full
+paths but their parent names alias. The JSON on stdout lists the
+original paths and file/directory kinds. Treat path names as private.
+
+Exit 0 means no aliases under this policy, 1 means at least one group
+needs review, and 2 means an invalid manifest. The check does not rename
+anything, open a recipient disk, emulate Windows/macOS filename rules,
+or certify every name as portable. Case-folding and normalization can
+flag names a particular filesystem keeps distinct. The report includes
+the host Unicode data version, and the original exact-byte verification
+remains unchanged.
+
+In an actual Linux synthetic 9-file folder, exact verification passed
+while this check flagged 4 groups: two whole-file aliases, one directory
+alias, and one file/directory alias. Whole-path-only comparison missed
+the latter two. These are policy findings, not actual file loss on a
+target system; no Windows/macOS write or extraction was tried.
+
 ## Boundaries
 
 This is byte-level checking for small-to-medium folder handoffs, useful for design files, model exports and asset bundles. It does not inspect the quality or format validity of a design/model, identify copyright, synchronize folders or repair files.
