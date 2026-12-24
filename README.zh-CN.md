@@ -53,6 +53,12 @@ python packreceipt-0.1.0.pyz compare ./v1.json ./v2.json --html ./版本变化.h
 
 在项目根目录，把上述 `python packreceipt-0.1.0.pyz` 换成 `python -m packreceipt` 即可，无需安装到全局。
 
+当前源码新增 `compare` / `verify` 的 `--changes-only` 参数，适合文件数量
+很多但修改较少的交付。它只省略 HTML 中相同的文件，并明确显示省略数量；
+汇总统计、退出码、核验逻辑和可选 JSON 的完整明细保持不变。
+实际合成 20,000 文件清单的对照中，完整 HTML 为 16,952,173 字节，
+仅变化版为 13,875 字节，仍保留三个变化条目。已发布的 v0.1.0 不变。
+
 ```sh
 python examples/create_demo.py examples/demo
 ```

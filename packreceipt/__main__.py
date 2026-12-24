@@ -56,6 +56,7 @@ def main(argv: list[str] | None = None) -> int:
         command.add_argument("--json", type=Path, dest="json_out")
         command.add_argument("--lang", choices=("en", "zh"), default="en")
         command.add_argument("--force", action="store_true")
+        command.add_argument("--changes-only", action="store_true", help="omit unchanged file rows from HTML only")
     args = parser.parse_args(argv)
     try:
         if args.command == "scan":
@@ -79,7 +80,7 @@ def main(argv: list[str] | None = None) -> int:
         result = compare(before, after, mode=args.command)
         # Render AND encode every requested output before opening either file.
         # I/O errors are still possible; this prevents partial writes on encoding errors.
-        html = render(result, args.lang).encode("utf-8")
+        html = render(result, args.lang, changes_only=args.changes_only).encode("utf-8")
         if args.json_out:
             data = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
         write_bytes(args.html, html, args.force)

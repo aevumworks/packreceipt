@@ -31,6 +31,21 @@ Open the `.html` directly in a browser. The recipient needs Python to **perform 
 
 From a source checkout, replace `python packreceipt-0.1.0.pyz` with `python -m packreceipt` and run from the repository root. Full examples are in [the Chinese guide](README.zh-CN.md).
 
+For large deliveries, the current source also supports a compact HTML view:
+
+```sh
+python -m packreceipt compare ./delivery-receipt.json ./v2.json --html ./changes-only.html --json ./changes.json --changes-only
+```
+
+The same flag works with `verify`. It omits unchanged file rows only from
+the HTML and explicitly reports the omitted count. All summary counts,
+exit codes, comparison logic and optional JSON rows are preserved.
+On synthetic 20,000-file manifests with three changes, the actual CLI
+produced 16,952,173-byte full HTML versus 13,875-byte compact HTML;
+20,001 versus three listed rows, with equivalent JSON reports apart
+from report timestamps. This is output-size evidence, not a browser
+performance benchmark. The released v0.1.0 zipapp is unchanged.
+
 ### Exit codes
 
 | Code | Meaning |

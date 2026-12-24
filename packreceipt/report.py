@@ -15,7 +15,7 @@ WORDS = {
         "same": "Folders match", "different": "Changes to review", "failed": "Delivery does not match",
         "before": "Expected" , "after": "Received", "old": "Before", "new": "After",
         "files": "files", "search": "Search file paths", "placeholder": "Find a file or folder…",
-        "all": "All", "changes": "Changes", "shown": "shown", "of": "of",
+        "all": "All", "all_listed": "All listed", "compact": "Unchanged files omitted from this HTML report: {count:,}. Summary counts still cover every file.", "changes": "Changes", "shown": "shown", "of": "of",
         "none": "No files match this filter.", "bytes": "bytes", "size": "Size", "path": "Path",
         "details": "Show file details", "missing": "Not present",
         "modified": "Modified", "moved": "Same-content move", "added": "Added", "removed": "Removed", "unchanged": "Unchanged",
@@ -30,7 +30,7 @@ WORDS = {
         "same": "文件一致", "different": "有变化，待核对", "failed": "交付不一致",
         "before": "预期交付", "after": "实际收到", "old": "上一版", "new": "当前版",
         "files": "个文件", "search": "搜索文件路径", "placeholder": "查找文件或文件夹…",
-        "all": "全部", "changes": "仅变化", "shown": "显示", "of": "/",
+        "all": "全部", "all_listed": "全部列出的文件", "compact": "本 HTML 报告未列出 {count:,} 个相同文件；汇总统计仍覆盖全部文件。", "changes": "仅变化", "shown": "显示", "of": "/",
         "none": "没有符合筛选的文件。", "bytes": "字节", "size": "大小", "path": "路径",
         "details": "展开文件明细", "missing": "无此文件",
         "modified": "内容修改", "moved": "同内容移位", "added": "新增", "removed": "移除", "unchanged": "相同",
@@ -58,7 +58,7 @@ def size_text(size: int) -> str:
     raise AssertionError("unreachable")
 
 
-def render(result: dict, lang: str = "en") -> str:
+def render(result: dict, lang: str = "en", *, changes_only: bool = False) -> str:
     w = WORDS[lang]
     css = files("packreceipt").joinpath("report.css").read_text(encoding="utf-8")
     js = files("packreceipt").joinpath("report.js").read_text(encoding="utf-8")
@@ -67,20 +67,28 @@ def render(result: dict, lang: str = "en") -> str:
     heading = w["same"] if result["matches"] else w["failed"] if mode == "verify" else w["different"]
     counts = result["counts"]
     badge_class = "match" if result["matches"] else "review"
-    total = len(result["files"])
-    changes = total - counts["unchanged"]
+    full_total = len(result["files"])
+    changes = full_total - counts["unchanged"]
+    total = changes if changes_only else full_total
+    all_label = w["all_listed"] if changes_only else w["all"]
+    compact_note = (f'<p class="compact-note">{escape(w["compact"].format(count=counts["unchanged"]))}</p>'
+                    if changes_only else "")
+    noscript = ("JavaScript is disabled. All listed files are shown; search and filters need JavaScript."
+                if changes_only else "JavaScript is disabled. All files are shown; search and filters need JavaScript.")
     stats = "".join(
         f'<div class="stat {kind}"><span class="stat-value">{counts[kind]}</span><span>{w[kind]}</span></div>'
         for kind in STATUSES
     )
     buttons = [f'<button class="filter active" type="button" data-filter="changes" aria-pressed="true">{w["changes"]} <span>{changes}</span></button>']
-    buttons.append(f'<button class="filter" type="button" data-filter="all" aria-pressed="false">{w["all"]} <span>{total}</span></button>')
+    buttons.append(f'<button class="filter" type="button" data-filter="all" aria-pressed="false">{all_label} <span>{total}</span></button>')
     for kind in STATUSES:
-        if counts[kind]:
+        if counts[kind] and not (changes_only and kind == "unchanged"):
             buttons.append(f'<button class="filter" type="button" data-filter="{kind}" aria-pressed="false">{w[kind]} <span>{counts[kind]}</span></button>')
     rows = []
     for row in result["files"]:
         kind = row["status"]
+        if changes_only and kind == "unchanged":
+            continue
         before, after = row["before"], row["after"]
         path = (after or before)["path"]
         path_html = escape(path)
@@ -107,7 +115,7 @@ def render(result: dict, lang: str = "en") -> str:
         notes.append(w["move_note"])
     if result["ambiguous_content_groups"]:
         notes.append(w["ambiguous"])
-    if not total:
+    if not full_total:
         notes.append(w["empty"])
     # Exact CSP hashes allow only the shipped inline code and styling.
     policy = f"default-src 'none'; style-src 'sha256-{integrity(css)}'; script-src 'sha256-{integrity(js)}'; base-uri 'none'; form-action 'none'"
@@ -118,9 +126,9 @@ def render(result: dict, lang: str = "en") -> str:
 <body><header class="topbar"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">P</span>PackReceipt</a><button id="print" type="button">{w["print"]}</button></header>
 <main id="main"><section class="verdict {badge_class}"><p class="mode">{w[mode]}</p><h1>{heading}</h1><div class="folder-pair">{"".join(sides)}</div></section>
 <section class="stats" aria-label="{w[mode]}">{stats}</section>
-<section class="file-list"><div class="toolbar"><label class="search"><span>{w["search"]}</span><input id="search" type="search" placeholder="{w["placeholder"]}" autocomplete="off"></label><p id="visible-count" aria-live="polite" data-prefix="{w["shown"]}" data-of="{w["of"]}" data-total="{total}"></p></div>
+<section class="file-list">{compact_note}<div class="toolbar"><label class="search"><span>{w["search"]}</span><input id="search" type="search" placeholder="{w["placeholder"]}" autocomplete="off"></label><p id="visible-count" aria-live="polite" data-prefix="{w["shown"]}" data-of="{w["of"]}" data-total="{total}"></p></div>
 <nav class="filters" aria-label="{w["title"]}">{"".join(buttons)}</nav>
-<noscript><p>JavaScript is disabled. All files are shown; search and filters need JavaScript.</p></noscript>
+<noscript><p>{noscript}</p></noscript>
 <div id="rows">{"".join(rows)}</div><p id="empty" hidden>{w["none"]}</p></section>
 <footer><div class="notes">{"".join(f"<p>{escape(note)}</p>" for note in notes)}</div><p class="stamp">PackReceipt {__version__} <span aria-hidden="true">·</span> {w["created"]} {escape(result["created_at"])}</p></footer>
 </main><script>{js}</script></body></html>'''
