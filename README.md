@@ -130,6 +130,15 @@ intended launchers retained their executable mode. The source-only
 [owner-execute-bit review](examples/EXECUTABLE-REVIEW.md) checks an
 explicit list of files without running them or changing permissions.
 
+## SQLite packages: byte completeness is not database completeness
+
+A database may have committed records outside its main file. In the
+[synthetic SQLite WAL replay](examples/SQLITE-WAL-REPLAY.md), a byte-identical
+copy of a main database file passes a receipt and SQLite integrity check,
+yet lacks a committed row and contains a stale version. A database-native
+backup retains all expected records. Use a complete, settled export
+rather than interpreting a file receipt as proof of application state.
+
 ## Boundaries
 
 This is byte-level checking for small-to-medium folder handoffs, useful for design files, model exports and asset bundles. It does not inspect the quality or format validity of a design/model, identify copyright, synchronize folders or repair files.
