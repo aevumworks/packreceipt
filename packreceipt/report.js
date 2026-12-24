@@ -11,7 +11,8 @@
     for (const row of rows) {
       const kind = row.dataset.kind;
       const statusMatch = filter === "all" || (filter === "changes" ? kind !== "unchanged" : kind === filter);
-      const textMatch = row.dataset.search.toLocaleLowerCase().includes(query);
+      const textMatch = row.dataset.search.toLocaleLowerCase().includes(query) ||
+        (row.dataset.searchOriginal || "").toLocaleLowerCase().includes(query);
       row.hidden = !(statusMatch && textMatch);
       if (!row.hidden) visible++;
     }

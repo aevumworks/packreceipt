@@ -101,9 +101,12 @@ def render(result: dict, lang: str = "en", *, changes_only: bool = False) -> str
                       f'<dt>{w["size"]}</dt><dd>{item["size"]:,} {w["bytes"]}</dd>'
                       f'<dt>SHA-256</dt><dd class="digest">{item["sha256"]}</dd></dl>') if item else f'<p>{w["missing"]}</p>'
             detail.append(f'<section class="file-side"><h3>{labels[index]}</h3>{values}</section>')
-        search = " ".join(item["path"] for item in (before, after) if item).casefold()
+        original_search = " ".join(item["path"] for item in (before, after) if item)
+        search = original_search.casefold()
+        original_attr = (f' data-search-original="{escape(original_search, quote=True)}"'
+                         if original_search != search else "")
         # File names are untrusted data: escape text and attributes, never interpolate into JS.
-        rows.append(f'''<details class="file-row {kind}" data-kind="{kind}" data-search="{escape(search, quote=True)}">
+        rows.append(f'''<details class="file-row {kind}" data-kind="{kind}" data-search="{escape(search, quote=True)}"{original_attr}>
 <summary><span class="status">{w[kind]}</span><span class="file-path">{old_path}<span>{path_html}</span></span><span class="file-size">{delta}</span><span class="chevron" aria-hidden="true">+</span></summary>
 <div class="file-details">{"".join(detail)}</div></details>''')
     sides = []
