@@ -139,6 +139,14 @@ yet lacks a committed row and contains a stale version. A database-native
 backup retains all expected records. Use a complete, settled export
 rather than interpreting a file receipt as proof of application state.
 
+## Optional: classify line-ending-only changes
+
+A byte receipt is deliberately strict, even when Git or an editor only
+changes line endings. The [UTF-8 line-ending review](examples/LINE-ENDING-REVIEW.md)
+keeps that strict receipt unchanged, and separately reports whether two
+explicitly chosen text files become byte-identical after replacing CRLF
+with LF. It does not infer language semantics or normalize other whitespace.
+
 ## Boundaries
 
 This is byte-level checking for small-to-medium folder handoffs, useful for design files, model exports and asset bundles. It does not inspect the quality or format validity of a design/model, identify copyright, synchronize folders or repair files.
