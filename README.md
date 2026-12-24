@@ -66,6 +66,22 @@ The output directory must not already exist. Open these generated files:
 - `examples/demo/comparison-en.html`: the same version comparison in English.
 
 The release `.zip` includes this ready-to-open demo as well as the source, tests and `.pyz`.
+Use a new directory when extracting the trusted release archive:
+
+```sh
+python -m zipfile -e packreceipt-0.1.0.zip packreceipt-extracted
+```
+
+This preserves all 53 file paths in the actual downloaded v0.1.0 ZIP on
+Linux x86_64 (CPython 3.12.16). The same byte-identical archive extracted by
+one Debian Info-ZIP UnZip 6.00 build under `C.UTF-8` produced different
+names for all 28 non-ASCII paths. The ZIP has UTF-8 name flags; this is
+an observed extractor-specific result, not a claim about every `unzip`.
+The Python extraction matched the supplied receipt for all seven files of
+the corrected example, and all 20 shipped tests passed on Linux. The
+uncorrected example still reported one modified, one missing and one
+extra file. The three downloaded asset digests also matched the GitHub
+release metadata. No released ZIP or zipapp was changed.
 
 ## Optional: review cross-platform name aliases before delivery
 

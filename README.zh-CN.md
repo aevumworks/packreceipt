@@ -64,6 +64,19 @@ python examples/create_demo.py examples/demo
 - `verification-passed.html`：示例包修正后，7 个文件全部一致。
 
 Release 的 `.zip` 同时含可直接打开的示例、源代码、测试和 `.pyz`。
+建议将可信的发行包解压到新目录：
+
+```sh
+python -m zipfile -e packreceipt-0.1.0.zip packreceipt-extracted
+```
+
+在 Linux x86_64 / CPython 3.12.16 上实际下载 v0.1.0，Python 解压完整保留
+53 个文件路径。同一归档用本机 Debian Info-ZIP UnZip 6.00（`C.UTF-8`）解压时，
+28 个非 ASCII 路径全部发生名称变化。原 ZIP 已设置 UTF-8 文件名标志，
+这只是特定解压工具版本的实测结果，并非所有 `unzip` 都会如此。
+Python 解压后，修正示例的 7 个文件全部通过发行版清单核验；未修正示例仍准确报告
+1 项修改、1 项缺失、1 项新增。发行包自带 20 项测试均在 Linux 通过，
+三个下载文件的哈希也与 GitHub 发行元数据一致。原发行包未修改。
 
 ## 可选：交付前检查跨平台文件名歧义
 
