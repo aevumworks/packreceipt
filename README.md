@@ -123,6 +123,13 @@ target system; no Windows/macOS write or extraction was tried.
 
 A separate public historical asset case comes from [Speakr issue #144](https://github.com/murtaza-nasir/speakr/issues/144), which reported case-insensitive checkout trouble with two differently cased screenshot names. Fetching the two public files from [the reported revision](https://github.com/murtaza-nasir/speakr/tree/d658c14ce29f0a4294e536c9c1e9ea3d52f14975/docs/assets/images/screenshots) gave different actual byte lengths (180,859 and 230,314). In a local Linux folder containing only that pair, exact verification passed; portability review flagged one file-alias group. A separate one-file control passed both checks. We did not alter the upstream project, redistribute the screenshots, or reproduce the reporter's macOS checkout.
 
+## Optional: review declared executable files on POSIX
+
+For a source or CLI package, exact file bytes do not establish that
+intended launchers retained their executable mode. The source-only
+[owner-execute-bit review](examples/EXECUTABLE-REVIEW.md) checks an
+explicit list of files without running them or changing permissions.
+
 ## Boundaries
 
 This is byte-level checking for small-to-medium folder handoffs, useful for design files, model exports and asset bundles. It does not inspect the quality or format validity of a design/model, identify copyright, synchronize folders or repair files.
