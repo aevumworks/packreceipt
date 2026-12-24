@@ -87,7 +87,7 @@ python -m unittest discover -s tests -v
 python scripts/build_release.py
 ```
 
-v0.1.0 was actually checked on **Windows 11 (10.0.26200), CPython 3.14, Ego Lite / Chromium 156**. The 20 standard-library tests cover hashing, equal-size changes, Unicode paths, unique and ambiguous content matches, Windows junction rejection, changing files, invalid manifests, output protection and CLI pass/fail/error behavior. Browser checks cover search, filters, empty results, keyboard expansion, full hashes, the print action and desktop/narrow layouts. Desktop and emulated narrow screenshots were inspected; no physical phone, macOS or Linux runtime acceptance is claimed. See [validation notes](docs/VALIDATION.md).
+v0.1.0 was actually checked on **Windows 11 (10.0.26200), CPython 3.14, Ego Lite / Chromium 156**. The 20 standard-library tests cover hashing, equal-size changes, Unicode paths, unique and ambiguous content matches, Windows junction rejection, changing files, invalid manifests, output protection and CLI pass/fail/error behavior. Browser checks cover search, filters, empty results, keyboard expansion, full hashes, the print action and desktop/narrow layouts. Desktop and emulated narrow screenshots were inspected; no physical phone or macOS runtime acceptance is claimed. A later **Linux x86_64 / CPython 3.12.16** check ran all 20 tests and independently downloaded and exercised the public v0.1.0 zipapp (no Linux browser check). See [validation notes](docs/VALIDATION.md).
 
 ## License and provenance
 

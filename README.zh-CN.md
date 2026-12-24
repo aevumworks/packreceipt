@@ -84,7 +84,7 @@ python -m unittest discover -s tests -v
 python scripts/build_release.py
 ```
 
-本版实际验收环境：Windows 11 10.0.26200、CPython 3.14、Ego Lite / Chromium 156。20 项标准库测试通过；浏览器验收包含搜索、筛选、空状态、键盘展开、完整哈希、打印动作以及桌面/窄屏布局。已看过截图，窄屏是浏览器模拟，未冒充手机实机验收；macOS/Linux 尚未实际运行。[验证记录](docs/VALIDATION.md)
+本版实际验收环境：Windows 11 10.0.26200、CPython 3.14、Ego Lite / Chromium 156。20 项标准库测试通过；浏览器验收包含搜索、筛选、空状态、键盘展开、完整哈希、打印动作以及桌面/窄屏布局。已看过截图，窄屏是浏览器模拟，未冒充手机实机验收；macOS 尚未实测。后续在 Linux x86_64 / CPython 3.12.16 上独立下载公开 v0.1.0 的 .pyz、验证交付，并通过全部 20 项测试（未做 Linux 浏览器验收）。[验证记录](docs/VALIDATION.md)
 
 ## 来源与许可
 
