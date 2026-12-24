@@ -109,3 +109,18 @@ footer { padding:20px 4px 0; color:var(--muted); font-size:12px; }
   .file-list { overflow:visible; }
   .status { border:1px solid #cad5de; }
 }
+
+.ambiguity-panel { margin:0 0 24px; padding:20px 25px; background:white; border:1px solid var(--line); border-radius:6px; }
+.ambiguity-panel h2 { margin:0 0 6px; font-size:18px; }
+.ambiguity-panel>p { margin:0 0 10px; font-size:13px; color:var(--muted); }
+.ambiguity-group { border-top:1px solid var(--line); }
+.ambiguity-group summary { display:block; padding:8px 0; font-weight:600; font-size:14px; }
+.ambiguity-group summary::before { content:"+ "; color:var(--muted); }
+.ambiguity-group[open] summary::before { content:"− "; }
+.ambiguity-body { padding:0 0 12px; }
+.ambiguity-body .digest { overflow-wrap:anywhere; color:var(--muted); }
+.ambiguity-paths { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.ambiguity-paths h3 { margin:0; font-size:13px; }
+.ambiguity-paths ul { margin:4px 0 0; padding-inline-start:20px; font-size:13px; overflow-wrap:anywhere; }
+.ambiguity-paths>div { min-width:0; }
+@media (max-width:680px) { .ambiguity-panel { padding:16px; } .ambiguity-paths { grid-template-columns:1fr; } }

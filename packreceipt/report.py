@@ -22,6 +22,8 @@ WORDS = {
         "limit": "Checks relative paths and file bytes. Does not check empty folders, metadata, quality or sender identity.",
         "move_note": "Same-content moves pair only one unmatched old path with one unmatched new path. Matching bytes do not prove a rename occurred; any path change fails delivery verification.",
         "ambiguous": "Repeated content has multiple possible path matches. Those files remain added / removed.",
+        "ambiguous_groups": "Repeated-content review groups", "group": "Group",
+        "group_scope": "Each group lists possible old and new paths, not confirmed pairs. Search and filters below apply only to the file list.",
         "created": "Report time (UTC)", "empty": "Both folders contain no regular files.",
     },
     "zh": {
@@ -37,6 +39,8 @@ WORDS = {
         "limit": "核对相对路径和文件字节，不检查空目录、元数据、作品质量或发送者身份。",
         "move_note": "同内容移位只配对未匹配路径中唯一的一对相同字节文件，不能证明实际发生过改名；接收核验中，路径变化仍算不一致。",
         "ambiguous": "存在重复内容的多种路径配对，相关文件保留为新增或移除。",
+        "ambiguous_groups": "重复内容复核组", "group": "组",
+        "group_scope": "每组列出待复核的旧路径和新路径，不是确认配对。下方搜索和筛选仅作用于文件列表。",
         "created": "报告时间（UTC）", "empty": "两个目录均无普通文件。",
     },
 }
@@ -120,6 +124,19 @@ def render(result: dict, lang: str = "en", *, changes_only: bool = False) -> str
         notes.append(w["ambiguous"])
     if not full_total:
         notes.append(w["empty"])
+    groups = []
+    for index, group in enumerate(result["ambiguous_content_groups"], 1):
+        columns = []
+        for label, role in zip(labels, ("removed", "added")):
+            paths = group[role]
+            items = "".join(f"<li>{escape(path)}</li>" for path in paths)
+            columns.append(f'<div><h3>{label} · {len(paths)}</h3><ul>{items}</ul></div>')
+        groups.append(f'<details class="ambiguity-group"><summary>{w["group"]} {index} · '
+                      f'{len(group["removed"])} / {len(group["added"])}</summary>'
+                      f'<div class="ambiguity-body"><p class="digest">SHA-256: {escape(group["sha256"])}</p>'
+                      f'<div class="ambiguity-paths">{"".join(columns)}</div></div></details>')
+    group_panel = (f'<section class="ambiguity-panel"><h2>{w["ambiguous_groups"]} · {len(groups)}</h2>'
+                   f'<p>{w["group_scope"]}</p>{"".join(groups)}</section>') if groups else ""
     # Exact CSP hashes allow only the shipped inline code and styling.
     policy = f"default-src 'none'; style-src 'sha256-{integrity(css)}'; script-src 'sha256-{integrity(js)}'; base-uri 'none'; form-action 'none'"
     return f'''<!doctype html>
@@ -129,7 +146,7 @@ def render(result: dict, lang: str = "en", *, changes_only: bool = False) -> str
 <body><header class="topbar"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">P</span>PackReceipt</a><button id="print" type="button">{w["print"]}</button></header>
 <main id="main"><section class="verdict {badge_class}"><p class="mode">{w[mode]}</p><h1>{heading}</h1><div class="folder-pair">{"".join(sides)}</div></section>
 <section class="stats" aria-label="{w[mode]}">{stats}</section>
-<section class="file-list">{compact_note}<div class="toolbar"><label class="search"><span>{w["search"]}</span><input id="search" type="search" placeholder="{w["placeholder"]}" autocomplete="off"></label><p id="visible-count" aria-live="polite" data-prefix="{w["shown"]}" data-of="{w["of"]}" data-total="{total}"></p></div>
+{group_panel}<section class="file-list">{compact_note}<div class="toolbar"><label class="search"><span>{w["search"]}</span><input id="search" type="search" placeholder="{w["placeholder"]}" autocomplete="off"></label><p id="visible-count" aria-live="polite" data-prefix="{w["shown"]}" data-of="{w["of"]}" data-total="{total}"></p></div>
 <nav class="filters" aria-label="{w["title"]}">{"".join(buttons)}</nav>
 <noscript><p>{noscript}</p></noscript>
 <div id="rows">{"".join(rows)}</div><p id="empty" hidden>{w["none"]}</p></section>

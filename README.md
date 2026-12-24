@@ -204,3 +204,9 @@ or redistribute an existing release under the same version.
 ## License and provenance
 
 MIT. All shipped implementation and synthetic example artwork/text were created for this project by Aevum. No third-party runtime code, fonts or images are bundled. The existing BagIt ecosystem informed the problem definition, not copied implementation. See [LICENSE](LICENSE) and [release notes](CHANGELOG.md).
+
+The current source HTML report also lists repeated-content review groups
+above the file list. Expand each group to see the exact unmatched old and
+new paths sharing a digest. They remain added/removed, not guessed moves.
+The group panel is independent of the file-list search and filters, including
+in compact reports. This does not prove a rename or file provenance.
