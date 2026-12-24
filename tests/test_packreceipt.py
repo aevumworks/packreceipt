@@ -207,6 +207,55 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertFalse(output.exists())
 
+    def test_non_utf8_paths_leave_new_and_existing_outputs_untouched(self):
+        if os.name != "posix" or "\udcff" not in os.fsdecode(b"\xff"):
+            self.skipTest("requires a POSIX filesystem with surrogateescape")
+        name = self.root / os.fsdecode(b"legacy-\xff.txt")
+        name.write_bytes(b"original")
+        saved = self.base / "receipt.json"
+        code, message = self.invoke(["scan", str(self.root), "--out", str(saved)])
+        self.assertEqual(code, 2)
+        self.assertIn("UTF-8", message)
+        self.assertFalse(saved.exists())
+        saved.write_bytes(b"existing")
+        code, _ = self.invoke(["scan", str(self.root), "--out", str(saved), "--force"])
+        self.assertEqual(code, 2)
+        self.assertEqual(saved.read_bytes(), b"existing")
+        self.assertEqual(name.read_bytes(), b"original")
+
+    def test_surrogate_manifest_path_and_label_fail_before_reports(self):
+        for i, data in enumerate((manifest([("legacy\udcff.txt", b"x")]), manifest([], label="legacy\udcff"))):
+            with self.subTest(data=data):
+                path = self.base / "invalid.json"
+                path.write_text(json.dumps(data), encoding="utf-8")
+                html = self.base / f"result-{i}.html"
+                report = self.base / f"result-{i}.json"
+                code, message = self.invoke(["compare", str(path), str(path), "--html", str(html), "--json", str(report)])
+                self.assertEqual(code, 2)
+                self.assertIn("UTF-8", message)
+                self.assertFalse(html.exists())
+                self.assertFalse(report.exists())
+
+    def test_invalid_explicit_label_does_not_create_receipt(self):
+        saved = self.base / "receipt.json"
+        code, message = self.invoke(["scan", str(self.root), "--out", str(saved), "--label", "legacy\udcff"])
+        self.assertEqual(code, 2)
+        self.assertIn("UTF-8", message)
+        self.assertFalse(saved.exists())
+
+    def test_report_serialization_failure_preserves_both_outputs(self):
+        data = manifest([("valid.txt", b"x")])
+        data["files"][0]["note"] = "legacy\udcff"
+        path = self.base / "extra.json"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        html, report = self.base / "result.html", self.base / "result.json"
+        html.write_bytes(b"old HTML")
+        report.write_bytes(b"old JSON")
+        code, _ = self.invoke(["compare", str(path), str(path), "--html", str(html), "--json", str(report), "--force"])
+        self.assertEqual(code, 2)
+        self.assertEqual(html.read_bytes(), b"old HTML")
+        self.assertEqual(report.read_bytes(), b"old JSON")
+
     def test_cli_errors_do_not_create_success_report(self):
         path = self.base / "bad.json"
         path.write_text("[]", encoding="utf-8")

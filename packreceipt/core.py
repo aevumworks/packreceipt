@@ -33,6 +33,15 @@ def is_link(info: os.stat_result) -> bool:
     )
 
 
+def require_utf8(value: str, field: str) -> str:
+    """Reject names that cannot be represented faithfully in UTF-8 receipts."""
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError as error:
+        raise ReceiptError(f"{field} cannot be represented as UTF-8: {value!r}") from error
+    return value
+
+
 def validate_path(path: object) -> str:
     if not isinstance(path, str) or not path or "\\" in path or "\x00" in path:
         raise ReceiptError("Manifest paths must be nonempty relative POSIX paths.")
@@ -41,7 +50,13 @@ def validate_path(path: object) -> str:
         raise ReceiptError(f"Invalid manifest path: {path!r}")
     if PurePosixPath(path).is_absolute() or PureWindowsPath(path).drive:
         raise ReceiptError(f"Absolute manifest path is not allowed: {path!r}")
-    return path
+    return require_utf8(path, "Manifest path")
+
+
+def validate_label(value: object) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ReceiptError("Manifest label must be a nonempty string.")
+    return require_utf8(value, "Manifest label")
 
 
 def validate_manifest(value: object) -> dict:
@@ -50,8 +65,7 @@ def validate_manifest(value: object) -> dict:
         raise ReceiptError(f"Expected manifest schema {SCHEMA}.")
     if value.get("algorithm") != "sha256":
         raise ReceiptError("Only SHA-256 manifests are supported.")
-    if not isinstance(value.get("label"), str) or not value["label"].strip():
-        raise ReceiptError("Manifest label must be a nonempty string.")
+    validate_label(value.get("label"))
     files = value.get("files")
     if not isinstance(files, list):
         raise ReceiptError("Manifest files must be a list.")
@@ -98,6 +112,7 @@ def scan(root: Path, label: str | None = None) -> dict:
         if is_link(ancestor.lstat()):
             raise ReceiptError("The input directory must not have a linked ancestor.")
     root = root.resolve()
+    label = validate_label(label if label is not None else (root.name or "folder"))
     result = []
     stamps = {}
     directories = {}
@@ -147,7 +162,7 @@ def scan(root: Path, label: str | None = None) -> dict:
         "tool_version": __version__,
         "algorithm": "sha256",
         "created_at": now(),
-        "label": label if label is not None else (root.name or "folder"),
+        "label": label,
         "files": sorted(result, key=lambda item: item["path"]),
     }
 

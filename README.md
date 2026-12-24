@@ -83,6 +83,13 @@ uncorrected example still reported one modified, one missing and one
 extra file. The three downloaded asset digests also matched the GitHub
 release metadata. No released ZIP or zipapp was changed.
 
+Current source also rejects names/labels that cannot be encoded as UTF-8
+(e.g. undecodable legacy filenames) before writing a receipt. It encodes
+all requested report outputs before opening any of them. On the actual
+mis-extracted demo, both scan and verify now exit 2 without creating an
+empty output or overwriting an existing one, even with `--force`. It
+does not rename files or provide atomic writes in the event of I/O errors.
+
 ## Optional: review cross-platform name aliases before delivery
 
 The current source tree includes a conservative manifest-only portability

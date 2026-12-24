@@ -11,9 +11,9 @@ from .report import render
 from .portability import portability
 
 
-def write_text(path: Path, content: str, force: bool) -> None:
-    # Exclusive create prevents accidental replacement; --force is explicit.
-    with path.open("w" if force else "x", encoding="utf-8", newline="\n") as stream:
+def write_bytes(path: Path, content: bytes, force: bool) -> None:
+    # Encoding has already succeeded. Exclusive create prevents accidental replacement.
+    with path.open("wb" if force else "xb") as stream:
         stream.write(content)
 
 
@@ -63,7 +63,8 @@ def main(argv: list[str] | None = None) -> int:
                 raise ReceiptError("Label must not be empty.")
             check_outputs([args.out], [], args.folder, args.force)
             manifest = scan(args.folder, args.label)
-            write_text(args.out, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", args.force)
+            data = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+            write_bytes(args.out, data, args.force)
             print(f"Scanned {len(manifest['files'])} files -> {args.out}")
             return 0
         if args.command == "portability":
@@ -76,11 +77,14 @@ def main(argv: list[str] | None = None) -> int:
         before = load_manifest(inputs[0])
         after = load_manifest(args.after) if args.command == "compare" else scan(args.folder)
         result = compare(before, after, mode=args.command)
-        # Render before creating any output so a rendering error cannot leave a partial report.
-        html = render(result, args.lang)
-        write_text(args.html, html, args.force)
+        # Render AND encode every requested output before opening either file.
+        # I/O errors are still possible; this prevents partial writes on encoding errors.
+        html = render(result, args.lang).encode("utf-8")
         if args.json_out:
-            write_text(args.json_out, json.dumps(result, ensure_ascii=False, indent=2) + "\n", args.force)
+            data = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        write_bytes(args.html, html, args.force)
+        if args.json_out:
+            write_bytes(args.json_out, data, args.force)
         print(" | ".join(f"{key}: {value}" for key, value in result["counts"].items()))
         print(f"HTML report -> {args.html}")
         return 0 if result["matches"] else 1
