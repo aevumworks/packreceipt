@@ -1,4 +1,5 @@
 import os
+from packreceipt import __version__
 import json
 from pathlib import Path
 import shutil
@@ -9,7 +10,7 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ("packreceipt-0.1.0.pyz", "packreceipt-0.1.0.zip", "SHA256SUMS.txt")
+FILES = (f"packreceipt-{__version__}.pyz", f"packreceipt-{__version__}.zip", "SHA256SUMS.txt")
 
 
 class ReproBuildTest(unittest.TestCase):
@@ -19,7 +20,7 @@ class ReproBuildTest(unittest.TestCase):
             builds=[]
             for i, stamp in enumerate((1700000000,1760000000)):
                 target=root/f"checkout-{i}"
-                shutil.copytree(ROOT,target,ignore=shutil.ignore_patterns(".git","dist","__pycache__","*.pyc"))
+                shutil.copytree(ROOT,target,ignore=shutil.ignore_patterns(".git","dist","__pycache__","*.pyc","build","*.egg-info",".venv"))
                 for path in target.rglob("*"):
                     if path.is_file():
                         os.utime(path,(stamp,stamp))

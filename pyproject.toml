@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "packreceipt"
+dynamic = ["version"]
+description = "Local delivery-folder receipts and readable comparison reports"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+packreceipt = "packreceipt.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/aevumworks/packreceipt"
+
+[tool.setuptools]
+packages = ["packreceipt"]
+
+[tool.setuptools.dynamic]
+version = {attr = "packreceipt.__version__"}
+
+[tool.setuptools.package-data]
+packreceipt = ["report.css", "report.js"]

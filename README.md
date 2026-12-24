@@ -31,6 +31,27 @@ Open the `.html` directly in a browser. The recipient needs Python to **perform 
 
 From a source checkout, replace `python packreceipt-0.1.0.pyz` with `python -m packreceipt` and run from the repository root. Full examples are in [the Chinese guide](README.zh-CN.md).
 
+For the current source development build, install in a Python virtual
+environment if you prefer a console command:
+
+```sh
+python -m pip install .
+packreceipt scan ./delivery --out ./delivery-receipt.json
+packreceipt verify ./delivery-receipt.json ./received --html ./received.html --lang zh
+```
+
+The console entry point has no runtime dependencies; the CSS and
+JavaScript needed for the self-contained report are included in the
+wheel. The source build is labeled `0.1.1.dev0`; the published
+v0.1.0 zipapp and release assets remain unchanged. No PyPI release is
+implied. The build step may need setuptools if it is not installed.
+Locally, CPython 3.12 built a wheel, installed it into a
+clean environment without an index and verified successful and mismatched
+deliveries using Chinese paths and the installed command. A separate
+[required-resource review](examples/WHEEL-RESOURCE-REVIEW.md) checked the
+exact source CSS and JS digests against that wheel; removing CSS from a
+local control archive correctly failed. The original wheel is unchanged.
+
 For large deliveries, the current source also supports a compact HTML view:
 
 ```sh

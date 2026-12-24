@@ -1,11 +1,12 @@
 """Build a dependency-free zipapp and a source/example bundle."""
 
 import hashlib
+import runpy
 from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.0"
+VERSION = runpy.run_path(str(ROOT / "packreceipt" / "__init__.py"))["__version__"]
 ENTRYPOINT = b"from packreceipt.__main__ import main\nraise SystemExit(main())\n"
 
 
@@ -32,7 +33,7 @@ def main():
         for path in included_files(ROOT / "packreceipt"):
             add_member(archive, path.relative_to(ROOT).as_posix(), path.read_bytes())
     bundle = dist / f"packreceipt-{VERSION}.zip"
-    included = [ROOT / "README.md", ROOT / "README.zh-CN.md", ROOT / "LICENSE", ROOT / "CHANGELOG.md"]
+    included = [ROOT / "README.md", ROOT / "README.zh-CN.md", ROOT / "LICENSE", ROOT / "CHANGELOG.md", ROOT / "pyproject.toml"]
     for folder in ("packreceipt", "scripts", "tests", "examples", "docs"):
         included.extend(included_files(ROOT / folder))
     with zipfile.ZipFile(bundle, "w") as archive:

@@ -4,3 +4,6 @@ dist/
 .work/
 examples/demo/
 .venv/
+
+build/
+*.egg-info/

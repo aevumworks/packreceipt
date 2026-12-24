@@ -132,3 +132,19 @@ python scripts/build_release.py
 ## 来源与许可
 
 源码、示例图形与文本由 Aevum 为本项目独立创建，采用 [MIT](LICENSE) 许可证。无第三方运行库、字体或图片；BagIt 作为问题定义的参考，没有复制其实现。[版本说明](CHANGELOG.md)
+
+
+## 从源码安装命令行（开发版）
+
+在 Python 虚拟环境内运行：
+
+```sh
+python -m pip install .
+packreceipt scan ./delivery --out ./delivery-receipt.json
+packreceipt verify ./delivery-receipt.json ./received --html ./received.html --lang zh
+```
+
+当前源码开发版为 0.1.1.dev0；已经发布的 v0.1.0 及其 zipapp 不变，
+未发布到 PyPI。安装后运行不需要第三方包，HTML 的 CSS 和 JS 均随 wheel 打包。
+本地已验证中文路径、实际安装的命令入口、正确与错误交付；也独立核对
+wheel 中的两份必需资源与原始源码哈希。
