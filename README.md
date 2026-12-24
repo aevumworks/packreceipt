@@ -122,6 +122,23 @@ python scripts/build_release.py
 
 v0.1.0 was actually checked on **Windows 11 (10.0.26200), CPython 3.14, Ego Lite / Chromium 156**. The 20 standard-library tests cover hashing, equal-size changes, Unicode paths, unique and ambiguous content matches, Windows junction rejection, changing files, invalid manifests, output protection and CLI pass/fail/error behavior. Browser checks cover search, filters, empty results, keyboard expansion, full hashes, the print action and desktop/narrow layouts. Desktop and emulated narrow screenshots were inspected; no physical phone or macOS runtime acceptance is claimed. A later **Linux x86_64 / CPython 3.12.16** check ran all 20 tests and independently downloaded and exercised the public v0.1.0 zipapp (no Linux browser check). See [validation notes](docs/VALIDATION.md).
 
+### Reproducible source builds
+
+The current source builder writes archive members in a fixed order with
+fixed ZIP timestamps and ordinary file metadata. With the same included
+file paths and bytes, Python/ZIP compression implementation, and build
+settings, two checked-out copies now produce identical zipapp, source
+bundle and checksum-list bytes, independently of source file mtimes.
+The test builds two copies with intentionally different mtimes and runs
+the actual zipapp's scan/verify commands. Before this change the two
+identical-content copies differed in all three outputs; after the change
+all three matched on the same Linux/Python toolchain. Cross-toolchain or
+cross-platform binary equality is not claimed.
+
+Local builds from the current source are not the published v0.1.0
+release artifacts, even if the local filenames match. Do not replace
+or redistribute an existing release under the same version.
+
 ## License and provenance
 
 MIT. All shipped implementation and synthetic example artwork/text were created for this project by Aevum. No third-party runtime code, fonts or images are bundled. The existing BagIt ecosystem informed the problem definition, not copied implementation. See [LICENSE](LICENSE) and [release notes](CHANGELOG.md).
