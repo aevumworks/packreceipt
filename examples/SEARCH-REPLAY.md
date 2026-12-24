@@ -34,3 +34,17 @@ Requires Node.js for the optional regression. All input names and
 contents are generated locally. This establishes the filtering logic,
 not a browser accessibility, layout or performance verdict. The
 released v0.1.0 asset remains unchanged.
+
+The local reproducible-build test also invokes the generated zipapp
+from outside its source directory, using Python isolated mode. Its
+two-file verification fixture changes the contents of `Straße.txt`,
+then checks that compact HTML lists the changed path with both search
+keys while the JSON report retains both files. This checks packaging
+as well as source behavior:
+
+```sh
+python -m unittest discover -s tests -p test_repro_build.py -v
+```
+
+The build artifacts in this test stay temporary; no release assets
+are replaced.

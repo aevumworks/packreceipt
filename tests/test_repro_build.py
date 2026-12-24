@@ -1,4 +1,5 @@
 import os
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -31,12 +32,29 @@ class ReproBuildTest(unittest.TestCase):
                 self.assertIn("packreceipt/portability.py",archive.namelist())
                 self.assertTrue(all(info.date_time==(1980,1,1,0,0,0) for info in archive.infolist()))
             source=root/"delivery";source.mkdir();(source/"note.txt").write_text("fixture",encoding="utf-8")
+            (source/"Straße.txt").write_text("original", encoding="utf-8")
             receipt=root/"receipt.json"
             app=builds[0]/FILES[0]
-            subprocess.run([sys.executable,str(app),"scan",str(source),"--out",str(receipt)],
-                           check=True,capture_output=True)
-            subprocess.run([sys.executable,str(app),"verify",str(receipt),str(source),"--html",str(root/"verify.html")],
-                           check=True,capture_output=True)
+            prefix=[sys.executable, "-I", str(app)]
+            subprocess.run(prefix+["scan",str(source),"--out",str(receipt)],
+                           cwd=root,check=True,capture_output=True)
+            subprocess.run(prefix+["verify",str(receipt),str(source),"--html",str(root/"verify.html")],
+                           cwd=root,check=True,capture_output=True)
+            (source/"Straße.txt").write_text("revised", encoding="utf-8")
+            compact=root/"compact.html"
+            complete=root/"complete.json"
+            proc=subprocess.run(prefix+["verify",str(receipt),str(source),"--html",str(compact),
+                                       "--json",str(complete),"--changes-only"],
+                                cwd=root,capture_output=True)
+            self.assertEqual(proc.returncode,1,proc.stderr)
+            html=compact.read_text(encoding="utf-8")
+            self.assertEqual(html.count('class="file-row '),1)
+            self.assertIn('data-search-original="Straße.txt Straße.txt"',html)
+            self.assertIn('data-search="strasse.txt strasse.txt"',html)
+            report=json.loads(complete.read_text(encoding="utf-8"))
+            self.assertEqual(report["counts"]["unchanged"],1)
+            self.assertEqual(report["counts"]["modified"],1)
+            self.assertEqual(len(report["files"]),2)
 
 
 if __name__=="__main__":
