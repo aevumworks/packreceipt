@@ -146,3 +146,12 @@ Both files are hashed and neither archive is extracted or modified.
 The ordinary content receipt remains the default. Only use the new
 option when executable metadata is part of the delivery contract;
 this is a current-source review, not a released feature.
+
+The byte-equivalence fixture uses local `core.autocrlf=false` to
+isolate metadata. An additional control enables `core.autocrlf=true`
+and `core.eol=crlf` in that disposable Git repository. Git's actual
+ZIP then stores CRLF instead of the approved LF blob bytes, and
+both file sizes differ. The content check correctly rejects both;
+the executable metadata remains present. A configured archive
+conversion is not evidence of a missing execute bit, and it is
+not silently normalized by the exact-byte receipt.

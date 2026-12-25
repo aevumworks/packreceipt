@@ -141,6 +141,8 @@ class ZipManifestReviewTest(unittest.TestCase):
                                                stderr=subprocess.PIPE)
 
             git("init", "-q")
+            # This fixture isolates mode metadata, not host line-ending conversion.
+            git("config", "core.autocrlf", "false")
             git("add", "entry.sh", "notes.txt")
             git("update-index", "--chmod=+x", "entry.sh")
             git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
@@ -173,3 +175,16 @@ class ZipManifestReviewTest(unittest.TestCase):
                                     "--require-executables"], cwd=ROOT, capture_output=True)
                 self.assertEqual(r.returncode, code, r.stderr)
                 self.assertEqual(archive.read_bytes(), before)
+
+            # Real Git archive can also apply text conversion. This is a
+            # distinct content difference, not a failure of executable metadata.
+            git("config", "core.autocrlf", "true")
+            git("config", "core.eol", "crlf")
+            converted = root / "converted.zip"
+            converted.write_bytes(git("archive", "--format=zip", "--prefix=source/", commit))
+            result = compare(manifest, converted, strip_prefix="source",
+                             required_executables=executables)
+            self.assertEqual(result["issues"], [
+                {"path": "entry.sh", "status": "size_mismatch"},
+                {"path": "notes.txt", "status": "size_mismatch"},
+            ])
