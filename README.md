@@ -209,6 +209,9 @@ The [ZIP manifest review](examples/ZIP-MANIFEST-REVIEW.md) compares
 ordinary member paths and bytes against an independently approved
 folder receipt. Valid internal CRCs do not establish delivery
 completeness; the example refuses ambiguous duplicate membership.
+An explicit root-prefix comparison and separately pinned Git tree
+check verified all 114 ordinary files of the actual BatchReceipt
+beta.2 GitHub source ZIP without extraction.
 
 ## SQLite packages: byte completeness is not database completeness
 

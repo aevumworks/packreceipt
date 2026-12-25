@@ -57,3 +57,61 @@ not provide an atomic snapshot; stop other writers. It does not verify
 empty directories, file modes, archive provenance or undeclared
 member contents. It writes no files and never extracts or executes
 archive contents. Relative names in the report can be private.
+
+## Actual GitHub source archive, with an explicit root directory
+
+Many source ZIPs introduce a top-level folder. If the intended root
+is known, explicitly supply one exact root component; never guess
+which prefix should be removed:
+
+```sh
+python -m examples.zip_manifest_review approved.json delivery.zip --strip-prefix delivery
+```
+
+All members must be under that one root; a non-directory root entry,
+an entry outside it, or an absent root is refused. The report includes
+the supplied prefix. This changes only the comparison names, never
+the archive or any extracted filesystem.
+
+A related source-only example derives the approved manifest directly
+from file blobs in a separately pinned local Git commit:
+
+```sh
+git clone --depth 1 --branch v0.1.0-beta.2 https://github.com/aevumworks/batchreceipt.git approved-source
+python -m examples.git_tree_zip_review approved-source f6d3417c9d0002b6621a5450b5d01d4043ddb0cc github-source.zip --strip-prefix batchreceipt-0.1.0-beta.2
+```
+
+Download `github-source.zip` independently from the official
+[BatchReceipt beta.2 source archive](https://github.com/aevumworks/batchreceipt/archive/refs/tags/v0.1.0-beta.2.zip).
+Do not choose the approved commit by inspecting only the received ZIP.
+This command reads the trusted local Git object tree, not working-tree
+files, without extracting the ZIP or running repository code.
+
+Actual observation from the independently downloaded GitHub source ZIP
+and local Git 2.56.1 checkout of the exact approved commit above:
+
+| Check | Result |
+| --- | --- |
+| Git commit blobs | 114 ordinary files, 447,736 bytes |
+| GitHub archive | 119 members, including 5 directory entries |
+| ZIP internal CRC | pass |
+| Exact indicated root | all 114 path/size/SHA-256 values match |
+| No root mapping | 114 missing plus 114 unexpected; exit 1 |
+| Wrong explicit root | refused; exit 2 |
+
+The observed ZIP download was 193,086 bytes (SHA-256
+`0731fe9614ee8b53ff3c62626acb37816c7fe0986f682ac455e34247469b3dba`).
+The generated archive may be repackaged later without changing the
+matching file bytes. This is the GitHub-generated source ZIP, not
+the portable application or other uploaded release asset.
+
+The Git check requires a full literal 40-character approved commit
+SHA and only ordinary Git file blobs (regular and executable modes).
+It compares bytes, not modes or source identity signatures. It
+deliberately rejects Gitlinks and nonordinary modes; separately use
+the LFS and Gitlink examples for those delivery contracts. Any
+intentional export-ignore/export-subst, hydrated LFS object or other
+transform can differ from the raw tree; the check neither infers
+nor approves such exceptions. This is not a GitHub defect or an
+authentication guarantee. Both downloaded ZIP and local Git objects
+remain unchanged.

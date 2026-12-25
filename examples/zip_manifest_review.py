@@ -14,11 +14,16 @@ MAX_BYTES = 256 * 1024 * 1024
 MAX_MEMBER = 64 * 1024 * 1024
 
 
-def inventory(archive):
+def inventory(archive, strip_prefix=None):
+    if strip_prefix is not None:
+        validate_path(strip_prefix)
+        if "/" in strip_prefix:
+            raise ReceiptError("expected one exact ZIP root directory component")
     infos = archive.infolist()
     if len(infos) > MAX_FILES:
         raise ReceiptError("ZIP member count exceeds review budget")
     seen, files, directories = set(), {}, set()
+    prefix_seen = False
     for info in infos:
         if info.orig_filename != info.filename or info.flag_bits & 1:
             raise ReceiptError("unsupported member name or encrypted ZIP entry")
@@ -33,17 +38,27 @@ def inventory(archive):
                 or (not directory and info.external_attr & 0x10)
                 or (directory and info.file_size != 0)):
             raise ReceiptError("unsupported ZIP member type")
+        if strip_prefix is not None:
+            if name == strip_prefix and directory:
+                prefix_seen = True
+                continue
+            if not name.startswith(strip_prefix + "/"):
+                raise ReceiptError("ZIP member outside declared root directory")
+            prefix_seen = True
+            name = validate_path(name[len(strip_prefix)+1:])
         if directory:
             directories.add(name)
         else:
             files[name] = info
+    if strip_prefix is not None and not prefix_seen:
+        raise ReceiptError('declared ZIP root directory is absent')
     for name in files.keys() | directories:
         if any(str(parent) in files for parent in PurePosixPath(name).parents if str(parent) != "."):
             raise ReceiptError("ZIP file/directory identity conflict")
     return files
 
 
-def compare(manifest, path):
+def compare(manifest, path, *, strip_prefix=None):
     validate_manifest(manifest)
     expected = {row["path"]: row for row in manifest["files"]}
     if (len(expected) > MAX_FILES or sum(row["size"] for row in expected.values()) > MAX_BYTES
@@ -54,7 +69,7 @@ def compare(manifest, path):
     issues = []
     checked = 0
     with ZipFile(path) as archive:
-        actual = inventory(archive)
+        actual = inventory(archive, strip_prefix)
         for name in sorted(expected.keys() | actual.keys()):
             if name not in actual:
                 issues.append({"path": name, "status": "missing"})
@@ -81,19 +96,23 @@ def compare(manifest, path):
             checked += 1
     if file_stamp(path.stat()) != before:
         raise ReceiptError("ZIP changed during review")
-    return {"matched": not issues, "expected_files": len(expected), "archive_files": len(actual),
-            "members_hashed": checked, "issues": issues}
+    result = {"matched": not issues, "expected_files": len(expected), "archive_files": len(actual),
+              "members_hashed": checked, "issues": issues}
+    if strip_prefix is not None:
+        result["stripped_root_prefix"] = strip_prefix
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("archive", type=Path)
+    parser.add_argument("--strip-prefix", help="one exact root directory component; refuse other members")
     args = parser.parse_args()
     try:
         if args.manifest.stat().st_size > 8 * 1024 * 1024:
             raise ReceiptError("manifest exceeds review budget")
-        result = compare(load_manifest(args.manifest), args.archive)
+        result = compare(load_manifest(args.manifest), args.archive, strip_prefix=args.strip_prefix)
     except (OSError, ValueError, TypeError, KeyError, BadZipFile, RuntimeError, EOFError, CompressionError) as exc:
         parser.exit(2, f"Unable to review ZIP: {exc}\n")
     print(json.dumps(result))

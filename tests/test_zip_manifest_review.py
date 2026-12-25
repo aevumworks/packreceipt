@@ -9,6 +9,7 @@ import warnings
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from examples.zip_manifest_review import compare
+from examples.git_tree_zip_review import tree_manifest
 from packreceipt.core import ReceiptError, scan
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,3 +96,33 @@ class ZipManifestReviewTest(unittest.TestCase):
             result = compare(scan(expect), archive)
             self.assertTrue(result["matched"])
             self.assertEqual(result["members_hashed"], 2)
+            commit = git("rev-parse", "HEAD").decode("ascii").strip()
+            self.assertEqual(tree_manifest(repo, commit)["files"], scan(expect)["files"])
+            wrapped = root / "wrapped.zip"
+            wrapped.write_bytes(git("archive", "--format=zip", "--prefix=source/", "HEAD"))
+            self.assertTrue(compare(tree_manifest(repo, commit), wrapped,
+                                    strip_prefix="source")["matched"])
+            with self.assertRaises(ReceiptError):
+                tree_manifest(repo, "HEAD")
+
+
+    def test_explicit_single_root_prefix(self):
+        with TemporaryDirectory() as td:
+            root = Path(td)
+            source = root / "approved"
+            source.mkdir()
+            (source / "note.txt").write_bytes(b"approved")
+            approved = scan(source)
+            archive = root / "wrapped.zip"
+            with ZipFile(archive, "w") as z:
+                z.writestr("delivery/", b"")
+                z.writestr("delivery/note.txt", b"approved")
+            self.assertFalse(compare(approved, archive)["matched"])
+            self.assertTrue(compare(approved, archive, strip_prefix="delivery")["matched"])
+            for wrong in ("wrong", "delivery/", "outer/inner"):
+                with self.subTest(wrong=wrong), self.assertRaises(ReceiptError):
+                    compare(approved, archive, strip_prefix=wrong)
+            with ZipFile(archive, "a") as z:
+                z.writestr("extra.txt", b"extra")
+            with self.assertRaisesRegex(ReceiptError, "outside"):
+                compare(approved, archive, strip_prefix="delivery")
