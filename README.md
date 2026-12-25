@@ -119,7 +119,7 @@ The output directory must not already exist. Open these generated files:
 - `examples/demo/verification-passed.html`: all 7 files match after the example package is corrected.
 - `examples/demo/comparison-en.html`: the same version comparison in English.
 
-The release `.zip` includes this ready-to-open demo as well as the source, tests and `.pyz`.
+The published v0.1.0 release ZIP includes a ready-to-open demo. Current source builds deliberately omit locally generated demo output; use the command above to regenerate it from the included fixture script.
 Use a new directory when extracting the trusted release archive:
 
 ```sh
@@ -317,3 +317,23 @@ measurements on one controlled local environment, not cold-cache
 benchmarks, a speedup guarantee, network-drive performance, or browser
 rendering measurements. The replay creates a new local folder and
 leaves the fictional files and generated reports for inspection.
+
+
+### Review source-archive membership before a future release
+
+The development build reads [RELEASE-FILES.txt](RELEASE-FILES.txt)
+rather than recursively including local working files. Update and
+review the explicit list when adding intended release assets. It is
+included in the source ZIP, so a clean extracted source bundle can
+be built again without Git. The ZIP and zipapp contain only listed
+inputs (plus generated entrypoint or packaged zipapp). This is a
+file-membership contract, not a check that the contents of listed files
+are safe to publish. Build wheels from independently clean source.
+
+On the preceding source revision, a benign synthetic untracked file
+under `packreceipt/` was included in the zipapp and source ZIP, and
+a benign ignored demo output was included in the source ZIP. No
+such control artifact was published. The new build regression
+deliberately adds both to one of two isolated copies and verifies
+byte-identical output and exact manifest membership. The published
+v0.1.0 artifacts remain unchanged.

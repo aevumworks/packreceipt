@@ -2,7 +2,7 @@
 
 import hashlib
 import runpy
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,24 +18,49 @@ def add_member(archive, name, data):
     archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
 
 
-def included_files(folder):
-    return sorted((p for p in folder.rglob("*")
-                   if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"),
-                  key=lambda p: p.as_posix())
+def release_files():
+    """Read only the explicitly reviewed asset paths, never walk local data."""
+    manifest = ROOT / "RELEASE-FILES.txt"
+    if manifest.is_symlink() or not manifest.is_file():
+        raise ValueError("missing ordinary release manifest")
+    names = manifest.read_text(encoding="utf-8").splitlines()
+    if not names or len(names) != len(set(names)) or names != sorted(names):
+        raise ValueError("expected sorted unique release paths")
+    required = {"RELEASE-FILES.txt", "README.md", "README.zh-CN.md", "LICENSE",
+                "CHANGELOG.md", "pyproject.toml", "packreceipt/__init__.py",
+                "packreceipt/__main__.py", "packreceipt/core.py",
+                "packreceipt/portability.py", "packreceipt/report.py",
+                "packreceipt/report.css", "packreceipt/report.js"}
+    if not required <= set(names):
+        raise ValueError("release manifest omits required paths")
+    ret = []
+    for name in names:
+        rel = PurePosixPath(name)
+        if (rel.is_absolute() or rel.as_posix() != name or
+                "\\" in name or ":" in name or not rel.parts or ".." in rel.parts
+                or (len(rel.parts) == 1 and name not in required)
+                or (len(rel.parts) > 1 and rel.parts[0] not in {"packreceipt", "scripts", "tests", "examples", "docs"})):
+            raise ValueError("invalid release path")
+        path = ROOT.joinpath(*rel.parts)
+        if not path.is_file() or any(p.is_symlink() for p in [path, *path.parents]
+                                     if p != ROOT and ROOT in p.parents):
+            raise ValueError("missing or linked release path: " + name)
+        ret.append(path)
+    return ret
 
 
 def main():
+    included = release_files()
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
     app = dist / f"packreceipt-{VERSION}.pyz"
     with zipfile.ZipFile(app, "w") as archive:
         add_member(archive, "__main__.py", ENTRYPOINT)
-        for path in included_files(ROOT / "packreceipt"):
+        for path in included:
+            if path.relative_to(ROOT).parts[0] != "packreceipt":
+                continue
             add_member(archive, path.relative_to(ROOT).as_posix(), path.read_bytes())
     bundle = dist / f"packreceipt-{VERSION}.zip"
-    included = [ROOT / "README.md", ROOT / "README.zh-CN.md", ROOT / "LICENSE", ROOT / "CHANGELOG.md", ROOT / "pyproject.toml"]
-    for folder in ("packreceipt", "scripts", "tests", "examples", "docs"):
-        included.extend(included_files(ROOT / folder))
     with zipfile.ZipFile(bundle, "w") as archive:
         add_member(archive, f"packreceipt-{VERSION}/{app.name}", app.read_bytes())
         for path in sorted(included, key=lambda p: p.relative_to(ROOT).as_posix()):

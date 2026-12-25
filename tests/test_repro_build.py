@@ -21,6 +21,12 @@ class ReproBuildTest(unittest.TestCase):
             for i, stamp in enumerate((1700000000,1760000000)):
                 target=root/f"checkout-{i}"
                 shutil.copytree(ROOT,target,ignore=shutil.ignore_patterns(".git","dist","__pycache__","*.pyc","build","*.egg-info",".venv"))
+                if i:
+                    # Only invented local files; this control simulates a developer
+                    # having run a demo and created an untracked package note.
+                    (target/"examples"/"demo").mkdir(exist_ok=True)
+                    (target/"examples"/"demo"/"local-fixture.txt").write_text("synthetic local-only data")
+                    (target/"packreceipt"/"local-fixture.txt").write_text("synthetic local-only data")
                 for path in target.rglob("*"):
                     if path.is_file():
                         os.utime(path,(stamp,stamp))
@@ -32,6 +38,14 @@ class ReproBuildTest(unittest.TestCase):
                 self.assertIn("__main__.py",archive.namelist())
                 self.assertIn("packreceipt/portability.py",archive.namelist())
                 self.assertTrue(all(info.date_time==(1980,1,1,0,0,0) for info in archive.infolist()))
+            with zipfile.ZipFile(builds[1]/FILES[1]) as archive:
+                manifest=(ROOT/"RELEASE-FILES.txt").read_text(encoding="utf-8").splitlines()
+                prefix=f"packreceipt-{__version__}/"
+                self.assertEqual(set(archive.namelist()),
+                                 {prefix+name for name in manifest}|{prefix+FILES[0]})
+                self.assertFalse(any("local-fixture" in n for n in archive.namelist()))
+            with zipfile.ZipFile(builds[1]/FILES[0]) as archive:
+                self.assertFalse(any("local-fixture" in n for n in archive.namelist()))
             source=root/"delivery";source.mkdir();(source/"note.txt").write_text("fixture",encoding="utf-8")
             (source/"Straße.txt").write_text("original", encoding="utf-8")
             receipt=root/"receipt.json"
