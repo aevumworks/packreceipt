@@ -44,7 +44,10 @@ def read_stable(path, *, small_only=False, expected_size=None):
     if small_only and size > POINTER_LIMIT:
         raise ReceiptError("Approved pointer exceeds the review limit")
     with path.open("rb") as stream:
-        if file_stamp(os.fstat(stream.fileno())) != stamp:
+        opened = file_stamp(os.fstat(stream.fileno()))
+        # Windows lstat and fstat may disagree on ctime. Compare common
+        # identity/size/mtime across APIs, then full stamps within each API.
+        if opened[:4] != stamp[:4]:
             raise ReceiptError("File changed before read")
         digest = None
         prefix = b""
@@ -62,7 +65,7 @@ def read_stable(path, *, small_only=False, expected_size=None):
             if seen != size:
                 raise ReceiptError("File length changed during read")
             digest = h.hexdigest()
-        if file_stamp(os.fstat(stream.fileno())) != stamp or regular_stamp(path) != stamp:
+        if file_stamp(os.fstat(stream.fileno())) != opened or regular_stamp(path) != stamp:
             raise ReceiptError("File changed during review")
     return size, prefix, digest
 

@@ -5,8 +5,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from examples.lfs_payload_review import review
+from examples.lfs_payload_review import read_stable, review
 from packreceipt.core import ReceiptError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +20,45 @@ def pointer_for(payload):
 
 
 class LfsPayloadReviewTests(unittest.TestCase):
+    def test_cross_api_ctime_difference_and_same_api_change(self):
+        with tempfile.TemporaryDirectory() as td:
+            file = Path(td).resolve() / "asset"
+            payload = b"stable"
+            file.write_bytes(payload)
+            import os
+            from types import SimpleNamespace
+            real_fstat = os.fstat
+
+            def altered(fd, *, changed=False):
+                actual = real_fstat(fd)
+                values = {name: getattr(actual, name) for name in
+                          ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")}
+                values["st_ctime_ns"] += 1 + int(changed)
+                return SimpleNamespace(**values)
+
+            with patch("examples.lfs_payload_review.os.fstat", side_effect=altered):
+                self.assertEqual(read_stable(file), (len(payload), payload,
+                                                    hashlib.sha256(payload).hexdigest()))
+            calls = 0
+
+            def changing(fd):
+                nonlocal calls
+                calls += 1
+                return altered(fd, changed=calls > 1)
+
+            with patch("examples.lfs_payload_review.os.fstat", side_effect=changing):
+                with self.assertRaisesRegex(ReceiptError, "changed during review"):
+                    read_stable(file)
+
+            def wrong_size(fd):
+                info = altered(fd)
+                info.st_size += 1
+                return info
+
+            with patch("examples.lfs_payload_review.os.fstat", side_effect=wrong_size):
+                with self.assertRaisesRegex(ReceiptError, "changed before read"):
+                    read_stable(file)
+
     def test_match_wrong_bytes_wrong_size_pointer_and_missing(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td).resolve()
