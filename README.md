@@ -51,6 +51,9 @@ deliveries using Chinese paths and the installed command. A separate
 [required-resource review](examples/WHEEL-RESOURCE-REVIEW.md) checked the
 exact source CSS and JS digests against that wheel; removing CSS from a
 local control archive correctly failed. The original wheel is unchanged.
+The [Gitlink archive replay](examples/GITLINK-ARCHIVE-REPLAY.md)
+shows why a present submodule directory and matching total byte count
+do not prove that the pinned child source was delivered.
 
 For large deliveries, the current source also supports a compact HTML view:
 
