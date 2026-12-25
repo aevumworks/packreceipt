@@ -217,6 +217,10 @@ The [tar/gzip transport replay](examples/TAR-TRANSPORT-REPLAY.md)
 separately demonstrates three different compressed checksums for one
 byte-identical tar stream and 71 matching pinned Git file blobs.
 Keep the exact transport receipt and source-member receipt distinct.
+The optional source-only [tar.gz member check](examples/TAR-TRANSPORT-REPLAY.md#compare-ordinary-targz-members-with-an-independent-receipt)
+now verifies all 114 source files in the independent BatchReceipt beta.2
+GitHub tar.gz; use the same approved manifest, not a manifest inferred
+from the received archive.
 
 ## SQLite packages: byte completeness is not database completeness
 

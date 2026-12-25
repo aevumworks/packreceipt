@@ -42,3 +42,47 @@ original delivery receipt is still a mismatch; the experiment explains
 why a separate source-content contract can be useful. It does not inspect
 arbitrary third-party archives, approve metadata differences, establish
 provenance, or check extraction behavior.
+
+## Compare ordinary tar.gz members with an independent receipt
+
+The source-only companion command now checks trusted, small gzip-compressed
+TAR archives using the same independent path/size/SHA-256 contract:
+
+```sh
+python -m packreceipt scan approved --out approved.json
+python -m examples.tar_manifest_review approved.json delivery.tar.gz --strip-prefix source
+```
+
+Use `--strip-prefix` only if the approved layout has exactly one known
+outer directory; omit it if no mapping is needed. Exit 0 means all
+parsed ordinary file members match; 1 reports missing, changed-size,
+changed-digest or extra files; 2 means the review cannot be completed.
+The source-only tool reads gzip into bounded memory (64 MiB compressed
+and decompressed; 32 MiB per member; 10,000 parsed members). It refuses
+ambiguous duplicate file identities, nonordinary members and path
+conflicts. It reads approved member bytes without extracting to disk;
+no empty-directory or mode acceptance, archive provenance, or security
+scan is claimed. It relies on the standard TAR parser's member view,
+not an assertion that every byte is a valid TAR record. Use trusted,
+settled archives only, not arbitrary uploads.
+
+### Actual independently downloaded source archive
+
+The [BatchReceipt beta.2 GitHub source tar.gz](https://github.com/aevumworks/batchreceipt/archive/refs/tags/v0.1.0-beta.2.tar.gz)
+was downloaded independently from its pinned local Git checkout
+`f6d3417c9d0002b6621a5450b5d01d4043ddb0cc` (the same approved commit used in
+our ZIP experiment). `examples.git_tree_zip_review.tree_manifest` built
+the reference directly from Git blobs, not from the received tar.gz.
+With explicit root `batchreceipt-0.1.0-beta.2`, all 114 parsed ordinary
+file members match all 114 independently approved paths, sizes and
+SHA-256 values. The observed compressed download was 131,882 bytes,
+SHA-256 `e97a651c4905cce69a2d6f382ca62ff5a3ad8ca0540707a4ebe776e8b366d476`.
+GitHub may repackage it in future while preserving member bytes.
+
+The actual local review tests cover complete/missing/changed/extra
+ordinary files and repeat the three gzip transport wrappers on a native
+Git archive. They also distinguish gzip EOF failure from a matched archive.
+
+```sh
+python -m unittest discover -s tests -p test_tar_manifest_review.py -v
+```
