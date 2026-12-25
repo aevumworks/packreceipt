@@ -183,6 +183,12 @@ intended launchers retained their executable mode. The source-only
 [owner-execute-bit review](examples/EXECUTABLE-REVIEW.md) checks an
 explicit list of files without running them or changing permissions.
 
+## Optional: review declared file identity after extraction
+
+The [POSIX file identity review](examples/FILE-IDENTITY-REVIEW.md) checks
+whether explicitly named file pairs are independent or refer to the same
+file. Two byte-identical deliveries can have different edit behavior.
+
 ## Optional: preserve the first packet while checking a supplement
 
 The [supplement-register check](examples/SUPPLEMENT-RECEIPT.md) compares
