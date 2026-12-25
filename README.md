@@ -54,6 +54,9 @@ local control archive correctly failed. The original wheel is unchanged.
 The [Gitlink archive replay](examples/GITLINK-ARCHIVE-REPLAY.md)
 shows why a present submodule directory and matching total byte count
 do not prove that the pinned child source was delivered.
+The [LFS payload review](examples/LFS-PAYLOAD-REVIEW.md) compares a
+trusted canonical Git LFS pointer against one received binary, without
+fetching objects or relying on a filename.
 
 For large deliveries, the current source also supports a compact HTML view:
 
