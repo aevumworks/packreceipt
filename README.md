@@ -171,6 +171,11 @@ target system; no Windows/macOS write or extraction was tried.
 
 A separate public historical asset case comes from [Speakr issue #144](https://github.com/murtaza-nasir/speakr/issues/144), which reported case-insensitive checkout trouble with two differently cased screenshot names. Fetching the two public files from [the reported revision](https://github.com/murtaza-nasir/speakr/tree/d658c14ce29f0a4294e536c9c1e9ea3d52f14975/docs/assets/images/screenshots) gave different actual byte lengths (180,859 and 230,314). In a local Linux folder containing only that pair, exact verification passed; portability review flagged one file-alias group. A separate one-file control passed both checks. We did not alter the upstream project, redistribute the screenshots, or reproduce the reporter's macOS checkout.
 
+The separate [Windows name review](examples/WINDOWS-NAME-REVIEW.md)
+checks common component naming restrictions before delivery, even when
+exact manifest verification and Unicode alias review both pass. It
+is a source-only read-only policy check, not a Windows filesystem test.
+
 ## Optional: review declared executable files on POSIX
 
 For a source or CLI package, exact file bytes do not establish that
