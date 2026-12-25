@@ -115,3 +115,34 @@ transform can differ from the raw tree; the check neither infers
 nor approves such exceptions. This is not a GitHub defect or an
 authentication guarantee. Both downloaded ZIP and local Git objects
 remain unchanged.
+
+## Optional executable metadata receipt
+
+Content equality does not establish that a source archive still declares
+a script executable. For a ZIP created from an independently approved Git
+tree, add `--require-executables` to the pinned-commit review:
+
+```sh
+python -m examples.git_tree_zip_review checkout COMMIT_SHA source.zip --strip-prefix source --require-executables
+```
+
+Replace `COMMIT_SHA` and the root component with their actual approved
+values. This checks only Git mode `100755` entries: the ZIP must explicitly
+declare a regular UNIX file with its owner-execute bit set. Missing or
+insufficient metadata is reported as `executable_metadata_missing`.
+It is not a check of all mode bits, permissions after extraction, the
+target user's authority, or whether the script actually runs.
+
+The regression uses a real local Git archive containing two invented
+text files, one of which has Git mode 100755. A second ZIP repacks the
+identical bytes and paths with ordinary nonexecutable file metadata:
+
+| Archive | Byte/path receipt | Required executable receipt |
+| --- | --- | --- |
+| Native Git ZIP | matched | matched |
+| Same files, repacked ZIP | matched | entry.sh metadata missing |
+
+Both files are hashed and neither archive is extracted or modified.
+The ordinary content receipt remains the default. Only use the new
+option when executable metadata is part of the delivery contract;
+this is a current-source review, not a released feature.

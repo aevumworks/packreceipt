@@ -58,9 +58,12 @@ def inventory(archive, strip_prefix=None):
     return files
 
 
-def compare(manifest, path, *, strip_prefix=None):
+def compare(manifest, path, *, strip_prefix=None, required_executables=None):
     validate_manifest(manifest)
     expected = {row["path"]: row for row in manifest["files"]}
+    executables = set(required_executables or ())
+    if not executables <= expected.keys():
+        raise ReceiptError("required executable is absent from approved manifest")
     if (len(expected) > MAX_FILES or sum(row["size"] for row in expected.values()) > MAX_BYTES
             or any(row["size"] > MAX_MEMBER for row in expected.values())
             or not path.is_file() or path.stat().st_size > MAX_BYTES):
@@ -78,6 +81,11 @@ def compare(manifest, path, *, strip_prefix=None):
                 issues.append({"path": name, "status": "unexpected"})
                 continue
             info, row = actual[name], expected[name]
+            if name in executables:
+                mode = info.external_attr >> 16
+                if (info.create_system != 3 or stat.S_IFMT(mode) != stat.S_IFREG
+                        or not mode & stat.S_IXUSR):
+                    issues.append({"path": name, "status": "executable_metadata_missing"})
             if info.file_size != row["size"]:
                 issues.append({"path": name, "status": "size_mismatch"})
                 continue
@@ -100,6 +108,8 @@ def compare(manifest, path, *, strip_prefix=None):
               "members_hashed": checked, "issues": issues}
     if strip_prefix is not None:
         result["stripped_root_prefix"] = strip_prefix
+    if required_executables is not None:
+        result["required_executables"] = len(executables)
     return result
 
 

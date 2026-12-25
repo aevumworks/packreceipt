@@ -6,10 +6,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 import warnings
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from examples.zip_manifest_review import compare
-from examples.git_tree_zip_review import tree_manifest
+from examples.git_tree_zip_review import tree_manifest, tree_inventory
 from packreceipt.core import ReceiptError, scan
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -126,3 +126,50 @@ class ZipManifestReviewTest(unittest.TestCase):
                 z.writestr("extra.txt", b"extra")
             with self.assertRaisesRegex(ReceiptError, "outside"):
                 compare(approved, archive, strip_prefix="delivery")
+
+    @unittest.skipUnless(shutil.which("git"), "requires Git")
+    def test_archive_executable_metadata_independent_of_content(self):
+        with TemporaryDirectory() as td:
+            root = Path(td)
+            repo = root / "repo"
+            repo.mkdir()
+            (repo / "entry.sh").write_bytes(b"#!/bin/sh\necho fixture\n")
+            (repo / "notes.txt").write_bytes(b"fixture\n")
+
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(repo), *args],
+                                               stderr=subprocess.PIPE)
+
+            git("init", "-q")
+            git("add", "entry.sh", "notes.txt")
+            git("update-index", "--chmod=+x", "entry.sh")
+            git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                "commit", "-qm", "fixture")
+            commit = git("rev-parse", "HEAD").decode("ascii").strip()
+            manifest, executables = tree_inventory(repo, commit)
+            self.assertEqual(executables, {"entry.sh"})
+            native = root / "native.zip"
+            native.write_bytes(git("archive", "--format=zip", "--prefix=source/", commit))
+            repacked = root / "repacked.zip"
+            with ZipFile(native) as original, ZipFile(repacked, "w") as z:
+                for name in ("entry.sh", "notes.txt"):
+                    member = "source/" + name
+                    info = ZipInfo(member)
+                    info.create_system = 3
+                    info.external_attr = 0o100644 << 16
+                    z.writestr(info, original.read(member))
+            for archive in (native, repacked):
+                self.assertTrue(compare(manifest, archive, strip_prefix="source")["matched"])
+            self.assertTrue(compare(manifest, native, strip_prefix="source",
+                                    required_executables=executables)["matched"])
+            result = compare(manifest, repacked, strip_prefix="source",
+                             required_executables=executables)
+            self.assertEqual(result["issues"],
+                             [{"path": "entry.sh", "status": "executable_metadata_missing"}])
+            for archive, code in ((native, 0), (repacked, 1)):
+                before = archive.read_bytes()
+                r = subprocess.run([sys.executable, "-m", "examples.git_tree_zip_review",
+                                    str(repo), commit, str(archive), "--strip-prefix", "source",
+                                    "--require-executables"], cwd=ROOT, capture_output=True)
+                self.assertEqual(r.returncode, code, r.stderr)
+                self.assertEqual(archive.read_bytes(), before)

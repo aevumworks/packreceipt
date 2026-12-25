@@ -12,7 +12,7 @@ from packreceipt.core import SCHEMA, ReceiptError, validate_manifest
 from examples.zip_manifest_review import compare, MAX_FILES, MAX_BYTES, MAX_MEMBER
 
 
-def tree_manifest(repo, commit):
+def tree_inventory(repo, commit):
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ReceiptError("expected exact 40-character Git commit SHA")
 
@@ -24,7 +24,7 @@ def tree_manifest(repo, commit):
     entries = git("ls-tree", "-rz", "--full-tree", commit).split(b"\x00")[:-1]
     if len(entries) > MAX_FILES:
         raise ReceiptError("Git tree exceeds review budget")
-    rows, total = [], 0
+    rows, total, executables = [], 0, set()
     for entry in entries:
         head, raw_path = entry.split(b"\t", 1)
         mode, kind, oid = head.decode("ascii").split()
@@ -37,10 +37,17 @@ def tree_manifest(repo, commit):
         data = git("cat-file", "blob", oid)
         if len(data) != length:
             raise ReceiptError("Git blob length changed")
-        rows.append({"path": raw_path.decode("utf-8"), "size": length,
+        name = raw_path.decode("utf-8")
+        rows.append({"path": name, "size": length,
                      "sha256": hashlib.sha256(data).hexdigest()})
-    return validate_manifest({"schema": SCHEMA, "algorithm": "sha256",
-                              "label": commit, "files": rows})
+        if mode == "100755":
+            executables.add(name)
+    return (validate_manifest({"schema": SCHEMA, "algorithm": "sha256",
+                               "label": commit, "files": rows}), executables)
+
+
+def tree_manifest(repo, commit):
+    return tree_inventory(repo, commit)[0]
 
 
 def main():
@@ -49,10 +56,13 @@ def main():
     parser.add_argument("commit")
     parser.add_argument("archive", type=Path)
     parser.add_argument("--strip-prefix")
+    parser.add_argument("--require-executables", action="store_true",
+                        help="require explicit UNIX owner-execute metadata for Git 100755 files")
     args = parser.parse_args()
     try:
-        manifest = tree_manifest(args.repository, args.commit)
-        result = compare(manifest, args.archive, strip_prefix=args.strip_prefix)
+        manifest, executables = tree_inventory(args.repository, args.commit)
+        result = compare(manifest, args.archive, strip_prefix=args.strip_prefix,
+                         required_executables=executables if args.require_executables else None)
     except (OSError, ValueError, TypeError, KeyError, RuntimeError, BadZipFile, EOFError, CompressionError, subprocess.SubprocessError) as exc:
         parser.exit(2, f"Unable to review pinned Git ZIP: {exc}\n")
     print(json.dumps({"approved_commit": args.commit, **result}))
