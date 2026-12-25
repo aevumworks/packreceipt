@@ -1,0 +1,104 @@
+"""Compare a trusted local ZIP's ordinary file members to an approved PackReceipt manifest."""
+import argparse
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import stat
+from zipfile import BadZipFile, ZipFile
+from zlib import error as CompressionError
+
+from packreceipt.core import ReceiptError, file_stamp, load_manifest, validate_manifest, validate_path
+
+MAX_FILES = 10000
+MAX_BYTES = 256 * 1024 * 1024
+MAX_MEMBER = 64 * 1024 * 1024
+
+
+def inventory(archive):
+    infos = archive.infolist()
+    if len(infos) > MAX_FILES:
+        raise ReceiptError("ZIP member count exceeds review budget")
+    seen, files, directories = set(), {}, set()
+    for info in infos:
+        if info.orig_filename != info.filename or info.flag_bits & 1:
+            raise ReceiptError("unsupported member name or encrypted ZIP entry")
+        directory = info.is_dir()
+        name = validate_path(info.filename[:-1] if directory else info.filename)
+        if name in seen:
+            raise ReceiptError("duplicate ZIP member identity; comparison is ambiguous")
+        seen.add(name)
+        kind = stat.S_IFMT(info.external_attr >> 16) if info.create_system == 3 else 0
+        if (info.create_system not in (0, 3)
+                or kind not in (0, stat.S_IFDIR if directory else stat.S_IFREG)
+                or (not directory and info.external_attr & 0x10)
+                or (directory and info.file_size != 0)):
+            raise ReceiptError("unsupported ZIP member type")
+        if directory:
+            directories.add(name)
+        else:
+            files[name] = info
+    for name in files.keys() | directories:
+        if any(str(parent) in files for parent in PurePosixPath(name).parents if str(parent) != "."):
+            raise ReceiptError("ZIP file/directory identity conflict")
+    return files
+
+
+def compare(manifest, path):
+    validate_manifest(manifest)
+    expected = {row["path"]: row for row in manifest["files"]}
+    if (len(expected) > MAX_FILES or sum(row["size"] for row in expected.values()) > MAX_BYTES
+            or any(row["size"] > MAX_MEMBER for row in expected.values())
+            or not path.is_file() or path.stat().st_size > MAX_BYTES):
+        raise ReceiptError("manifest or ZIP exceeds review budget")
+    before = file_stamp(path.stat())
+    issues = []
+    checked = 0
+    with ZipFile(path) as archive:
+        actual = inventory(archive)
+        for name in sorted(expected.keys() | actual.keys()):
+            if name not in actual:
+                issues.append({"path": name, "status": "missing"})
+                continue
+            if name not in expected:
+                issues.append({"path": name, "status": "unexpected"})
+                continue
+            info, row = actual[name], expected[name]
+            if info.file_size != row["size"]:
+                issues.append({"path": name, "status": "size_mismatch"})
+                continue
+            digest = hashlib.sha256()
+            length = 0
+            # Only read explicitly approved paths, never extra entries.
+            # ZipFile validates the entry CRC when fully consuming a stream.
+            with archive.open(info, "r") as stream:
+                while block := stream.read(1024 * 1024):
+                    length += len(block)
+                    if length > row["size"]:
+                        raise ReceiptError("member length exceeded expected size")
+                    digest.update(block)
+            if length != row["size"] or digest.hexdigest() != row["sha256"]:
+                issues.append({"path": name, "status": "digest_mismatch"})
+            checked += 1
+    if file_stamp(path.stat()) != before:
+        raise ReceiptError("ZIP changed during review")
+    return {"matched": not issues, "expected_files": len(expected), "archive_files": len(actual),
+            "members_hashed": checked, "issues": issues}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest", type=Path)
+    parser.add_argument("archive", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.manifest.stat().st_size > 8 * 1024 * 1024:
+            raise ReceiptError("manifest exceeds review budget")
+        result = compare(load_manifest(args.manifest), args.archive)
+    except (OSError, ValueError, TypeError, KeyError, BadZipFile, RuntimeError, EOFError, CompressionError) as exc:
+        parser.exit(2, f"Unable to review ZIP: {exc}\n")
+    print(json.dumps(result))
+    return int(not result["matched"])
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

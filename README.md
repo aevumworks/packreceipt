@@ -203,6 +203,13 @@ and the separately staged supplement. It distinguishes wrong membership,
 revision, bytes and an altered original even when file counts match.
 It does not infer approval or file identity from names.
 
+## Optional: compare a trusted ZIP without extracting it
+
+The [ZIP manifest review](examples/ZIP-MANIFEST-REVIEW.md) compares
+ordinary member paths and bytes against an independently approved
+folder receipt. Valid internal CRCs do not establish delivery
+completeness; the example refuses ambiguous duplicate membership.
+
 ## SQLite packages: byte completeness is not database completeness
 
 A database may have committed records outside its main file. In the
