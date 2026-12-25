@@ -193,7 +193,7 @@ This is byte-level checking for small-to-medium folder handoffs, useful for desi
 - Symlinks, Windows junctions/reparse points and special files cause an explicit error. They are not silently omitted or followed. Linked input roots/ancestors are also refused.
 - Empty directories, permissions, timestamps, extended attributes, NTFS alternate data streams and archive contents are outside scope. An archive is hashed as a single file.
 - Hidden files are included. There are no default ignore patterns. File path comparisons are exact and case-sensitive, regardless of host platform.
-- Every file is fully read in 1 MiB chunks; there is no metadata-only shortcut. Scans are sequential, and HTML reports render all entries; very large trees have not been performance-tested.
+- Every file is fully read in 1 MiB chunks; there is no metadata-only shortcut. Scans are sequential, and HTML reports render all entries; very large trees have not been performance-tested beyond the bounded physical-file replay below.
 - Input manifests use the versioned PackReceipt JSON schema; this is not a BagIt implementation. For standards-based archival packages, consider [bagit-python](https://github.com/LibraryOfCongress/bagit-python).
 
 ## Validation and development
@@ -231,3 +231,33 @@ above the file list. Expand each group to see the exact unmatched old and
 new paths sharing a digest. They remain added/removed, not guessed moves.
 The group panel is independent of the file-list search and filters, including
 in compact reports. This does not prove a rename or file provenance.
+
+
+## Physical-file scale replay
+
+The earlier compact-report comparison used synthetic manifests. This
+[separate actual-file replay](examples/folder_scale_replay.py) creates
+20,000 real fictional files across 200 directories (40,960,000 bytes),
+scans them, and modifies one same-size file, moves one unchanged file,
+removes one and adds one. Run from a source checkout:
+
+```sh
+python -B examples/folder_scale_replay.py --out local-scale-replay
+```
+
+On CPython 3.12.16 in one Linux cloud filesystem, three local runs
+reported 19,997 unchanged and one of each other status; the full and
+compact JSON rows were identical, both verification commands exited
+1, and an independent byte oracle confirmed every before and after
+path, size and SHA-256 in the second and third replays. Four compact report rows
+occupied 16,304 bytes compared with 20,001 rows and 17,393,689 bytes
+in full HTML. The underlying folder must still be read in full.
+
+Observed wall time for the second replay was 2.566 seconds for scan,
+2.933 for compact verify and 3.270 for full verify. The first run's
+times were 2.671, 3.280 and 3.144 seconds respectively. The third
+run from outside the checkout reported 3.414, 4.013 and 3.499. These are
+measurements on one controlled local environment, not cold-cache
+benchmarks, a speedup guarantee, network-drive performance, or browser
+rendering measurements. The replay creates a new local folder and
+leaves the fictional files and generated reports for inspection.
