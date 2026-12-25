@@ -178,6 +178,14 @@ intended launchers retained their executable mode. The source-only
 [owner-execute-bit review](examples/EXECUTABLE-REVIEW.md) checks an
 explicit list of files without running them or changing permissions.
 
+## Optional: preserve the first packet while checking a supplement
+
+The [supplement-register check](examples/SUPPLEMENT-RECEIPT.md) compares
+a frozen first packet, an independently approved complete change register,
+and the separately staged supplement. It distinguishes wrong membership,
+revision, bytes and an altered original even when file counts match.
+It does not infer approval or file identity from names.
+
 ## SQLite packages: byte completeness is not database completeness
 
 A database may have committed records outside its main file. In the
