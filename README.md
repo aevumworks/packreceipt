@@ -335,5 +335,8 @@ under `packreceipt/` was included in the zipapp and source ZIP, and
 a benign ignored demo output was included in the source ZIP. No
 such control artifact was published. The new build regression
 deliberately adds both to one of two isolated copies and verifies
-byte-identical output and exact manifest membership. The published
+byte-identical output and exact manifest membership. It also rebuilds
+both packages directly from the generated source ZIP without a Git
+checkout, and a separate Git-checkout test compares the manifest with
+all tracked files in the designated release scope. The published
 v0.1.0 artifacts remain unchanged.

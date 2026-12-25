@@ -14,6 +14,19 @@ FILES = (f"packreceipt-{__version__}.pyz", f"packreceipt-{__version__}.zip", "SH
 
 
 class ReproBuildTest(unittest.TestCase):
+    @unittest.skipUnless((ROOT / ".git").exists() and shutil.which("git"),
+                         "requires a Git checkout; extracted source bundle has no Git index")
+    def test_release_manifest_tracks_intended_source_scope(self):
+        root_files = {"README.md", "README.zh-CN.md", "LICENSE", "CHANGELOG.md",
+                      "pyproject.toml", "RELEASE-FILES.txt"}
+        roots = {"packreceipt", "scripts", "tests", "examples", "docs"}
+        tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
+        names = tracked.decode("utf-8").rstrip("\0").split("\0")
+        expected = {n for n in names if n in root_files or n.split("/")[0] in roots}
+        declared = (ROOT / "RELEASE-FILES.txt").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(declared), len(set(declared)))
+        self.assertEqual(set(declared), expected)
+
     def test_checkout_mtime_independent_and_app_runs(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
@@ -46,6 +59,19 @@ class ReproBuildTest(unittest.TestCase):
                 self.assertFalse(any("local-fixture" in n for n in archive.namelist()))
             with zipfile.ZipFile(builds[1]/FILES[0]) as archive:
                 self.assertFalse(any("local-fixture" in n for n in archive.namelist()))
+            # Rebuild independently from the actual source archive. Read known
+            # declared paths only; no Git checkout or generated demo is needed.
+            extracted=root/"extracted-source"
+            with zipfile.ZipFile(builds[0]/FILES[1]) as archive:
+                for name in manifest:
+                    p=extracted/name
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_bytes(archive.read(prefix+name))
+            self.assertFalse((extracted/".git").exists())
+            subprocess.run([sys.executable,"scripts/build_release.py"],cwd=extracted,
+                           check=True,capture_output=True)
+            for name in FILES:
+                self.assertEqual((builds[0]/name).read_bytes(),(extracted/"dist"/name).read_bytes(),name)
             source=root/"delivery";source.mkdir();(source/"note.txt").write_text("fixture",encoding="utf-8")
             (source/"Straße.txt").write_text("original", encoding="utf-8")
             receipt=root/"receipt.json"
