@@ -26,6 +26,18 @@ python packreceipt-0.1.0.pyz verify ./交付清单.json ./收到的文件夹 --h
 
 双击打开 `接收核验.html`。运行核验需要 Python；只阅读已生成的报告只需浏览器。
 
+## CI 已经校验摘要，为什么还需要交付清单？
+
+2026 年 12 月 25 日，[真实 GitHub Actions 实验](https://github.com/aevumworks/packreceipt/actions/runs/51695842193)使用三个虚构交付文件：`report.html`、`assets/theme.css` 和 `.report-index`。三个传输方案全部通过原生 SHA-256 校验，但只有一个完整符合原定交付：
+
+| 上传选择 | 实际上传文件数 | PackReceipt 验收 |
+| --- | ---: | --- |
+| 默认排除隐藏文件 | 2 | 退出码 1：缺失一个 |
+| 完整的测试目录 | 3 | 退出码 0：完全一致 |
+| 从上一级目录上传完整文件 | 3 | 退出码 1：三个相对路径改变 |
+
+原生摘要验证的是实际上传的数据；交付清单还验证原定的相对路径和字节。先独立确认必须交付的文件，再扫描专用交付目录，把清单单独传输，最后用它验证接收目录。[可复现实验](https://github.com/aevumworks/packreceipt/blob/e47a7700206426cd035556b0852348aa8823cbe0/.github/workflows/artifact-handoff.yml)只上传虚构文件，不要对整个工作区启用隐藏文件上传。这是预期的文件筛选行为，不是 GitHub 摘要校验漏洞。
+
 ## 两次交付之间改了什么
 
 ```sh

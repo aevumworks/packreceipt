@@ -77,6 +77,18 @@ performance benchmark. The released v0.1.0 zipapp is unchanged.
 
 Differences are normal when comparing intentional revisions. A content-identical file at a different path **still fails delivery verification**.
 
+## Why use a receipt if CI already checks artifact digests?
+
+In a [real GitHub Actions handoff](https://github.com/aevumworks/packreceipt/actions/runs/51695842193) on December 25, 2026, a synthetic report required three files: `report.html`, `assets/theme.css` and `.report-index`. With pinned upload-artifact v7.0.2 and download-artifact v8.0.2, all three uploads/downloads passed native SHA-256 verification, but only one matched the intended delivery:
+
+| Upload selection | Files uploaded | PackReceipt verification |
+| --- | ---: | --- |
+| Default (hidden files excluded) | 2 | Exit 1: one missing |
+| Complete synthetic payload | 3 | Exit 0: exact match |
+| Complete payload, parent directory as root | 3 | Exit 1: three changed paths |
+
+The native digest protects the bytes that were actually uploaded. A sender receipt also checks the intended relative paths and bytes. First check an independent required-file list, then scan the prepared delivery directory and transmit its receipt separately. Verify the downloaded directory against that receipt. The [reproducible workflow](https://github.com/aevumworks/packreceipt/blob/e47a7700206426cd035556b0852348aa8823cbe0/.github/workflows/artifact-handoff.yml) uses invented files only; do not enable hidden-file uploads on an entire workspace. This is expected artifact-selection behavior, not a GitHub integrity bug.
+
 ## What the report means
 
 - **Modified:** same relative path, different SHA-256 or byte count.
