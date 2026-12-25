@@ -75,3 +75,45 @@ complete or approved, that the stated document ID truly describes a
 file, or that a missing digest should be invented. It does not verify
 electronic seals, legal acceptance, engineering correctness, or deadlines.
 No file is changed; no archive upload or automatic merge is attempted.
+
+## Public-document replay: same six files, different membership
+
+The City of Atwater's public
+[August 9, 2024 addendum](https://www.atwater.org/wp-content/uploads/2024/08/Draft-Addendum-No.1.pdf)
+names six replacement drawing sheets, 9, 10, 11, 13, 14 and 15. We
+independently checked these sheet numbers and the intervening sheet 12
+against the title blocks of the city's
+[separately published complete 17-page plan file](https://www.atwater.org/wp-content/uploads/2024/08/20240809_DOWNTOWN-PEDESTRIAN-IMPROVEMENT_PHASE-II.pdf).
+This is a drawings-only subset, not the entire addendum or an actual
+first archive transfer.
+
+Download those two files as memo.pdf and revised.pdf, then run with
+Poppler pdfseparate installed:
+
+```sh
+python -m examples.atwater_supplement_replay memo.pdf revised.pdf
+```
+
+The script verifies both pinned source hashes, splits individual pages
+into a temporary reference folder, and hashes the chosen six local
+copies **before** preparing a separate candidate supplement. The
+unchanged memo is the frozen reference packet for this experiment.
+The approved register is a local test oracle derived from the published
+list and these exact derived copies, not an official approved register
+or evidence that a derivative preserves an electronic signature.
+
+Actual Poppler 25.03.0 replay, all cases retaining six supplement files
+and six register rows:
+
+| Simulated local handoff | Result |
+| --- | --- |
+| Correct six | Match |
+| Sheet 12 substituted for 14, correctly labelled | Missing 14, unexpected 12 |
+| Sheet 12 substituted under sheet 14's label | Wrong bytes for 14 |
+| Frozen memo copy replaced, supplement correct | First packet changed |
+| Restore original reference and correct six | Match |
+
+No actual bid or official filing was made, no original PDF was changed,
+and no drawings, title-block crops, or derivative PDF files are included
+in this repository. The test is about document selection and byte
+identity, not design, signature validity or archival compliance.
