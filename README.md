@@ -213,6 +213,11 @@ An explicit root-prefix comparison and separately pinned Git tree
 check verified all 114 ordinary files of the actual BatchReceipt
 beta.2 GitHub source ZIP without extraction.
 
+The [tar/gzip transport replay](examples/TAR-TRANSPORT-REPLAY.md)
+separately demonstrates three different compressed checksums for one
+byte-identical tar stream and 71 matching pinned Git file blobs.
+Keep the exact transport receipt and source-member receipt distinct.
+
 ## SQLite packages: byte completeness is not database completeness
 
 A database may have committed records outside its main file. In the
