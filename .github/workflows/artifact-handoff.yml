@@ -1,0 +1,79 @@
+name: Synthetic artifact handoff
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/artifact-handoff.yml"
+      - "examples/actions_handoff.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Produce declared synthetic delivery and sender receipt
+        run: python examples/actions_handoff.py prepare handoff-demo
+      - name: Upload default selection
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fixture-default
+          path: handoff-demo/stage/payload/
+          if-no-files-found: error
+          retention-days: 1
+      - name: Upload complete synthetic folder only
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fixture-complete
+          path: handoff-demo/stage/payload/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+      - name: Upload same fixture from parent directory
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fixture-parent
+          path: handoff-demo/stage/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+      - name: Upload sender receipt separately
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fixture-receipt
+          path: handoff-demo/receipt.json
+          if-no-files-found: error
+          retention-days: 1
+      - name: Download default selection with digest check
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fixture-default
+          path: handoff-demo/received/default
+          digest-mismatch: error
+      - name: Download complete selection with digest check
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fixture-complete
+          path: handoff-demo/received/complete
+          digest-mismatch: error
+      - name: Download parent selection with digest check
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fixture-parent
+          path: handoff-demo/received/parent
+          digest-mismatch: error
+      - name: Download sender receipt with digest check
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: fixture-receipt
+          path: handoff-demo/received-receipt
+          digest-mismatch: error
+      - name: Check intended paths and PackReceipt outcomes
+        run: python examples/actions_handoff.py verify handoff-demo
