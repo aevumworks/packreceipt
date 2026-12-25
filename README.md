@@ -328,7 +328,8 @@ included in the source ZIP, so a clean extracted source bundle can
 be built again without Git. The ZIP and zipapp contain only listed
 inputs (plus generated entrypoint or packaged zipapp). This is a
 file-membership contract, not a check that the contents of listed files
-are safe to publish. Build wheels from independently clean source.
+are safe to publish. For wheels, use the separate staged builder below rather than trusting
+a working checkout.
 
 On the preceding source revision, a benign synthetic untracked file
 under `packreceipt/` was included in the zipapp and source ZIP, and
@@ -340,3 +341,26 @@ both packages directly from the generated source ZIP without a Git
 checkout, and a separate Git-checkout test compares the manifest with
 all tracked files in the designated release scope. The published
 v0.1.0 artifacts remain unchanged.
+
+### Staged wheel creation
+
+An independent local comparison showed that ordinary setuptools
+`pip wheel .` can include a benign untracked Python module placed in
+the package folder. This is expected package discovery behavior, not
+a new setuptools defect. The development zipapp already uses the
+explicit list, but direct wheel construction needs a separate staging
+boundary. With Python, setuptools >=77 and wheel installed:
+
+```sh
+mkdir wheel-out
+python scripts/build_wheel.py --out-dir wheel-out
+```
+
+The wrapper copies the exact release list to a disposable directory,
+builds with local build dependencies and no package-index access, then
+verifies exact package member names and bytes before exclusively
+creating one wheel in the requested existing directory. Generated
+dist-info metadata is a separate part of the wheel. The actual
+regression inserts a synthetic untracked module and requires it to
+be absent; this does not certify listed source content or build tools.
+The existing v0.1.0 release is unchanged.

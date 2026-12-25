@@ -27,6 +27,32 @@ class ReproBuildTest(unittest.TestCase):
         self.assertEqual(len(declared), len(set(declared)))
         self.assertEqual(set(declared), expected)
 
+    def test_staged_wheel_excludes_untracked_module(self):
+        import importlib.metadata as metadata
+        try:
+            version=metadata.version("setuptools")
+            metadata.version("wheel")
+            if int(version.split(".")[0])<77:
+                self.skipTest("requires setuptools>=77")
+        except metadata.PackageNotFoundError:
+            self.skipTest("optional wheel build dependencies")
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);source=root/"source";out=root/"wheel";out.mkdir()
+            shutil.copytree(ROOT,source,ignore=shutil.ignore_patterns(
+                ".git","dist","__pycache__","*.pyc","build","*.egg-info",".venv"))
+            (source/"packreceipt"/"local_marker.py").write_text("# synthetic local-only module")
+            subprocess.run([sys.executable,"scripts/build_wheel.py","--out-dir",str(out)],
+                           cwd=source,check=True,capture_output=True,timeout=120)
+            wheels=list(out.glob("*.whl"));self.assertEqual(len(wheels),1)
+            expected={n for n in (source/"RELEASE-FILES.txt").read_text(encoding="utf-8").splitlines()
+                      if n.startswith("packreceipt/")}
+            with zipfile.ZipFile(wheels[0]) as archive:
+                actual={n for n in archive.namelist() if n.startswith("packreceipt/")}
+                self.assertEqual(actual,expected)
+                self.assertNotIn("packreceipt/local_marker.py",actual)
+                for name in expected:
+                    self.assertEqual(archive.read(name),(source/name).read_bytes())
+
     def test_checkout_mtime_independent_and_app_runs(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)

@@ -49,6 +49,7 @@ packreceipt/report.js
 packreceipt/report.py
 pyproject.toml
 scripts/build_release.py
+scripts/build_wheel.py
 scripts/installed_smoke.py
 tests/test_ambiguity_report.py
 tests/test_bagit_scope_replay.py
