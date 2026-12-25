@@ -120,6 +120,29 @@ python -m packreceipt portability ./delivery-receipt.json
 或 macOS 文件系统的精确模拟，也不是实际数据丢失证明。没有改名、
 写入目标系统或改变原来严格区分大小写的验收逻辑。
 
+## 归档前核对首次移交和补充移交（源码实验）
+
+不要只看文件数：补充包同为六份，也可能把该提交的图纸换成了另一张。
+这个只读工具把三个来源分开核对：可信渠道保留的首次交付清单、
+独立确定的补充清单（文档编号、版本、批准文件的 SHA-256）、
+以及实际目录和人工确认的文件对应表。它不会从文件名猜测版次。
+
+```sh
+python -m examples.supplement_receipt first-receipt.json first-folder approved.json observed.json supplement-folder
+```
+
+[输入 JSON 格式及使用说明](examples/SUPPLEMENT-RECEIPT.md)。
+在[公开工程变更单实测](examples/SUPPLEMENT-RECEIPT.md#public-document-replay-same-six-files-different-membership)中，
+从 17 页真实 PDF 选出六张要求更换的图纸，另行构造交付副本；五种同数量试验
+正确区分替错图、错误标记下的字节差异、首包被更改、正确和恢复两种状态。
+Linux 和 Windows 的合成回归亦已通过。源码实验不包含真实客户文件或审批信息。
+
+这是设计、施工等单位内部文档控制的辅助步骤，不代替城建档案机构验收、
+电子签章验证或专业审图，不能自动证明清单获批或完整。相关北京文件
+[京规自发〔2026〕409号](https://ghzrzyw.beijing.gov.cn/zhengwuxinxi/zcwj/gfxwj/202612/t20261224_5014975.html)
+将于 2027 年 4 月 1 日实施；本工具不是其指定平台。
+已有 v0.1.0 发行包不含此源码示例，需从当前源码根目录运行。
+
 ## 适用边界
 
 清单核对的是字节和路径，不评价作品质量，不检查专业格式能否正确打开，也不判断版权。它不自动同步、修复或删除文件。
