@@ -2,10 +2,14 @@
 
 A byte-identical POSIX delivery can still contain names that common
 Windows file APIs or shell tools cannot represent as intended. Run this
-read-only source example on the sender's receipt, before transferring
+read-only command in the current source development build on the sender's receipt, before transferring
 the folder:
 
-    python -m examples.windows_name_review delivery-receipt.json
+    python -m packreceipt windows-names delivery-receipt.json
+
+After installing the current source, use `packreceipt windows-names`.
+The previous standalone source example remains available. The existing
+v0.1.0 release is unchanged.
 
 Exit 0 means no findings under this limited policy, 1 means review is
 needed, and 2 means an invalid or unreadable receipt. It lists each

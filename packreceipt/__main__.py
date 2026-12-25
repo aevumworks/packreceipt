@@ -8,7 +8,7 @@ import sys
 from . import __version__
 from .core import ReceiptError, compare, load_manifest, scan
 from .report import render
-from .portability import portability
+from .portability import portability, windows_names
 
 
 def write_bytes(path: Path, content: bytes, force: bool) -> None:
@@ -45,6 +45,8 @@ def main(argv: list[str] | None = None) -> int:
     scan_parser.add_argument("--force", action="store_true")
     portability_parser = sub.add_parser("portability", help="Review conservative Unicode case and normalization collisions in a manifest.")
     portability_parser.add_argument("manifest", type=Path)
+    names_parser = sub.add_parser("windows-names", help="Review common Windows filename restrictions in a manifest.")
+    names_parser.add_argument("manifest", type=Path)
     compare_parser = sub.add_parser("compare", help="Compare two saved manifests.")
     compare_parser.add_argument("before", type=Path)
     compare_parser.add_argument("after", type=Path)
@@ -68,6 +70,10 @@ def main(argv: list[str] | None = None) -> int:
             write_bytes(args.out, data, args.force)
             print(f"Scanned {len(manifest['files'])} files -> {args.out}")
             return 0
+        if args.command == "windows-names":
+            result = windows_names(load_manifest(args.manifest))
+            print(json.dumps(result, ensure_ascii=True, indent=2))
+            return int(bool(result["review_count"]))
         if args.command == "portability":
             result = portability(load_manifest(args.manifest))
             print(json.dumps(result, ensure_ascii=True, indent=2))

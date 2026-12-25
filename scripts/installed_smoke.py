@@ -27,6 +27,21 @@ def main():
             return proc.stdout
         print(run(["--version"]).strip())
         run(["scan",str(source),"--out",str(receipt)])
+        original = receipt.read_bytes()
+        if json.loads(run(["windows-names", str(receipt)]))["review_count"] != 0:
+            raise RuntimeError("unexpected name review finding")
+        # Manifest-only control; do not create reserved names on the host.
+        unsafe = json.loads(original)
+        unsafe["files"][0]["path"] = "NUL.txt"
+        control = p / "policy-control.json"
+        control.write_text(json.dumps(unsafe), encoding="utf-8")
+        if json.loads(run(["windows-names", str(control)], expected=1))["review_count"] != 1:
+            raise RuntimeError("missing name review finding")
+        control.write_text("invalid JSON", encoding="utf-8")
+        run(["windows-names", str(control)], expected=2)
+        if receipt.read_bytes() != original:
+            raise RuntimeError("name review changed input")
+        print("installed windows-names: exit 0/1/2, receipt unchanged")
         ok = p / "ok.html"
         run(["verify",str(receipt),str(source),"--html",str(ok),"--lang","zh"],
             prefix=[sys.executable,"-I","-m","packreceipt"])

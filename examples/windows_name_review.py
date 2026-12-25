@@ -1,34 +1,11 @@
 """Manifest-only review of common Windows filename restrictions."""
 import argparse
 import json
-import re
 from pathlib import Path
 
-from packreceipt.core import ReceiptError, load_manifest, validate_manifest
+from packreceipt.core import ReceiptError, load_manifest
 
-DEVICE = re.compile(r"(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])",
-                    re.IGNORECASE | re.ASCII)
-
-
-def review(manifest):
-    validate_manifest(manifest)
-    findings = {}
-    for entry in manifest["files"]:
-        parts = entry["path"].split("/")
-        for i, part in enumerate(parts):
-            reasons = []
-            if any(c in '<>:"|?*' or ord(c) < 32 for c in part):
-                reasons.append("reserved_character")
-            if part.startswith(" ") or part.endswith((" ", ".")):
-                reasons.append("boundary_space_or_period")
-            if DEVICE.fullmatch(part.split(".", 1)[0].rstrip(" ")):
-                reasons.append("device_name")
-            if reasons:
-                findings["/".join(parts[:i + 1])] = reasons
-    return {"policy": "common_windows_component_rules_v1",
-            "files": len(manifest["files"]),
-            "review_count": len(findings),
-            "findings": [{"path": p, "reasons": findings[p]} for p in sorted(findings)]}
+from packreceipt.portability import windows_names as review
 
 
 def main():
