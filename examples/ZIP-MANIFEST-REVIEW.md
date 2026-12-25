@@ -155,3 +155,26 @@ both file sizes differ. The content check correctly rejects both;
 the executable metadata remains present. A configured archive
 conversion is not evidence of a missing execute bit, and it is
 not silently normalized by the exact-byte receipt.
+
+## Intentional export policy is different from raw Git tree identity
+
+The [Git archive documentation](https://git-scm.com/docs/git-archive#_attributes)
+describes `export-ignore` and `export-subst`. A new local
+fixture commits four ordinary files including an attribute file:
+one text file is intentionally excluded, and one release revision
+placeholder is replaced with the independently pinned commit SHA.
+Actual Git archive produces three files with valid internal CRCs.
+
+| Independently declared reference | Observed archive acceptance |
+| --- | --- |
+| Raw Git blob tree (4 files) | rejected: one missing file, one size difference |
+| Explicit fixture export policy (3 files) | matched: all paths and SHA-256 |
+| Same three files, wrong same-length revision text | rejected: one digest mismatch |
+
+The second reference is built from the known intended file list and
+pinned commit, not from the received archive. No automatic attribute
+interpretation is added: choose the raw-tree contract for raw blobs,
+or a separately approved manifest when exporting intentionally changes
+distribution contents. The ordinary exact-byte checker must not
+silently waive those differences. All ZIP comparisons in this fixture
+operate without extraction or mutation of the input artifacts.

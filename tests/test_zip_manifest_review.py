@@ -188,3 +188,61 @@ class ZipManifestReviewTest(unittest.TestCase):
                 {"path": "entry.sh", "status": "size_mismatch"},
                 {"path": "notes.txt", "status": "size_mismatch"},
             ])
+
+    @unittest.skipUnless(shutil.which("git"), "requires Git")
+    def test_actual_git_export_attributes_need_independent_delivery_manifest(self):
+        with TemporaryDirectory() as td:
+            root = Path(td)
+            repo = root / "repo"
+            repo.mkdir()
+
+            def git(*args):
+                return subprocess.check_output(["git","-C",str(repo),*args],
+                                               stderr=subprocess.PIPE)
+
+            git("init","-q")
+            git("config","core.autocrlf","false")
+            source = {
+                ".gitattributes": b"notes.txt export-ignore\nbuild.txt export-subst\n",
+                "notes.txt": b"fictional additional notes\n",
+                "build.txt": b"Commit $Format:%H$\n",
+                "readme.txt": b"public example\n",
+            }
+            for name,data in source.items():
+                (repo/name).write_bytes(data)
+            git("add","--",*source)
+            git("-c","user.name=Fixture","-c","user.email=fixture@example.invalid",
+                "commit","-qm","fixture")
+            commit=git("rev-parse","HEAD").decode("ascii").strip()
+            archive=root/"source.zip"
+            archive.write_bytes(git("archive","--format=zip",commit))
+            before=archive.read_bytes()
+            raw=compare(tree_manifest(repo,commit),archive)
+            self.assertEqual(raw["issues"],[
+                {"path":"build.txt","status":"size_mismatch"},
+                {"path":"notes.txt","status":"missing"},
+            ])
+
+            # Independently approve the explicit export policy of this fixture,
+            # not arbitrary attributes or a manifest generated from received ZIP.
+            expected=root/"approved-export"
+            expected.mkdir()
+            (expected/".gitattributes").write_bytes(source[".gitattributes"])
+            (expected/"build.txt").write_bytes(f"Commit {commit}\n".encode("ascii"))
+            (expected/"readme.txt").write_bytes(source["readme.txt"])
+            manifest=scan(expected)
+            self.assertTrue(compare(manifest,archive)["matched"])
+            with ZipFile(archive) as z:
+                self.assertIsNone(z.testzip())
+                self.assertEqual(set(z.namelist()),{".gitattributes","build.txt","readme.txt"})
+
+            # A wrong equal-length revision string is still a different delivery.
+            changed=root/"wrong-revision.zip"
+            with ZipFile(changed,"w") as z:
+                for name in (".gitattributes","build.txt","readme.txt"):
+                    z.writestr(name,(expected/name).read_bytes() if name!="build.txt"
+                                else b"Commit "+b"0"*40+b"\n")
+            self.assertEqual(compare(manifest,changed)["issues"],[
+                {"path":"build.txt","status":"digest_mismatch"}])
+            self.assertEqual(archive.read_bytes(),before)
+            self.assertEqual({name:(repo/name).read_bytes() for name in source},source)
