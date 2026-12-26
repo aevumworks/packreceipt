@@ -107,6 +107,28 @@ class ReproBuildTest(unittest.TestCase):
                            cwd=root,check=True,capture_output=True)
             subprocess.run(prefix+["verify",str(receipt),str(source),"--html",str(root/"verify.html")],
                            cwd=root,check=True,capture_output=True)
+            # Run both new protections through the built portable app.
+            duplicate=root/"duplicate.json"
+            duplicate.write_text(receipt.read_text(encoding="utf-8").replace(
+                '"files":', '"files": [], "files":', 1), encoding="utf-8")
+            rejected=root/"rejected.html"
+            proc=subprocess.run(prefix+["verify",str(duplicate),str(source),"--html",str(rejected)],
+                                cwd=root,capture_output=True)
+            self.assertEqual(proc.returncode,2,proc.stderr)
+            self.assertFalse(rejected.exists())
+            alias=root/"linked-output.json"
+            original=(source/"note.txt").read_bytes()
+            try:
+                os.link(source/"note.txt",alias)
+            except OSError:
+                # The source-level regression has its own explicit filesystem skip.
+                pass
+            else:
+                proc=subprocess.run(prefix+["scan",str(source),"--out",str(alias),"--force"],
+                                    cwd=root,capture_output=True)
+                self.assertEqual(proc.returncode,2,proc.stderr)
+                self.assertEqual((source/"note.txt").read_bytes(),original)
+                self.assertEqual(alias.read_bytes(),original)
             (source/"Straße.txt").write_text("revised", encoding="utf-8")
             compact=root/"compact.html"
             complete=root/"complete.json"

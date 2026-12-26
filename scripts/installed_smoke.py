@@ -45,6 +45,28 @@ def main():
         ok = p / "ok.html"
         run(["verify",str(receipt),str(source),"--html",str(ok),"--lang","zh"],
             prefix=[sys.executable,"-I","-m","packreceipt"])
+        # Verify actual installed parser and forced-output protection,
+        # not just source tests. All fixtures belong to this temp directory.
+        duplicate = p / "duplicate.json"
+        duplicate.write_text(receipt.read_text(encoding="utf-8").replace(
+            '"files":', '"files": [], "files":', 1), encoding="utf-8")
+        ambiguous_html = p / "ambiguous.html"
+        run(["verify", str(duplicate), str(source), "--html", str(ambiguous_html)], expected=2)
+        if ambiguous_html.exists():
+            raise RuntimeError("duplicate manifest produced a report")
+        print("installed duplicate manifest: exit 2, no report")
+        linked_out = p / "linked-output.json"
+        source_file = source / "图纸.txt"
+        before = source_file.read_bytes()
+        try:
+            os.link(source_file, linked_out)
+        except OSError as exc:
+            print(f"installed hardlink control unavailable: {exc.__class__.__name__}")
+        else:
+            run(["scan", str(source), "--out", str(linked_out), "--force"], expected=2)
+            if source_file.read_bytes() != before or linked_out.read_bytes() != before:
+                raise RuntimeError("installed force modified linked input")
+            print("installed hardlink output: exit 2, source unchanged")
         (source/"图纸.txt").write_text("second",encoding="utf-8")
         html,report=p/"changed.html",p/"changed.json"
         run(["verify",str(receipt),str(source),"--html",str(html),"--json",str(report),
