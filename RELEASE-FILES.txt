@@ -39,6 +39,7 @@ examples/git_tree_zip_review.py
 examples/lfs_batch_handoff.py
 examples/lfs_payload_review.py
 examples/line_ending_review.py
+examples/report_browser_replay.py
 examples/sqlite_rowid_review.py
 examples/sqlite_wal_replay.py
 examples/supplement_receipt.py

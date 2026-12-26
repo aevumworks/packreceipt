@@ -24,3 +24,10 @@ jobs:
       - run: python -m pip install .
       - run: python -m pip check
       - run: python -I scripts/installed_smoke.py
+      - name: Verify actual portable HTML report in Chrome
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -m pip install selenium==4.37.0
+          google-chrome --version
+          chromedriver --version
+          python -B examples/report_browser_replay.py

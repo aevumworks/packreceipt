@@ -85,3 +85,27 @@ comparison object. Run:
 ```sh
 python -m unittest discover -s tests -p test_report_search.py -v
 ```
+
+### Actual portable report browser acceptance
+
+The browser-specific replay builds a fresh development zipapp, scans
+five real POSIX filenames plus an unchanged control, and generates the
+self-contained HTML report with the actual portable CLI. It opens only
+that synthetic local report in an installed Chrome/ChromeDriver session.
+The predeclared requirements are five initially visible changes, one
+visible result for each of the five distinct escape queries, clickable
+expanded details containing the same displayed label, zero results for
+an absent name, six visible rows after selecting the All filter, and five
+after returning to Changes. The report and JSON receipt must remain
+byte-identical after the browser closes. No visual screenshot quality,
+other browser engine or actual Windows filename handling is asserted.
+
+```sh
+python -B examples/report_browser_replay.py --fixture-only
+# With local Chrome, matching ChromeDriver, Selenium 4.37.0:
+python -B examples/report_browser_replay.py
+```
+
+`--fixture-only` exercises the real portable app but explicitly reports
+that the browser was not executed. The hosted Linux/Python 3.12 workflow
+requires the browser step; a missing browser cannot count as success.
