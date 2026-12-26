@@ -26,6 +26,17 @@ def main():
                 raise RuntimeError(f"unexpected exit {proc.returncode}: {proc.stderr}")
             return proc.stdout
         print(run(["--version"]).strip())
+        # The newly installed entry point and isolated module path must
+        # both provide the same synthetic demo without writing into cwd.
+        original_members = set(p.iterdir())
+        demo = run(["demo"])
+        isolated = run(["demo"],prefix=[sys.executable,"-I","-m","packreceipt"])
+        result = json.loads(demo)
+        if (demo != isolated or not result.get("demo_ok") or not result.get("sender_unchanged")
+                or [case["exit"] for case in result["cases"]] != [0,1,1]
+                or set(p.iterdir()) != original_members):
+            raise RuntimeError("installed demo does not match isolated module evidence")
+        print("installed demo: exact output agreement, no user files")
         run(["scan",str(source),"--out",str(receipt)])
         original = receipt.read_bytes()
         if json.loads(run(["windows-names", str(receipt)]))["review_count"] != 0:

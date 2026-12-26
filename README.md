@@ -37,6 +37,19 @@ files are created and cleaned up. No network or installation is needed.
 The same `demo` command works in a newly built development zipapp; the
 published v0.1.0 download does not contain this command.
 
+The development source at
+[9558f13](https://github.com/aevumworks/packreceipt/tree/9558f13966308f193424702321ef407ea4c1f449)
+was independently rebuilt from a clean Git checkout and an actual
+downloaded GitHub source ZIP. With CPython 3.12.16 and
+`SOURCE_DATE_EPOCH=1700000000`, both produced byte-identical zipapps,
+source bundles, and staged wheels. The installed wheel (offline,
+no dependencies, clean virtual environment), zipapp in isolated
+Python mode, and extracted source produced byte-identical demo JSON.
+The installed wheel also refused duplicate manifest members and an
+existing linked output without changing the input. This verifies
+a specific development source, not a new published package.
+
+
 ## Use it
 
 Requires **Python 3.10+**. No third-party packages, account, server or installation step. Download `packreceipt-0.1.0.pyz` from Releases. On Windows, use `py` instead of `python` if that is your Python launcher.
