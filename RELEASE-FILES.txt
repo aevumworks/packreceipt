@@ -70,6 +70,7 @@ tests/test_git_tar_transport_replay.py
 tests/test_gitlink_archive_replay.py
 tests/test_lfs_payload_review.py
 tests/test_line_ending_review.py
+tests/test_manifest_pin.py
 tests/test_packreceipt.py
 tests/test_portability.py
 tests/test_report_search.py

@@ -118,6 +118,10 @@ def render(result: dict, lang: str = "en", *, changes_only: bool = False) -> str
         part = result[key]
         sides.append(f'<div class="folder"><span class="folder-label">{labels[index]}</span><strong>{escape(part["label"])}</strong><span>{part["file_count"]:,} {w["files"]} <span aria-hidden="true">·</span> {size_text(part["bytes"])}</span></div>')
     notes = [w["limit"]]
+    if "verified_manifest_sha256" in result:
+        prefix = ("Required manifest SHA-256 matched exact input bytes: " if lang == "en"
+                  else "指定清单 SHA-256 与实际输入字节一致：")
+        notes.append(prefix + result["verified_manifest_sha256"])
     if counts["moved"]:
         notes.append(w["move_note"])
     if result["ambiguous_content_groups"]:

@@ -73,6 +73,8 @@ def main(argv: list[str] | None = None) -> int:
     verify_parser = sub.add_parser("verify", help="Hash a received folder and compare with a saved receipt.")
     verify_parser.add_argument("manifest", type=Path)
     verify_parser.add_argument("folder", type=Path)
+    verify_parser.add_argument("--require-manifest-sha256",
+                               help="require the independently approved exact manifest bytes before scanning")
     for command in (compare_parser, verify_parser):
         command.add_argument("--html", required=True, type=Path)
         command.add_argument("--json", type=Path, dest="json_out")
@@ -101,9 +103,12 @@ def main(argv: list[str] | None = None) -> int:
         outputs = [args.html] + ([args.json_out] if args.json_out else [])
         inputs = [args.before, args.after] if args.command == "compare" else [args.manifest]
         check_outputs(outputs, inputs, args.folder if args.command == "verify" else None, args.force)
-        before = load_manifest(inputs[0])
+        pin = getattr(args, "require_manifest_sha256", None)
+        before = load_manifest(inputs[0], expected_sha256=pin)
         after = load_manifest(args.after) if args.command == "compare" else scan(args.folder)
         result = compare(before, after, mode=args.command)
+        if pin is not None:
+            result["verified_manifest_sha256"] = pin
         # Render AND encode every requested output before opening either file.
         # I/O errors are still possible; this prevents partial writes on encoding errors.
         html = render(result, args.lang, changes_only=args.changes_only).encode("utf-8")

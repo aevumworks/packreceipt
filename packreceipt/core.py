@@ -98,9 +98,14 @@ def unique_json_object(pairs: list[tuple[str, object]]) -> dict:
     return result
 
 
-def load_manifest(path: Path) -> dict:
+def load_manifest(path: Path, *, expected_sha256: str | None = None) -> dict:
+    if expected_sha256 is not None and not re.fullmatch(r"[0-9a-f]{64}", expected_sha256):
+        raise ReceiptError("Expected manifest SHA-256 must be 64 lowercase hexadecimal characters.")
     try:
-        data = json.loads(path.read_text(encoding="utf-8-sig"),
+        raw = path.read_bytes()
+        if expected_sha256 is not None and hashlib.sha256(raw).hexdigest() != expected_sha256:
+            raise ReceiptError("Receipt does not match the required manifest SHA-256.")
+        data = json.loads(raw.decode("utf-8-sig"),
                           object_pairs_hook=unique_json_object)
     except (UnicodeError, json.JSONDecodeError) as error:
         raise ReceiptError(f"Cannot read manifest JSON: {path.name}: {error}") from error

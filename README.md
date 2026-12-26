@@ -107,6 +107,30 @@ In a [real GitHub Actions handoff](https://github.com/aevumworks/packreceipt/act
 
 The native digest protects the bytes that were actually uploaded. A sender receipt also checks the intended relative paths and bytes. First check an independent required-file list, then scan the prepared delivery directory and transmit its receipt separately. Verify the downloaded directory against that receipt. The [reproducible workflow](https://github.com/aevumworks/packreceipt/blob/e47a7700206426cd035556b0852348aa8823cbe0/.github/workflows/artifact-handoff.yml) uses invented files only; do not enable hidden-file uploads on an entire workspace. This is expected artifact-selection behavior, not a GitHub integrity bug.
 
+## Verify against the independently approved receipt bytes
+
+The current development source supports an optional receiver-side pin:
+
+```sh
+python -m packreceipt verify ./delivery-receipt.json ./received --html ./received.html --json ./received.json --require-manifest-sha256 <approved-64-lowercase-hex-digest>
+```
+
+Obtain the SHA-256 from an independent, trusted approval record, not merely
+from the same receipt that arrived. The pin checks the exact input bytes
+before scanning and uses those same loaded bytes for JSON parsing. A wrong
+pin exits 2 without producing or replacing report files; a correct pin does
+not excuse missing or changed payloads (exit 1). The HTML and JSON report
+record the verified digest for an accepted receipt. When the flag is absent,
+the existing behavior is unchanged.
+
+A real local CLI regression used two valid receipts for different revisions
+of an equal-length JSON file: the stale matching receipt passed unpinned,
+the approved digest rejected that stale receipt, the approved receipt
+reported the wrong payload, and the correct payload passed. Adding a BOM
+to otherwise equivalent manifest JSON also fails the exact-byte pin.
+This is an explicit identity check, not a digital signature, sender
+authentication, or atomic filesystem snapshot. It is not in v0.1.0.
+
 ## What the report means
 
 - **Modified:** same relative path, different SHA-256 or byte count.

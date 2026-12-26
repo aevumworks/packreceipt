@@ -199,3 +199,17 @@ packreceipt verify ./delivery-receipt.json ./received --html ./received.html --l
 wheel 中的两份必需资源与原始源码哈希。
 
 - [验收计划、输出字节与传输三层校验](examples/CONTRACT-PIN-HANDOFF.md)：原生复现过期计划、错误产物和接收端变化；传输一致不代表交付正确。
+
+
+### 用独立确认的清单摘要核验接收版本（开发版）
+
+```sh
+python -m packreceipt verify ./delivery-receipt.json ./received --html ./received.html --json ./received.json --require-manifest-sha256 <已确认的64位小写十六进制摘要>
+```
+
+摘要应来自独立可信的审批记录，而不是直接从收到的清单重新计算。
+参数检查实际读取的清单字节，再解析同一份字节；摘要不符返回 2，
+不输出或覆盖报告。摘要正确但文件不符仍返回 1。HTML 和 JSON
+记录已核验的摘要。添加 BOM 等字节变化，即使 JSON 语义一致也会拒绝。
+未使用该参数时保持原行为。此功能属于当前开发源码，不是数字签名、
+身份认证或原子快照，尚未包含在 v0.1.0。
