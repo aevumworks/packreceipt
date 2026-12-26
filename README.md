@@ -171,6 +171,8 @@ A [native safetensors shard review](examples/SAFETENSORS-SHARD-REVIEW.md)
 checks an approved model index against the actual shard metadata. Identical
 file counts, sizes and global tensor names can hide incorrect shard assignments.
 No model inference or GPU is needed.
+The [end-to-end checkpoint delivery replay](examples/CHECKPOINT-DELIVERY-REPLAY.md)
+combines index membership, tensor schema and pinned byte acceptance.
 
 ## Verify against the independently approved receipt bytes
 

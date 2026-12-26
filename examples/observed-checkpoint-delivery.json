@@ -1,0 +1,58 @@
+{
+  "safetensors": "0.6.2",
+  "numpy": "2.3.5",
+  "cases": [
+    {
+      "case": "exact",
+      "sizes": [
+        88,
+        88
+      ],
+      "shard_membership_exit": 0,
+      "schema_exits": [
+        0,
+        0
+      ],
+      "pinned_bytes_exit": 0
+    },
+    {
+      "case": "swapped_assignment",
+      "sizes": [
+        88,
+        88
+      ],
+      "shard_membership_exit": 1,
+      "schema_exits": [
+        1,
+        1
+      ],
+      "pinned_bytes_exit": 1
+    },
+    {
+      "case": "changed_dtype",
+      "sizes": [
+        88,
+        88
+      ],
+      "shard_membership_exit": 0,
+      "schema_exits": [
+        1,
+        0
+      ],
+      "pinned_bytes_exit": 1
+    },
+    {
+      "case": "changed_values",
+      "sizes": [
+        88,
+        88
+      ],
+      "shard_membership_exit": 0,
+      "schema_exits": [
+        0,
+        0
+      ],
+      "pinned_bytes_exit": 1
+    }
+  ]
+}

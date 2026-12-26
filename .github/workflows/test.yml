@@ -34,3 +34,17 @@ jobs:
           google-chrome --version
           chromedriver --version
           python -B examples/report_browser_replay.py
+      - name: Checkout pinned public companion schema verifier
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        uses: actions/checkout@v4
+        with:
+          repository: aevumworks/batchreceipt
+          ref: 2019d2ca2032b49d5579bd706d7e207d301dfdc5
+          path: _batchreceipt-replay
+          persist-credentials: false
+      - name: Reproduce combined checkpoint delivery matrix
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -B examples/checkpoint_delivery_replay.py --batchreceipt-dir _batchreceipt-replay > observed-replay.json
+          cat observed-replay.json
+          python -c 'import json; assert json.load(open("observed-replay.json")) == json.load(open("examples/observed-checkpoint-delivery.json"))'

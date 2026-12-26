@@ -7,6 +7,7 @@ docs/VALIDATION.md
 docs/preview.png
 examples/ALLOCATION-REVIEW.md
 examples/BAGIT-SCOPE-REPLAY.md
+examples/CHECKPOINT-DELIVERY-REPLAY.md
 examples/CONTRACT-PIN-HANDOFF.md
 examples/DIRECTORY-REVIEW.md
 examples/EPUB-MIMETYPE-REPLAY.md
@@ -30,6 +31,7 @@ examples/actions_merge_handoff.py
 examples/allocation_review.py
 examples/atwater_supplement_replay.py
 examples/bagit_scope_replay.py
+examples/checkpoint_delivery_replay.py
 examples/contract_pin_handoff.py
 examples/create_demo.py
 examples/directory_review.py
@@ -42,6 +44,7 @@ examples/git_tree_zip_review.py
 examples/lfs_batch_handoff.py
 examples/lfs_payload_review.py
 examples/line_ending_review.py
+examples/observed-checkpoint-delivery.json
 examples/observed-report-browser.json
 examples/preview_capability_replay.py
 examples/report_browser_replay.py
