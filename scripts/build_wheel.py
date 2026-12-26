@@ -1,6 +1,8 @@
 """Build an inspected wheel from only the declared release source files."""
 import argparse
 import hashlib
+import os
+from datetime import datetime, timezone
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,7 +14,20 @@ from build_release import ROOT, release_files
 from wheel_record import review as review_record
 
 
-def build(out_dir):
+def wheel_timestamp(epoch):
+    # ZIP timestamps cover 1980 through 2107 at two-second resolution.
+    if type(epoch) is not int or not 315532800 <= epoch <= 4354819199:
+        raise ValueError("source date epoch outside ZIP timestamp range")
+    stamp = datetime.fromtimestamp(epoch, timezone.utc)
+    return (stamp.year, stamp.month, stamp.day, stamp.hour, stamp.minute, stamp.second // 2 * 2)
+
+
+def build(out_dir, source_date_epoch=None):
+    expected_timestamp = None
+    env = os.environ.copy()
+    if source_date_epoch is not None:
+        expected_timestamp = wheel_timestamp(source_date_epoch)
+        env["SOURCE_DATE_EPOCH"] = str(source_date_epoch)
     out_dir=Path(out_dir).resolve()
     if not out_dir.is_dir():raise ValueError("output directory must already exist")
     listed=release_files()
@@ -28,7 +43,7 @@ def build(out_dir):
             shutil.copyfile(path,dest)
         subprocess.run([sys.executable,"-m","pip","wheel","--no-index","--no-deps",
                         "--no-build-isolation","-w",str(dist),str(source)],
-                        check=True,capture_output=True,timeout=120)
+                        check=True,capture_output=True,timeout=120,env=env)
         wheels=list(dist.glob("*.whl"))
         if len(wheels)!=1:raise ValueError("expected exactly one wheel")
         wheel=wheels[0]
@@ -36,6 +51,9 @@ def build(out_dir):
             names=z.namelist()
             if len(names)!=len(set(names)) or z.testzip() is not None:
                 raise ValueError("invalid generated wheel")
+            if expected_timestamp is not None and any(
+                    info.date_time != expected_timestamp for info in z.infolist()):
+                raise ValueError("wheel did not honor requested source date epoch")
             if not review_record(z)["matched"]:
                 raise ValueError("generated wheel RECORD disagrees with archive")
             actual={n for n in names if n.startswith("packreceipt/")}
@@ -54,8 +72,10 @@ def build(out_dir):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out-dir",type=Path,required=True)
+    p.add_argument("--source-date-epoch", type=int,
+                   help="explicit UTC ZIP timestamp (Unix seconds), verified in the wheel")
     a=p.parse_args()
-    try:build(a.out_dir)
+    try:build(a.out_dir, a.source_date_epoch)
     except (OSError,ValueError,zipfile.BadZipFile,subprocess.SubprocessError) as exc:
         p.exit(2,f"Wheel build unavailable: {type(exc).__name__}\n")
 

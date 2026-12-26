@@ -53,6 +53,52 @@ class ReproBuildTest(unittest.TestCase):
                 for name in expected:
                     self.assertEqual(archive.read(name),(source/name).read_bytes())
 
+    def test_explicit_wheel_epoch_same_bytes_and_preflight(self):
+        import importlib.metadata as metadata
+        try:
+            if int(metadata.version("setuptools").split(".")[0]) < 77:
+                self.skipTest("requires setuptools>=77")
+            metadata.version("wheel")
+        except metadata.PackageNotFoundError:
+            self.skipTest("optional wheel build dependencies")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            builds = []
+            for i, stamp in enumerate((1700000000, 1760000000)):
+                source, out = root / f"checkout-{i}", root / f"wheel-{i}"
+                shutil.copytree(ROOT, source, ignore=shutil.ignore_patterns(
+                    ".git", "dist", "__pycache__", "*.pyc", "build", "*.egg-info", ".venv"))
+                out.mkdir()
+                for path in source.rglob("*"):
+                    if path.is_file():
+                        os.utime(path, (stamp, stamp))
+                cmd = [sys.executable, "scripts/build_wheel.py", "--out-dir", str(out),
+                       "--source-date-epoch"]
+                # The explicit epoch must override inconsistent ambient values.
+                env = dict(os.environ, SOURCE_DATE_EPOCH=str(stamp))
+                for invalid in ("315532799", "4354819200"):
+                    proc = subprocess.run(cmd + [invalid], cwd=source, env=env, capture_output=True)
+                    self.assertEqual(proc.returncode, 2, proc.stderr)
+                    self.assertEqual(list(out.iterdir()), [])
+                subprocess.run(cmd + ["1700000001"], cwd=source, env=env,
+                               check=True, capture_output=True, timeout=120)
+                wheel, = list(out.glob("*.whl"))
+                with zipfile.ZipFile(wheel) as archive:
+                    self.assertTrue(all(info.date_time == (2023, 11, 14, 22, 13, 20)
+                                        for info in archive.infolist()))
+                builds.append(wheel.read_bytes())
+            self.assertEqual(builds[0], builds[1])
+            target = root / "installed"
+            subprocess.run([sys.executable, "-m", "pip", "install", "--no-index", "--no-deps",
+                            "--target", str(target), str(wheel)], check=True, capture_output=True,
+                           timeout=120)
+            command = [sys.executable, "-I", "-c",
+                       "import sys; sys.path.insert(0,sys.argv[1]); sys.argv=['packreceipt','demo']; "
+                       "from packreceipt.__main__ import main; raise SystemExit(main())", str(target)]
+            output = subprocess.check_output(command, cwd=root, timeout=120)
+            self.assertTrue(json.loads(output)["demo_ok"])
+
+
     def test_builder_refuses_existing_directory_and_supports_fresh_output(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);source=root/"source"

@@ -493,4 +493,37 @@ regression inserts a synthetic untracked module and requires it to
 be absent; this does not certify listed source content or build tools.
 The existing v0.1.0 release is unchanged.
 
+#### Repeat a staged wheel build with a declared timestamp
+
+Specify a UTC Unix epoch explicitly when byte-identical wheel builds
+are needed on the same toolchain:
+
+```sh
+mkdir wheel-a wheel-b
+python scripts/build_wheel.py --out-dir wheel-a --source-date-epoch 1700000001
+python scripts/build_wheel.py --out-dir wheel-b --source-date-epoch 1700000001
+```
+
+The option overrides ambient `SOURCE_DATE_EPOCH` only for the child
+build process. It accepts dates from 1980-01-01 to 2107-12-31 UTC.
+ZIP stores two-second precision, so the odd second here is represented
+as 2023-11-14 22:13:20. The wrapper checks the actual timestamp of every
+member before writing the wheel. Without the option, the previous
+ambient/default behavior is retained.
+
+A real baseline experiment at source commit
+[7226e41](https://github.com/aevumworks/packreceipt/tree/7226e417aeded7c8e7ef3647b37d1599b8709d8d)
+used CPython 3.12.16, pip 26.3, setuptools 84.2.1 and wheel 0.48.0.
+Two ordinary builds had the same 30,794-byte length and identical
+unpacked member names and payloads, but different ZIP timestamps and
+SHA-256. Two builds with environment epoch 1700000000 instead had
+identical bytes (SHA-256
+`ed2f6a65a97b83484270c3c0e46741c2f7dffe236022bf0ed18536416e9b0b84`).
+The new regression uses the explicit CLI option in two source copies
+with different file mtimes and ambient epochs; it compares complete
+wheel bytes, checks every ZIP timestamp, then installs one wheel into
+a disposable target and runs its demo. This is same-toolchain evidence,
+not a claim of cross-platform or cross-version byte reproducibility.
+The old published release assets remain unchanged.
+
 - [Approved plan, output identity and transfer handoff](examples/CONTRACT-PIN-HANDOFF.md): actual two-program replay demonstrates why a valid receipt can preserve the wrong package.
