@@ -79,6 +79,7 @@ pyproject.toml
 scripts/build_release.py
 scripts/build_wheel.py
 scripts/installed_smoke.py
+scripts/release_set_review.py
 scripts/wheel_record.py
 tests/test_actions_merge_handoff.py
 tests/test_allocation_review.py
@@ -97,6 +98,7 @@ tests/test_manifest_pin.py
 tests/test_packreceipt.py
 tests/test_portability.py
 tests/test_public_safetensors_header_review.py
+tests/test_release_set_review.py
 tests/test_report_browser_observation.py
 tests/test_report_search.py
 tests/test_repro_build.py

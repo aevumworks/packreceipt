@@ -526,4 +526,48 @@ a disposable target and runs its demo. This is same-toolchain evidence,
 not a claim of cross-platform or cross-version byte reproducibility.
 The old published release assets remain unchanged.
 
+#### Review a complete local release set before distribution
+
+A wheel, standalone zipapp and source bundle may each be internally
+valid but come from different builds with the **same version string**.
+Run the source-only receipt from the independently approved, trusted
+PackReceipt checkout:
+
+```sh
+python scripts/release_set_review.py --zipapp dist/packreceipt-0.1.1.dev0.pyz --bundle dist/packreceipt-0.1.1.dev0.zip --wheel wheel-out/packreceipt-0.1.1.dev0-py3-none-any.whl
+```
+
+Use the actual build filenames. This checks the exact declared package
+bytes in the standalone zipapp and wheel, all declared source files
+in the bundle, its embedded zipapp against the supplied standalone
+archive, and the wheel's internal RECORD separately. The wheel's
+generated version-specific dist-info files are excluded from source
+byte comparison but remain covered by RECORD. It checks fixed bounded
+archive bytes without extracting or executing those artifacts.
+Exit 0 means all four checks match; exit 1 identifies differences;
+exit 2 means review unavailable. Reports include artifact hashes and
+changed path names. The approved source checkout is the reference,
+not a manifest reconstructed from the delivered archives.
+
+Actual local regression: built two ordinary complete release sets
+from independent copies at the same version, changing only a
+fictional comment in one package module. Both wheels had valid RECORD.
+The following are real receipt outcomes:
+
+| Supplied set vs approved source | Standalone | Bundle | Wheel package | Wheel RECORD | Exit |
+| --- | --- | --- | --- | --- | ---: |
+| Approved set | match | match | match | match | 0 |
+| Mixed, changed wheel | match | match | different | match | 1 |
+| Mixed, changed standalone | different | different | match | match | 1 |
+| Entire changed set | different | different | different | match | 1 |
+
+This does not authenticate the sender, check dependency compatibility,
+prove the generated metadata's semantics, or replace an installed
+runtime smoke test. Use trusted settled inputs; the archive byte
+limit is 128 MiB per artifact, ordinary members 32 MiB each, no more
+than 10,000 members. No published artifacts were changed.
+Run the genuine build/review reproduction with
+`python -m unittest discover -s tests -p test_release_set_review.py -v`
+using locally installed supported wheel build dependencies.
+
 - [Approved plan, output identity and transfer handoff](examples/CONTRACT-PIN-HANDOFF.md): actual two-program replay demonstrates why a valid receipt can preserve the wrong package.
