@@ -138,6 +138,24 @@ In a [real GitHub Actions handoff](https://github.com/aevumworks/packreceipt/act
 
 The native digest protects the bytes that were actually uploaded. A sender receipt also checks the intended relative paths and bytes. First check an independent required-file list, then scan the prepared delivery directory and transmit its receipt separately. Verify the downloaded directory against that receipt. The [reproducible workflow](https://github.com/aevumworks/packreceipt/blob/e47a7700206426cd035556b0852348aa8823cbe0/.github/workflows/artifact-handoff.yml) uses invented files only; do not enable hidden-file uploads on an entire workspace. This is expected artifact-selection behavior, not a GitHub integrity bug.
 
+### Keep artifact namespaces when file names overlap
+
+Independent build jobs often produce the same basename (for example,
+`report.json`). GitHub's [download-artifact #395](https://github.com/actions/download-artifact/issues/395)
+and [#298](https://github.com/actions/download-artifact/issues/298)
+report collisions with `merge-multiple: true` in older action versions.
+
+Prefer namespace-preserving downloads (`merge-multiple: false`) when
+files are logically separate. Scan the intended tree with artifact-name
+directories and verify that same tree after downloading. An accepted
+archive digest is not a guarantee that all files survive flattening.
+The [synthetic merge workflow](.github/workflows/artifact-merge-handoff.yml)
+pins upload v7.0.2 and download v8.0.2, compares both layouts, and reports
+the merge action's actual outcome and received content digests. Local
+oracle controls check both possible surviving originals and unexpected
+replacement bytes; this does not assert that the newer hosted action
+still exhibits the historical corruption bug.
+
 ## Verify against the independently approved receipt bytes
 
 The current development source supports an optional receiver-side pin:

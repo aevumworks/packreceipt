@@ -1,0 +1,57 @@
+name: Synthetic artifact merge handoff
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/artifact-merge-handoff.yml"
+      - "examples/actions_merge_handoff.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare two distinct same-name reports
+        run: python examples/actions_merge_handoff.py prepare merge-demo
+      - name: Upload Linux synthetic report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: merge-fixture-linux
+          path: merge-demo/stage/merge-fixture-linux/
+          if-no-files-found: error
+          retention-days: 1
+      - name: Upload other synthetic report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: merge-fixture-other
+          path: merge-demo/stage/merge-fixture-other/
+          if-no-files-found: error
+          retention-days: 1
+      - name: Download into artifact namespaces
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: merge-fixture-*
+          path: merge-demo/separate
+          merge-multiple: false
+          digest-mismatch: error
+      - name: Download into shared directory
+        id: merge
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: merge-fixture-*
+          path: merge-demo/merged
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Compare receiver with intended namespace
+        env:
+          MERGE_OUTCOME: ${{ steps.merge.outcome }}
+        run: python examples/actions_merge_handoff.py verify merge-demo --merge-outcome "$MERGE_OUTCOME"
