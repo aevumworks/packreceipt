@@ -1,5 +1,21 @@
 # Releases
 
+## Unreleased development (0.1.1.dev0)
+
+Not a released version. See the [source compatibility
+matrix](examples/PREVIEW-CAPABILITIES.md) for measured commands and the
+README notice before using the older v0.1.0 download.
+
+- Reject ambiguous duplicate JSON manifest members and refuse forced
+  replacement of hard-linked existing outputs; old v0.1.0 is unchanged.
+- Add independently pinned receiver manifest digest, compact changes-only
+  HTML, Unicode control-character and multilingual path search handling.
+- Add conservative `portability` and `windows-names` manifest reviews.
+- Add dependency-free `demo` and staged, inspected wheel builds.
+- Native cross-platform regressions and real archive/transfer examples
+  qualify these features; scope is still explicit paths and file bytes,
+  not sender authenticity, semantic correctness or atomic snapshots.
+
 ## v0.1.0 · 2026-11-11
 
 First usable release of PackReceipt.

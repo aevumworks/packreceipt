@@ -132,6 +132,12 @@ class ReproBuildTest(unittest.TestCase):
             receipt=root/"receipt.json"
             app=builds[0]/FILES[0]
             prefix=[sys.executable, "-I", str(app)]
+            # Keep the development half of the version capability replay
+            # in offline CI; the fixed release artifact is fetched separately.
+            from examples.preview_capability_replay import replay
+            compatibility=replay(None,app)["development"]
+            self.assertEqual(compatibility["exit_codes"]["duplicate_manifest"],2)
+            self.assertEqual(compatibility["exit_codes"]["approved_manifest_pin"],0)
             # The install-free onboarding runs the actual portable CLI from
             # an unrelated directory, without touching that directory.
             before_demo = set(root.iterdir())

@@ -16,6 +16,7 @@ The current development report shows literal escapes for filename control charac
 > source includes the [output protection fix](https://github.com/aevumworks/packreceipt/commit/6b93da6142902ca90a5e91c493557d6d6b5ed7a6)
 > and [unique manifest member check](https://github.com/aevumworks/packreceipt/commit/8743333215ec9e068ecb3064bcc9c40a448a9b48);
 > both were checked in a fresh local development zipapp and cross-platform CI.
+> See the [native original-vs-development capability matrix](examples/PREVIEW-CAPABILITIES.md).
 > Until a new release is available, use **new output filenames without
 > `--force`** with v0.1.0, and prefer the corrected source for verification
 > of externally generated manifests. The v0.1.0 download is unchanged.
