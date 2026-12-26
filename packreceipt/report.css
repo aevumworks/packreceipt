@@ -124,3 +124,6 @@ footer { padding:20px 4px 0; color:var(--muted); font-size:12px; }
 .ambiguity-paths ul { margin:4px 0 0; padding-inline-start:20px; font-size:13px; overflow-wrap:anywhere; }
 .ambiguity-paths>div { min-width:0; }
 @media (max-width:680px) { .ambiguity-panel { padding:16px; } .ambiguity-paths { grid-template-columns:1fr; } }
+
+/* Keep ordinary repeated spaces in displayed paths; controls are escaped in Python. */
+.file-path, .file-details dd, .ambiguity-paths li { white-space: pre-wrap; }

@@ -4,6 +4,7 @@ import base64
 import hashlib
 from html import escape
 from importlib.resources import files
+import unicodedata
 
 from . import __version__
 from .core import STATUSES
@@ -25,6 +26,7 @@ WORDS = {
         "ambiguous_groups": "Repeated-content review groups", "group": "Group",
         "group_scope": "Each group lists possible old and new paths, not confirmed pairs. Search and filters below apply only to the file list.",
         "created": "Report time (UTC)", "empty": "Both folders contain no regular files.",
+        "path_escapes": r"Control characters and bidi controls in paths are shown as literal escapes (e.g. \r, \n, \t, \u202e). Search can use those spellings. JSON retains the original paths.",
     },
     "zh": {
         "html_lang": "zh-CN", "title": "文件夹交付核对", "print": "打印 / PDF",
@@ -42,12 +44,22 @@ WORDS = {
         "ambiguous_groups": "重复内容复核组", "group": "组",
         "group_scope": "每组列出待复核的旧路径和新路径，不是确认配对。下方搜索和筛选仅作用于文件列表。",
         "created": "报告时间（UTC）", "empty": "两个目录均无普通文件。",
+        "path_escapes": r"路径中的控制字符及双向文字控制符以可见转义显示（例如 \r、\n、\t、\u202e）；可用转义形式搜索，JSON 保留原始路径。",
     },
 }
 
 
 def integrity(text: str) -> str:
     return base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode("ascii")
+
+
+def path_text(value: str) -> str:
+    """Preserve control-character distinctions through the HTML parser."""
+    escapes = {"\r": r"\r", "\n": r"\n", "\t": r"\t"}
+    bidi = {0x061c, 0x200e, 0x200f, *range(0x202a, 0x202f), *range(0x2066, 0x206a)}
+    return "".join(escapes[ch] if ch in escapes else f"\\u{ord(ch):04x}"
+                   if unicodedata.category(ch) in {"Cc", "Zl", "Zp"} or ord(ch) in bidi
+                   else ch for ch in value)
 
 
 def size_text(size: int) -> str:
@@ -95,17 +107,17 @@ def render(result: dict, lang: str = "en", *, changes_only: bool = False) -> str
             continue
         before, after = row["before"], row["after"]
         path = (after or before)["path"]
-        path_html = escape(path)
-        old_path = f'<span class="old-path">{escape(before["path"])}</span>' if kind == "moved" else ""
+        path_html = escape(path_text(path))
+        old_path = f'<span class="old-path">{escape(path_text(before["path"]))}</span>' if kind == "moved" else ""
         delta = (f'{size_text(before["size"])} <span aria-hidden="true">→</span> {size_text(after["size"])}'
                  if kind == "modified" else size_text((after or before)["size"]))
         detail = []
         for index, item in enumerate((before, after)):
-            values = (f'<dl><dt>{w["path"]}</dt><dd>{escape(item["path"])}</dd>'
+            values = (f'<dl><dt>{w["path"]}</dt><dd>{escape(path_text(item["path"]))}</dd>'
                       f'<dt>{w["size"]}</dt><dd>{item["size"]:,} {w["bytes"]}</dd>'
                       f'<dt>SHA-256</dt><dd class="digest">{item["sha256"]}</dd></dl>') if item else f'<p>{w["missing"]}</p>'
             detail.append(f'<section class="file-side"><h3>{labels[index]}</h3>{values}</section>')
-        original_search = " ".join(item["path"] for item in (before, after) if item)
+        original_search = " ".join(path_text(item["path"]) for item in (before, after) if item)
         search = original_search.casefold()
         original_attr = (f' data-search-original="{escape(original_search, quote=True)}"'
                          if original_search != search else "")
@@ -118,6 +130,9 @@ def render(result: dict, lang: str = "en", *, changes_only: bool = False) -> str
         part = result[key]
         sides.append(f'<div class="folder"><span class="folder-label">{labels[index]}</span><strong>{escape(part["label"])}</strong><span>{part["file_count"]:,} {w["files"]} <span aria-hidden="true">·</span> {size_text(part["bytes"])}</span></div>')
     notes = [w["limit"]]
+    if any(path_text(item["path"]) != item["path"] for row in result["files"]
+           for item in (row["before"], row["after"]) if item):
+        notes.append(w["path_escapes"])
     if "verified_manifest_sha256" in result:
         prefix = ("Required manifest SHA-256 matched exact input bytes: " if lang == "en"
                   else "指定清单 SHA-256 与实际输入字节一致：")
@@ -133,7 +148,7 @@ def render(result: dict, lang: str = "en", *, changes_only: bool = False) -> str
         columns = []
         for label, role in zip(labels, ("removed", "added")):
             paths = group[role]
-            items = "".join(f"<li>{escape(path)}</li>" for path in paths)
+            items = "".join(f"<li>{escape(path_text(path))}</li>" for path in paths)
             columns.append(f'<div><h3>{label} · {len(paths)}</h3><ul>{items}</ul></div>')
         groups.append(f'<details class="ambiguity-group"><summary>{w["group"]} {index} · '
                       f'{len(group["removed"])} / {len(group["added"])}</summary>'

@@ -4,6 +4,8 @@ Check what changed in a delivery folder, then verify what arrived.
 
 PackReceipt reads ordinary folders and creates SHA-256 manifests. Compare two versions or check a received folder against the sender's receipt. The result is a self-contained HTML report with path search, status filters, expandable hashes and a print view. Nothing is uploaded; source files are read, never rewritten.
 
+The current development report shows literal escapes for filename control characters (for example `\r` versus `\n`), so distinct paths stay distinct after HTML parsing. [Search replay](examples/SEARCH-REPLAY.md); the JSON receipt preserves the original exact paths.
+
 [中文说明](README.zh-CN.md) · [Download v0.1.0](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0)
 
 

@@ -48,3 +48,40 @@ python -m unittest discover -s tests -p test_repro_build.py -v
 
 The build artifacts in this test stay temporary; no release assets
 are replaced.
+
+## Control characters must survive HTML presentation too
+
+A POSIX filename can literally contain a carriage return or line feed.
+The file receipt preserves those different relative paths, but placing
+raw CR and LF in HTML causes a further representation boundary. In a
+synthetic native `lxml.html` parser replay, the previous report serialized
+`A\rB.txt` and `A\nB.txt` into identical parsed path text **and** search
+attributes, even though the manifest kept them distinct. A tab and an
+ordinary space were additional controls. This is an HTML parser result,
+not a screenshot or a universal filesystem guarantee.
+
+The development report now uses visible `\r`, `\n`, `\t`, and `\uXXXX`
+escapes for control characters, line/paragraph separators and the Unicode
+bidi controls in relative paths. Backslash is already excluded from this
+manifest's portable path syntax, so those escape spellings cannot be an
+ordinary path's literal backslash sequence. The exact underlying JSON
+paths, path comparisons, SHA-256 values and counts remain unchanged.
+Ordinary Unicode filenames and spaces are not normalized or rewritten.
+The report's path fields use pre-wrapped whitespace, and filters can
+search the visible escape spellings. The file detail and repeated-content
+path lists use the same display representation. This is not a guarantee
+against all visually similar Unicode names or a claim about browser
+rendering, and the old published zipapp is unchanged.
+
+With a native lxml HTML parse of the updated report, all five test paths
+(`A\rB.txt`, `A\nB.txt`, `A\tB.txt`, `A B.txt`, `A\u202eB.txt`) had
+five distinct path labels and search attributes. A disposable Linux directory
+containing those five actual files also produced five distinct parsed
+search values from the ordinary folder scanner. The existing Node filter
+logic independently found exactly the corresponding row for each typed
+escape query. The regression also verifies no change to the input
+comparison object. Run:
+
+```sh
+python -m unittest discover -s tests -p test_report_search.py -v
+```

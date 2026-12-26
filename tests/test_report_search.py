@@ -74,3 +74,23 @@ class ReportSearchTests(unittest.TestCase):
         self.assertEqual([len(rows) for rows in hits], [1, 1, 1, 1, 1, 1, 0])
         self.assertEqual(hits[0], hits[1])
         self.assertEqual(hits[3], hits[4])
+
+    def test_control_character_paths_stay_distinct_and_searchable(self):
+        paths = ["A\rB.txt", "A\nB.txt", "A\tB.txt", "A B.txt", "A\u202eB.txt"]
+        expected = [r"A\rB.txt", r"A\nB.txt", r"A\tB.txt", "A B.txt", r"A\u202eB.txt"]
+        result = compare(manifest([]), manifest([(p, b"x") for p in paths]))
+        before = json.dumps(result, sort_keys=True)
+        document = render(result)
+        parsed = Rows(); parsed.feed(document)
+        self.assertEqual(len({row["search"] for row in parsed.rows}), 5)
+        for spelling in expected:
+            self.assertIn(spelling, document)
+        self.assertIn("JSON retains the original paths", document)
+        self.assertNotIn("\u202e", document)
+        self.assertEqual(json.dumps(result, sort_keys=True), before)
+        self.assertEqual({row["after"]["path"] for row in result["files"]}, set(paths))
+        script = (Path(__file__).resolve().parents[1] / "packreceipt/report.js").read_text(encoding="utf-8")
+        run = subprocess.run(["node", "-e", HARNESS],
+                             input=json.dumps({"rows": parsed.rows, "script": script,
+                                               "queries": expected}), text=True, capture_output=True, check=True)
+        self.assertEqual(json.loads(run.stdout), [[name.lower()] for name in expected])
