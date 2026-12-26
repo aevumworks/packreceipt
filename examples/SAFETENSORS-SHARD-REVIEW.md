@@ -24,7 +24,7 @@ The actual payload was not read, hashed, or validated.
 
 [Recorded counts and header digests](observed-qwen-public-headers.json)
 and [the pinned replay](qwen_public_header_replay.py) are available for
-independent verification. To repeat (optional public network access):
+independent verification. A [reusable pinned-model CLI](PUBLIC-SAFETENSORS-HEADER-REVIEW.md) also supports other public model revisions. To repeat the fixed 7B replay (optional public network access):
 `python examples/qwen_public_header_replay.py`. It refuses a non-exact
 range response before reading its body, checks bounded metadata and
 contiguous declared offsets, and reports unavailable rather than reading

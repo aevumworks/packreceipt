@@ -17,6 +17,7 @@ examples/GITLINK-ARCHIVE-REPLAY.md
 examples/LFS-PAYLOAD-REVIEW.md
 examples/LINE-ENDING-REVIEW.md
 examples/PREVIEW-CAPABILITIES.md
+examples/PUBLIC-SAFETENSORS-HEADER-REVIEW.md
 examples/SAFETENSORS-SHARD-REVIEW.md
 examples/SEARCH-REPLAY.md
 examples/SQLITE-ROWID-REVIEW.md
@@ -46,8 +47,10 @@ examples/lfs_payload_review.py
 examples/line_ending_review.py
 examples/observed-checkpoint-delivery.json
 examples/observed-qwen-public-headers.json
+examples/observed-qwen3b-public-headers.json
 examples/observed-report-browser.json
 examples/preview_capability_replay.py
+examples/public_safetensors_header_review.py
 examples/qwen_public_header_replay.py
 examples/report_browser_replay.py
 examples/safetensors_shard_review.py
@@ -88,6 +91,7 @@ tests/test_line_ending_review.py
 tests/test_manifest_pin.py
 tests/test_packreceipt.py
 tests/test_portability.py
+tests/test_public_safetensors_header_review.py
 tests/test_report_browser_observation.py
 tests/test_report_search.py
 tests/test_repro_build.py
