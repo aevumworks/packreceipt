@@ -7,6 +7,7 @@ docs/VALIDATION.md
 docs/preview.png
 examples/ALLOCATION-REVIEW.md
 examples/BAGIT-SCOPE-REPLAY.md
+examples/CONTRACT-PIN-HANDOFF.md
 examples/DIRECTORY-REVIEW.md
 examples/EPUB-MIMETYPE-REPLAY.md
 examples/EXECUTABLE-REVIEW.md
@@ -26,6 +27,7 @@ examples/actions_handoff.py
 examples/allocation_review.py
 examples/atwater_supplement_replay.py
 examples/bagit_scope_replay.py
+examples/contract_pin_handoff.py
 examples/create_demo.py
 examples/directory_review.py
 examples/epub_mimetype_replay.py

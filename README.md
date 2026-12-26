@@ -392,3 +392,5 @@ dist-info metadata is a separate part of the wheel. The actual
 regression inserts a synthetic untracked module and requires it to
 be absent; this does not certify listed source content or build tools.
 The existing v0.1.0 release is unchanged.
+
+- [Approved plan, output identity and transfer handoff](examples/CONTRACT-PIN-HANDOFF.md): actual two-program replay demonstrates why a valid receipt can preserve the wrong package.

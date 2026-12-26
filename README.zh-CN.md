@@ -197,3 +197,5 @@ packreceipt verify ./delivery-receipt.json ./received --html ./received.html --l
 未发布到 PyPI。安装后运行不需要第三方包，HTML 的 CSS 和 JS 均随 wheel 打包。
 本地已验证中文路径、实际安装的命令入口、正确与错误交付；也独立核对
 wheel 中的两份必需资源与原始源码哈希。
+
+- [验收计划、输出字节与传输三层校验](examples/CONTRACT-PIN-HANDOFF.md)：原生复现过期计划、错误产物和接收端变化；传输一致不代表交付正确。
