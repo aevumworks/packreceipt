@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import zipfile
 
 from build_release import ROOT, release_files
+from wheel_record import review as review_record
 
 
 def build(out_dir):
@@ -35,6 +36,8 @@ def build(out_dir):
             names=z.namelist()
             if len(names)!=len(set(names)) or z.testzip() is not None:
                 raise ValueError("invalid generated wheel")
+            if not review_record(z)["matched"]:
+                raise ValueError("generated wheel RECORD disagrees with archive")
             actual={n for n in names if n.startswith("packreceipt/")}
             if actual!=expected or any(not (n in expected or n.startswith("packreceipt-") and ".dist-info/" in n) for n in names):
                 raise ValueError("wheel members differ from declared package scope")

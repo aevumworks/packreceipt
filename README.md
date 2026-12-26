@@ -414,7 +414,7 @@ The wrapper copies the exact release list to a disposable directory,
 builds with local build dependencies and no package-index access, then
 verifies exact package member names and bytes before exclusively
 creating one wheel in the requested existing directory. Generated
-dist-info metadata is a separate part of the wheel. The actual
+dist-info metadata is a separate part of the wheel. The staged builder also checks exact SHA-256 RECORD coverage and sizes; [native pip control](examples/WHEEL-RESOURCE-REVIEW.md) explains why install exit zero is not sufficient. The actual
 regression inserts a synthetic untracked module and requires it to
 be absent; this does not certify listed source content or build tools.
 The existing v0.1.0 release is unchanged.

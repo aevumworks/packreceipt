@@ -63,3 +63,40 @@ runtime smoke test for the real feature as well.
 Run the pure archive contract tests using
 `python -m unittest discover -s tests -p test_wheel_resource_review.py -v`.
 The real build/installation replay is a separate opt-in check.
+
+## Install success does not establish RECORD integrity
+
+The source-only checker also verifies the internal SHA-256 RECORD
+of a trusted, ordinary unsigned wheel without executing or extracting it:
+
+```sh
+python scripts/wheel_record.py package.whl
+```
+
+Exit 0 means the exact archive member set, non-self hashes and byte
+lengths match the rows, with no duplicate rows. Exit 1 means mismatch;
+exit 2 means unavailable/unsupported. The narrow policy does not
+support signed wheels, directory entries or alternative hash algorithms.
+It is not authentication or a substitute for an independent resource contract.
+The staged wheel builder now applies the same verification before publishing
+a local build artifact.
+
+Run the second replay with `python examples/wheel_record_replay.py` from the repository root. It started from a real PackReceipt 0.1.1.dev0
+wheel built using pip 26.3, Python 3.12.16, setuptools 84.2.1 and
+wheel 0.48.0. Four synthetic controls changed **only RECORD**;
+all non-RECORD archive members remained byte-identical and ZIP CRCs
+were valid. Each was installed with pip into its own disposable target,
+without index access, dependencies or package execution.
+
+| RECORD for packreceipt/core.py | pip install exit | Installed file bytes | Installed RECORD |
+| --- | ---: | --- | --- |
+| Correct | 0 | identical | correct |
+| Row omitted | 0 | identical | empty hash and size |
+| Digest replaced | 0 | identical | wrong digest retained |
+| Size incremented | 0 | identical | wrong size retained |
+| Row duplicated | 0 | identical | two rows retained |
+
+The strict checker accepts only the correct fixture. These are observed
+pip 26.3 behaviors for local controlled wheels, not an accusation of
+a vulnerability or a claim about all installers. The installed data can
+be correct while its integrity ledger is not.

@@ -45,6 +45,7 @@ examples/sqlite_rowid_review.py
 examples/sqlite_wal_replay.py
 examples/supplement_receipt.py
 examples/tar_manifest_review.py
+examples/wheel_record_replay.py
 examples/wheel_resource_replay.py
 examples/wheel_resource_review.py
 examples/windows_name_review.py
@@ -60,6 +61,7 @@ pyproject.toml
 scripts/build_release.py
 scripts/build_wheel.py
 scripts/installed_smoke.py
+scripts/wheel_record.py
 tests/test_allocation_review.py
 tests/test_ambiguity_report.py
 tests/test_bagit_scope_replay.py
@@ -82,6 +84,7 @@ tests/test_sqlite_rowid_review.py
 tests/test_sqlite_wal_replay.py
 tests/test_supplement_receipt.py
 tests/test_tar_manifest_review.py
+tests/test_wheel_record.py
 tests/test_wheel_resource_review.py
 tests/test_windows_name_review.py
 tests/test_zip_manifest_review.py
