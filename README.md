@@ -179,6 +179,9 @@ combines index membership, tensor schema and pinned byte acceptance.
 The [three-repository media handoff replay](examples/MEDIA-HANDOFF-REPLAY.md)
 uses actual FFmpeg subtitle and WAV cue controls. A candidate's own receipt
 passes even when a font or editing marker was lost before transfer.
+The [direct SVG image manifest review](examples/SVG-IMAGE-MANIFEST-REVIEW.md)
+checks the approved SVG and linked image paths against a pinned approval receipt,
+without fetching image URIs.
 
 ## Verify against the independently approved receipt bytes
 
