@@ -150,11 +150,20 @@ files are logically separate. Scan the intended tree with artifact-name
 directories and verify that same tree after downloading. An accepted
 archive digest is not a guarantee that all files survive flattening.
 The [synthetic merge workflow](.github/workflows/artifact-merge-handoff.yml)
-pins upload v7.0.2 and download v8.0.2, compares both layouts, and reports
-the merge action's actual outcome and received content digests. Local
-oracle controls check both possible surviving originals and unexpected
-replacement bytes; this does not assert that the newer hosted action
-still exhibits the historical corruption bug.
+pins upload v7.0.2 and download v8.0.2. In the [observed hosted run on
+December 26, 2026](https://github.com/aevumworks/packreceipt/actions/runs/51970500644),
+two distinct 25-byte reports were uploaded. Both archive SHA-256 digests
+matched on both download attempts, and both download steps succeeded:
+
+| Receiver layout | Delivered files | PackReceipt |
+| --- | ---: | --- |
+| Separate artifact namespaces | 2 | Exit 0, two unchanged |
+| Shared directory (`merge-multiple: true`) | 1 | Exit 1, one moved and one removed |
+
+The surviving `report.json` in this run was byte-identical to the `other`
+artifact's report. This demonstrates loss of one intended file, **not**
+corrupted bytes or a guarantee of which file wins. Local oracle controls
+also reject either surviving original and unexpected replacement bytes.
 
 ## Verify against the independently approved receipt bytes
 
