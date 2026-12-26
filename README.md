@@ -207,6 +207,13 @@ The [POSIX file identity review](examples/FILE-IDENTITY-REVIEW.md) checks
 whether explicitly named file pairs are independent or refer to the same
 file. Two byte-identical deliveries can have different edit behavior.
 
+## Optional: review reported sparse-file allocation on Linux
+
+The [allocation budget review](examples/ALLOCATION-REVIEW.md) checks named
+files after extraction; byte equality and compressed archive length do not
+establish recipient file allocation. Reports Linux filesystem block counts,
+not physical-storage or billing guarantees.
+
 ## Optional: preserve the first packet while checking a supplement
 
 The [supplement-register check](examples/SUPPLEMENT-RECEIPT.md) compares

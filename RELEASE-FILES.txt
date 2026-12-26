@@ -5,6 +5,7 @@ README.zh-CN.md
 RELEASE-FILES.txt
 docs/VALIDATION.md
 docs/preview.png
+examples/ALLOCATION-REVIEW.md
 examples/BAGIT-SCOPE-REPLAY.md
 examples/DIRECTORY-REVIEW.md
 examples/EPUB-MIMETYPE-REPLAY.md
@@ -22,6 +23,7 @@ examples/WHEEL-RESOURCE-REVIEW.md
 examples/WINDOWS-NAME-REVIEW.md
 examples/ZIP-MANIFEST-REVIEW.md
 examples/actions_handoff.py
+examples/allocation_review.py
 examples/atwater_supplement_replay.py
 examples/bagit_scope_replay.py
 examples/create_demo.py
@@ -53,6 +55,7 @@ pyproject.toml
 scripts/build_release.py
 scripts/build_wheel.py
 scripts/installed_smoke.py
+tests/test_allocation_review.py
 tests/test_ambiguity_report.py
 tests/test_bagit_scope_replay.py
 tests/test_compact_report.py
