@@ -8,7 +8,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-BATCH_COMMIT = "12b7925dfa572c8751cc1f6447f0834ac3da1bc5"
+BATCH_COMMIT = "19ff131f33ccfd71a3dee31ef4453a0809c092d1"
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -69,14 +69,14 @@ def replay(batch):
                         "--json",root/(name+"-comparison.json"))
             if (sent/"artifacts"/"payload.json").read_bytes() != (stage/"payload.json").read_bytes():
                 raise RuntimeError("sender changed")
-            return result.returncode
+            return result.returncode, manifest, received
 
         # Diagnostic only: show that a receipt of wrong bytes faithfully
         # verifies a wrong package. This is not an approved publication.
         old, old_report, old_stage = run(stale,"stale-run",wrong,False)
         if old != 0:
             raise RuntimeError("stale plan control failed")
-        stale_transfer = frozen_transfer("stale",stale,old_stage,old_report)
+        stale_transfer, stale_receipt, stale_receiver = frozen_transfer("stale",stale,old_stage,old_report)
         marker.unlink()
         refused, _, missing_stage = run(stale,"refused",wrong,True)
         blocked_before_launch = refused==2 and not marker.exists() and not missing_stage.exists()
@@ -84,8 +84,44 @@ def replay(batch):
         good, good_report, good_stage = run(approved,"approved-output",correct,True)
         if good != 0 or good_report.get("contract_sha256") != pin:
             raise RuntimeError("approved output control failed")
-        transferred = frozen_transfer("good",approved,good_stage,good_report)
-        changed = frozen_transfer("altered",approved,good_stage,good_report,True)
+        transferred, good_receipt, good_receiver = frozen_transfer("good",approved,good_stage,good_report)
+        changed, _, changed_receiver = frozen_transfer("altered",approved,good_stage,good_report,True)
+        # Keep the exact digest from the approved sender receipt separately.
+        # An entire stale bundle AND its matching receipt can arrive together.
+        # Deliberately use the same approved pin for all three receivers.
+        receipt_pin = digest(good_receipt.read_bytes())
+        def receiver_hashes(received):
+            return {p.relative_to(received).as_posix(): digest(p.read_bytes())
+                    for p in received.rglob("*") if p.is_file()}
+        def verify_receiver(receipt, received, name):
+            before = receiver_hashes(received)
+            html, out = root/(name+"-pinned.html"), root/(name+"-pinned.json")
+            transfer = pack("verify", receipt, received,
+                            "--html", html, "--json", out,
+                            "--require-manifest-sha256", receipt_pin)
+            if transfer.returncode in (0, 1):
+                if json.loads(out.read_bytes()).get("verified_manifest_sha256") != receipt_pin:
+                    raise RuntimeError("receiver receipt pin not in report")
+            elif html.exists() or out.exists():
+                raise RuntimeError("bad receipt created a report")
+            review = subprocess.run([sys.executable,"-B",str(batch/"batchreceipt.py"),
+                "--verify-stage","--contract",str(received/"contract.json"),
+                "--stage",str(received/"artifacts"),"--require-contract-sha256",pin],
+                capture_output=True,text=True,timeout=30)
+            result = json.loads(review.stdout)
+            if result.get("producer_executed") is not False or "ok" in result:
+                raise RuntimeError("read-only review claimed launch")
+            if receiver_hashes(received) != before:
+                raise RuntimeError("receiver content changed")
+            return {"pack_with_approved_receipt_pin":transfer.returncode,
+                    "batch_read_only_with_approved_plan_pin":review.returncode,
+                    "producer_executed":False}
+        receiver_old = verify_receiver(stale_receipt, stale_receiver, "stale")
+        receiver_good = verify_receiver(good_receipt, good_receiver, "good")
+        receiver_bad = verify_receiver(good_receipt, changed_receiver, "changed")
+        if [(r["pack_with_approved_receipt_pin"],r["batch_read_only_with_approved_plan_pin"])
+            for r in (receiver_old, receiver_good, receiver_bad)] != [(2,2),(0,0),(1,1)]:
+            raise RuntimeError("unexpected independent receiver verdict")
         if (stale_transfer!=0 or not blocked_before_launch or invalid!=1
                 or invalid_report.get("contract_sha256")!=pin
                 or invalid_report["retry_candidates"]!=["input"]
@@ -97,7 +133,9 @@ def replay(batch):
                 "stale_with_pin":{"batch":refused,"producer_not_launched":blocked_before_launch},
                 "approved_plan_wrong_output":{"batch":invalid,"retry":invalid_report["retry_candidates"]},
                 "approved_plan_correct_output":{"batch":good,"pack_transfer":transferred},
-                "changed_receiver_after_freeze":{"pack_transfer":changed}}
+                "changed_receiver_after_freeze":{"pack_transfer":changed},
+                "read_only_receiver_gates":{"stale_bundle_and_receipt":receiver_old,
+                  "approved_bundle":receiver_good,"changed_payload":receiver_bad}}
 
 
 if __name__ == "__main__":

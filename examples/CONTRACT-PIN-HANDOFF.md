@@ -12,7 +12,7 @@ criteria. The tools answer different questions:
   including the copied contract, acceptance JSON and artifacts.
 
 The native two-program replay uses an exact clean BatchReceipt source
-checkout at `12b7925dfa572c8751cc1f6447f0834ac3da1bc5`:
+checkout at `19ff131f33ccfd71a3dee31ef4453a0809c092d1`:
 
 ```sh
 python -B -m examples.contract_pin_handoff --batch-checkout /path/to/batchreceipt
@@ -38,3 +38,43 @@ bundle is copied and receipted. The approved digest must be retained
 independently; the receipt is not a signature or automatic publication
 authorization. The synthetic replay does not assume arbitrary reports
 are trustworthy, inspect customer data, or prove simultaneous snapshots.
+
+
+## Receiver-side recheck without the producer
+
+Use the current development sources of both products for a complete
+receiver review. The approved sender receipt digest is kept separately
+from the received receipt; the approved contract digest is retained
+independently as well.
+
+```sh
+# From the PackReceipt checkout, store reports OUTSIDE received/.
+python -m packreceipt verify sender-receipt.json received \
+  --require-manifest-sha256 APPROVED_RECEIPT_SHA256 \
+  --html transfer.html --json transfer.json
+
+# From any working directory with BatchReceipt's script accessible.
+python /path/to/batchreceipt/batchreceipt.py --verify-stage \
+  --contract received/contract.json --stage received/artifacts \
+  --require-contract-sha256 APPROVED_CONTRACT_SHA256
+```
+
+Replace the uppercase placeholders with the corresponding independently
+approved lowercase SHA-256 digests. Only proceed after both checks
+succeed; in the replay both are intentionally run for diagnostic evidence
+even when transfer fails.
+
+| Received synthetic bundle | Pinned transfer | Pinned read-only artifact review |
+| --- | ---: | ---: |
+| Entire stale bundle plus its matching stale receipt | 2 | 2 |
+| Approved bundle plus approved receipt | 0 | 0 |
+| Approved receipt, receiver payload changed to same-length wrong JSON | 1 | 1 |
+
+Both controls deliberately use the same approved pins. The stale pair
+passes ordinary unpinned transfer but cannot satisfy the independent
+approval. The receiver review neither creates a new stage nor launches a
+producer; all received-file SHA-256 values before and after both checks
+remain identical, and the JSON explicitly says `producer_executed: false`.
+The receiver checks do not authenticate the approval source or prove the
+producer's earlier execution. Reports remain separate from the receiver
+bundle. No release of either tool is implied.
