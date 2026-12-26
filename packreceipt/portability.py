@@ -42,8 +42,7 @@ def portability(manifest: dict) -> dict:
     }
 
 
-DEVICE = re.compile(r"(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³])",
-                    re.IGNORECASE | re.ASCII)
+DEVICE = re.compile(r"(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|COM[1-9¹²³]|LPT[1-9¹²³])")
 
 
 def windows_names(manifest: dict) -> dict:
@@ -57,7 +56,7 @@ def windows_names(manifest: dict) -> dict:
                 reasons.append("reserved_character")
             if part.startswith(" ") or part.endswith((" ", ".")):
                 reasons.append("boundary_space_or_period")
-            if DEVICE.fullmatch(part.split(".", 1)[0].rstrip(" ")):
+            if DEVICE.fullmatch(part.split(".", 1)[0].rstrip(" ").upper()):
                 reasons.append("device_name")
             if reasons:
                 findings["/".join(parts[:i + 1])] = reasons

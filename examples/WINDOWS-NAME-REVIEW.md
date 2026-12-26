@@ -26,6 +26,18 @@ The stem check also conservatively ignores trailing ASCII spaces
 before the first extension dot. This is a naming policy, not an
 emulation of NTFS, Win32, Explorer, or every extraction tool.
 
+The development source also includes the console device stems
+`CONIN$` and `CONOUT$`. Like the BatchReceipt preflight, the stem
+check uses uppercase matching and strips ASCII spaces before the
+first dot. This follows the conservative [CPython Windows-path rule](https://github.com/python/cpython/blob/3.13/Lib/ntpath.py),
+not a claim that every spelling is a device on every Windows version.
+For example, the POSIX synthetic delivery of six files including
+`CONIN$.txt`, `conout$ .log`, a nested `CONIN$ .dir`, and
+`CONıN$.txt` (dotless i) passed byte verification. The earlier
+name review found none; the corrected component review finds four
+offending prefixes. The two ordinary controls remain unflagged.
+No reserved device was opened on Windows.
+
 ## Observed replay
 
 In a Linux temporary folder, 16 distinct synthetic files with different

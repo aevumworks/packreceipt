@@ -29,6 +29,17 @@ class WindowsNameReviewTests(unittest.TestCase):
         self.assertEqual({r["path"] for r in result["findings"]}, expected)
         self.assertEqual(result, review(manifest(reversed(paths))))
 
+    def test_console_device_stems_in_files_and_parent_directories(self):
+        paths = ["CONIN$.txt", "conout$ .log", "nested/CONIN$ .dir/item.txt",
+                 "nested/CONIN$ .dir/other.txt", "CONıN$.txt", "CONINX$.txt",
+                 "conout$-notes.txt"]
+        expected = {"CONIN$.txt", "conout$ .log", "nested/CONIN$ .dir", "CONıN$.txt"}
+        result = review(manifest(paths))
+        self.assertEqual(result["review_count"], len(expected))
+        self.assertEqual({r["path"] for r in result["findings"]}, expected)
+        self.assertTrue(all(r["reasons"] == ["device_name"] for r in result["findings"]))
+        self.assertEqual(result, review(manifest(reversed(paths))))
+
     def test_no_alias_or_implicit_rename(self):
         self.assertEqual(review(manifest(["A/x", "a/y", ".temp"]))["review_count"], 0)
         with self.assertRaises(ReceiptError):
