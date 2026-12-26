@@ -53,3 +53,42 @@ are exercised in:
 ```sh
 python -m unittest discover -s tests -p test_lfs_payload_review.py -v
 ```
+
+## Accept known payload bytes before freezing a transfer
+
+The optional [BatchReceipt known-byte gate](https://github.com/aevumworks/batchreceipt/blob/10ded3d3fd1faeac97030244428df66e932e62cf/README.md#optional-known-byte-identity-development-source)
+can use the trusted pointer's SHA-256 OID to verify a local batch
+materialization. Keep the two responsibilities distinct: independently
+approved expected identity before acceptance, then freeze and verify the
+accepted package after transfer.
+
+With native Git LFS 3.6.1, we generated and strictly validated a
+canonical pointer from an authored 4,096-byte payload (129-byte pointer).
+The OID independently matched the original bytes. Three local benign
+copy commands all exited zero:
+
+| Candidate staged at the intended filename | Presence gate | Known-byte gate | LFS payload review |
+| --- | --- | --- | --- |
+| Native Git LFS pointer | 0 | 1 | unhydrated_pointer |
+| Wrong 4,096-byte payload | 0 | 1 | digest_mismatch |
+| Correct 4,096-byte payload | 0 | 0 | match |
+
+Only the successful known-byte case was frozen by PackReceipt. A
+byte-identical copy of it verified with exit 0; replacing the received
+copy with the wrong same-size payload verified with exit 1. The original
+accepted stage remained untouched.
+
+For the optional replay, provide a clean checkout of exactly
+`10ded3d3fd1faeac97030244428df66e932e62cf` of
+[aevumworks/batchreceipt](https://github.com/aevumworks/batchreceipt).
+This is development source, not a feature in the released beta.2 package.
+
+```sh
+python -B -m examples.lfs_batch_handoff --batch-checkout ../batchreceipt
+```
+
+The replay requires Git LFS and Python, not a live LFS server. It
+does not fetch, hydrate or upload real LFS objects, edit configuration,
+or authorize a retry. This independent integration uses only synthetic
+files and the actual local tools; it does not test GitHub archive settings
+or establish the authenticity of an untrusted pointer.
