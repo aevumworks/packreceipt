@@ -1,5 +1,6 @@
 """Build a dependency-free zipapp and a source/example bundle."""
 
+import argparse
 import hashlib
 import runpy
 from pathlib import Path, PurePosixPath
@@ -49,26 +50,40 @@ def release_files():
     return ret
 
 
-def main():
+def build(dist):
     included = release_files()
-    dist = ROOT / "dist"
-    dist.mkdir(exist_ok=True)
+    # A build attempt owns a new directory and never overwrites prior assets.
+    # Do not resolve the final path: mkdir must refuse existing links, too.
+    dist = Path(dist)
+    dist.mkdir(exist_ok=False)
     app = dist / f"packreceipt-{VERSION}.pyz"
-    with zipfile.ZipFile(app, "w") as archive:
+    with zipfile.ZipFile(app, "x") as archive:
         add_member(archive, "__main__.py", ENTRYPOINT)
         for path in included:
             if path.relative_to(ROOT).parts[0] != "packreceipt":
                 continue
             add_member(archive, path.relative_to(ROOT).as_posix(), path.read_bytes())
     bundle = dist / f"packreceipt-{VERSION}.zip"
-    with zipfile.ZipFile(bundle, "w") as archive:
+    with zipfile.ZipFile(bundle, "x") as archive:
         add_member(archive, f"packreceipt-{VERSION}/{app.name}", app.read_bytes())
         for path in sorted(included, key=lambda p: p.relative_to(ROOT).as_posix()):
             add_member(archive, f"packreceipt-{VERSION}/{path.relative_to(ROOT).as_posix()}",
                        path.read_bytes())
     checksums = "\n".join(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}" for path in (app, bundle)) + "\n"
-    (dist / "SHA256SUMS.txt").write_bytes(checksums.encode("utf-8"))
+    with (dist / "SHA256SUMS.txt").open("xb") as stream:
+        stream.write(checksums.encode("utf-8"))
     print(checksums, end="")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=ROOT / "dist",
+                        help="new output directory; existing paths are refused")
+    args = parser.parse_args(argv)
+    try:
+        build(args.out_dir)
+    except (OSError, ValueError, zipfile.BadZipFile) as exc:
+        parser.exit(2, f"Release build unavailable: {exc}\n")
 
 
 if __name__ == "__main__":

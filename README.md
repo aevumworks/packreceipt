@@ -281,6 +281,12 @@ python -m unittest discover -s tests -v
 python scripts/build_release.py
 ```
 
+The release builder requires a **new** output directory. The default
+`dist` must not exist; use `python scripts/build_release.py --out-dir dist-next`
+for a separate build. Existing outputs are never overwritten. An incomplete
+build remains in its attempt directory; choose another new directory.
+
+
 v0.1.0 was actually checked on **Windows 11 (10.0.26200), CPython 3.14, Ego Lite / Chromium 156**. The 20 standard-library tests cover hashing, equal-size changes, Unicode paths, unique and ambiguous content matches, Windows junction rejection, changing files, invalid manifests, output protection and CLI pass/fail/error behavior. Browser checks cover search, filters, empty results, keyboard expansion, full hashes, the print action and desktop/narrow layouts. Desktop and emulated narrow screenshots were inspected; no physical phone or macOS runtime acceptance is claimed. A later **Linux x86_64 / CPython 3.12.16** check ran all 20 tests and independently downloaded and exercised the public v0.1.0 zipapp (no Linux browser check). See [validation notes](docs/VALIDATION.md).
 
 ### Reproducible source builds

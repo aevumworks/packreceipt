@@ -53,6 +53,35 @@ class ReproBuildTest(unittest.TestCase):
                 for name in expected:
                     self.assertEqual(archive.read(name),(source/name).read_bytes())
 
+    def test_builder_refuses_existing_directory_and_supports_fresh_output(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);source=root/"source"
+            shutil.copytree(ROOT, source, ignore=shutil.ignore_patterns(
+                ".git", "dist", "__pycache__", "*.pyc", "build", "*.egg-info", ".venv"))
+            dist=source/"dist"
+            dist.mkdir()
+            for name in FILES:
+                (dist/name).write_bytes(b"previous synthetic artifact")
+            before={name:(dist/name).read_bytes() for name in FILES}
+            command=[sys.executable,"scripts/build_release.py"]
+            result=subprocess.run(command,cwd=source,capture_output=True)
+            self.assertEqual(result.returncode,2,result.stderr)
+            self.assertEqual({name:(dist/name).read_bytes() for name in FILES},before)
+            empty=root/"empty"
+            empty.mkdir()
+            result=subprocess.run(command+["--out-dir",str(empty)],cwd=source,capture_output=True)
+            self.assertEqual(result.returncode,2,result.stderr)
+            self.assertEqual(list(empty.iterdir()),[])
+            fresh=root/"fresh"
+            subprocess.run(command+["--out-dir",str(fresh)],cwd=source,check=True,capture_output=True)
+            initial={name:(fresh/name).read_bytes() for name in FILES}
+            result=subprocess.run(command+["--out-dir",str(fresh)],cwd=source,capture_output=True)
+            self.assertEqual(result.returncode,2,result.stderr)
+            self.assertEqual({name:(fresh/name).read_bytes() for name in FILES},initial)
+            second=root/"second"
+            subprocess.run(command+["--out-dir",str(second)],cwd=source,check=True,capture_output=True)
+            self.assertEqual({name:(second/name).read_bytes() for name in FILES},initial)
+
     def test_checkout_mtime_independent_and_app_runs(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
