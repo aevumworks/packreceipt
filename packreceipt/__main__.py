@@ -1,10 +1,14 @@
 """python -m packreceipt (also used by the portable zipapp)."""
 
 import argparse
+import contextlib
+import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import sys
+import tempfile
 
 from . import __version__
 from .core import ReceiptError, compare, load_manifest, scan
@@ -54,10 +58,65 @@ def check_outputs(paths: list[Path], inputs: list[Path], root: Path | None, forc
             raise ReceiptError(f"Output parent directory does not exist: {path.parent}")
 
 
+def demo() -> int:
+    """Exercise the real scan/verify CLI on invented files only."""
+    with tempfile.TemporaryDirectory(prefix="packreceipt-demo-") as temp:
+        base = Path(temp).resolve()
+        sender = base / "sender"
+        receiver = base / "receiver"
+        sender.mkdir()
+        receiver.mkdir()
+        files = {"report.txt": b"revision 1", "assets/theme.css": b"body{color:red}"}
+        for folder in (sender, receiver):
+            for name, content in files.items():
+                path = folder / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(content)
+        manifest = base / "receipt.json"
+
+        def run(args):
+            with contextlib.redirect_stdout(io.StringIO()):
+                return main(args)
+
+        if run(["scan", str(sender), "--out", str(manifest)]) != 0:
+            return 2
+        pin = hashlib.sha256(manifest.read_bytes()).hexdigest()
+        cases = []
+
+        def verify(name, expected_exit, expected_counts):
+            report = base / (name + ".json")
+            html = base / (name + ".html")
+            code = run(["verify", str(manifest), str(receiver),
+                        "--require-manifest-sha256", pin,
+                        "--html", str(html), "--json", str(report)])
+            counts = (json.loads(report.read_text(encoding="utf-8"))["counts"]
+                      if report.is_file() else None)
+            cases.append({"case": name, "exit": code, "counts": counts,
+                          "ok": code == expected_exit and counts == expected_counts
+                          and html.is_file()})
+
+        def expected(modified=0, removed=0, unchanged=2):
+            return {"modified": modified, "moved": 0, "added": 0,
+                    "removed": removed, "unchanged": unchanged}
+
+        verify("complete", 0, expected())
+        (receiver / "report.txt").write_bytes(b"revision 2")
+        verify("same_size_wrong_revision", 1, expected(modified=1, unchanged=1))
+        (receiver / "assets/theme.css").unlink()
+        verify("missing_and_modified", 1, expected(modified=1, removed=1, unchanged=0))
+        unchanged = all((sender / name).read_bytes() == content
+                        for name, content in files.items())
+        demo_ok = all(case["ok"] for case in cases) and unchanged
+        print(json.dumps({"demo_ok": demo_ok, "sender_unchanged": unchanged,
+                          "cases": cases}, indent=2))
+        return 0 if demo_ok else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Local delivery-folder receipts and readable comparison reports.")
     parser.add_argument("--version", action="version", version=f"PackReceipt {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("demo", help="Run a self-contained delivery experiment without user files.")
     scan_parser = sub.add_parser("scan", help="Hash a folder into a SHA-256 manifest.")
     scan_parser.add_argument("folder", type=Path)
     scan_parser.add_argument("--out", required=True, type=Path)
@@ -83,6 +142,8 @@ def main(argv: list[str] | None = None) -> int:
         command.add_argument("--changes-only", action="store_true", help="omit unchanged file rows from HTML only")
     args = parser.parse_args(argv)
     try:
+        if args.command == "demo":
+            return demo()
         if args.command == "scan":
             if args.label is not None and not args.label.strip():
                 raise ReceiptError("Label must not be empty.")

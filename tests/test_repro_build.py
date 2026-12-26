@@ -132,6 +132,19 @@ class ReproBuildTest(unittest.TestCase):
             receipt=root/"receipt.json"
             app=builds[0]/FILES[0]
             prefix=[sys.executable, "-I", str(app)]
+            # The install-free onboarding runs the actual portable CLI from
+            # an unrelated directory, without touching that directory.
+            before_demo = set(root.iterdir())
+            first = subprocess.check_output(prefix+["demo"], cwd=root)
+            second = subprocess.check_output(prefix+["demo"], cwd=root)
+            self.assertEqual(first,second)
+            replay = json.loads(first)
+            self.assertTrue(replay["demo_ok"])
+            self.assertTrue(replay["sender_unchanged"])
+            self.assertEqual([c["exit"] for c in replay["cases"]],[0,1,1])
+            self.assertEqual(replay["cases"][1]["counts"]["modified"],1)
+            self.assertEqual(replay["cases"][2]["counts"]["removed"],1)
+            self.assertEqual(set(root.iterdir()),before_demo)
             subprocess.run(prefix+["scan",str(source),"--out",str(receipt)],
                            cwd=root,check=True,capture_output=True)
             subprocess.run(prefix+["verify",str(receipt),str(source),"--html",str(root/"verify.html")],

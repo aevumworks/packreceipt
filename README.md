@@ -22,6 +22,21 @@ The current development report shows literal escapes for filename control charac
 
 ![Real report from the original synthetic exhibition-design demo](docs/preview.png)
 
+## Try it without your own files (development source)
+
+From a fresh source checkout, run:
+
+```sh
+python -m packreceipt demo
+```
+
+Look for `"demo_ok": true`. The three actual scan/verify controls return
+0 (complete), 1 (same-size wrong revision), and 1 (wrong revision plus
+missing asset). The sender stays unchanged; only invented temporary
+files are created and cleaned up. No network or installation is needed.
+The same `demo` command works in a newly built development zipapp; the
+published v0.1.0 download does not contain this command.
+
 ## Use it
 
 Requires **Python 3.10+**. No third-party packages, account, server or installation step. Download `packreceipt-0.1.0.pyz` from Releases. On Windows, use `py` instead of `python` if that is your Python launcher.
