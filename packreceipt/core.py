@@ -89,9 +89,19 @@ def validate_manifest(value: object) -> dict:
     return value
 
 
+def unique_json_object(pairs: list[tuple[str, object]]) -> dict:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ReceiptError(f"Duplicate JSON member in manifest: {key!r}")
+        result[key] = value
+    return result
+
+
 def load_manifest(path: Path) -> dict:
     try:
-        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        data = json.loads(path.read_text(encoding="utf-8-sig"),
+                          object_pairs_hook=unique_json_object)
     except (UnicodeError, json.JSONDecodeError) as error:
         raise ReceiptError(f"Cannot read manifest JSON: {path.name}: {error}") from error
     return validate_manifest(data)

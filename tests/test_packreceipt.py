@@ -164,6 +164,41 @@ class ReceiptTests(unittest.TestCase):
         with self.assertRaisesRegex(ReceiptError, "JSON"):
             load_manifest(path)
 
+    def test_duplicate_json_members_cannot_accept_wrong_delivery(self):
+        (self.root / "actual.txt").write_bytes(b"ok")
+        saved = self.base / "receipt.json"
+        html, report = self.base / "report.html", self.base / "report.json"
+        canonical = json.dumps(manifest([("actual.txt", b"ok")]))
+        # Each formerly collapsed to this valid manifest under last-wins
+        # JSON parsing. Include an escaped equivalent member spelling.
+        variants = (
+            canonical.replace('"files":', '"files": [], "files":', 1),
+            canonical.replace('"path":', '"path": "expected.txt", "path":', 1),
+            canonical.replace('"path":', r'"p\u0061th": "expected.txt", "path":', 1),
+            canonical.replace('"sha256":', '"sha256": "' + "0" * 64 + '", "sha256":', 1),
+            canonical.replace('"label": "folder"', '"label": "folder", "label": "folder"', 1),
+        )
+        command = ["verify", str(saved), str(self.root),
+                   "--html", str(html), "--json", str(report)]
+        for value in variants:
+            with self.subTest(value=value):
+                saved.write_text(value, encoding="utf-8")
+                with self.assertRaisesRegex(ReceiptError, "Duplicate JSON member"):
+                    load_manifest(saved)
+                code, message = self.invoke(command)
+                self.assertEqual(code, 2)
+                self.assertIn("Duplicate JSON member", message)
+                self.assertFalse(html.exists())
+                self.assertFalse(report.exists())
+        # Unique fields, arbitrary valid JSON whitespace and the BOM are
+        # still accepted; the valid report is not replaced on bad input.
+        saved.write_text(canonical, encoding="utf-8-sig")
+        self.assertEqual(self.invoke(command)[0], 0)
+        previous = html.read_bytes(), report.read_bytes()
+        saved.write_text(variants[1], encoding="utf-8")
+        self.assertEqual(self.invoke(command + ["--force"])[0], 2)
+        self.assertEqual((html.read_bytes(), report.read_bytes()), previous)
+
     def test_html_escapes_names_and_has_no_remote_resources(self):
         value = manifest([('<img src=x onerror=alert(1)>.txt', b"x")], label='</title><script>alert(1)</script>')
         output = render(compare(value, value), "zh")

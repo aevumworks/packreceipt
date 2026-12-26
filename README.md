@@ -253,7 +253,7 @@ This is byte-level checking for small-to-medium folder handoffs, useful for desi
 - Empty directories, permissions, timestamps, extended attributes, NTFS alternate data streams and archive contents are outside scope. An archive is hashed as a single file.
 - Hidden files are included. There are no default ignore patterns. File path comparisons are exact and case-sensitive, regardless of host platform.
 - Every file is fully read in 1 MiB chunks; there is no metadata-only shortcut. Scans are sequential, and HTML reports render all entries; very large trees have not been performance-tested beyond the bounded physical-file replay below.
-- Input manifests use the versioned PackReceipt JSON schema; this is not a BagIt implementation. For standards-based archival packages, consider [bagit-python](https://github.com/LibraryOfCongress/bagit-python).
+- Input manifests use the versioned PackReceipt JSON schema. Duplicate JSON object members (including escaped spellings of the same name) are rejected before a comparison report is written; no first- or last-value interpretation is assumed. This is not a BagIt implementation. For standards-based archival packages, consider [bagit-python](https://github.com/LibraryOfCongress/bagit-python).
 
 ## Validation and development
 
