@@ -231,6 +231,9 @@ yet lacks a committed row and contains a stale version. A database-native
 backup retains all expected records. Use a complete, settled export
 rather than interpreting a file receipt as proof of application state.
 
+If externally referenced row IDs must remain stable through maintenance,
+use the independent [SQLite rowid mapping review](examples/SQLITE-ROWID-REVIEW.md).
+
 ## Optional: classify line-ending-only changes
 
 A byte receipt is deliberately strict, even when Git or an editor only
