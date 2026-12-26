@@ -27,7 +27,7 @@ python packreceipt-0.1.0.pyz scan ./delivery-v2 --out ./v2.json --label "Exhibit
 python packreceipt-0.1.0.pyz compare ./delivery-receipt.json ./v2.json --html ./changes.html --json ./changes.json
 ```
 
-Open the `.html` directly in a browser. The recipient needs Python to **perform verification**, but can **read a generated report** with only a browser. Use `--lang zh` for Chinese reports; English is the default. Existing output files are refused unless you pass `--force`. Output directories must already exist.
+Open the `.html` directly in a browser. The recipient needs Python to **perform verification**, but can **read a generated report** with only a browser. Use `--lang zh` for Chinese reports; English is the default. Existing output files are refused unless you pass `--force`. Replacement requires a single hard link; use a new output path if the existing output has another name or its link count cannot establish that. Output directories must already exist.
 
 From a source checkout, replace `python packreceipt-0.1.0.pyz` with `python -m packreceipt` and run from the repository root. Full examples are in [the Chinese guide](README.zh-CN.md).
 

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -11,9 +12,26 @@ from .report import render
 from .portability import portability, windows_names
 
 
+def require_one_link(info: os.stat_result) -> None:
+    if info.st_nlink != 1:
+        raise ReceiptError("An existing output must have exactly one hard link. Choose a new output path.")
+
+
 def write_bytes(path: Path, content: bytes, force: bool) -> None:
-    # Encoding has already succeeded. Exclusive create prevents accidental replacement.
-    with path.open("wb" if force else "xb") as stream:
+    # Exclusive create for new files. Check the opened file before any
+    # truncation when replacing a stable existing output.
+    if force:
+        try:
+            stream = path.open("r+b")
+        except FileNotFoundError:
+            pass
+        else:
+            with stream:
+                require_one_link(os.fstat(stream.fileno()))
+                stream.truncate(0)
+                stream.write(content)
+            return
+    with path.open("xb") as stream:
         stream.write(content)
 
 
@@ -28,8 +46,10 @@ def check_outputs(paths: list[Path], inputs: list[Path], root: Path | None, forc
             raise ReceiptError("Save outputs outside the scanned folder.")
         if path.is_symlink() or (path.exists() and not path.is_file()):
             raise ReceiptError("An output must be a regular file path.")
-        if path.exists() and not force:
-            raise ReceiptError(f"Output exists: {path}. Choose a new path or use --force.")
+        if path.exists():
+            if not force:
+                raise ReceiptError(f"Output exists: {path}. Choose a new path or use --force.")
+            require_one_link(path.stat())
         if not path.parent.is_dir():
             raise ReceiptError(f"Output parent directory does not exist: {path.parent}")
 

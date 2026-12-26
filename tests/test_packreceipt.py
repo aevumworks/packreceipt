@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 from packreceipt.core import ReceiptError, SCHEMA, compare, load_manifest, scan, validate_manifest
-from packreceipt.__main__ import main
+from packreceipt.__main__ import main, write_bytes
 from packreceipt.report import render
 
 
@@ -233,6 +233,67 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(self.invoke(["scan", str(self.root), "--out", str(path)])[0], 0)
         self.assertEqual(self.invoke(["scan", str(self.root), "--out", str(path)])[0], 2)
         self.assertEqual(self.invoke(["compare", str(path), str(path), "--html", str(path), "--force"])[0], 2)
+
+    def test_force_refuses_hardlinked_output_before_modifying_inputs(self):
+        # Real hardlinks in this test-owned directory, no path tricks involving
+        # external data. Different resolved names can still share an inode.
+        source = self.root / "source.txt"
+        original = b"original input"
+        source.write_bytes(original)
+        scan_out = self.base / "linked-receipt.json"
+        try:
+            os.link(source, scan_out)
+        except OSError as error:
+            self.skipTest(f"hardlinks unavailable in temporary filesystem: {error}")
+        self.assertTrue(os.path.samefile(source, scan_out))
+        code, message = self.invoke(["scan", str(self.root), "--out", str(scan_out), "--force"])
+        self.assertEqual(code, 2)
+        self.assertIn("hard link", message)
+        self.assertEqual(source.read_bytes(), original)
+        self.assertEqual(scan_out.read_bytes(), original)
+
+        saved = self.base / "receipt.json"
+        self.assertEqual(self.invoke(["scan", str(self.root), "--out", str(saved)])[0], 0)
+        saved_bytes = saved.read_bytes()
+        report_alias = self.base / "linked-report.html"
+        os.link(saved, report_alias)
+        json_out = self.base / "report.json"
+        code, message = self.invoke(["verify", str(saved), str(self.root), "--html",
+                                     str(report_alias), "--json", str(json_out), "--force"])
+        self.assertEqual(code, 2)
+        self.assertIn("hard link", message)
+        self.assertEqual(saved.read_bytes(), saved_bytes)
+        self.assertFalse(json_out.exists())
+
+    def test_force_refuses_two_hardlinked_report_paths(self):
+        saved = self.base / "receipt.json"
+        saved.write_text(json.dumps(manifest([])), encoding="utf-8")
+        html, report = self.base / "output.html", self.base / "output.json"
+        html.write_bytes(b"existing")
+        try:
+            os.link(html, report)
+        except OSError as error:
+            self.skipTest(f"hardlinks unavailable in temporary filesystem: {error}")
+        args = ["compare", str(saved), str(saved), "--html", str(html),
+                "--json", str(report), "--force"]
+        code, message = self.invoke(args)
+        self.assertEqual(code, 2)
+        self.assertIn("hard link", message)
+        self.assertEqual(html.read_bytes(), b"existing")
+        self.assertEqual(report.read_bytes(), b"existing")
+
+    def test_force_open_checks_link_count_before_truncate(self):
+        original = self.base / "original.txt"
+        alias = self.base / "alias.txt"
+        original.write_bytes(b"unchanged")
+        try:
+            os.link(original, alias)
+        except OSError as error:
+            self.skipTest(f"hardlinks unavailable in temporary filesystem: {error}")
+        with self.assertRaisesRegex(ReceiptError, "hard link"):
+            write_bytes(alias, b"replacement", force=True)
+        self.assertEqual(original.read_bytes(), b"unchanged")
+        self.assertEqual(alias.read_bytes(), b"unchanged")
 
     def test_cli_refuses_aliased_outputs_before_writing(self):
         path = self.base / "receipt.json"
