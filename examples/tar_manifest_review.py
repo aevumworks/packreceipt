@@ -15,9 +15,12 @@ MAX_FILES = 10000
 MAX_MEMBER = 32 * 1024 * 1024
 
 
-def compare(manifest, path, *, strip_prefix=None, require_zero_trailer=False):
+def compare(manifest, path, *, strip_prefix=None, require_zero_trailer=False, required_executables=None):
     validate_manifest(manifest)
     expected = {row['path']:row for row in manifest['files']}
+    executables = set(required_executables or ())
+    if not executables <= expected.keys():
+        raise ReceiptError('required executable is absent from approved manifest')
     if (len(expected)>MAX_FILES or sum(r['size'] for r in expected.values())>MAX_RAW
             or any(r['size']>MAX_MEMBER for r in expected.values())
             or not path.is_file() or path.stat().st_size>MAX_RAW):
@@ -80,6 +83,8 @@ def compare(manifest, path, *, strip_prefix=None, require_zero_trailer=False):
             if name not in expected:
                 issues.append({'path':name,'status':'unexpected'}); continue
             member,row=actual[name],expected[name]
+            if name in executables and not member.mode & 0o100:
+                issues.append({'path':name,'status':'executable_metadata_missing'})
             if member.size!=row['size']:
                 issues.append({'path':name,'status':'size_mismatch'}); continue
             digest=hashlib.sha256(); length=0
@@ -91,9 +96,12 @@ def compare(manifest, path, *, strip_prefix=None, require_zero_trailer=False):
             checked+=1
     if file_stamp(path.stat())!=before:
         raise ReceiptError('archive changed during review')
-    return {'matched':not issues,'expected_files':len(expected),'archive_files':len(actual),
+    result = {'matched':not issues,'expected_files':len(expected),'archive_files':len(actual),
             'members_hashed':checked,'issues':issues,'stripped_root_prefix':strip_prefix,
             'required_zero_trailer':require_zero_trailer}
+    if required_executables is not None:
+        result['required_executables'] = len(executables)
+    return result
 
 
 def main():
@@ -101,11 +109,12 @@ def main():
     p.add_argument('manifest',type=Path);p.add_argument('archive',type=Path)
     p.add_argument('--strip-prefix',help='explicit single root directory component')
     p.add_argument('--require-zero-trailer',action='store_true',help='require a single TAR end record and only whole zero padding blocks')
+    p.add_argument('--require-executable', action='append', help='approved relative path requiring owner execute bit; repeat as needed')
     args=p.parse_args()
     try:
         if args.manifest.stat().st_size>8*1024*1024:
             raise ReceiptError('manifest exceeds review budget')
-        result=compare(load_manifest(args.manifest),args.archive,strip_prefix=args.strip_prefix,require_zero_trailer=args.require_zero_trailer)
+        result=compare(load_manifest(args.manifest),args.archive,strip_prefix=args.strip_prefix,require_zero_trailer=args.require_zero_trailer,required_executables=args.require_executable)
     except (OSError, ValueError, TypeError, KeyError, RuntimeError, EOFError, tarfile.TarError, CompressionError) as exc:
         p.exit(2,f'Unable to review tar.gz: {exc}\n')
     print(json.dumps(result));return int(not result['matched'])

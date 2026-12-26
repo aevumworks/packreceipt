@@ -84,6 +84,7 @@ scripts/wheel_record.py
 tests/test_actions_merge_handoff.py
 tests/test_allocation_review.py
 tests/test_ambiguity_report.py
+tests/test_archive_executable_receipt.py
 tests/test_bagit_scope_replay.py
 tests/test_compact_report.py
 tests/test_directory_review.py

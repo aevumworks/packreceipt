@@ -118,11 +118,12 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--strip-prefix", help="one exact root directory component; refuse other members")
+    parser.add_argument("--require-executable", action="append", help="approved relative path requiring stored Unix owner execute bit; repeat as needed")
     args = parser.parse_args()
     try:
         if args.manifest.stat().st_size > 8 * 1024 * 1024:
             raise ReceiptError("manifest exceeds review budget")
-        result = compare(load_manifest(args.manifest), args.archive, strip_prefix=args.strip_prefix)
+        result = compare(load_manifest(args.manifest), args.archive, strip_prefix=args.strip_prefix, required_executables=args.require_executable)
     except (OSError, ValueError, TypeError, KeyError, BadZipFile, RuntimeError, EOFError, CompressionError) as exc:
         parser.exit(2, f"Unable to review ZIP: {exc}\n")
     print(json.dumps(result))

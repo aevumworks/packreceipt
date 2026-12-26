@@ -109,3 +109,33 @@ zero-padded Python TARs, a minimal two-block terminator and actual native
 Git source TARs pass. Existing default parsed-member behavior remains
 unchanged. This is a contractual termination check, not a comprehensive
 TAR conformance or security validator; no extraction is performed.
+
+## Require an independently approved executable path
+
+A transfer can retain every ordinary file byte yet lose executable
+metadata. A native Git replay made two commits with identical
+`run.sh` blob bytes and only a change from executable to nonexecutable
+in the Git index. Actual Git ZIP and tar.gz exports, with the same
+explicit root prefix, both matched the unqualified content receipt.
+The owner execute bit was present in both good archives and absent in
+both changed archives.
+
+```sh
+python -m examples.tar_manifest_review approved.json source.tar.gz --strip-prefix delivery --require-executable run.sh
+python -m examples.zip_manifest_review approved.json source.zip --strip-prefix delivery --require-executable run.sh
+```
+
+Both checks matched the good archive (exit 0) and flagged
+`executable_metadata_missing` for the changed archive (exit 1), while
+still hashing the file successfully. Unknown approved paths exit 2.
+Repeat the flag for multiple independent required paths. The ZIP check
+requires explicit Unix regular-file mode metadata; TAR checks its stored
+regular-file owner execute bit. This is not an execution test or a promise
+that a destination filesystem or extraction tool will apply the mode.
+No extracted file is executed; default content-only checks are unchanged.
+
+Reproduce using native Git and Python, with no archive extraction:
+
+```sh
+python -m unittest discover -s tests -p test_archive_executable_receipt.py -v
+```

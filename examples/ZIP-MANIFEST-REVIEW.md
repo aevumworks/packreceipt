@@ -178,3 +178,7 @@ or a separately approved manifest when exporting intentionally changes
 distribution contents. The ordinary exact-byte checker must not
 silently waive those differences. All ZIP comparisons in this fixture
 operate without extraction or mutation of the input artifacts.
+
+For a separately approved executable-path requirement, add
+`--require-executable run.sh` (repeatable). The same content can have a
+different Unix file mode. See the [native Git ZIP and TAR comparison](TAR-TRANSPORT-REPLAY.md#require-an-independently-approved-executable-path).
