@@ -1,0 +1,34 @@
+{
+  "chrome": "159.0.8154.58",
+  "initial_changes": 5,
+  "query_hits": [
+    {
+      "query": "A\\rB.txt",
+      "label": "A\\rB.txt",
+      "count": 1
+    },
+    {
+      "query": "A\\nB.txt",
+      "label": "A\\nB.txt",
+      "count": 1
+    },
+    {
+      "query": "A\\tB.txt",
+      "label": "A\\tB.txt",
+      "count": 1
+    },
+    {
+      "query": "A B.txt",
+      "label": "A B.txt",
+      "count": 1
+    },
+    {
+      "query": "A\\u202eB.txt",
+      "label": "A\\u202eB.txt",
+      "count": 1
+    }
+  ],
+  "no_match": 0,
+  "all_files": 6,
+  "changes_again": 5
+}

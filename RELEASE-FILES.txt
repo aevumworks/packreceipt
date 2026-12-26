@@ -39,6 +39,7 @@ examples/git_tree_zip_review.py
 examples/lfs_batch_handoff.py
 examples/lfs_payload_review.py
 examples/line_ending_review.py
+examples/observed-report-browser.json
 examples/report_browser_replay.py
 examples/sqlite_rowid_review.py
 examples/sqlite_wal_replay.py
@@ -74,6 +75,7 @@ tests/test_line_ending_review.py
 tests/test_manifest_pin.py
 tests/test_packreceipt.py
 tests/test_portability.py
+tests/test_report_browser_observation.py
 tests/test_report_search.py
 tests/test_repro_build.py
 tests/test_sqlite_rowid_review.py

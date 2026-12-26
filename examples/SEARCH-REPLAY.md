@@ -109,3 +109,25 @@ python -B examples/report_browser_replay.py
 `--fixture-only` exercises the real portable app but explicitly reports
 that the browser was not executed. The hosted Linux/Python 3.12 workflow
 requires the browser step; a missing browser cannot count as success.
+
+The actual hosted browser run on the exact source revision
+[`94c8961`](https://github.com/aevumworks/packreceipt/tree/94c89610680ffb606a452fd5eff4be97b9260bd3)
+used Chrome 159.0.8154.58 ([CI run 51945432043](https://github.com/aevumworks/packreceipt/actions/runs/51945432043),
+[Linux/Python 3.12 job](https://github.com/aevumworks/packreceipt/actions/runs/51945432043/job/160605207616)).
+The [frozen observed JSON](observed-report-browser.json) is the actual
+reported values from that job's output, not a simulated browser result:
+
+| Interaction | Visible rows |
+| --- | ---: |
+| Initial Changes | 5 |
+| Each of the five typed escape queries | 1 |
+| Nonexistent name | 0 |
+| All | 6 |
+| Changes again | 5 |
+
+Each actual query's visible label matched exactly, the detail disclosure
+opened and closed, and the last assertions comparing report/receipt bytes
+also passed. This records a successful local-file browser replay on one
+hosted Linux Chrome build; it does not claim behavior on other engines
+or visual equivalence. An offline regression checks the recorded values,
+while the required native browser step independently reruns the fixture.
