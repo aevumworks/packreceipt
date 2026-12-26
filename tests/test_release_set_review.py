@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from packreceipt import __version__
+from scripts.build_release import release_files
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,15 +25,17 @@ class ReleaseSetTest(unittest.TestCase):
             builds = []
             for label in ("approved", "changed"):
                 source = root / label
-                shutil.copytree(ROOT, source, ignore=shutil.ignore_patterns(
-                    ".git", "dist", "__pycache__", "*.pyc", "build", "*.egg-info", ".venv"))
+                for path in release_files():
+                    dest = source / path.relative_to(ROOT)
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(path, dest)
                 if label == "changed":
                     p = source / "packreceipt/core.py"
                     with p.open("ab") as stream:
                         stream.write(b"\n# fictional alternate build\n")
-                dist, out = source / "dist", source / "wheel-out"
+                dist, out = root / f"{label}-dist", root / f"{label}-wheel"
                 out.mkdir()
-                subprocess.run([sys.executable, "scripts/build_release.py"], cwd=source,
+                subprocess.run([sys.executable, "scripts/build_release.py", "--out-dir", str(dist)], cwd=source,
                                check=True, capture_output=True, timeout=120)
                 subprocess.run([sys.executable, "scripts/build_wheel.py", "--out-dir", str(out),
                                 "--source-date-epoch", "1700000000"], cwd=source,
