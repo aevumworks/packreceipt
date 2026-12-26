@@ -15,7 +15,7 @@ MAX_FILES = 10000
 MAX_MEMBER = 32 * 1024 * 1024
 
 
-def compare(manifest, path, *, strip_prefix=None):
+def compare(manifest, path, *, strip_prefix=None, require_zero_trailer=False):
     validate_manifest(manifest)
     expected = {row['path']:row for row in manifest['files']}
     if (len(expected)>MAX_FILES or sum(r['size'] for r in expected.values())>MAX_RAW
@@ -59,6 +59,16 @@ def compare(manifest, path, *, strip_prefix=None):
                 dirs.add(name)
             else:
                 actual[name]=member
+        if require_zero_trailer:
+            # The parser's next-header offset excludes the end-of-archive
+            # record. Require two zero blocks and only whole zero blocks
+            # beyond it; do not treat concatenated archives as one package.
+            end = archive.offset
+            tail = memoryview(raw)[end:]
+            if (end < 0 or end % tarfile.BLOCKSIZE
+                    or len(tail) < 2 * tarfile.BLOCKSIZE
+                    or len(tail) % tarfile.BLOCKSIZE or any(tail)):
+                raise ReceiptError('expected two zero TAR end blocks and only zero block padding')
         if strip_prefix is not None and not prefix_seen:
             raise ReceiptError('declared root is absent')
         for name in actual.keys()|dirs:
@@ -82,18 +92,20 @@ def compare(manifest, path, *, strip_prefix=None):
     if file_stamp(path.stat())!=before:
         raise ReceiptError('archive changed during review')
     return {'matched':not issues,'expected_files':len(expected),'archive_files':len(actual),
-            'members_hashed':checked,'issues':issues,'stripped_root_prefix':strip_prefix}
+            'members_hashed':checked,'issues':issues,'stripped_root_prefix':strip_prefix,
+            'required_zero_trailer':require_zero_trailer}
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('manifest',type=Path);p.add_argument('archive',type=Path)
     p.add_argument('--strip-prefix',help='explicit single root directory component')
+    p.add_argument('--require-zero-trailer',action='store_true',help='require a single TAR end record and only whole zero padding blocks')
     args=p.parse_args()
     try:
         if args.manifest.stat().st_size>8*1024*1024:
             raise ReceiptError('manifest exceeds review budget')
-        result=compare(load_manifest(args.manifest),args.archive,strip_prefix=args.strip_prefix)
+        result=compare(load_manifest(args.manifest),args.archive,strip_prefix=args.strip_prefix,require_zero_trailer=args.require_zero_trailer)
     except (OSError, ValueError, TypeError, KeyError, RuntimeError, EOFError, tarfile.TarError, CompressionError) as exc:
         p.exit(2,f'Unable to review tar.gz: {exc}\n')
     print(json.dumps(result));return int(not result['matched'])

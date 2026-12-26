@@ -52,6 +52,45 @@ class TarManifestReviewTests(unittest.TestCase):
             corrupted=root/'truncated.tar.gz';corrupted.write_bytes(path.read_bytes()[:-8])
             with self.assertRaises(EOFError): compare(manifest,corrupted,strip_prefix='delivery')
 
+    def test_explicit_zero_trailer_contract(self):
+        with TemporaryDirectory() as td:
+            root=Path(td);approved=root/'approved';approved.mkdir()
+            (approved/'notes.txt').write_bytes(b'notes')
+            manifest=scan(approved)
+            def raw_archive(name,data):
+                buf=io.BytesIO()
+                with tarfile.open(fileobj=buf,mode='w') as archive:
+                    member=tarfile.TarInfo(name);member.size=len(data)
+                    archive.addfile(member,io.BytesIO(data))
+                return buf.getvalue()
+            first=raw_archive('notes.txt',b'notes')
+            second=raw_archive('extra.txt',b'extra')
+            for name,raw,ok in (
+                ('padded',first,True),
+                ('exact_end',first[:2048],True),
+                ('no_end',first[:1024],False),
+                ('one_zero',first[:1536],False),
+                ('concatenated',first+second,False),
+                ('nonzero_tail',first+b'notes',False),
+                ('nonblock_tail',first+b'\0',False),
+            ):
+                with self.subTest(name=name):
+                    path=root/(name+'.tar.gz')
+                    path.write_bytes(gzip.compress(raw))
+                    self.assertTrue(compare(manifest,path)['matched'])
+                    if ok:
+                        self.assertTrue(compare(manifest,path,require_zero_trailer=True)['matched'])
+                    else:
+                        with self.assertRaisesRegex(ReceiptError,'zero TAR end'):
+                            compare(manifest,path,require_zero_trailer=True)
+            ref=root/'approved.json';ref.write_text(json.dumps(manifest),encoding='utf-8')
+            path=root/'concatenated.tar.gz'
+            result=subprocess.run([sys.executable,'-m','examples.tar_manifest_review',
+                                   str(ref),str(path),'--require-zero-trailer'],
+                                  cwd=ROOT,capture_output=True,text=True)
+            self.assertEqual(result.returncode,2,result.stderr)
+            self.assertIn('zero TAR end',result.stderr)
+
     def test_ordinary_scope_and_decompression_budget(self):
         with TemporaryDirectory() as td:
             root=Path(td);approved=root/'approved';approved.mkdir()
@@ -82,5 +121,5 @@ class TarManifestReviewTests(unittest.TestCase):
             raw=git('archive','--format=tar','--prefix=source/',commit)
             for i,(level,stamp) in enumerate(((1,0),(9,0),(9,100))):
                 p=root/f'archive-{i}.tar.gz';p.write_bytes(gzip.compress(raw,compresslevel=level,mtime=stamp))
-                result=compare(manifest,p,strip_prefix='source')
+                result=compare(manifest,p,strip_prefix='source',require_zero_trailer=True)
                 self.assertTrue(result['matched']);self.assertEqual(result['members_hashed'],2)

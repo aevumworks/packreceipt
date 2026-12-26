@@ -86,3 +86,26 @@ Git archive. They also distinguish gzip EOF failure from a matched archive.
 ```sh
 python -m unittest discover -s tests -p test_tar_manifest_review.py -v
 ```
+
+### Optional single-archive termination contract
+
+Two otherwise valid TAR streams concatenated into one gzip payload can
+have different member views in different reader modes. In a synthetic
+Linux experiment (CPython 3.12.16, GNU tar 1.35), the initial archive
+contained only `notes.txt` and the second only `extra.txt`. The ordinary
+Python review and GNU `tar -tzf` both reported only the first member;
+GNU `tar --ignore-zeros -tzf` listed both. Both native GNU commands exited 0.
+
+For deliveries whose contract specifically requires one ordinary TAR
+ending with the customary two zero blocks and only zero block padding:
+
+```sh
+python -m examples.tar_manifest_review approved.json delivery.tar.gz --require-zero-trailer
+```
+
+This optional check rejects missing end blocks, a second concatenated TAR
+and nonzero or incomplete-block trailing data with exit 2. Standard
+zero-padded Python TARs, a minimal two-block terminator and actual native
+Git source TARs pass. Existing default parsed-member behavior remains
+unchanged. This is a contractual termination check, not a comprehensive
+TAR conformance or security validator; no extraction is performed.
