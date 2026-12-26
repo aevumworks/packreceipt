@@ -6,6 +6,15 @@
 
 [English](README.md) · [下载 v0.1.0](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0)
 
+
+> **v0.1.0 已发布版本提醒（2026-12-26）：** 独立下载并实测发现，
+> 使用 `--force` 覆盖已有硬链接输出时可能误伤原文件；重复 JSON
+> 键的歧义清单也可能通过核验。当前开发源码已经[修复硬链接输出保护](https://github.com/aevumworks/packreceipt/commit/6b93da6142902ca90a5e91c493557d6d6b5ed7a6)
+> 和[重复键校验](https://github.com/aevumworks/packreceipt/commit/8743333215ec9e068ecb3064bcc9c40a448a9b48)，
+> 新构建的本地便携包与跨平台 CI 均已验证。在新版正式发布前，
+> **v0.1.0 请使用新的输出文件名，不要使用 `--force`**；
+> 核验外部生成的清单时建议使用修复后的源码。旧下载包尚未更新。
+
 ![原创示例的真实运行报告](docs/preview.png)
 
 ## 下载后怎么用

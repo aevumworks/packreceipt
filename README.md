@@ -6,6 +6,18 @@ PackReceipt reads ordinary folders and creates SHA-256 manifests. Compare two ve
 
 [中文说明](README.zh-CN.md) · [Download v0.1.0](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0)
 
+
+> **Published v0.1.0 compatibility notice (2026-12-26).** The downloaded
+> portable v0.1.0 was independently verified to overwrite a linked input
+> when forced to replace an existing hard-linked output, and to accept
+> ambiguous duplicate-member JSON manifests. The current development
+> source includes the [output protection fix](https://github.com/aevumworks/packreceipt/commit/6b93da6142902ca90a5e91c493557d6d6b5ed7a6)
+> and [unique manifest member check](https://github.com/aevumworks/packreceipt/commit/8743333215ec9e068ecb3064bcc9c40a448a9b48);
+> both were checked in a fresh local development zipapp and cross-platform CI.
+> Until a new release is available, use **new output filenames without
+> `--force`** with v0.1.0, and prefer the corrected source for verification
+> of externally generated manifests. The v0.1.0 download is unchanged.
+
 ![Real report from the original synthetic exhibition-design demo](docs/preview.png)
 
 ## Use it
@@ -27,7 +39,7 @@ python packreceipt-0.1.0.pyz scan ./delivery-v2 --out ./v2.json --label "Exhibit
 python packreceipt-0.1.0.pyz compare ./delivery-receipt.json ./v2.json --html ./changes.html --json ./changes.json
 ```
 
-Open the `.html` directly in a browser. The recipient needs Python to **perform verification**, but can **read a generated report** with only a browser. Use `--lang zh` for Chinese reports; English is the default. Existing output files are refused unless you pass `--force`. Replacement requires a single hard link; use a new output path if the existing output has another name or its link count cannot establish that. Output directories must already exist.
+Open the `.html` directly in a browser. The recipient needs Python to **perform verification**, but can **read a generated report** with only a browser. Use `--lang zh` for Chinese reports; English is the default. Existing output files are refused unless you pass `--force`. In the current development source (not v0.1.0), replacement requires a single hard link; use a new output path if the existing output has another name or its link count cannot establish that. Output directories must already exist.
 
 From a source checkout, replace `python packreceipt-0.1.0.pyz` with `python -m packreceipt` and run from the repository root. Full examples are in [the Chinese guide](README.zh-CN.md).
 
