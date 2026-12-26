@@ -165,6 +165,13 @@ artifact's report. This demonstrates loss of one intended file, **not**
 corrupted bytes or a guarantee of which file wins. Local oracle controls
 also reject either surviving original and unexpected replacement bytes.
 
+### Model checkpoints: verify tensor-to-shard delivery
+
+A [native safetensors shard review](examples/SAFETENSORS-SHARD-REVIEW.md)
+checks an approved model index against the actual shard metadata. Identical
+file counts, sizes and global tensor names can hide incorrect shard assignments.
+No model inference or GPU is needed.
+
 ## Verify against the independently approved receipt bytes
 
 The current development source supports an optional receiver-side pin:

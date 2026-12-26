@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install setuptools==84.2.1 wheel==0.48.0
+      - name: Install optional native shard-review dependencies
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: python -m pip install safetensors==0.6.2 numpy==2.3.5
       - run: python -m unittest discover -s tests -v
       - run: python -m pip install .
       - run: python -m pip check
