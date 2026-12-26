@@ -174,6 +174,12 @@ No model inference or GPU is needed.
 The [end-to-end checkpoint delivery replay](examples/CHECKPOINT-DELIVERY-REPLAY.md)
 combines index membership, tensor schema and pinned byte acceptance.
 
+### Media exports: approve the intended output before freezing delivery
+
+The [three-repository media handoff replay](examples/MEDIA-HANDOFF-REPLAY.md)
+uses actual FFmpeg subtitle and WAV cue controls. A candidate's own receipt
+passes even when a font or editing marker was lost before transfer.
+
 ## Verify against the independently approved receipt bytes
 
 The current development source supports an optional receiver-side pin:

@@ -1,0 +1,44 @@
+{
+  "scope": "synthetic_media_handoff",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "same_pcm_after_copy": true,
+  "missing_cue_ids": [
+    "1",
+    "2"
+  ],
+  "missing_font_unresolved_glyph_lines": 4,
+  "cases": [
+    {
+      "case": "exact",
+      "different_frame_pixels": 0,
+      "frame_exit": 0,
+      "cue_exit": 0,
+      "receipt_of_own_stage_exit": 0,
+      "approved_bytes_exit": 0
+    },
+    {
+      "case": "missing_font",
+      "different_frame_pixels": 3330,
+      "frame_exit": 1,
+      "cue_exit": 0,
+      "receipt_of_own_stage_exit": 0,
+      "approved_bytes_exit": 1
+    },
+    {
+      "case": "missing_cues",
+      "different_frame_pixels": 0,
+      "frame_exit": 0,
+      "cue_exit": 1,
+      "receipt_of_own_stage_exit": 0,
+      "approved_bytes_exit": 1
+    },
+    {
+      "case": "both",
+      "different_frame_pixels": 3330,
+      "frame_exit": 1,
+      "cue_exit": 1,
+      "receipt_of_own_stage_exit": 0,
+      "approved_bytes_exit": 1
+    }
+  ]
+}
