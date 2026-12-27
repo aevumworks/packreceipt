@@ -133,6 +133,7 @@ examples/subtitle_delivery_handoff.py
 examples/supplement_receipt.py
 examples/svg_image_manifest_review.py
 examples/tar_manifest_review.py
+examples/try_receipts.py
 examples/verify-folder-in-browser.html
 examples/wheel-entrypoint-observed.json
 examples/wheel-tag-observed.json
@@ -181,6 +182,7 @@ tests/test_epub_spine_review.py
 tests/test_epub_w3c_navigation_scope.py
 tests/test_executable_review.py
 tests/test_file_identity_review.py
+tests/test_first_use.py
 tests/test_git_tar_transport_replay.py
 tests/test_gitlink_archive_replay.py
 tests/test_glb_resource_manifest_review.py

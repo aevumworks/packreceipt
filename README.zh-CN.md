@@ -4,7 +4,7 @@
 
 适合交设计稿、模型导出或素材包时使用。扫描普通文件夹，记录相对路径、字节数和 SHA-256；输出可以搜索、筛选、展开明细和打印的单文件 HTML。全部在本地完成。正常扫描与核验只读源文件；已发布的 v0.1.0 强制覆盖风险见下方提醒。
 
-[English](README.md) · [下载已验证开发源码 (ZIP)](https://github.com/aevumworks/packreceipt/archive/bdf1161c17e9ffe0c4a6d83415733111b631c351.zip)
+[English](README.md) · [下载当前开发源码 (ZIP)](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip)
 
 
 > **v0.1.0 已发布版本提醒（2026-12-26）：** 独立下载并实测发现，
@@ -19,10 +19,20 @@
 
 ## 先体验，不用你的文件（当前开发源码）
 
-先[下载已验证源码 ZIP](https://github.com/aevumworks/packreceipt/archive/bdf1161c17e9ffe0c4a6d83415733111b631c351.zip)，解压到干净目录，在解压后的项目根目录打开终端并执行 `python -S -B -m packreceipt demo`。真实命令会核验三种虚构
+先[下载当前开发源码 ZIP](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip)，解压到干净目录，在解压后的项目根目录打开终端并执行 `python -S -B -m packreceipt demo`。真实命令会核验三种虚构
 交付：完整（0）、同字节长度的错误版本（1）、错误版本且缺少素材（1）。
 查看 `"demo_ok": true`；发送方保持原样，只使用并清理自建的临时文件。
 新构建的开发版便携包也可运行 `demo`，已发布的 v0.1.0 不含此命令。
+
+## 一条命令体验四类交付验收（免安装）
+
+在解压后的**当前开发源码**根目录执行：
+
+```sh
+python -S -B -m examples.try_receipts
+```
+
+输出 `"trial_ok": true`，表示九次真实命令结果符合预期。虚构样例覆盖文件夹同大小错版/缺件、wheel 内部标签与 RECORD 的独立差异、npm 安装入口选错文件、GLB 边界相同但三角顶点顺序改变。全程不联网、不安装第三方包、不执行待验收代码，临时样例自动清理。相关命令可在当前开发源码及本地构建的便携包/安装版使用，不属于已发布 v0.1.0；详细范围见 [wheel](examples/WHEEL-TAG-REVIEW.md)、[npm](examples/NPM-EXPORT-REVIEW.md) 与 [GLB](examples/GLTF-TRIANGLE-REVIEW.md)。
 
 ## 使用已验证的开发源码
 
@@ -79,7 +89,7 @@ python -S -B -m packreceipt compare ./v1.json ./v2.json --html ./版本变化.ht
 
 ## 从源码运行与体验示例
 
-上述源码命令无需全局安装。实际下载的源码 ZIP（提交 `bdf1161`，351,183 字节）SHA-256 为 `84fd2105ca4f002f9dfb3dece2696bda6bab1db6dee370e1337708edd95a9efc`。本地重跑了体验命令与 28 项核心测试（含硬链接输出和重复 JSON 键的拒绝测试），全部通过；以含空格的中文目录名进行虚构交付，完整件返回 0、同字节大小错误版本返回 1，均生成中文 HTML 报告。该源码的[三组 CI](https://github.com/aevumworks/packreceipt/actions/runs/52083113545)已通过；并未发布新的便携二进制。
+上述源码命令无需全局安装。此前实际下载的[固定源码 ZIP](https://github.com/aevumworks/packreceipt/archive/bdf1161c17e9ffe0c4a6d83415733111b631c351.zip)（提交 `bdf1161`，351,183 字节）SHA-256 为 `84fd2105ca4f002f9dfb3dece2696bda6bab1db6dee370e1337708edd95a9efc`。本地重跑了体验命令与 28 项核心测试（含硬链接输出和重复 JSON 键的拒绝测试），全部通过；以含空格的中文目录名进行虚构交付，完整件返回 0、同字节大小错误版本返回 1，均生成中文 HTML 报告。该源码的[三组 CI](https://github.com/aevumworks/packreceipt/actions/runs/52083113545)已通过；并未发布新的便携二进制。
 
 当前源码新增 `compare` / `verify` 的 `--changes-only` 参数，适合文件数量
 很多但修改较少的交付。它只省略 HTML 中相同的文件，并明确显示省略数量；

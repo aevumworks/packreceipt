@@ -6,7 +6,7 @@ PackReceipt reads ordinary folders and creates SHA-256 manifests. Compare two ve
 
 The current development report shows literal escapes for filename control characters (for example `\r` versus `\n`), so distinct paths stay distinct after HTML parsing. [Search replay](examples/SEARCH-REPLAY.md); the JSON receipt preserves the original exact paths.
 
-[中文说明](README.zh-CN.md) · [Download tested development source (ZIP)](https://github.com/aevumworks/packreceipt/archive/bdf1161c17e9ffe0c4a6d83415733111b631c351.zip)
+[中文说明](README.zh-CN.md) · [Download current development source (ZIP)](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip)
 
 
 > **Published v0.1.0 compatibility notice (2026-12-26).** The downloaded
@@ -25,7 +25,7 @@ The current development report shows literal escapes for filename control charac
 
 ## Try it without your own files (development source)
 
-For the tested source revision, [download this ZIP](https://github.com/aevumworks/packreceipt/archive/bdf1161c17e9ffe0c4a6d83415733111b631c351.zip) and extract it into a clean folder. Open a terminal in the extracted project root and run:
+[Download the current development source ZIP](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip) and extract it into a clean folder. Open a terminal in the extracted project root and run:
 
 ```sh
 python -S -B -m packreceipt demo
@@ -50,6 +50,25 @@ The installed wheel also refused duplicate manifest members and an
 existing linked output without changing the input. This verifies
 a specific development source, not a new published package.
 
+
+## Four complete receipts in one local trial (no installation)
+
+From the extracted **current development source**, run:
+
+```sh
+python -S -B -m examples.try_receipts
+```
+
+Look for `"trial_ok": true`. Nine real CLI verdicts exercise four kinds of delivery with invented files only, no network or dependencies. The intentional mismatches exit 1 inside the trial; the trial itself exits 0 when all expected outcomes agree.
+
+| You need to know | Command | Trial catches |
+| --- | --- | --- |
+| Did the delivered folder change? | `scan` / `verify` | same-size changed file, missing file |
+| Does a wheel match its compatibility and RECORD declarations? | `wheel-review` | RECORD passes but internal platform tag disagrees |
+| Does an npm package select the approved export file? | `npm-export-review` | existing but wrong module target |
+| Did a repacked GLB preserve ordered local triangle positions? | `gltf-triangle-review` | same bounds but reversed winding |
+
+The trial is a source-only introduction; it creates and deletes its own temporary fixtures and does not install or execute package contents. These specific receipt commands are included in *current development* source and locally built zipapps/wheels, not the published v0.1.0. See the individual guides for exact scopes and real native calibration.
 
 ## Check explicit npm export bindings before releasing a package
 
@@ -101,7 +120,7 @@ python -S -B -m packreceipt compare ./delivery-receipt.json ./v2.json --html ./c
 
 Open the `.html` directly in a browser. The native verifier needs Python; a recipient can **read a generated report** in a browser. For small folders, the development source also includes a [no-install local browser preview](examples/BROWSER-FOLDER-REVIEW.md) for the exact paths and bytes exposed by the picker (not a complete filesystem verification). Use `--lang zh` for Chinese reports; English is the default. Existing output files are refused unless you pass `--force`. In the current development source (not v0.1.0), replacement requires a single hard link; use a new output path if the existing output has another name or its link count cannot establish that. Output directories must already exist.
 
-The downloaded source ZIP above (revision `bdf1161`, 351,183 bytes,
+The [earlier pinned source ZIP](https://github.com/aevumworks/packreceipt/archive/bdf1161c17e9ffe0c4a6d83415733111b631c351.zip) (revision `bdf1161`, 351,183 bytes,
 SHA-256 `84fd2105ca4f002f9dfb3dece2696bda6bab1db6dee370e1337708edd95a9efc`)
 was actually extracted and run with the standard-library demo and all 28
 core PackReceipt tests (including the linked-output and duplicate-JSON
