@@ -62,10 +62,12 @@ def inspect(path):
         raise ValueError("metadata budget")
     # Restrict all declared entries: no unseen external/sparse or extension semantics.
     for v in views:
-        keys(v,("buffer","byteOffset","byteLength","target"),("buffer","byteLength"))
+        keys(v,("buffer","byteOffset","byteLength","target","byteStride"),("buffer","byteLength"))
         if integer(v["buffer"],0,0)!=0:raise ValueError("embedded only")
         off=integer(v.get("byteOffset",0),0,used);length=integer(v["byteLength"],1,used)
         if off+length>used:raise ValueError("view outside buffer")
+        if "byteStride" in v and (integer(v["byteStride"],4,252)%4 or v.get("target",34962)!=34962):
+            raise ValueError("invalid vertex view stride")
     for a in acc:
         keys(a,("bufferView","byteOffset","componentType","count","type","min","max","normalized"),
              ("bufferView","componentType","count","type"))
@@ -82,9 +84,12 @@ def inspect(path):
             fmt={5121:"<B",5123:"<H",5125:"<I"}[c];width=struct.calcsize(fmt);alignment=width
         relative=integer(a.get("byteOffset",0),0,v["byteLength"])
         start=v.get("byteOffset",0)+relative
-        if start%alignment or relative%alignment or relative+count*width>v["byteLength"]:
+        stride=v.get("byteStride",width)
+        if ("byteStride" in v and not position) or stride<width:
+            raise ValueError("stride incompatible with accessor")
+        if start%alignment or relative%alignment or relative+(count-1)*stride+width>v["byteLength"]:
             raise ValueError("accessor alignment or extent")
-        values=[struct.unpack_from(fmt,data,start+i*width) for i in range(count)]
+        values=[struct.unpack_from(fmt,data,start+i*stride) for i in range(count)]
         if position and any(not math.isfinite(x) for p in values for x in p):raise ValueError("nonfinite position")
         bounds=[list(f(x) for x in zip(*values)) for f in (min,max)]
         for label,want in zip(("min","max"),bounds):

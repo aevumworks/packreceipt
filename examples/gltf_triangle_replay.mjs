@@ -59,7 +59,39 @@ async function replay(root){
     assert.deepEqual(receipt.received.bounds,[[0,0,0],[1,1,0]]);
     results[name]={...decoded,matched:receipt.matched,bounds:receipt.received.bounds,same_bin:true};
   }
-  return {three:version,bin_sha256:sha(bin),cases:results};
+  const contiguous=Buffer.alloc(156);
+    bin.copy(contiguous,0,0,48);
+    const pts=[0,0,0,1,0,0,1,1,0,0,1,0],alt=[0,0,0,1,1,0,1,0,0,0,1,0];
+    for(let v=0;v<4;v++)for(let k=0;k<3;k++){
+      contiguous.writeFloatLE(pts[v*3+k],48+v*24+k*4);
+      contiguous.writeFloatLE(alt[v*3+k],60+v*24+k*4);
+    }
+    bin.copy(contiguous,144,96,108);
+    const inter=structuredClone(doc);
+    inter.buffers=[{byteLength:contiguous.length}];
+    inter.bufferViews=[{buffer:0,byteOffset:0,byteLength:48,target:34962},
+      {buffer:0,byteOffset:48,byteLength:96,byteStride:24,target:34962},
+      {buffer:0,byteOffset:144,byteLength:12,target:34963}];
+    inter.accessors=[structuredClone(doc.accessors[0]),
+      {...structuredClone(doc.accessors[0]),bufferView:1},
+      {...structuredClone(doc.accessors[0]),bufferView:1,byteOffset:12},
+      {...structuredClone(doc.accessors[2]),bufferView:2}];
+    const layouts={};
+    for(const [name,position,expected] of [['packed',0,true],['strided',1,true],['wrong_offset',2,false]]){
+      const d=structuredClone(inter);d.meshes[0].primitives[0].attributes.POSITION=position;d.meshes[0].primitives[0].indices=3;
+      const b=glb(d,contiguous),path=join(tmp,name+'.glb');writeFileSync(path,b);
+      const parsed=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
+      const decoded=native(parsed.scene);
+      const cli=spawnSync(process.env.PYTHON||'python3',['-B','-m','scripts.gltf_triangle_review',join(tmp,'packed.glb'),path],{encoding:'utf8',timeout:30000});
+      assert.equal(cli.status,expected?0:1,cli.stderr);
+      const receipt=JSON.parse(cli.stdout);
+      assert.equal(receipt.matched,expected);
+      for(const [k,v] of Object.entries(decoded))assert.equal(receipt.received[k],v);
+      assert.deepEqual(receipt.received.bounds,[[0,0,0],[1,1,0]]);
+      assert.equal(receipt.received.bin_sha256,sha(contiguous));
+      layouts[name]={...decoded,matched:receipt.matched,bounds:receipt.received.bounds,same_bin:true};
+    }
+    return {three:version,bin_sha256:sha(bin),cases:results,strided_bin_sha256:sha(contiguous),strided_cases:layouts};
   } finally {rmSync(tmp,{recursive:true,force:true});}
 }
 if(process.argv.length!==3)throw Error('usage: node examples/gltf_triangle_replay.mjs /path/to/three/package');

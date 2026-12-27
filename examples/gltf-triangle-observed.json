@@ -78,5 +78,65 @@
       ],
       "same_bin": true
     }
+  },
+  "strided_bin_sha256": "58e18b3c35e7c4d47f0ead8a482d238ad49dd5fcd93b06f7a65eff8a35ef42f4",
+  "strided_cases": {
+    "packed": {
+      "vertices": 4,
+      "triangles": 2,
+      "ordered_position_sha256": "5fe199d06b4a72e50baad99a20bee5024603d01af57d09e286694bbe6ba7be36",
+      "matched": true,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "same_bin": true
+    },
+    "strided": {
+      "vertices": 4,
+      "triangles": 2,
+      "ordered_position_sha256": "5fe199d06b4a72e50baad99a20bee5024603d01af57d09e286694bbe6ba7be36",
+      "matched": true,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "same_bin": true
+    },
+    "wrong_offset": {
+      "vertices": 4,
+      "triangles": 2,
+      "ordered_position_sha256": "f5f58e114a52eb063af0a9481ba0d23865bcad643dfc1c94934abbfa0977337e",
+      "matched": false,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "same_bin": true
+    }
   }
 }
