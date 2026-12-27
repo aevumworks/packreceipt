@@ -6,7 +6,7 @@ PackReceipt reads ordinary folders and creates SHA-256 manifests. Compare two ve
 
 The current development report shows literal escapes for filename control characters (for example `\r` versus `\n`), so distinct paths stay distinct after HTML parsing. [Search replay](examples/SEARCH-REPLAY.md); the JSON receipt preserves the original exact paths.
 
-[中文说明](README.zh-CN.md) · [Download v0.1.0](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0)
+[中文说明](README.zh-CN.md) · [Download tested development source (ZIP)](https://github.com/aevumworks/packreceipt/archive/bdf1161c17e9ffe0c4a6d83415733111b631c351.zip)
 
 
 > **Published v0.1.0 compatibility notice (2026-12-26).** The downloaded
@@ -19,16 +19,16 @@ The current development report shows literal escapes for filename control charac
 > See the [native original-vs-development capability matrix](examples/PREVIEW-CAPABILITIES.md).
 > Until a new release is available, use **new output filenames without
 > `--force`** with v0.1.0, and prefer the corrected source for verification
-> of externally generated manifests. The v0.1.0 download is unchanged.
+> of externally generated manifests. The [legacy v0.1.0 download](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0) is unchanged.
 
 ![Real report from the original synthetic exhibition-design demo](docs/preview.png)
 
 ## Try it without your own files (development source)
 
-From a fresh source checkout, run:
+For the tested source revision, [download this ZIP](https://github.com/aevumworks/packreceipt/archive/bdf1161c17e9ffe0c4a6d83415733111b631c351.zip) and extract it into a clean folder. Open a terminal in the extracted project root and run:
 
 ```sh
-python -m packreceipt demo
+python -S -B -m packreceipt demo
 ```
 
 Look for `"demo_ok": true`. The three actual scan/verify controls return
@@ -51,28 +51,41 @@ existing linked output without changing the input. This verifies
 a specific development source, not a new published package.
 
 
-## Use it
+## Use the tested development source
 
-Requires **Python 3.10+**. No third-party packages, account, server or installation step. Download `packreceipt-0.1.0.pyz` from Releases. On Windows, use `py` instead of `python` if that is your Python launcher.
+Requires **Python 3.10+**. No third-party packages, account, server or
+installation step. Run from the extracted trusted project root; the example
+folder and receipt names below are placeholders for your own paths. Quote
+paths containing spaces. On Windows, use `py` instead of `python` if that
+is your Python launcher. `-S -B` avoids site initialization and bytecode
+caches; this is not a sandbox.
 
 ```sh
 # Sender: save the receipt OUTSIDE the folder being scanned.
-python packreceipt-0.1.0.pyz scan ./delivery --out ./delivery-receipt.json
+python -S -B -m packreceipt scan ./delivery --out ./delivery-receipt.json
 
 # Recipient: check the received folder and open received.html.
-python packreceipt-0.1.0.pyz verify ./delivery-receipt.json ./received --html ./received.html
+python -S -B -m packreceipt verify ./delivery-receipt.json ./received --html ./received.html
 ```
 
 For a revision, save a second receipt and compare the two:
 
 ```sh
-python packreceipt-0.1.0.pyz scan ./delivery-v2 --out ./v2.json --label "Exhibition v2"
-python packreceipt-0.1.0.pyz compare ./delivery-receipt.json ./v2.json --html ./changes.html --json ./changes.json
+python -S -B -m packreceipt scan ./delivery-v2 --out ./v2.json --label "Exhibition v2"
+python -S -B -m packreceipt compare ./delivery-receipt.json ./v2.json --html ./changes.html --json ./changes.json
 ```
 
 Open the `.html` directly in a browser. The recipient needs Python to **perform verification**, but can **read a generated report** with only a browser. Use `--lang zh` for Chinese reports; English is the default. Existing output files are refused unless you pass `--force`. In the current development source (not v0.1.0), replacement requires a single hard link; use a new output path if the existing output has another name or its link count cannot establish that. Output directories must already exist.
 
-From a source checkout, replace `python packreceipt-0.1.0.pyz` with `python -m packreceipt` and run from the repository root. Full examples are in [the Chinese guide](README.zh-CN.md).
+The downloaded source ZIP above (revision `bdf1161`, 351,183 bytes,
+SHA-256 `84fd2105ca4f002f9dfb3dece2696bda6bab1db6dee370e1337708edd95a9efc`)
+was actually extracted and run with the standard-library demo and all 28
+core PackReceipt tests (including the linked-output and duplicate-JSON
+controls). Two separate fictional folders with Chinese names containing
+spaces produced exit 0 for an unchanged delivery and exit 1 for a same-size
+wrong revision; both generated Chinese HTML reports. [Three CI groups](https://github.com/aevumworks/packreceipt/actions/runs/52083113545)
+passed on the tested revision. No new release binary has been published.
+Full examples are in [the Chinese guide](README.zh-CN.md).
 
 For the current source development build, install in a Python virtual
 environment if you prefer a console command:

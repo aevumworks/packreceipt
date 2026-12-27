@@ -4,7 +4,7 @@
 
 适合交设计稿、模型导出或素材包时使用。扫描普通文件夹，记录相对路径、字节数和 SHA-256；输出可以搜索、筛选、展开明细和打印的单文件 HTML。全部在本地完成。正常扫描与核验只读源文件；已发布的 v0.1.0 强制覆盖风险见下方提醒。
 
-[English](README.md) · [下载 v0.1.0](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0)
+[English](README.md) · [下载已验证开发源码 (ZIP)](https://github.com/aevumworks/packreceipt/archive/bdf1161c17e9ffe0c4a6d83415733111b631c351.zip)
 
 
 > **v0.1.0 已发布版本提醒（2026-12-26）：** 独立下载并实测发现，
@@ -13,31 +13,31 @@
 > 和[重复键校验](https://github.com/aevumworks/packreceipt/commit/8743333215ec9e068ecb3064bcc9c40a448a9b48)，
 > 新构建的本地便携包与跨平台 CI 均已验证。在新版正式发布前，
 > **v0.1.0 请使用新的输出文件名，不要使用 `--force`**；
-> 核验外部生成的清单时建议使用修复后的源码。旧下载包尚未更新。
+> 核验外部生成的清单时建议使用修复后的源码。[旧 v0.1.0 下载包](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0)尚未更新。
 
 ![原创示例的真实运行报告](docs/preview.png)
 
 ## 先体验，不用你的文件（当前开发源码）
 
-在源码目录执行 `python -m packreceipt demo`。真实命令会核验三种虚构
+先[下载已验证源码 ZIP](https://github.com/aevumworks/packreceipt/archive/bdf1161c17e9ffe0c4a6d83415733111b631c351.zip)，解压到干净目录，在解压后的项目根目录打开终端并执行 `python -S -B -m packreceipt demo`。真实命令会核验三种虚构
 交付：完整（0）、同字节长度的错误版本（1）、错误版本且缺少素材（1）。
 查看 `"demo_ok": true`；发送方保持原样，只使用并清理自建的临时文件。
 新构建的开发版便携包也可运行 `demo`，已发布的 v0.1.0 不含此命令。
 
-## 下载后怎么用
+## 使用已验证的开发源码
 
-需要 **Python 3.10 或更新版本**，无需第三方 Python 包、账号或服务。在 Releases 下载 `packreceipt-0.1.0.pyz`。下面命令里的 `python` 也可以换成系统提供的 `py` 或 `python3`。
+需要 **Python 3.10 或更新版本**，无需第三方 Python 包、账号或服务。在解压后的可信源码目录中运行；下面的路径是示例，请替换为实际文件夹和文件名，含空格路径要加引号。命令里的 `python` 也可以换成系统提供的 `py` 或 `python3`。`-S -B` 避免 site 初始化与生成字节码缓存，但不是沙箱。
 
 发送方先生成清单，输出必须放在被扫描文件夹以外：
 
 ```sh
-python packreceipt-0.1.0.pyz scan ./交付文件夹 --out ./交付清单.json
+python -S -B -m packreceipt scan ./交付文件夹 --out ./交付清单.json
 ```
 
 把原清单和交付包通过可信渠道交给接收方。接收方重新读取收到的文件：
 
 ```sh
-python packreceipt-0.1.0.pyz verify ./交付清单.json ./收到的文件夹 --html ./接收核验.html --lang zh
+python -S -B -m packreceipt verify ./交付清单.json ./收到的文件夹 --html ./接收核验.html --lang zh
 ```
 
 双击打开 `接收核验.html`。运行核验需要 Python；只阅读已生成的报告只需浏览器。
@@ -57,9 +57,9 @@ python packreceipt-0.1.0.pyz verify ./交付清单.json ./收到的文件夹 --h
 ## 两次交付之间改了什么
 
 ```sh
-python packreceipt-0.1.0.pyz scan ./交付-v1 --out ./v1.json
-python packreceipt-0.1.0.pyz scan ./交付-v2 --out ./v2.json --label "展览视觉 第二版"
-python packreceipt-0.1.0.pyz compare ./v1.json ./v2.json --html ./版本变化.html --json ./版本变化.json --lang zh
+python -S -B -m packreceipt scan ./交付-v1 --out ./v1.json
+python -S -B -m packreceipt scan ./交付-v2 --out ./v2.json --label "展览视觉 第二版"
+python -S -B -m packreceipt compare ./v1.json ./v2.json --html ./版本变化.html --json ./版本变化.json --lang zh
 ```
 
 报告默认显示有变化的文件，可以按状态筛选、搜索前后路径并展开完整哈希。报告自带所需脚本和样式，无外部字体、图片或网络请求。
@@ -79,7 +79,7 @@ python packreceipt-0.1.0.pyz compare ./v1.json ./v2.json --html ./版本变化.h
 
 ## 从源码运行与体验示例
 
-在项目根目录，把上述 `python packreceipt-0.1.0.pyz` 换成 `python -m packreceipt` 即可，无需安装到全局。
+上述源码命令无需全局安装。实际下载的源码 ZIP（提交 `bdf1161`，351,183 字节）SHA-256 为 `84fd2105ca4f002f9dfb3dece2696bda6bab1db6dee370e1337708edd95a9efc`。本地重跑了体验命令与 28 项核心测试（含硬链接输出和重复 JSON 键的拒绝测试），全部通过；以含空格的中文目录名进行虚构交付，完整件返回 0、同字节大小错误版本返回 1，均生成中文 HTML 报告。该源码的[三组 CI](https://github.com/aevumworks/packreceipt/actions/runs/52083113545)已通过；并未发布新的便携二进制。
 
 当前源码新增 `compare` / `verify` 的 `--changes-only` 参数，适合文件数量
 很多但修改较少的交付。它只省略 HTML 中相同的文件，并明确显示省略数量；
