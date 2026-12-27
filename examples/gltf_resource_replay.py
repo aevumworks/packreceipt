@@ -1,5 +1,6 @@
 """Build original tiny glTF packages and compare approved resource receipts."""
 import argparse
+import copy
 import json
 from pathlib import Path
 import struct
@@ -7,10 +8,11 @@ import subprocess
 from tempfile import TemporaryDirectory
 import zlib
 
-from examples.gltf_resource_manifest_review import review
+from examples.gltf_resource_manifest_review import review, review_glb
 from packreceipt.core import scan
 
 CASES = ("complete", "missing_image", "replaced_image", "missing_buffer", "replaced_buffer")
+GLB_CASES = ("complete", "missing_image", "replaced_image", "replaced_bin")
 DOCUMENT = {
     "asset": {"version": "2.0"}, "scene": 0, "scenes": [{"nodes": [0]}],
     "nodes": [{"mesh": 0}], "meshes": [{"primitives": [
@@ -71,10 +73,38 @@ def fixtures(root):
     return raw
 
 
-def replay(blender=None):
+def glb_bytes(document, binary=None):
+    raw = json.dumps(document, sort_keys=True).encode()
+    raw += b" " * (-len(raw) % 4)
+    chunks = struct.pack("<I4s", len(raw), b"JSON") + raw
+    if binary is not None:
+        binary += b"\0" * (-len(binary) % 4)
+        chunks += struct.pack("<I4s", len(binary), b"BIN\0") + binary
+    return struct.pack("<4sII", b"glTF", 2, len(chunks) + 12) + chunks
+
+
+def glb_fixtures(root):
+    document = copy.deepcopy(DOCUMENT)
+    document["buffers"][0].pop("uri")
+    for name in GLB_CASES:
+        d = root / name
+        d.mkdir()
+        x = 0.5 if name == "replaced_bin" else 0
+        binary = struct.pack("<15f", x, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+        (d / "model.glb").write_bytes(glb_bytes(document, binary))
+        if name != "missing_image":
+            color = (255, 0, 0) if name == "replaced_image" else (0, 0, 255)
+            (d / "tex blue.png").write_bytes(png(color))
+
+
+def replay(blender=None, *, binary=False):
     with TemporaryDirectory(prefix="packreceipt-gltf-") as temp:
         root = Path(temp).resolve()
-        raw = fixtures(root)
+        if binary:
+            glb_fixtures(root)
+        else:
+            raw = fixtures(root)
+        filename = "model.glb" if binary else "model.gltf"
         approved = scan(root / "complete")
         output = {"cases": {}}
         if blender:
@@ -83,12 +113,16 @@ def replay(blender=None):
             version = subprocess.run([blender, "--version"], capture_output=True,
                                      text=True, check=True, timeout=30)
             output["blender"] = version.stdout.splitlines()[0]
-        for name in CASES:
+        for name in GLB_CASES if binary else CASES:
             d = root / name
-            result = review(raw, "model.gltf", approved, scan(d))
+            if binary:
+                with (root / "complete" / filename).open("rb") as source:
+                    result = review_glb(source, filename, approved, scan(d))
+            else:
+                result = review(raw, filename, approved, scan(d))
             if blender:
                 process = subprocess.run(
-                    [blender, "-b", "--factory-startup", "--python", str(script), "--", str(d / "model.gltf")],
+                    [blender, "-b", "--factory-startup", "--python", str(script), "--", str(d / filename)],
                     capture_output=True, text=True, timeout=60)
                 reports = [line[7:] for line in process.stdout.splitlines() if line.startswith("RESULT:")]
                 if process.returncode != 0 or len(reports) != 1:
@@ -101,5 +135,6 @@ def replay(blender=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--blender", help="optional explicit Blender executable for original synthetic fixtures")
+    p.add_argument("--glb", action="store_true")
     args = p.parse_args()
-    print(json.dumps(replay(args.blender), indent=2, sort_keys=True))
+    print(json.dumps(replay(args.blender, binary=args.glb), indent=2, sort_keys=True))

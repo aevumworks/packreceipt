@@ -1,0 +1,256 @@
+{
+  "blender": "Blender 4.3.2",
+  "cases": {
+    "complete": {
+      "bin_chunk_bytes": 60,
+      "container_bytes": 840,
+      "container_format": "glb",
+      "direct_buffers": [],
+      "direct_images": [
+        "tex blue.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "glb_bin_buffer": 1,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "model.glb": "matched",
+        "tex blue.png": "matched"
+      },
+      "gltf": "model.glb",
+      "matches": true,
+      "native_import": {
+        "images": [
+          {
+            "has_data": true,
+            "pixel": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "size": [
+              2,
+              2
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "faces": 1,
+            "positions": [
+              [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0
+              ]
+            ],
+            "vertices": 3
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      }
+    },
+    "missing_image": {
+      "bin_chunk_bytes": 60,
+      "container_bytes": 840,
+      "container_format": "glb",
+      "direct_buffers": [],
+      "direct_images": [
+        "tex blue.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "glb_bin_buffer": 1,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "model.glb": "matched",
+        "tex blue.png": "missing"
+      },
+      "gltf": "model.glb",
+      "matches": false,
+      "native_import": {
+        "images": [
+          {
+            "has_data": false,
+            "pixel": null,
+            "size": [
+              0,
+              0
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "faces": 1,
+            "positions": [
+              [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0
+              ]
+            ],
+            "vertices": 3
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      }
+    },
+    "replaced_bin": {
+      "bin_chunk_bytes": 60,
+      "container_bytes": 840,
+      "container_format": "glb",
+      "direct_buffers": [],
+      "direct_images": [
+        "tex blue.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "glb_bin_buffer": 1,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "model.glb": "changed",
+        "tex blue.png": "matched"
+      },
+      "gltf": "model.glb",
+      "matches": false,
+      "native_import": {
+        "images": [
+          {
+            "has_data": true,
+            "pixel": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "size": [
+              2,
+              2
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "faces": 1,
+            "positions": [
+              [
+                0.5,
+                -0.0,
+                0.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0
+              ]
+            ],
+            "vertices": 3
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      }
+    },
+    "replaced_image": {
+      "bin_chunk_bytes": 60,
+      "container_bytes": 840,
+      "container_format": "glb",
+      "direct_buffers": [],
+      "direct_images": [
+        "tex blue.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "glb_bin_buffer": 1,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "model.glb": "matched",
+        "tex blue.png": "changed"
+      },
+      "gltf": "model.glb",
+      "matches": false,
+      "native_import": {
+        "images": [
+          {
+            "has_data": true,
+            "pixel": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "size": [
+              2,
+              2
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "faces": 1,
+            "positions": [
+              [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0
+              ]
+            ],
+            "vertices": 3
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      }
+    }
+  }
+}
