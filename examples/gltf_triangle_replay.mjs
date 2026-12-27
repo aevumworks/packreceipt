@@ -51,7 +51,7 @@ async function replay(root){
     const b=glb(d,bin),path=join(tmp,name+'.glb');writeFileSync(path,b);
     const parsed=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
     const decoded=native(parsed.scene);
-    const cli=spawnSync(process.env.PYTHON||'python3',['-B','-m','scripts.gltf_triangle_review',join(tmp,'baseline.glb'),path],{encoding:'utf8',timeout:30000});
+    const cli=spawnSync(process.env.PYTHON||'python3',['-B','-m','packreceipt','gltf-triangle-review',join(tmp,'baseline.glb'),path],{encoding:'utf8',timeout:30000});
     assert.equal(cli.status,expected?0:1,cli.stderr);
     const receipt=JSON.parse(cli.stdout);assert.equal(receipt.matched,expected);
     for(const [k,v] of Object.entries(decoded))assert.equal(receipt.received[k],v);
@@ -82,7 +82,7 @@ async function replay(root){
       const b=glb(d,contiguous),path=join(tmp,name+'.glb');writeFileSync(path,b);
       const parsed=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
       const decoded=native(parsed.scene);
-      const cli=spawnSync(process.env.PYTHON||'python3',['-B','-m','scripts.gltf_triangle_review',join(tmp,'packed.glb'),path],{encoding:'utf8',timeout:30000});
+      const cli=spawnSync(process.env.PYTHON||'python3',['-B','-m','packreceipt','gltf-triangle-review',join(tmp,'packed.glb'),path],{encoding:'utf8',timeout:30000});
       assert.equal(cli.status,expected?0:1,cli.stderr);
       const receipt=JSON.parse(cli.stdout);
       assert.equal(receipt.matched,expected);

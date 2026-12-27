@@ -29,7 +29,7 @@ def release_files():
         raise ValueError("expected sorted unique release paths")
     required = {"RELEASE-FILES.txt", "README.md", "README.zh-CN.md", "LICENSE",
                 "CHANGELOG.md", "pyproject.toml", "packreceipt/__init__.py",
-                "packreceipt/__main__.py", "packreceipt/core.py",
+                "packreceipt/__main__.py", "packreceipt/core.py", "packreceipt/gltf_triangle_review.py",
                 "packreceipt/portability.py", "packreceipt/report.py",
                 "packreceipt/wheel_record.py", "packreceipt/wheel_tag_review.py",
                 "packreceipt/wheel_entrypoint_review.py", "packreceipt/wheel_review.py",

@@ -3,6 +3,7 @@ import hashlib
 import importlib.metadata
 import json
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import tempfile
@@ -86,3 +87,44 @@ class PackagedWheelReview(unittest.TestCase):
                     if path==corrupt:self.assertFalse(result["checks"]["record"]["matched"])
             self.assertEqual(original,{p:p.read_bytes() for p in original})
             print("wheel-review: 15 source/zipapp/installed commands, exact agreement, zero input modification")
+
+            # The same installed tools must support a semantic GLB comparison,
+            # not just package-byte acceptance.
+            def make(doc,data):
+                j=json.dumps(doc).encode();j+=b" "*((-len(j))%4)
+                return (struct.pack("<4sII",b"glTF",2,28+len(j)+len(data))
+                        +struct.pack("<II",len(j),0x4e4f534a)+j
+                        +struct.pack("<II",len(data),0x004e4942)+data)
+            coords=struct.pack("<9f",0,0,0,1,0,0,0,1,0)
+            indices=struct.pack("<3H",0,1,2)
+            doc={"asset":{"version":"2.0"},"buffers":[{"byteLength":42}],
+                 "bufferViews":[{"buffer":0,"byteLength":36},
+                                {"buffer":0,"byteOffset":36,"byteLength":6}],
+                 "accessors":[{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3","min":[0,0,0],"max":[1,1,0]},
+                              {"bufferView":1,"componentType":5123,"count":3,"type":"SCALAR"}],
+                 "meshes":[{"primitives":[{"attributes":{"POSITION":0},"indices":1}]}],
+                 "nodes":[{"mesh":0}],"scenes":[{"nodes":[0]}],"scene":0}
+            reference=folder/"approved.glb";reference.write_bytes(make(doc,coords+indices+b"\0\0"))
+            same=folder/"copy.glb";same.write_bytes(reference.read_bytes())
+            flipped=folder/"flipped.glb";flipped.write_bytes(make(doc,coords+struct.pack("<3H",0,2,1)+b"\0\0"))
+            invalid=folder/"invalid.glb";invalid.write_bytes(b"not GLB")
+            inventory={p:p.read_bytes() for p in (reference,same,flipped,invalid)}
+            pin=hashlib.sha256(inventory[reference]).hexdigest()
+            for target,approval,expected in [(same,None,0),(same,pin,0),(flipped,pin,1),
+                                             (invalid,pin,2),(same,"0"*64,2)]:
+                outputs=[]
+                for prefix,cwd in prefixes:
+                    args=["gltf-triangle-review",str(reference),str(target)]
+                    if approval:args+=["--require-approved-sha256",approval]
+                    proc=subprocess.run(prefix+args,cwd=cwd,timeout=60,capture_output=True)
+                    self.assertEqual(proc.returncode,expected,proc.stderr)
+                    outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                if expected==2:self.assertEqual(outputs[0],b"")
+                else:
+                    result=json.loads(outputs[0])
+                    self.assertEqual(result["matched"],expected==0)
+                    self.assertEqual(result["approved"]["glb_sha256"],pin)
+                    self.assertEqual(result["received"]["glb_sha256"],hashlib.sha256(inventory[target]).hexdigest())
+            self.assertEqual(inventory,{p:p.read_bytes() for p in inventory})
+            print("gltf-triangle-review: 15 source/zipapp/installed commands, exact agreement, zero input modification")

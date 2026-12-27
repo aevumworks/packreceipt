@@ -121,6 +121,10 @@ def main(argv: list[str] | None = None) -> int:
     wheel_parser.add_argument("wheel", type=Path)
     wheel_parser.add_argument("--require-universal", action="store_true", help="require exact py3-none-any and purelib true")
     wheel_parser.add_argument("--console-contract", type=Path, help="independently approved JSON console-script bindings")
+    triangle_parser = sub.add_parser("gltf-triangle-review", help="Verify exact ordered GLB local triangle positions.")
+    triangle_parser.add_argument("approved",type=Path)
+    triangle_parser.add_argument("received",type=Path)
+    triangle_parser.add_argument("--require-approved-sha256",help="independently approved GLB byte hash")
     scan_parser = sub.add_parser("scan", help="Hash a folder into a SHA-256 manifest.")
     scan_parser.add_argument("folder", type=Path)
     scan_parser.add_argument("--out", required=True, type=Path)
@@ -156,6 +160,9 @@ def main(argv: list[str] | None = None) -> int:
                 raise ReceiptError(str(error)) from error
             print(json.dumps(result,sort_keys=True))
             return int(not result["matched"])
+        if args.command == "gltf-triangle-review":
+            from .gltf_triangle_review import run
+            return run(args.approved,args.received,args.require_approved_sha256)
         if args.command == "scan":
             if args.label is not None and not args.label.strip():
                 raise ReceiptError("Label must not be empty.")
