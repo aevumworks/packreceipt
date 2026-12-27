@@ -66,6 +66,7 @@ Look for `"trial_ok": true`. Nine real CLI verdicts exercise four kinds of deliv
 | Did the delivered folder change? | `scan` / `verify` | same-size changed file, missing file |
 | Does a wheel match its compatibility and RECORD declarations? | `wheel-review` | RECORD passes but internal platform tag disagrees |
 | Does an npm package select the approved export file? | `npm-export-review` | existing but wrong module target |
+| Does a settled SQLite file retain approved foreign keys and valid references? | `sqlite-fk-review` | integrity OK but orphan or missing constraint |
 | Did a repacked GLB preserve ordered local triangle positions? | `gltf-triangle-review` | same bounds but reversed winding |
 
 The trial is a source-only introduction; it creates and deletes its own temporary fixtures and does not install or execute package contents. These specific receipt commands are included in *current development* source and locally built zipapps/wheels, not the published v0.1.0. See the individual guides for exact scopes and real native calibration.
@@ -434,7 +435,7 @@ from the received archive.
 
 ## SQLite delivery: integrity does not establish the approved foreign-key contract
 
-[Read-only foreign-key receipt](examples/SQLITE-FK-REVIEW.md): native SQLite reports integrity OK in four databases with equal row counts. An orphan, missing constraint and changed delete action require separate rejection. Two additional composite-key controls agree on row validity but differ in the declared column pairing. No database changes or row values are emitted.
+[Read-only foreign-key receipt](examples/SQLITE-FK-REVIEW.md) (source, portable or installed CLI: `packreceipt sqlite-fk-review received.db approved.json`): native SQLite reports integrity OK in four databases with equal row counts. An orphan, missing constraint and changed delete action require separate rejection. Two additional composite-key controls agree on row validity but differ in the declared column pairing. No database changes or row values are emitted.
 
 ## SQLite packages: byte completeness is not database completeness
 

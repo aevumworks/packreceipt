@@ -178,3 +178,54 @@ class PackagedWheelReview(unittest.TestCase):
                     if archive==wrong_bytes:self.assertTrue(row["path_matches"]);self.assertFalse(row["sha256_matches"])
             self.assertEqual(archives,{p:p.read_bytes() for p in archives})
             print("npm-export-review: 18 source/zipapp/installed commands, exact agreement, zero input modification")
+
+            # SQLite metadata and reference acceptance uses the exact same command
+            # on source, portable and installed builds.
+            import sqlite3
+            from contextlib import closing
+            if sqlite3.sqlite_version_info >= (3,37,0):
+                approved_fk=root/"approved-fk.json"
+                approved_fk.write_text(json.dumps({"tables":{"parent":[],"child":[
+                    {"parent":"parent","columns":[["parent_id","id"]],
+                     "on_update":"NO ACTION","on_delete":"CASCADE"}]}}),encoding="utf8")
+                fk_pin=hashlib.sha256(approved_fk.read_bytes()).hexdigest()
+                db_cases=[]
+                for name,declared,child,status in [
+                    ("match"," REFERENCES parent(id) ON DELETE CASCADE",17,0),
+                    ("orphan"," REFERENCES parent(id) ON DELETE CASCADE",71,1),
+                    ("dropped","",71,1),
+                    ("changed"," REFERENCES parent(id) ON DELETE RESTRICT",17,1)]:
+                    p=folder/(name+".db")
+                    with closing(sqlite3.connect(p)) as db:
+                        db.execute("PRAGMA foreign_keys=OFF")
+                        db.executescript("CREATE TABLE parent(id INTEGER PRIMARY KEY);"
+                                         "CREATE TABLE child(parent_id INTEGER"+declared+");"
+                                         "INSERT INTO parent VALUES(17);")
+                        db.execute("INSERT INTO child VALUES(?)",(child,))
+                        db.commit()
+                    db_cases.append((p,fk_pin,status))
+                bad_db=folder/"bad.db";bad_db.write_bytes(b"not sqlite")
+                db_cases.extend([(bad_db,fk_pin,2),(db_cases[0][0],"0"*64,2)])
+                before={p:p.read_bytes() for p,_,_ in db_cases}
+                for p,pin,status in db_cases:
+                    outputs=[]
+                    for prefix,cwd in prefixes:
+                        proc=subprocess.run(prefix+["sqlite-fk-review",str(p),str(approved_fk),
+                                                     "--require-contract-sha256",pin],
+                                            cwd=cwd,timeout=60,capture_output=True)
+                        self.assertEqual(proc.returncode,status,proc.stderr)
+                        outputs.append(proc.stdout)
+                    self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                    if status==2:self.assertEqual(outputs[0],b"")
+                    else:
+                        result=json.loads(outputs[0])
+                        self.assertEqual(result["matched"],status==0)
+                        self.assertTrue(result["integrity_ok"])
+                        self.assertEqual(result["artifact_sha256"],hashlib.sha256(before[p]).hexdigest())
+                        self.assertEqual(result["contract_sha256"],fk_pin)
+                        self.assertEqual(result["foreign_key_violations"],int(p.stem=="orphan"))
+                        self.assertEqual(result["declared_relations_match"],p.stem not in {"dropped","changed"})
+                self.assertEqual(before,{p:p.read_bytes() for p in before})
+                self.assertTrue(all(not Path(str(p)+suffix).exists()
+                                    for p in before for suffix in ("-wal","-shm","-journal")))
+                print("sqlite-fk-review: 18 source/zipapp/installed commands, exact agreement, zero input modification")

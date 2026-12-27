@@ -125,6 +125,10 @@ def main(argv: list[str] | None = None) -> int:
     npm_parser.add_argument("archive",type=Path)
     npm_parser.add_argument("contract",type=Path)
     npm_parser.add_argument("--require-contract-sha256",help="independently approved exact contract bytes")
+    fk_parser = sub.add_parser("sqlite-fk-review",help="Check a settled SQLite database against an approved FK inventory.")
+    fk_parser.add_argument("database",type=Path)
+    fk_parser.add_argument("contract",type=Path)
+    fk_parser.add_argument("--require-contract-sha256",help="independently approved exact contract bytes")
     triangle_parser = sub.add_parser("gltf-triangle-review", help="Verify exact ordered GLB local triangle positions.")
     triangle_parser.add_argument("approved",type=Path)
     triangle_parser.add_argument("received",type=Path)
@@ -167,6 +171,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "npm-export-review":
             from .npm_export_review import run
             return run(args.archive,args.contract,args.require_contract_sha256)
+        if args.command == "sqlite-fk-review":
+            from .sqlite_fk_review import run
+            return run(args.database,args.contract,args.require_contract_sha256)
         if args.command == "gltf-triangle-review":
             from .gltf_triangle_review import run
             return run(args.approved,args.received,args.require_approved_sha256)

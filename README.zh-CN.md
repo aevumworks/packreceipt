@@ -238,3 +238,5 @@ python -S -B -m packreceipt wheel-review path/to/package.whl
 ```
 
 只读检查 RECORD 文件覆盖、受支持的 SHA-2、长度与兼容标签；可选 `--require-universal` 和 `--console-contract approved.json`。不安装、导入或执行待验收包；0 匹配、1 差异、2 无法验收。新构建的开发版 zipapp 和 wheel 可用；旧发布版没有此命令。
+
+SQLite 交付验收：当前开发源码、便携包与安装版支持 `packreceipt sqlite-fk-review received.db approved.json`，独立核查数据库完整性、实际外键违规和事先确认的外键声明；详见[范围及复现](examples/SQLITE-FK-REVIEW.md)。仅适用于已停止写入、无 WAL 或日志边车的小型可信数据库。

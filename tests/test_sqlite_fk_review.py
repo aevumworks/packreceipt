@@ -37,6 +37,7 @@ class SQLiteFKTests(unittest.TestCase):
                 r=review(p,APPROVED)
                 self.assertEqual((r["matched"],r["foreign_key_violations"],r["declared_relations_match"]),(match,violations,declarations))
                 self.assertTrue(r["integrity_ok"])
+                self.assertEqual(r["artifact_sha256"],hashlib.sha256(before).hexdigest())
                 cli=subprocess.run([sys.executable,"-S","-B","-m","examples.sqlite_fk_review",str(p),str(contract)],
                                    capture_output=True,timeout=30)
                 self.assertEqual(cli.returncode,int(not match),cli.stderr)
