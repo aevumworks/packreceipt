@@ -15,7 +15,7 @@ class FirstUse(unittest.TestCase):
                               cwd=ROOT,check=True,capture_output=True,timeout=120)
         data=json.loads(result.stdout)
         self.assertTrue(data["trial_ok"])
-        expected={"folder":[0,1,1],"wheel":[0,1],"npm":[0,1],"glb":[0,1],"morph_pose":[0,1,0]}
+        expected={"folder":[0,1,1],"wheel":[0,1,0,1],"npm":[0,1],"glb":[0,1],"morph_pose":[0,1,0]}
         if sqlite3.sqlite_version_info >= (3,37,0):
             expected["sqlite_fk"]=[0,1,1]
             self.assertTrue(data["all_receipts_exercised"])
@@ -30,6 +30,10 @@ class FirstUse(unittest.TestCase):
         self.assertEqual({k:[row["exit"] for row in v] for k,v in data["receipts"].items()},expected)
         self.assertTrue(data["receipts"]["wheel"][1]["record_matches"])
         self.assertFalse(data["receipts"]["wheel"][1]["compatibility_matches"])
+        self.assertTrue(data["receipts"]["wheel"][2]["dependency_contract_matches"])
+        self.assertTrue(data["receipts"]["wheel"][3]["record_matches"])
+        self.assertTrue(data["receipts"]["wheel"][3]["compatibility_matches"])
+        self.assertFalse(data["receipts"]["wheel"][3]["dependency_contract_matches"])
         self.assertTrue(data["receipts"]["npm"][1]["target_present"])
         self.assertFalse(data["receipts"]["npm"][1]["binding_matches"])
         self.assertTrue(data["receipts"]["glb"][1]["bounds_match"])
@@ -42,12 +46,12 @@ class FirstUse(unittest.TestCase):
     def test_old_sqlite_capability_is_not_reported_as_executed(self):
         from examples import try_receipts
         from unittest.mock import patch
-        # The capability branch is simulated; the other 12 CLI verdicts
+        # The capability branch is simulated; the other 14 CLI verdicts
         # still execute against real subprocesses.
         with patch.object(try_receipts.sqlite3,"sqlite_version_info",(3,36,0)):
             data=try_receipts.trial()
         self.assertTrue(data["trial_ok"])
         self.assertFalse(data["all_receipts_exercised"])
-        self.assertEqual(data["verdict_count"],12)
+        self.assertEqual(data["verdict_count"],14)
         self.assertNotIn("sqlite_fk",data["receipts"])
         self.assertEqual(set(data["skipped"]),{"sqlite_fk"})

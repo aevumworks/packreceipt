@@ -1,0 +1,48 @@
+{
+  "candidate_code_executed": false,
+  "cases": {
+    "approved": {
+      "matched": true,
+      "missing": [],
+      "pip_exit": 0,
+      "planned_count": 2,
+      "sha256_changed": [],
+      "version_changed": []
+    },
+    "missing": {
+      "matched": false,
+      "missing": [
+        "packreceipt-demo-dep"
+      ],
+      "pip_exit": 0,
+      "planned_count": 1,
+      "sha256_changed": [
+        "packreceipt-demo-app"
+      ],
+      "version_changed": []
+    },
+    "newer": {
+      "matched": false,
+      "missing": [],
+      "pip_exit": 0,
+      "planned_count": 2,
+      "sha256_changed": [
+        "packreceipt-demo-dep"
+      ],
+      "version_changed": [
+        "packreceipt-demo-dep"
+      ]
+    },
+    "substitute": {
+      "matched": false,
+      "missing": [],
+      "pip_exit": 0,
+      "planned_count": 2,
+      "sha256_changed": [
+        "packreceipt-demo-dep"
+      ],
+      "version_changed": []
+    }
+  },
+  "network_index_used": false
+}

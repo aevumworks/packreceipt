@@ -80,7 +80,9 @@ def trial():
         wheel=base/"wheel";wheel.mkdir();wrong=base/"wrong";wrong.mkdir()
         good=wheel/"fixture-1.0-py3-none-any.whl";bad=wrong/good.name
         record="fixture-1.0.dist-info/RECORD";metadata="fixture-1.0.dist-info/WHEEL"
+        requirements="fixture-1.0.dist-info/METADATA"
         parts={"fixture/__init__.py":b"# fictional\n",metadata:b"Wheel-Version: 1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n",
+               requirements:b"Metadata-Version: 2.4\nName: fixture\nVersion: 1.0\nRequires-Python: >=3.10\nRequires-Dist: fixture-dep==1.0\n\n",
                record:b""}
         write_variant(good,parts,record)
         write_variant(bad,{**parts,metadata:parts[metadata].replace(b"py3-none-any",b"cp39-cp39-win_amd64")},record)
@@ -91,6 +93,24 @@ def trial():
                 raise RuntimeError("wheel trial mismatch")
             result["wheel"].append({"case":label,"exit":code,"record_matches":r["checks"]["record"]["matched"],
                                     "compatibility_matches":r["checks"]["compatibility"]["matched"]})
+        # Freeze the separate intentionally approved fixture's bytes before
+        # creating the wrong-delivery variant. All checkers remain offline.
+        approved_sha=hashlib.sha256(good.read_bytes()).hexdigest()
+        dep_contract=base/"approved-dependencies.json"
+        code,compiled=command("wheel-dependency-contract",good,"--require-approved-sha256",approved_sha,"--out",dep_contract)
+        if code or compiled["approved_wheel_sha256"]!=approved_sha or compiled["requires_dist_count"]!=1:
+            raise RuntimeError("approved dependency contract trial failed")
+        wrong_dependency=base/"wrong-dependency";wrong_dependency.mkdir()
+        dep_bad=wrong_dependency/good.name
+        write_variant(dep_bad,{**parts,requirements:parts[requirements].replace(b"Requires-Dist: fixture-dep==1.0\n",b"")},record)
+        for path,label,expected in [(good,"approved_dependencies",0),(dep_bad,"missing_dependency",1)]:
+            code,r=command("wheel-review",path,"--require-universal","--dependency-contract",dep_contract,
+                           "--require-dependency-contract-sha256",compiled["contract_sha256"])
+            checks=r["checks"]
+            if code!=expected or not checks["record"]["matched"] or not checks["compatibility"]["matched"] or checks["dependencies"]["matched"]!=(expected==0):
+                raise RuntimeError("wheel dependency trial mismatch")
+            result["wheel"].append({"case":label,"exit":code,"record_matches":True,"compatibility_matches":True,
+                                    "dependency_contract_matches":checks["dependencies"]["matched"]})
         npm_good=base/"approved.tgz";npm_bad=base/"wrong.tgz"
         tar_package(npm_good,"./index.cjs");tar_package(npm_bad,"./alternate.cjs")
         contract=base/"approved.json"

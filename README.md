@@ -59,16 +59,16 @@ From the extracted **current development source**, run:
 python -S -B -m examples.try_receipts
 ```
 
-Look for `"trial_ok": true`, `"all_receipts_exercised": true` and `"verdict_count": 15`.
+Look for `"trial_ok": true`, `"all_receipts_exercised": true` and `"verdict_count": 17`.
 Six receipt groups use invented files only, with no network or third-party dependencies.
 SQLite 3.37+ is required for the foreign-key group; older bundled SQLite versions explicitly
-report that group in `skipped` and execute the other 12 verdicts. Intentional mismatches
+report that group in `skipped` and execute the other 14 verdicts. Intentional mismatches
 exit 1 inside the trial; the trial itself exits 0 when all executed outcomes agree.
 
 | You need to know | Command | Trial catches |
 | --- | --- | --- |
 | Did the delivered folder change? | `scan` / `verify` | same-size changed file, missing file |
-| Does a wheel match its compatibility and RECORD declarations? | `wheel-review` | RECORD passes but internal platform tag disagrees |
+| Does a wheel match compatibility, RECORD and independently approved dependencies? | `wheel-review` / `wheel-dependency-contract` | RECORD passes but platform tag differs or required dependency disappears |
 | Does an npm package select the approved export file? | `npm-export-review` | existing but wrong module target |
 | Does a settled SQLite file retain approved foreign keys and valid references? | `sqlite-fk-review` | integrity OK but orphan or missing constraint |
 | Did a repacked GLB preserve ordered local triangle positions? | `gltf-triangle-review` | same bounds but reversed winding |
@@ -760,3 +760,11 @@ Actual offline pip dry-run resolution of seven synthetic wheels shows
 consistent RECORD/tags and successful resolver exit can still omit a
 dependency or select the wrong version. This opt-in local checker does
 not resolve dependencies or execute code. [Recipe and runnable evidence](examples/WHEEL-DEPENDENCY-REVIEW.md).
+
+#### Verify exact wheel identities in an admitted pip plan
+
+`packreceipt pip-plan-review approved.json pip-report.json` detects a
+different archive with the same distribution name and version, as well
+as missing/extra entries and changed versions, in a supported local pip
+dry-run report. Four real offline resolver plans all succeed; only one
+matches the independently approved roster. [Runnable example and scope](examples/PIP-PLAN-REVIEW.md).

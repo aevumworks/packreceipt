@@ -32,13 +32,13 @@
 python -S -B -m examples.try_receipts
 ```
 
-看到 `"trial_ok": true`、`"all_receipts_exercised": true` 与 `"verdict_count": 15`，
-表示六组真实命令结果均符合预期。样例覆盖文件夹同大小错版／缺件、wheel 内部标签、
+看到 `"trial_ok": true`、`"all_receipts_exercised": true` 与 `"verdict_count": 17`，
+表示六组真实命令结果均符合预期。样例覆盖文件夹同大小错版／缺件、wheel 内部标签与批准依赖声明、
 npm 错入口、GLB 三角顶点顺序和默认变形姿态，以及 SQLite 外键。
 如果 Python 自带 SQLite 版本低于 3.37，报告会明确列出跳过的外键组，
-其余 12 次命令仍实际执行，不会冒充完整通过。全程不联网、不安装第三方包、
+其余 14 个验收结果仍实际执行，不会冒充完整通过。全程不联网、不安装第三方包、
 不执行待验收代码，临时样例自动清理。命令可在当前开发源码及本地构建的
-便携包／安装版使用，不属于已发布 v0.1.0；详细范围见 [wheel](examples/WHEEL-TAG-REVIEW.md)、
+便携包／安装版使用，不属于已发布 v0.1.0；详细范围见 [wheel 标签](examples/WHEEL-TAG-REVIEW.md)、[wheel 依赖](examples/WHEEL-DEPENDENCY-REVIEW.md)、
 [npm](examples/NPM-EXPORT-REVIEW.md)、[GLB](examples/GLTF-TRIANGLE-REVIEW.md) 与
 [SQLite](examples/SQLITE-FK-REVIEW.md)。
 

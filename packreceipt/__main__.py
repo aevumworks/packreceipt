@@ -127,6 +127,10 @@ def main(argv: list[str] | None = None) -> int:
     dependency_parser.add_argument("approved",type=Path)
     dependency_parser.add_argument("--require-approved-sha256",required=True)
     dependency_parser.add_argument("--out",type=Path,required=True)
+    pip_plan=sub.add_parser("pip-plan-review",help="Compare admitted pip dry-run report wheel identities with an independent contract.")
+    pip_plan.add_argument("contract",type=Path)
+    pip_plan.add_argument("report",type=Path)
+    pip_plan.add_argument("--require-contract-sha256")
     npm_parser = sub.add_parser("npm-export-review",help="Verify explicit Node 24 npm export bindings.")
     npm_parser.add_argument("archive",type=Path)
     npm_parser.add_argument("contract",type=Path)
@@ -183,6 +187,11 @@ def main(argv: list[str] | None = None) -> int:
                 raise ReceiptError("dependency contract unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True))
             return 0
+        if args.command == "pip-plan-review":
+            from .pip_plan_review import review
+            try:result=review(args.contract,args.report,args.require_contract_sha256)
+            except Exception as error:raise ReceiptError("pip plan evidence unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return int(not result["matched"])
         if args.command == "npm-export-review":
             from .npm_export_review import run
             return run(args.archive,args.contract,args.require_contract_sha256)

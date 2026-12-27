@@ -121,6 +121,21 @@ class PackagedWheelReview(unittest.TestCase):
                 self.assertEqual(json.loads(output.read_bytes()),dependency_approved)
                 compiled.append((proc.stdout,output.read_bytes()))
             self.assertEqual(compiled[0],compiled[1]);self.assertEqual(compiled[0],compiled[2])
+            plan_contract=root/"plan-contract.json";plan=root/"pip-plan.json"
+            artifact=hashlib.sha256(dep_original[dep]).hexdigest()
+            plan_contract.write_text(json.dumps({"packreceipt-demo-app":{"version":"1.0","sha256":artifact}}),encoding="utf8")
+            plan_pin=hashlib.sha256(plan_contract.read_bytes()).hexdigest()
+            for digest,status in ((artifact,0),("0"*64,1)):
+                plan.write_text(json.dumps({"version":"1","install":[{"metadata":{"name":"packreceipt_demo_app","version":"1.0"},
+                   "download_info":{"url":"file:///fictional/app.whl","archive_info":{"hashes":{"sha256":digest}}}}]}),encoding="utf8")
+                outputs=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["pip-plan-review",str(plan_contract),str(plan),"--require-contract-sha256",plan_pin],
+                        cwd=cwd,capture_output=True,timeout=60)
+                    self.assertEqual(proc.returncode,status,proc.stderr);outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                self.assertEqual(json.loads(outputs[0])["matched"],status==0)
+
 
 
             # The same installed tools must support a semantic GLB comparison,
