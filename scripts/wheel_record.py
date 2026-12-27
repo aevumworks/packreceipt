@@ -1,4 +1,4 @@
-"""Review exact member coverage and SHA-256 RECORD rows of a trusted unsigned wheel."""
+"""Review exact member coverage and SHA-2 RECORD rows of a trusted unsigned wheel."""
 import argparse
 import base64
 import csv
@@ -13,6 +13,7 @@ import zlib
 MAX_MEMBER = 32 * 1024 * 1024
 MAX_BYTES = 128 * 1024 * 1024
 MAX_FILES = 10000
+SUPPORTED_HASHES = {"sha256", "sha384", "sha512"}
 
 
 def review(archive):
@@ -78,7 +79,9 @@ def review(archive):
             if rows[name] != ("", ""):
                 issues.append({"path": name, "status": "invalid_self_record"})
         else:
-            digest = hashlib.sha256()
+            algorithm, sep, _ = rows[name][0].partition("=")
+            supported = sep == "=" and algorithm in SUPPORTED_HASHES
+            digest = hashlib.new(algorithm) if supported else hashlib.sha256()
             length = 0
             with archive.open(files[name]) as stream:
                 while chunk := stream.read(1024 * 1024):
@@ -86,8 +89,8 @@ def review(archive):
                     length += len(chunk)
                     if length > files[name].file_size:
                         raise ValueError("wheel member length inconsistent")
-            expected = "sha256=" + base64.urlsafe_b64encode(digest.digest()).decode("ascii").rstrip("=")
-            if rows[name][0] != expected:
+            expected = algorithm + "=" + base64.urlsafe_b64encode(digest.digest()).decode("ascii").rstrip("=")
+            if not supported or rows[name][0] != expected:
                 issues.append({"path": name, "status": "wrong_or_unsupported_hash"})
             if rows[name][1] != str(length):
                 issues.append({"path": name, "status": "wrong_size"})

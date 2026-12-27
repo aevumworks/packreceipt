@@ -66,7 +66,7 @@ The real build/installation replay is a separate opt-in check.
 
 ## Install success does not establish RECORD integrity
 
-The source-only checker also verifies the internal SHA-256 RECORD
+The source-only checker also verifies the internal supported SHA-2 RECORD
 of a trusted, ordinary unsigned wheel without executing or extracting it:
 
 ```sh

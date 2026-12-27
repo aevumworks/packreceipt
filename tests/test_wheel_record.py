@@ -1,9 +1,12 @@
-"""Independent synthetic controls for strict unsigned SHA-256 wheel RECORD."""
+"""Independent synthetic controls for strict unsigned SHA-2 wheel RECORD."""
 import base64
 import csv
 import hashlib
+import importlib.metadata
 import io
 import stat
+import tempfile
+from pathlib import Path
 import unittest
 from zipfile import ZipFile, ZipInfo
 
@@ -79,6 +82,48 @@ class WheelRecordTest(unittest.TestCase):
             warnings.simplefilter("ignore",UserWarning)
             with archive([("pkg/",b""),("pkg/",b"")]) as z:
                 with self.assertRaises(ValueError):review(z)
+
+    def test_native_wheelfile_strong_hashes_and_negative_controls(self):
+        try:
+            from wheel.wheelfile import WheelFile, WheelError
+        except ImportError:
+            self.skipTest("optional independent wheel verifier")
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"fixture-1.0-py3-none-any.whl"
+            record="fixture-1.0.dist-info/RECORD"
+            parts={"fixture/__init__.py":b"# harmless fixture\n",
+                   "fixture-1.0.dist-info/WHEEL":b"Wheel-Version: 1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n"}
+            outcomes=[]
+            for algorithm, corrupt, wrong_size, expected in (
+                    ("sha256",False,False,True),("sha384",False,False,True),
+                    ("sha512",False,False,True),("mixed",False,False,True),
+                    ("sha512",True,False,False),("sha384",False,True,False),
+                    ("sha1",False,False,False),("md5",False,False,False),
+                    ("sha224",False,False,False)):
+                text=io.StringIO(newline="")
+                writer=csv.writer(text)
+                with ZipFile(path,"w") as z:
+                    for i,(name, data) in enumerate(parts.items()):
+                        a=("sha384","sha512")[i] if algorithm=="mixed" else algorithm
+                        h=hashlib.new(a,data+b"altered" if corrupt and i==0 else data).digest()
+                        digest=a+"="+base64.urlsafe_b64encode(h).decode().rstrip("=")
+                        writer.writerow([name,digest,str(len(data)+(1 if wrong_size and i==0 else 0))])
+                        z.writestr(name,data)
+                    writer.writerow([record,"",""]);z.writestr(record,text.getvalue())
+                with ZipFile(path) as z:observed=review(z)
+                self.assertEqual(observed["matched"],expected)
+                try:
+                    with WheelFile(path,"r") as z:
+                        for name in parts:self.assertEqual(z.read(name),parts[name])
+                    native=True
+                except WheelError:native=False
+                if algorithm in {"sha256","sha384","sha512","mixed"} and not wrong_size:
+                    self.assertEqual(native,not corrupt)
+                if algorithm in {"sha1","md5"}:self.assertFalse(native)
+                if importlib.metadata.version("wheel")=="0.48.0" and (wrong_size or algorithm=="sha224"):
+                    self.assertTrue(native)
+                outcomes.append((algorithm,corrupt,wrong_size,native,observed["matched"]))
+            print("wheel native comparison",importlib.metadata.version("wheel"),outcomes)
 
 
 if __name__ == "__main__":

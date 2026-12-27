@@ -94,3 +94,21 @@ python -m examples.public_wheel_replay /path/to/downloads
 
 This is an artifact-level calibration, not a claim that the native code
 runs here, nor an upstream PR or a full wheel security audit.
+
+## Stronger RECORD hashes and file sizes
+
+The general read-only receipt accepts canonical unpadded SHA-256,
+SHA-384 and SHA-512 RECORD digests, including mixed algorithms.
+Other algorithms are outside this deliberately narrow policy.
+The actual wheel 0.48.0 `WheelFile` verifier read all members of nine
+fictional-wheel variations. It agreed on the four correct strong-hash
+variants, rejected changed bytes and SHA-1/MD5; an incorrect declared
+size with otherwise correct SHA-384 hash was read successfully by
+WheelFile but caught by the PackReceipt size check. The verifier also
+read the SHA-224 variant that the stricter PackReceipt policy refused.
+These are observed library read outcomes, not a claim about every
+installer or a vulnerability report. No fictional package was executed.
+
+```sh
+python -m unittest discover -s tests -p test_wheel_record.py -v
+```

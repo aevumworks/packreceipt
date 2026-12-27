@@ -536,7 +536,7 @@ The wrapper copies the exact release list to a disposable directory,
 builds with local build dependencies and no package-index access, then
 verifies exact package member names and bytes before exclusively
 creating one wheel in the requested existing directory. Generated
-dist-info metadata is a separate part of the wheel. The staged builder also checks exact SHA-256 RECORD coverage and sizes; [native pip control](examples/WHEEL-RESOURCE-REVIEW.md) explains why install exit zero is not sufficient. The actual
+dist-info metadata is a separate part of the wheel. The staged builder also checks exact supported SHA-2 RECORD coverage and sizes; [native pip control](examples/WHEEL-RESOURCE-REVIEW.md) explains why install exit zero is not sufficient. The actual
 regression inserts a synthetic untracked module and requires it to
 be absent; this does not certify listed source content or build tools.
 The existing v0.1.0 release is unchanged.
@@ -629,7 +629,7 @@ For a combined document-delivery example, see [PDF attachment acceptance and ZIP
 An archive can contain the expected package bytes and a valid RECORD
 yet install an unintended command. The separate
 [console-script receipt](scripts/wheel_entrypoint_review.py) first
-checks the wheel's complete SHA-256 RECORD, then compares exact
+checks the wheel's complete supported SHA-2 RECORD, then compares exact
 `console_scripts` names and targets against independently approved JSON.
 
 ```sh
