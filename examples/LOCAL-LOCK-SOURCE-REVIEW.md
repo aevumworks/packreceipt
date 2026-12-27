@@ -14,7 +14,7 @@ then successfully installs different module bytes into a second target.
 | After first install | yes | matches | approved bytes |
 | Changed payload, same path | yes | differs | changed bytes |
 
-Both native pip installs complete without an index or external package.
+The first two native pip installs complete without an index or external package.
 The source backend writes only the fixture wheel to pip's temporary
 directory, and the first install leaves the three approved source files
 unchanged. The installed module is read as bytes, never imported.
@@ -62,3 +62,29 @@ installation integrity, or post-approval changes. It does not invoke
 pip, execute a build backend, install code or modify source files.
 If a build writes generated metadata into the source, that is a new
 source snapshot, not an automatic excuse to ignore differences.
+
+## Relocate the approved workspace without accepting source drift
+
+The independently pinned approval records the lock's workspace-relative
+path and each source directory's relative path and exact file roster.
+Copying the entire admitted tree to a new workspace root should preserve
+the receipt; replacing a same-named project's bytes at that location
+should not.
+
+The replay also copies the lock and approved three-file project into a
+separate temporary workspace. The relocated copy matches and a third
+actual offline pip installation yields the approved module. Changing
+only the relocated source payload rejects the receipt, while a fourth
+actual installation produces the altered bytes under the same
+byte-identical lock. The original approval remains unchanged. This is
+a relocation control, not assurance of build reproducibility from all
+possible environments.
+
+Our package qualification additionally invokes the actual source,
+local zipapp and freshly installed wheel CLIs against an approved
+workspace with a lock under a `locks/` directory referencing
+`../pkg`. All three command paths compile byte-identical contracts,
+accept an unchanged relocated tree, reject its modified payload and
+refuse the wrong contract pin (12 commands). The packaged trial does
+not publish or install third-party code; it builds and installs the
+local PackReceipt wheel into a disposable directory.

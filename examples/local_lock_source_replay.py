@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -46,8 +47,8 @@ def replay():
         payload=folder/"payload.py";payload.write_bytes(original)
         env={**os.environ,"PYTHONDONTWRITEBYTECODE":"1","PIP_DISABLE_PIP_VERSION_CHECK":"1",
              "PIP_NO_INDEX":"1","PIP_NO_CACHE_DIR":"1","PIP_CONFIG_FILE":os.devnull}
-        def pip(*args):
-            r=subprocess.run([sys.executable,"-B","-m","pip",*args],cwd=root,env=env,
+        def pip(*args,cwd=root):
+            r=subprocess.run([sys.executable,"-B","-m","pip",*args],cwd=cwd,env=env,
                              capture_output=True,timeout=45)
             if r.returncode!=0:raise RuntimeError(r.stderr.decode(errors="replace"))
         pip("lock","--no-index","--no-build-isolation","./pkg","-o","pylock.toml")
@@ -66,9 +67,27 @@ def replay():
         assert installed_b==altered and installed_a!=installed_b and sha(lock)==pin
         assert baseline["matched"] and not changed["matched"]
         assert changed["packages"]["localdemo"]["changed"]==["payload.py"]
-        return {"native_pip_installs":2,"lock_unchanged":True,"source_files_approved":3,
+        moved=root/"relocated";moved.mkdir()
+        shutil.copytree(folder,moved/"pkg")
+        moved_payload=moved/"pkg/payload.py"
+        moved_payload.write_bytes(original)
+        moved_lock=moved/"pylock.toml";moved_lock.write_bytes(lock.read_bytes())
+        relocated=review(moved,moved_lock,contract,compiled["contract_sha256"])
+        assert relocated["matched"]
+        pip("install","--no-index","--no-build-isolation","--target",str(root/"site-c"),
+            "-r","pylock.toml",cwd=moved)
+        assert (root/"site-c/localdemo/__init__.py").read_bytes()==original
+        moved_payload.write_bytes(altered)
+        relocated_changed=review(moved,moved_lock,contract,compiled["contract_sha256"])
+        pip("install","--no-index","--no-build-isolation","--target",str(root/"site-d"),
+            "-r","pylock.toml",cwd=moved)
+        assert (root/"site-d/localdemo/__init__.py").read_bytes()==altered
+        assert not relocated_changed["matched"] and sha(moved_lock)==pin
+        return {"native_pip_installs":4,"lock_unchanged":True,"source_files_approved":3,
                 "baseline_matches":baseline["matched"],"post_install_unchanged":untouched["matched"],
                 "changed_source_matches":changed["matched"],"changed_paths":["payload.py"],
+                "relocated_matches":relocated["matched"],
+                "relocated_changed_matches":relocated_changed["matched"],
                 "installed_file_different":True,"no_network":True}
 
 

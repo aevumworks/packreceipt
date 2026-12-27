@@ -6,8 +6,10 @@
   "changed_source_matches": false,
   "installed_file_different": true,
   "lock_unchanged": true,
-  "native_pip_installs": 2,
+  "native_pip_installs": 4,
   "no_network": true,
   "post_install_unchanged": true,
+  "relocated_changed_matches": false,
+  "relocated_matches": true,
   "source_files_approved": 3
 }

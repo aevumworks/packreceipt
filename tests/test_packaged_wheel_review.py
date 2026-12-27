@@ -65,6 +65,44 @@ class PackagedWheelReview(unittest.TestCase):
                       ([sys.executable,"-I","-B","-c",
                         "import sys; sys.path.insert(0,sys.argv.pop(1)); from packreceipt.__main__ import main; raise SystemExit(main())",
                         str(installed)],root)]
+            # The local-directory lock command requires stdlib tomllib (3.11+).
+            # The same independent contract must be usable after relocation.
+            if sys.version_info >= (3,11):
+                origin=root/"local workspace";moved=root/"relocated 中文"
+                for space in (origin,moved):
+                    (space/"locks").mkdir(parents=True)
+                    (space/"pkg").mkdir()
+                    (space/"pkg"/"payload.py").write_bytes(b"approved content")
+                    (space/"locks"/"pylock.toml").write_text(
+                        'lock-version="1.0"\ncreated-by="pip"\n'
+                        'packages=[{name="demo",directory={path="../pkg"}}]\n',encoding="utf8")
+                lock=origin/"locks"/"pylock.toml";lock_pin=hashlib.sha256(lock.read_bytes()).hexdigest()
+                compiled=[]
+                for j,(prefix,cwd) in enumerate(prefixes):
+                    output=root/f"local-contract-{j}.json"
+                    proc=subprocess.run(prefix+["pip-local-source-contract",str(origin),str(lock),
+                        "--require-lock-sha256",lock_pin,"--out",str(output)],cwd=cwd,capture_output=True,timeout=60)
+                    self.assertEqual(proc.returncode,0,proc.stderr)
+                    compiled.append((proc.stdout,output.read_bytes()))
+                self.assertEqual(compiled[0],compiled[1]);self.assertEqual(compiled[0],compiled[2])
+                approval=root/"local-contract-0.json";approval_pin=hashlib.sha256(approval.read_bytes()).hexdigest()
+                moved_lock=moved/"locks"/"pylock.toml"
+                self.assertEqual(lock.read_bytes(),moved_lock.read_bytes())
+                for status,pin in [(0,approval_pin),(1,approval_pin),(2,"0"*64)]:
+                    if status==1:(moved/"pkg"/"payload.py").write_bytes(b"changed content")
+                    outputs=[]
+                    for prefix,cwd in prefixes:
+                        proc=subprocess.run(prefix+["pip-local-source-review",str(moved),str(moved_lock),
+                            str(approval),"--require-contract-sha256",pin],cwd=cwd,capture_output=True,timeout=60)
+                        self.assertEqual(proc.returncode,status,proc.stderr);outputs.append(proc.stdout)
+                    self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                    if status==2:self.assertEqual(outputs[0],b"")
+                    else:self.assertEqual(json.loads(outputs[0])["matched"],status==0)
+                self.assertEqual(lock.read_bytes(),moved_lock.read_bytes())
+                self.assertEqual(approval.read_bytes(),compiled[0][1])
+                self.assertEqual((origin/"pkg"/"payload.py").read_bytes(),b"approved content")
+                print("local pylock source: 12 source/zipapp/installed commands, relocation and drift agree")
+
             cases=[(approved,contract,0),(wrong,contract,1),(approved,wrong_contract,1),
                    (corrupt,contract,1),(invalid,contract,2)]
             original={p:p.read_bytes() for p in (approved,wrong,contract,wrong_contract,corrupt,invalid)}
