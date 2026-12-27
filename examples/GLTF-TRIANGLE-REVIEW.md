@@ -10,3 +10,24 @@ node examples/gltf_triangle_replay.mjs /path/to/pinned/three/package
 ```
 
 The same command is included in locally built Python zipapps and wheels; no runtime dependency. The optional pin checks the exact independently approved reference bytes before inspecting. Both file SHA-256 values are reported. Exit 0 means identical exact ordered float32 positions along the indexed triangle sequence, 1 difference, 2 unavailable. The narrow GLB2 scope requires one embedded buffer, one identity node/mesh/triangle primitive, packed or explicitly strided FLOAT VEC3 POSITION and tightly packed unsigned indices. No external URI, extensions, materials, transforms, sparse data or other vertex attributes; no renderer or import of user code. A match does not prove normals/colors, appearance, topology equivalence independent of triangle order, or full asset identity. See [observations](gltf-triangle-observed.json).
+
+## Default morph pose is a separate acceptance boundary
+
+`packreceipt gltf-triangle-review approved.glb received.glb --default-morph-pose`
+adds an explicit opt-in to compare the evaluated default ordered local position sequence,
+rounded to float32. The legacy mode still refuses morph declarations.
+
+In an original indexed quadrilateral, both relative displacement targets and all base
+geometry are byte-identical in seven GLBs. Three.js r182's actual GLTFLoader and
+Mesh.getVertexPosition show that changing default mesh weights or overriding them
+on the node changes which vertex rises while the posed bounds remain identical.
+Consistent target reorder and a compensating node override preserve the pose.
+The seven native comparisons agree with the CLI; [observations](gltf-morph-pose-observed.json)
+include exact base and posed digests. Use the original approved GLB hash to bind input.
+
+Scope: one identity node and one indexed triangle primitive, at most 16 POSITION-only
+relative targets on embedded non-sparse FLOAT VEC3 accessors; finite weights from -4 to 4,
+default node weights overriding mesh weights, absent weights zero. This compares only
+the default CPU local position projection quantized to float32, not animation, skinning,
+normals, shader rounding, other morph states, materials or rendering. Unsupported
+declarations are unavailable, not silently accepted.

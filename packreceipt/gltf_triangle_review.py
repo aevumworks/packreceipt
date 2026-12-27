@@ -26,7 +26,7 @@ def keys(obj,allowed,required=()):
         raise ValueError("unsupported object structure")
 
 
-def inspect(path, expected_sha256=None):
+def inspect(path, expected_sha256=None, *, default_morph_pose=False):
     with Path(path).open("rb") as f:raw=f.read(LIMIT+1)
     if not 28<=len(raw)<=LIMIT:raise ValueError("GLB byte budget")
     digest=hashlib.sha256(raw).hexdigest()
@@ -46,7 +46,11 @@ def inspect(path, expected_sha256=None):
     keys(doc["asset"],("version","generator"),("version",))
     if doc["asset"]["version"]!="2.0" or type(doc["scene"]) is not int or doc["scene"]!=0:
         raise ValueError("GLB version/default scene")
-    if doc["scenes"]!=[{"nodes":[0]}] or doc["nodes"]!=[{"mesh":0}]:raise ValueError("one identity mesh node required")
+    if doc["scenes"]!=[{"nodes":[0]}] or not isinstance(doc["nodes"],list) or len(doc["nodes"])!=1:
+        raise ValueError("one identity mesh node required")
+    node=doc["nodes"][0]
+    keys(node,("mesh","weights") if default_morph_pose else ("mesh",),("mesh",))
+    if node["mesh"]!=0:raise ValueError("one identity mesh node required")
     if type(doc["scenes"][0]["nodes"][0]) is not int or type(doc["nodes"][0]["mesh"]) is not int:
         raise ValueError("invalid scene indices")
     buffers=doc["buffers"]
@@ -55,9 +59,9 @@ def inspect(path, expected_sha256=None):
     used=integer(buffers[0]["byteLength"],1,size)
     if size-used>3 or any(data[used:]):raise ValueError("invalid BIN padding")
     if not isinstance(doc["meshes"],list) or len(doc["meshes"])!=1:raise ValueError("one mesh required")
-    mesh=doc["meshes"][0];keys(mesh,("primitives",),("primitives",))
+    mesh=doc["meshes"][0];keys(mesh,("primitives","weights") if default_morph_pose else ("primitives",),("primitives",))
     if not isinstance(mesh["primitives"],list) or len(mesh["primitives"])!=1:raise ValueError("one primitive required")
-    prim=mesh["primitives"][0];keys(prim,("attributes","indices","mode"),("attributes","indices"))
+    prim=mesh["primitives"][0];keys(prim,("attributes","indices","mode","targets") if default_morph_pose else ("attributes","indices","mode"),("attributes","indices"))
     if prim.get("mode",4)!=4 or type(prim.get("mode",4)) is not int:raise ValueError("triangles only")
     keys(prim["attributes"],("POSITION",),("POSITION",))
     views,acc=doc["bufferViews"],doc["accessors"]
@@ -103,6 +107,37 @@ def inspect(path, expected_sha256=None):
         return values,bounds
     pos,bounds=load(prim["attributes"]["POSITION"],True)
     ids,_=load(prim["indices"],False)
+    if default_morph_pose:
+        targets=prim.get("targets",[])
+        if not isinstance(targets,list) or len(targets)>16 or ("targets" in prim and not targets):
+            raise ValueError("morph target budget")
+        def weights(obj):
+            w=obj.get("weights",[0]*len(targets))
+            if not isinstance(w,list) or len(w)!=len(targets) or any(type(x) not in (float,int) or not -4<=x<=4 for x in w):
+                raise ValueError("unsupported morph weight")
+            if "weights" in obj and not targets:raise ValueError("weights without targets")
+            return w
+        mw=weights(mesh)
+        nw=weights(node) if "weights" in node else mw
+        deltas=[]
+        for target in targets:
+            keys(target,("POSITION",),("POSITION",))
+            values,_=load(target["POSITION"],True)
+            if len(values)!=len(pos):raise ValueError("morph vertex count mismatch")
+            deltas.append(values)
+        if targets:
+            posed=[]
+            for i,p in enumerate(pos):
+                accum=[0.0]*3
+                for delta,w in zip(deltas,nw):
+                    if w==0:continue
+                    for k in range(3):accum[k]+=delta[i][k]*w
+                # Round the evaluated local position to IEEE float32, just as
+                # the native CPU comparison does. Not a shader precision claim.
+                point=struct.unpack("<3f",struct.pack("<3f",*(p[k]+accum[k] for k in range(3))))
+                if any(not math.isfinite(x) for x in point):raise ValueError("nonfinite morphed position")
+                posed.append(point)
+            pos=posed;bounds=[list(f(x) for x in zip(*pos)) for f in (min,max)]
     h=hashlib.sha256()
     for (idx,) in ids:
         if idx>=len(pos):raise ValueError("index outside position inventory")
@@ -111,15 +146,15 @@ def inspect(path, expected_sha256=None):
             "ordered_position_sha256":h.hexdigest(),"bin_sha256":hashlib.sha256(data).hexdigest(),"glb_sha256":digest}
 
 
-def review(approved,received,expected_sha256=None):
-    a,b=inspect(approved,expected_sha256),inspect(received)
-    return {"scope":"ordered_triangle_local_position_sequence","matched":a["triangles"]==b["triangles"] and a["ordered_position_sha256"]==b["ordered_position_sha256"],
+def review(approved,received,expected_sha256=None, *, default_morph_pose=False):
+    a,b=inspect(approved,expected_sha256,default_morph_pose=default_morph_pose),inspect(received,default_morph_pose=default_morph_pose)
+    return {"scope":"ordered_triangle_default_morph_pose_f32" if default_morph_pose else "ordered_triangle_local_position_sequence","matched":a["triangles"]==b["triangles"] and a["ordered_position_sha256"]==b["ordered_position_sha256"],
             "approved":a,"received":b}
 
 
-def run(approved,received,expected_sha256=None):
-    try:r=review(approved,received,expected_sha256)
-    except (OSError,ValueError,TypeError,IndexError,KeyError,struct.error,RecursionError):
+def run(approved,received,expected_sha256=None, *, default_morph_pose=False):
+    try:r=review(approved,received,expected_sha256,default_morph_pose=default_morph_pose)
+    except (OSError,ValueError,TypeError,IndexError,KeyError,struct.error,RecursionError,OverflowError):
         print("GLB triangle evidence unavailable",file=sys.stderr)
         return 2
     print(json.dumps(r,sort_keys=True));return int(not r["matched"])
@@ -129,7 +164,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("approved",type=Path);p.add_argument("received",type=Path)
     p.add_argument("--require-approved-sha256",help="independently approved GLB byte hash")
+    p.add_argument("--default-morph-pose",action="store_true",help="opt in to bounded default local morph-position receipt")
     a=p.parse_args()
-    return run(a.approved,a.received,a.require_approved_sha256)
+    return run(a.approved,a.received,a.require_approved_sha256,default_morph_pose=a.default_morph_pose)
 
 if __name__=="__main__":raise SystemExit(main())

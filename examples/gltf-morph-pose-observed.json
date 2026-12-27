@@ -1,0 +1,167 @@
+{
+  "three": "0.182.0",
+  "bin_sha256": "35d43d58c5bf6d9c69b17f73c5e9d73d92ecb79aa28f64328e8d706621e3db34",
+  "cases": {
+    "approved": {
+      "vertices": 4,
+      "triangles": 2,
+      "base_sha256": "5fe199d06b4a72e50baad99a20bee5024603d01af57d09e286694bbe6ba7be36",
+      "pose_sha256": "42611f92b2ef407006b87f1c433b2635f522702820e8f7d2b2637e26262bc616",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "weights": [
+        1,
+        0
+      ],
+      "matched": true
+    },
+    "wrong_mesh_weights": {
+      "vertices": 4,
+      "triangles": 2,
+      "base_sha256": "5fe199d06b4a72e50baad99a20bee5024603d01af57d09e286694bbe6ba7be36",
+      "pose_sha256": "49dcbb540354aab3547ed109c9403928a01883b17a2788307b8aa24368742ad9",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "weights": [
+        0,
+        1
+      ],
+      "matched": false
+    },
+    "wrong_node_override": {
+      "vertices": 4,
+      "triangles": 2,
+      "base_sha256": "5fe199d06b4a72e50baad99a20bee5024603d01af57d09e286694bbe6ba7be36",
+      "pose_sha256": "49dcbb540354aab3547ed109c9403928a01883b17a2788307b8aa24368742ad9",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "weights": [
+        0,
+        1
+      ],
+      "matched": false
+    },
+    "equivalent_node_override": {
+      "vertices": 4,
+      "triangles": 2,
+      "base_sha256": "5fe199d06b4a72e50baad99a20bee5024603d01af57d09e286694bbe6ba7be36",
+      "pose_sha256": "42611f92b2ef407006b87f1c433b2635f522702820e8f7d2b2637e26262bc616",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "weights": [
+        1,
+        0
+      ],
+      "matched": true
+    },
+    "equivalent_target_reorder": {
+      "vertices": 4,
+      "triangles": 2,
+      "base_sha256": "5fe199d06b4a72e50baad99a20bee5024603d01af57d09e286694bbe6ba7be36",
+      "pose_sha256": "42611f92b2ef407006b87f1c433b2635f522702820e8f7d2b2637e26262bc616",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "weights": [
+        0,
+        1
+      ],
+      "matched": true
+    },
+    "missing_mesh_weights": {
+      "vertices": 4,
+      "triangles": 2,
+      "base_sha256": "5fe199d06b4a72e50baad99a20bee5024603d01af57d09e286694bbe6ba7be36",
+      "pose_sha256": "5fe199d06b4a72e50baad99a20bee5024603d01af57d09e286694bbe6ba7be36",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "weights": [
+        0,
+        0
+      ],
+      "matched": false
+    },
+    "fractional_weights": {
+      "vertices": 4,
+      "triangles": 2,
+      "base_sha256": "5fe199d06b4a72e50baad99a20bee5024603d01af57d09e286694bbe6ba7be36",
+      "pose_sha256": "02559b63cd9e64983a5018c4a42f3a1b691f06963963f735606f28ee12be9294",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0.5
+        ]
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "matched": false
+    }
+  }
+}

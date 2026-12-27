@@ -738,3 +738,10 @@ not proof of actual cross-platform runtime behavior.
 The [same receipt's public-wheel calibration](examples/WHEEL-TAG-REVIEW.md#independent-public-artifact-calibration) verifies five checksum-pinned PyPI artifacts spanning pure Python, Linux ARM64, abi3, and macOS ARM64. Real directory entries are handled separately from file hashes. No wheel is installed or executed during review.
 
 [Exact ordered indexed-position receipt](examples/GLTF-TRIANGLE-REVIEW.md) (source, portable app, or installed CLI: `packreceipt gltf-triangle-review approved.glb received.glb`): actual Three.js decodes four GLBs with identical BIN bytes, counts and bounds. A wrong vertex reindex or reversed winding changes the submitted position sequence; a consistent reindex matches. A second three-layout native replay verifies packed/strided equality and catches wrong interleaved offsets despite unchanged counts and bounds. No renderer or appearance guarantee.
+
+For default shape-key/morph delivery, opt in to
+`packreceipt gltf-triangle-review approved.glb received.glb --default-morph-pose`.
+[Seven native GLTFLoader checks](examples/GLTF-TRIANGLE-REVIEW.md#default-morph-pose-is-a-separate-acceptance-boundary)
+show that identical base positions, BIN bytes and posed bounds can still hide the wrong
+default mesh or node weights; a consistent target reorder matches. Scoped to a single
+identity mesh node and exact float32 default local positions.

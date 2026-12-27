@@ -133,6 +133,7 @@ def main(argv: list[str] | None = None) -> int:
     triangle_parser.add_argument("approved",type=Path)
     triangle_parser.add_argument("received",type=Path)
     triangle_parser.add_argument("--require-approved-sha256",help="independently approved GLB byte hash")
+    triangle_parser.add_argument("--default-morph-pose",action="store_true",help="opt in to bounded default local morph-position receipt")
     scan_parser = sub.add_parser("scan", help="Hash a folder into a SHA-256 manifest.")
     scan_parser.add_argument("folder", type=Path)
     scan_parser.add_argument("--out", required=True, type=Path)
@@ -176,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
             return run(args.database,args.contract,args.require_contract_sha256)
         if args.command == "gltf-triangle-review":
             from .gltf_triangle_review import run
-            return run(args.approved,args.received,args.require_approved_sha256)
+            return run(args.approved,args.received,args.require_approved_sha256,default_morph_pose=args.default_morph_pose)
         if args.command == "scan":
             if args.label is not None and not args.label.strip():
                 raise ReceiptError("Label must not be empty.")
