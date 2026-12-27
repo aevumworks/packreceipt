@@ -1,0 +1,107 @@
+{
+  "three": "0.182.0",
+  "geometry_bin_sha256": "1d49b790f4d716cd6eae4c9f9c0f4ba05495dcec5da31135ae2f7deee4292949",
+  "cases": {
+    "baseline": {
+      "explicit": true,
+      "selected": [
+        4,
+        6
+      ],
+      "all": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "contract": "match",
+      "same_bin": true
+    },
+    "wrong_default": {
+      "explicit": true,
+      "selected": [
+        3,
+        3
+      ],
+      "all": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "contract": "different",
+      "same_bin": true
+    },
+    "reordered": {
+      "explicit": true,
+      "selected": [
+        4,
+        6
+      ],
+      "all": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "contract": "match",
+      "same_bin": true
+    },
+    "missing_default": {
+      "explicit": false,
+      "selected": [
+        3,
+        3
+      ],
+      "all": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "contract": "unverified",
+      "same_bin": true
+    },
+    "missing_after_reorder": {
+      "explicit": false,
+      "selected": [
+        4,
+        6
+      ],
+      "all": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "contract": "unverified",
+      "same_bin": true
+    }
+  },
+  "transfer": {
+    "scan_approved": 0,
+    "scan_wrong": 0,
+    "received_against_wrong_freeze": 0,
+    "received_against_approved_freeze": 1
+  }
+}

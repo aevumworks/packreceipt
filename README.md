@@ -205,6 +205,8 @@ The [direct glTF resource manifest review](examples/GLTF-RESOURCE-MANIFEST-REVIE
 
 The [named-material variant replay](examples/GLTF-VARIANT-REPLAY.md) exercises the actual Blender variant selector on an original three-swatch fixture: the default stays correct while two variant materials are swapped, whereas consistent reindexing preserves named selection. This scoped demonstration does not change extension admission or attest appearance.
 
+The [default scene replay](examples/GLTF-DEFAULT-SCENE-REPLAY.md) tests real three.js r182 object selection: complete embedded geometry can be transferred intact yet open the wrong declared scene. A consistent scene reorder preserves the intended selection, while a missing declaration remains unverified for the explicit-default fixture contract. No renderer or universal scene identity claim.
+
 The [direct SVG image manifest review](examples/SVG-IMAGE-MANIFEST-REVIEW.md)
 checks the approved SVG and linked image paths against a pinned approval receipt,
 without fetching image URIs.

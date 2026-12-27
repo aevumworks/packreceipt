@@ -145,3 +145,16 @@ jobs:
           python -B -m examples.epub_navigation_replay > observed-epub-navigation.json
           cat observed-epub-navigation.json
           python -c 'import json; a=json.load(open("observed-epub-navigation.json")); b=json.load(open("examples/epub-navigation-observed.json")); a.pop("pandoc"); b.pop("pandoc"); assert a == b'
+      - name: Activate Node for native three.js scene replay
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24'
+      - name: Reproduce native default scene selection independently of byte delivery
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          root="$(mktemp -d)"
+          (cd "$root"; npm pack three@0.182.0 --ignore-scripts --silent; echo "c3647e658e5a98b9aba0b16807e04bb5b8b163a4cc9b65e1e8e04cd6f211c650  three-0.182.0.tgz" | sha256sum -c -; tar -xzf three-0.182.0.tgz)
+          node examples/gltf_default_scene_replay.mjs "$root/package" > observed-gltf-default-scene.json
+          cat observed-gltf-default-scene.json
+          python -c 'import json; assert json.load(open("observed-gltf-default-scene.json"))==json.load(open("examples/gltf-default-scene-observed.json"))'
