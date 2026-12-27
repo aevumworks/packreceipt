@@ -89,3 +89,10 @@ the same pinned BatchReceipt source. A deliberately incomplete wrapper
 returns zero even after one actual image conversion fails; a separate run
 with a corrected fictional input recovers only its whole group. Correct
 pixel output and stale same-identity metadata are independently checked.
+
+### Localized media delivery
+
+[Three gates for a native subtitle batch](SUBTITLE-DELIVERY-HANDOFF.md)
+combine BatchReceipt inventory, CadenceWitness script roles, and
+PackReceipt's independently frozen delivery bytes. Exact semantic
+equality and exact approved byte equality remain distinct.

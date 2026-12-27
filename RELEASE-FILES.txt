@@ -28,6 +28,7 @@ examples/SAFETENSORS-SHARD-REVIEW.md
 examples/SEARCH-REPLAY.md
 examples/SQLITE-ROWID-REVIEW.md
 examples/SQLITE-WAL-REPLAY.md
+examples/SUBTITLE-DELIVERY-HANDOFF.md
 examples/SUPPLEMENT-RECEIPT.md
 examples/SVG-IMAGE-MANIFEST-REVIEW.md
 examples/TAR-TRANSPORT-REPLAY.md
@@ -88,6 +89,8 @@ examples/report_browser_replay.py
 examples/safetensors_shard_review.py
 examples/sqlite_rowid_review.py
 examples/sqlite_wal_replay.py
+examples/subtitle-delivery-observed.json
+examples/subtitle_delivery_handoff.py
 examples/supplement_receipt.py
 examples/svg_image_manifest_review.py
 examples/tar_manifest_review.py

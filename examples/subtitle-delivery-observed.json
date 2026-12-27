@@ -1,0 +1,189 @@
+{
+  "approved_source_unchanged": true,
+  "batchreceipt_revision": "b6b696203c744ae102febe0db727873be90f52ce",
+  "cadencewitness_revision": "f03dd62f4386b56113173db81375880883837981",
+  "cases": {
+    "correct": {
+      "all_gates_match": true,
+      "approved_bytes_match": true,
+      "naive_frozen_bytes_match": true,
+      "receiver": {
+        "inventory_exit": 0,
+        "script_exit": 0,
+        "script_ids": {
+          "differs": [],
+          "matches": [
+            "episode-a",
+            "episode-b"
+          ],
+          "unverified": []
+        }
+      },
+      "sender": {
+        "inventory_exit": 0,
+        "script_exit": 0,
+        "script_ids": {
+          "differs": [],
+          "matches": [
+            "episode-a",
+            "episode-b"
+          ],
+          "unverified": []
+        }
+      }
+    },
+    "legacy_before_freeze": {
+      "all_gates_match": false,
+      "approved_bytes_match": false,
+      "naive_frozen_bytes_match": true,
+      "receiver": {
+        "inventory_exit": 0,
+        "script_exit": 2,
+        "script_ids": {
+          "differs": [],
+          "matches": [
+            "episode-a"
+          ],
+          "unverified": [
+            "episode-b"
+          ]
+        }
+      },
+      "sender": {
+        "inventory_exit": 0,
+        "script_exit": 2,
+        "script_ids": {
+          "differs": [],
+          "matches": [
+            "episode-a"
+          ],
+          "unverified": [
+            "episode-b"
+          ]
+        }
+      }
+    },
+    "missing_after_freeze": {
+      "all_gates_match": false,
+      "approved_bytes_match": false,
+      "naive_frozen_bytes_match": false,
+      "receiver": {
+        "inventory_exit": 1,
+        "script_exit": 2,
+        "script_ids": {
+          "differs": [],
+          "matches": [
+            "episode-a"
+          ],
+          "unverified": [
+            "episode-b"
+          ]
+        }
+      },
+      "sender": {
+        "inventory_exit": 0,
+        "script_exit": 0,
+        "script_ids": {
+          "differs": [],
+          "matches": [
+            "episode-a",
+            "episode-b"
+          ],
+          "unverified": []
+        }
+      }
+    },
+    "reordered_after_freeze": {
+      "all_gates_match": false,
+      "approved_bytes_match": false,
+      "naive_frozen_bytes_match": false,
+      "receiver": {
+        "inventory_exit": 0,
+        "script_exit": 0,
+        "script_ids": {
+          "differs": [],
+          "matches": [
+            "episode-a",
+            "episode-b"
+          ],
+          "unverified": []
+        }
+      },
+      "sender": {
+        "inventory_exit": 0,
+        "script_exit": 0,
+        "script_ids": {
+          "differs": [],
+          "matches": [
+            "episode-a",
+            "episode-b"
+          ],
+          "unverified": []
+        }
+      }
+    },
+    "swapped_after_freeze": {
+      "all_gates_match": false,
+      "approved_bytes_match": false,
+      "naive_frozen_bytes_match": false,
+      "receiver": {
+        "inventory_exit": 0,
+        "script_exit": 1,
+        "script_ids": {
+          "differs": [
+            "episode-b"
+          ],
+          "matches": [
+            "episode-a"
+          ],
+          "unverified": []
+        }
+      },
+      "sender": {
+        "inventory_exit": 0,
+        "script_exit": 0,
+        "script_ids": {
+          "differs": [],
+          "matches": [
+            "episode-a",
+            "episode-b"
+          ],
+          "unverified": []
+        }
+      }
+    },
+    "swapped_before_freeze": {
+      "all_gates_match": false,
+      "approved_bytes_match": false,
+      "naive_frozen_bytes_match": true,
+      "receiver": {
+        "inventory_exit": 0,
+        "script_exit": 1,
+        "script_ids": {
+          "differs": [
+            "episode-b"
+          ],
+          "matches": [
+            "episode-a"
+          ],
+          "unverified": []
+        }
+      },
+      "sender": {
+        "inventory_exit": 0,
+        "script_exit": 1,
+        "script_ids": {
+          "differs": [
+            "episode-b"
+          ],
+          "matches": [
+            "episode-a"
+          ],
+          "unverified": []
+        }
+      }
+    }
+  },
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "mkvmerge": "mkvmerge v92.0 ('Everglow') 64-bit"
+}

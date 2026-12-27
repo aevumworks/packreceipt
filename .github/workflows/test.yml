@@ -110,3 +110,21 @@ jobs:
           python -B -m examples.imagemagick_recovery_replay --batchreceipt-root _batchreceipt-recovery --imagemagick "$tool" > observed-imagemagick-recovery.json
           cat observed-imagemagick-recovery.json
           python -c 'import json; a=json.load(open("observed-imagemagick-recovery.json")); b=json.load(open("examples/imagemagick-recovery-observed.json")); a.pop("imagemagick"); b.pop("imagemagick"); assert a == b'
+      - name: Checkout pinned public subtitle acceptance source
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        uses: actions/checkout@v4
+        with:
+          repository: aevumworks/cadencewitness
+          ref: f03dd62f4386b56113173db81375880883837981
+          path: _cadencewitness-subtitle
+          persist-credentials: false
+      - name: Reproduce three independent localized subtitle delivery gates
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! command -v mkvmerge >/dev/null || ! command -v mkvextract >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg mkvtoolnix
+          fi
+          python -B -m examples.subtitle_delivery_handoff --batchreceipt-root _batchreceipt-recovery --cadencewitness-root _cadencewitness-subtitle > observed-subtitle-delivery.json
+          cat observed-subtitle-delivery.json
+          python -c 'import json; a=json.load(open("observed-subtitle-delivery.json")); b=json.load(open("examples/subtitle-delivery-observed.json")); assert all(a[k]==b[k] for k in ("cases","approved_source_unchanged","batchreceipt_revision","cadencewitness_revision"))'
