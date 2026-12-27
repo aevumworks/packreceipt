@@ -190,6 +190,8 @@ uses actual FFmpeg subtitle and WAV cue controls. A candidate's own receipt
 passes even when a font or editing marker was lost before transfer.
 The [direct glTF resource manifest review](examples/GLTF-RESOURCE-MANIFEST-REVIEW.md) compares approved JSON, external buffers and images against a pinned receipt without fetching URI targets. In the native Blender 4.3.2 replay an unchanged glTF imported successfully with missing image data or substituted resources; only the intact three-file package matched. This is a scoped source-tree receipt, not a renderer or glTF validator. [Optional GLB mode](examples/GLTF-RESOURCE-MANIFEST-REVIEW.md#binary-gltf-can-still-depend-on-external-images) streams the full approved binary file and checks direct external dependencies; a successful native import does not prove the standalone delivery is complete.
 
+The [named-material variant replay](examples/GLTF-VARIANT-REPLAY.md) exercises the actual Blender variant selector on an original three-swatch fixture: the default stays correct while two variant materials are swapped, whereas consistent reindexing preserves named selection. This scoped demonstration does not change extension admission or attest appearance.
+
 The [direct SVG image manifest review](examples/SVG-IMAGE-MANIFEST-REVIEW.md)
 checks the approved SVG and linked image paths against a pinned approval receipt,
 without fetching image URIs.

@@ -15,6 +15,7 @@ examples/EXECUTABLE-REVIEW.md
 examples/FILE-IDENTITY-REVIEW.md
 examples/GITLINK-ARCHIVE-REPLAY.md
 examples/GLTF-RESOURCE-MANIFEST-REVIEW.md
+examples/GLTF-VARIANT-REPLAY.md
 examples/LFS-PAYLOAD-REVIEW.md
 examples/LINE-ENDING-REVIEW.md
 examples/MEDIA-HANDOFF-REPLAY.md
@@ -50,8 +51,10 @@ examples/folder_scale_replay.py
 examples/git_tree_zip_review.py
 examples/glb-resource-observed.json
 examples/gltf-resource-observed.json
+examples/gltf-variant-observed.json
 examples/gltf_resource_manifest_review.py
 examples/gltf_resource_replay.py
+examples/gltf_variant_replay.py
 examples/lfs_batch_handoff.py
 examples/lfs_payload_review.py
 examples/line_ending_review.py
@@ -118,6 +121,7 @@ tests/test_git_tar_transport_replay.py
 tests/test_gitlink_archive_replay.py
 tests/test_glb_resource_manifest_review.py
 tests/test_gltf_resource_manifest_review.py
+tests/test_gltf_variant_replay.py
 tests/test_lfs_payload_review.py
 tests/test_line_ending_review.py
 tests/test_manifest_pin.py

@@ -1,0 +1,171 @@
+{
+  "graph": {
+    "approved": {
+      "matches_approval": true,
+      "resolved": {
+        "beach": "beach.png",
+        "default": "midnight.png",
+        "midnight": "midnight.png",
+        "street": "street.png"
+      }
+    },
+    "reindexed": {
+      "matches_approval": true,
+      "resolved": {
+        "beach": "beach.png",
+        "default": "midnight.png",
+        "midnight": "midnight.png",
+        "street": "street.png"
+      }
+    },
+    "swapped": {
+      "matches_approval": false,
+      "resolved": {
+        "beach": "street.png",
+        "default": "midnight.png",
+        "midnight": "midnight.png",
+        "street": "beach.png"
+      }
+    }
+  },
+  "native": {
+    "blender": "4.3.2",
+    "cases": {
+      "approved": {
+        "reset": {
+          "image": "midnight.png",
+          "rgb": [
+            0,
+            0,
+            1
+          ]
+        },
+        "states": {
+          "beach": {
+            "image": "beach.png",
+            "rgb": [
+              1,
+              1,
+              0
+            ]
+          },
+          "default": {
+            "image": "midnight.png",
+            "rgb": [
+              0,
+              0,
+              1
+            ]
+          },
+          "midnight": {
+            "image": "midnight.png",
+            "rgb": [
+              0,
+              0,
+              1
+            ]
+          },
+          "street": {
+            "image": "street.png",
+            "rgb": [
+              0,
+              1,
+              0
+            ]
+          }
+        },
+        "vertices": 3
+      },
+      "reindexed": {
+        "reset": {
+          "image": "midnight.png",
+          "rgb": [
+            0,
+            0,
+            1
+          ]
+        },
+        "states": {
+          "beach": {
+            "image": "beach.png",
+            "rgb": [
+              1,
+              1,
+              0
+            ]
+          },
+          "default": {
+            "image": "midnight.png",
+            "rgb": [
+              0,
+              0,
+              1
+            ]
+          },
+          "midnight": {
+            "image": "midnight.png",
+            "rgb": [
+              0,
+              0,
+              1
+            ]
+          },
+          "street": {
+            "image": "street.png",
+            "rgb": [
+              0,
+              1,
+              0
+            ]
+          }
+        },
+        "vertices": 3
+      },
+      "swapped": {
+        "reset": {
+          "image": "midnight.png",
+          "rgb": [
+            0,
+            0,
+            1
+          ]
+        },
+        "states": {
+          "beach": {
+            "image": "street.png",
+            "rgb": [
+              0,
+              1,
+              0
+            ]
+          },
+          "default": {
+            "image": "midnight.png",
+            "rgb": [
+              0,
+              0,
+              1
+            ]
+          },
+          "midnight": {
+            "image": "midnight.png",
+            "rgb": [
+              0,
+              0,
+              1
+            ]
+          },
+          "street": {
+            "image": "beach.png",
+            "rgb": [
+              1,
+              1,
+              0
+            ]
+          }
+        },
+        "vertices": 3
+      }
+    }
+  }
+}
