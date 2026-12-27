@@ -150,6 +150,7 @@ examples/subtitle_delivery_handoff.py
 examples/supplement_receipt.py
 examples/svg_image_manifest_review.py
 examples/tar_manifest_review.py
+examples/try_local_lock.py
 examples/try_receipts.py
 examples/verify-folder-in-browser.html
 examples/wheel-dependency-observed.json

@@ -9,6 +9,7 @@ import unittest
 
 from packreceipt.local_lock_review import capture,review
 from examples.local_lock_source_replay import replay
+from examples.try_local_lock import trial
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -22,6 +23,11 @@ def lock_text(path):
 
 @unittest.skipUnless(sys.version_info >= (3,11),"Python 3.11+ stdlib TOML required")
 class LocalLockTests(unittest.TestCase):
+    def test_install_free_trial(self):
+        result=trial()
+        self.assertEqual([result[k] for k in ("relocated_exact_exit","changed_source_exit","wrong_contract_pin_exit")],[0,1,2])
+        self.assertTrue(result["approved_source_preserved"])
+
     def test_pinned_exact_tree_and_relative_parent(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp);locks=root/"locks";locks.mkdir();pkg=root/"pkg";pkg.mkdir()

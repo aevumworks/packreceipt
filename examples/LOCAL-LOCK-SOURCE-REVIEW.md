@@ -28,6 +28,20 @@ python -B -m examples.local_lock_source_replay
 The replay requires Python 3.11+ and a native pip version with `pip lock`
 (tested 26.3); [recorded outcomes](local-lock-source-observed.json).
 
+## Try it without pip or installing anything
+
+From a source checkout, Python 3.11+ only:
+
+```sh
+python -S -B -m examples.try_local_lock
+```
+
+This fictional, temporary two-file source tree needs no pip or network.
+It invokes the actual CLI: an unchanged relocated copy returns 0,
+a copy with changed/removed/added files returns 1, and an incorrect
+independent contract pin returns 2. The original source and lock
+remain unchanged. No build or package install is attempted.
+
 ## Independently approve a local source roster before building
 
 For an already approved PEP 751 local-directory-only lock, explicitly
