@@ -1,0 +1,66 @@
+{
+  "scope": "public_index_and_remote_header_metadata_only",
+  "index_bytes": 27752,
+  "index_sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+  "repo": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "rows": [
+    {
+      "shard": "model-00001-of-00004.safetensors",
+      "header_bytes": 9368,
+      "file_bytes": 3945441440,
+      "tensor_count": 82,
+      "dtypes": {
+        "BF16": 82
+      },
+      "header_sha256": "3afb560369ab8160cae46cbd11dad701a835c20a3ad9dd4562d0b2696e445cae",
+      "missing": 0,
+      "unexpected": 0,
+      "declared_payload_bytes": 3945432064
+    },
+    {
+      "shard": "model-00002-of-00004.safetensors",
+      "header_bytes": 11080,
+      "file_bytes": 3864726352,
+      "tensor_count": 97,
+      "dtypes": {
+        "BF16": 97
+      },
+      "header_sha256": "20e0d104bddf53b6cf4ec70ff5bc40fdaef61da779ed2f57527d6390bb6abc67",
+      "missing": 0,
+      "unexpected": 0,
+      "declared_payload_bytes": 3864715264
+    },
+    {
+      "shard": "model-00003-of-00004.safetensors",
+      "header_bytes": 11152,
+      "file_bytes": 3864726424,
+      "tensor_count": 97,
+      "dtypes": {
+        "BF16": 97
+      },
+      "header_sha256": "7d4c92793e1771da420b91e721c5d6858076b06691f1bf1bca16b457ec8ed52a",
+      "missing": 0,
+      "unexpected": 0,
+      "declared_payload_bytes": 3864715264
+    },
+    {
+      "shard": "model-00004-of-00004.safetensors",
+      "header_bytes": 7232,
+      "file_bytes": 3556377672,
+      "tensor_count": 63,
+      "dtypes": {
+        "BF16": 63
+      },
+      "header_sha256": "ce6c55b46ee119c95277aa1dadfdb6031f130e44f6ead73f83280278ce92e896",
+      "missing": 0,
+      "unexpected": 0,
+      "declared_payload_bytes": 3556370432
+    }
+  ],
+  "metadata_bytes_read": 66616,
+  "declared_payload_bytes": 15231233024,
+  "index_total_size_matches": true,
+  "all_rosters_match": true,
+  "tensor_span_schema_verified": true
+}

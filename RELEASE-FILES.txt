@@ -56,6 +56,7 @@ examples/observed-pdf-attachment-handoff.json
 examples/observed-qwen-public-headers.json
 examples/observed-qwen3b-public-headers.json
 examples/observed-qwen3b-span-headers.json
+examples/observed-qwen7b-span-headers.json
 examples/observed-report-browser.json
 examples/observed-xlsx-declaration-handoff.json
 examples/observed-zip-unicode-cpython310.json

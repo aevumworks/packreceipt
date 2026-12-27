@@ -72,7 +72,13 @@ with strict mode passed all 434 BF16 declarations, using the same 85,197
 metadata body bytes. Excluding the added verification field, the new report
 exactly matches the earlier observation, including both header SHA-256 values.
 See [the recorded strict result](observed-qwen3b-span-headers.json). No tensor
-payload was read.
+payload was read. A second actual strict replay of the pinned Qwen
+2.5-7B-Instruct revision a09a35458c702b33eeacc393d103063234e8bc28
+with approved index SHA-256
+`624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028`
+also passed 339 BF16 declarations across four shards. The [strict report](observed-qwen7b-span-headers.json)
+records 66,616 metadata-body bytes, 15,231,233,024 declared payload bytes
+(not read), and each previous header digest unchanged.
 
 This is a bounded arithmetic consistency check, not general native
 format validation; the native parser may enforce additional constraints.
