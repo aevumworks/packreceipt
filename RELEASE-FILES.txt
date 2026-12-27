@@ -20,6 +20,7 @@ examples/FILE-IDENTITY-REVIEW.md
 examples/GITLINK-ARCHIVE-REPLAY.md
 examples/GLTF-DEFAULT-SCENE-REPLAY.md
 examples/GLTF-RESOURCE-MANIFEST-REVIEW.md
+examples/GLTF-TRIANGLE-REVIEW.md
 examples/GLTF-VARIANT-REPLAY.md
 examples/IMAGEMAGICK-RECOVERY.md
 examples/LFS-PAYLOAD-REVIEW.md
@@ -76,11 +77,13 @@ examples/glb-resource-observed.json
 examples/gltf-default-scene-observed.json
 examples/gltf-public-default-scene-observed.json
 examples/gltf-resource-observed.json
+examples/gltf-triangle-observed.json
 examples/gltf-variant-observed.json
 examples/gltf_default_scene_replay.mjs
 examples/gltf_public_default_scene_replay.mjs
 examples/gltf_resource_manifest_review.py
 examples/gltf_resource_replay.py
+examples/gltf_triangle_replay.mjs
 examples/gltf_variant_replay.py
 examples/imagemagick-recovery-observed.json
 examples/imagemagick_recovery_replay.py
@@ -151,6 +154,7 @@ packreceipt/wheel_tag_review.py
 pyproject.toml
 scripts/build_release.py
 scripts/build_wheel.py
+scripts/gltf_triangle_review.py
 scripts/installed_smoke.py
 scripts/release_console_contract.json
 scripts/release_set_review.py
@@ -175,6 +179,7 @@ tests/test_gitlink_archive_replay.py
 tests/test_glb_resource_manifest_review.py
 tests/test_gltf_default_scene_observation.py
 tests/test_gltf_resource_manifest_review.py
+tests/test_gltf_triangle_review.py
 tests/test_gltf_variant_replay.py
 tests/test_lfs_payload_review.py
 tests/test_line_ending_review.py

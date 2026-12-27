@@ -1,0 +1,27 @@
+import copy,json,struct,tempfile,unittest
+from pathlib import Path
+from scripts.gltf_triangle_review import inspect,review
+
+def make(doc,data):
+    j=json.dumps(doc).encode();j+=b" "*((-len(j))%4)
+    return struct.pack("<4sII",b"glTF",2,28+len(j)+len(data))+struct.pack("<II",len(j),0x4e4f534a)+j+struct.pack("<II",len(data),0x004e4942)+data
+
+class TriangleTests(unittest.TestCase):
+    def test_exact_sequence_and_refused_scope(self):
+        data=struct.pack("<9f3H",0,0,0,1,0,0,0,1,0,0,1,2)+b"\0\0"
+        doc={"asset":{"version":"2.0"},"buffers":[{"byteLength":42}],
+             "bufferViews":[{"buffer":0,"byteLength":36},{"buffer":0,"byteOffset":36,"byteLength":6}],
+             "accessors":[{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3","min":[0,0,0],"max":[1,1,0]},
+                          {"bufferView":1,"componentType":5123,"count":3,"type":"SCALAR"}],
+             "meshes":[{"primitives":[{"attributes":{"POSITION":0},"indices":1}]}],
+             "nodes":[{"mesh":0}],"scenes":[{"nodes":[0]}],"scene":0}
+        with tempfile.TemporaryDirectory() as td:
+            a=Path(td)/"a.glb";b=Path(td)/"b.glb";a.write_bytes(make(doc,data));b.write_bytes(a.read_bytes())
+            self.assertTrue(review(a,b)["matched"])
+            b.write_bytes(make(doc,data[:36]+struct.pack("<3H",0,2,1)+b"\0\0"))
+            self.assertFalse(review(a,b)["matched"])
+            for path,key,value in [("buffers","uri","external.bin"),("nodes","translation",[1,0,0]),("accessors","byteOffset",100)]:
+                bad=copy.deepcopy(doc);bad[path][0][key]=value;b.write_bytes(make(bad,data))
+                with self.assertRaises(ValueError):inspect(b)
+            b.write_bytes(make(doc,data[:36]+struct.pack("<3H",0,1,8)+b"\0\0"))
+            with self.assertRaises(ValueError):inspect(b)

@@ -1,0 +1,82 @@
+{
+  "three": "0.182.0",
+  "bin_sha256": "bfe50e65e20a6cbbafe7b86070ab58bbd0356f8b828d9baf9da3b24a13d98feb",
+  "cases": {
+    "baseline": {
+      "vertices": 4,
+      "triangles": 2,
+      "ordered_position_sha256": "5fe199d06b4a72e50baad99a20bee5024603d01af57d09e286694bbe6ba7be36",
+      "matched": true,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "same_bin": true
+    },
+    "wrong_reorder": {
+      "vertices": 4,
+      "triangles": 2,
+      "ordered_position_sha256": "f5f58e114a52eb063af0a9481ba0d23865bcad643dfc1c94934abbfa0977337e",
+      "matched": false,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "same_bin": true
+    },
+    "consistent_reindex": {
+      "vertices": 4,
+      "triangles": 2,
+      "ordered_position_sha256": "5fe199d06b4a72e50baad99a20bee5024603d01af57d09e286694bbe6ba7be36",
+      "matched": true,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "same_bin": true
+    },
+    "flipped_winding": {
+      "vertices": 4,
+      "triangles": 2,
+      "ordered_position_sha256": "1f584003ebe386a4a4e1de964c488edc60588602ee420d9145287d61f76f911a",
+      "matched": false,
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "same_bin": true
+    }
+  }
+}

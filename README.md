@@ -708,3 +708,5 @@ metadata is rejected before writing a wheel. This is a declaration gate,
 not proof of actual cross-platform runtime behavior.
 
 The [same receipt's public-wheel calibration](examples/WHEEL-TAG-REVIEW.md#independent-public-artifact-calibration) verifies five checksum-pinned PyPI artifacts spanning pure Python, Linux ARM64, abi3, and macOS ARM64. Real directory entries are handled separately from file hashes. No wheel is installed or executed during review.
+
+[Exact ordered indexed-position receipt](examples/GLTF-TRIANGLE-REVIEW.md): actual Three.js decodes four GLBs with identical BIN bytes, counts and bounds. A wrong vertex reindex or reversed winding changes the submitted position sequence; a consistent reindex matches. No renderer or appearance guarantee.

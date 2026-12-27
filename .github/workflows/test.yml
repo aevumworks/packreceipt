@@ -169,6 +169,8 @@ jobs:
           root="$(mktemp -d)"
           (cd "$root"; npm pack three@0.182.0 --ignore-scripts --silent; echo "c3647e658e5a98b9aba0b16807e04bb5b8b163a4cc9b65e1e8e04cd6f211c650  three-0.182.0.tgz" | sha256sum -c -; tar -xzf three-0.182.0.tgz)
           node examples/gltf_default_scene_replay.mjs "$root/package" > observed-gltf-default-scene.json
+          node examples/gltf_triangle_replay.mjs "$root/package" > observed-gltf-triangle.json
+          python -c 'import json; assert json.load(open("observed-gltf-triangle.json"))==json.load(open("examples/gltf-triangle-observed.json"))'
           cat observed-gltf-default-scene.json
           python -c 'import json; assert json.load(open("observed-gltf-default-scene.json"))==json.load(open("examples/gltf-default-scene-observed.json"))'
       - name: Require real wheel console-script binding replay
