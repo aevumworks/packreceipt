@@ -1,9 +1,11 @@
-"""One no-dependency local trial for folder, wheel, npm and GLB receipt commands."""
+"""Install-free fictional delivery trial across six independent receipt groups."""
+from contextlib import closing
 import hashlib
 import io
 import json
 from pathlib import Path
 import struct
+import sqlite3
 import subprocess
 import sys
 import tarfile
@@ -22,6 +24,12 @@ def command(*args):
     return result.returncode,json.loads(result.stdout)
 
 
+def pack_glb(doc,data):
+    j=json.dumps(doc).encode();j+=b" "*((-len(j))%4)
+    return (struct.pack("<4sII",b"glTF",2,28+len(j)+len(data))+struct.pack("<II",len(j),0x4e4f534a)+j
+            +struct.pack("<II",len(data),0x004e4942)+data)
+
+
 def glb(winding):
     data=struct.pack("<9f3H",0,0,0,1,0,0,0,1,0,*winding)+b"\0\0"
     doc={"asset":{"version":"2.0"},"buffers":[{"byteLength":42}],
@@ -30,9 +38,27 @@ def glb(winding):
                       {"bufferView":1,"componentType":5123,"count":3,"type":"SCALAR"}],
          "meshes":[{"primitives":[{"attributes":{"POSITION":0},"indices":1}]}],
          "nodes":[{"mesh":0}],"scenes":[{"nodes":[0]}],"scene":0}
-    j=json.dumps(doc).encode();j+=b" "*((-len(j))%4)
-    return (struct.pack("<4sII",b"glTF",2,28+len(j)+len(data))+struct.pack("<II",len(j),0x4e4f534a)+j
-            +struct.pack("<II",len(data),0x004e4942)+data)
+    return pack_glb(doc,data)
+
+
+def morph(override=None,baked=False):
+    base=[0,0,0,1,0,0,0,1,0]
+    delta=[0,0,1,0,0,0,0,0,0]
+    data=struct.pack("<18f3H",*([x+y for x,y in zip(base,delta)] if baked else base),*delta,0,1,2)+b"\0\0"
+    doc={"asset":{"version":"2.0"},"buffers":[{"byteLength":78}],
+         "bufferViews":[{"buffer":0,"byteLength":36},{"buffer":0,"byteOffset":36,"byteLength":36},
+                        {"buffer":0,"byteOffset":72,"byteLength":6}],
+         "accessors":[{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3",
+                       "min":[0,0,0],"max":[1,1,int(baked)]},
+                      {"bufferView":1,"componentType":5126,"count":3,"type":"VEC3","min":[0,0,0],"max":[0,0,1]},
+                      {"bufferView":2,"componentType":5123,"count":3,"type":"SCALAR"}],
+         "meshes":[{"primitives":[{"attributes":{"POSITION":0},"indices":2}]}],
+         "nodes":[{"mesh":0}],"scenes":[{"nodes":[0]}],"scene":0}
+    if not baked:
+        doc["meshes"][0]["weights"]=[1]
+        doc["meshes"][0]["primitives"][0]["targets"]=[{"POSITION":1}]
+        if override is not None:doc["nodes"][0]["weights"]=[override]
+    return pack_glb(doc,data)
 
 
 def tar_package(path,selected):
@@ -48,6 +74,7 @@ def trial():
     if code or not folder["demo_ok"]:
         raise RuntimeError("folder demo failed")
     result={"folder":[{"case":c["case"],"exit":c["exit"],"matched":c["exit"]==0} for c in folder["cases"]]}
+    skipped={}
     with tempfile.TemporaryDirectory(prefix="packreceipt-try-") as tmp:
         base=Path(tmp)
         wheel=base/"wheel";wheel.mkdir();wrong=base/"wrong";wrong.mkdir()
@@ -85,7 +112,48 @@ def trial():
             if code!=expected or r["approved"]["bounds"]!=r["received"]["bounds"]:
                 raise RuntimeError("GLB trial mismatch")
             result["glb"].append({"case":label,"exit":code,"bounds_match":True,"sequence_matches":r["matched"]})
-    return {"trial_ok":True,"receipts":result}
+        approved=base/"morph-approved.glb";approved.write_bytes(morph())
+        wrong=base/"morph-wrong.glb";wrong.write_bytes(morph(override=0))
+        baked=base/"morph-baked.glb";baked.write_bytes(morph(baked=True))
+        pin=hashlib.sha256(approved.read_bytes()).hexdigest()
+        result["morph_pose"]=[]
+        for path,label,expected,same_bin in [(approved,"approved",0,True),
+                (wrong,"wrong_default_override",1,True),(baked,"equivalent_baked_pose",0,False)]:
+            code,r=command("gltf-triangle-review",approved,path,"--default-morph-pose",
+                           "--require-approved-sha256",pin)
+            if code!=expected or r["matched"]!=(expected==0) or (
+                r["approved"]["bin_sha256"]==r["received"]["bin_sha256"])!=same_bin:
+                raise RuntimeError("morph pose trial mismatch")
+            result["morph_pose"].append({"case":label,"exit":code,"bin_matches":same_bin,
+                                        "pose_matches":r["matched"]})
+        if sqlite3.sqlite_version_info < (3,37,0):
+            skipped["sqlite_fk"]="SQLite 3.37 or newer required"
+        else:
+            policy=base/"approved-fk.json"
+            policy.write_text(json.dumps({"tables":{"parent":[],"child":[{
+                "parent":"parent","columns":[["parent_id","id"]],
+                "on_update":"NO ACTION","on_delete":"CASCADE"}]}}),encoding="utf8")
+            pin=hashlib.sha256(policy.read_bytes()).hexdigest()
+            result["sqlite_fk"]=[]
+            for label,relation,child,expected in [("approved"," REFERENCES parent(id) ON DELETE CASCADE",17,0),
+                    ("orphan"," REFERENCES parent(id) ON DELETE CASCADE",71,1),("missing_declaration","",17,1)]:
+                path=base/(label+".db")
+                with closing(sqlite3.connect(path)) as db:
+                    db.execute("PRAGMA foreign_keys=OFF")
+                    db.executescript("CREATE TABLE parent(id INTEGER PRIMARY KEY);"
+                                     "CREATE TABLE child(parent_id INTEGER"+relation+");"
+                                     "INSERT INTO parent VALUES(17);")
+                    db.execute("INSERT INTO child VALUES(?)",(child,));db.commit()
+                before=path.read_bytes()
+                code,r=command("sqlite-fk-review",path,policy,"--require-contract-sha256",pin)
+                if code!=expected or not r["integrity_ok"] or (
+                    r["declared_relations_match"]!=(label!="missing_declaration")) or (
+                    r["foreign_key_violations"]!=int(label=="orphan")) or path.read_bytes()!=before:
+                    raise RuntimeError("SQLite trial mismatch")
+                result["sqlite_fk"].append({"case":label,"exit":code,"integrity_ok":True,
+                    "declarations_match":r["declared_relations_match"],"violations":r["foreign_key_violations"]})
+    return {"trial_ok":True,"all_receipts_exercised":not skipped,
+            "verdict_count":sum(map(len,result.values())),"skipped":skipped,"receipts":result}
 
 
 if __name__=="__main__":

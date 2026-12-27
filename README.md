@@ -51,7 +51,7 @@ existing linked output without changing the input. This verifies
 a specific development source, not a new published package.
 
 
-## Four complete receipts in one local trial (no installation)
+## Six delivery checks in one local trial (no installation)
 
 From the extracted **current development source**, run:
 
@@ -59,7 +59,11 @@ From the extracted **current development source**, run:
 python -S -B -m examples.try_receipts
 ```
 
-Look for `"trial_ok": true`. Nine real CLI verdicts exercise four kinds of delivery with invented files only, no network or dependencies. The intentional mismatches exit 1 inside the trial; the trial itself exits 0 when all expected outcomes agree.
+Look for `"trial_ok": true`, `"all_receipts_exercised": true` and `"verdict_count": 15`.
+Six receipt groups use invented files only, with no network or third-party dependencies.
+SQLite 3.37+ is required for the foreign-key group; older bundled SQLite versions explicitly
+report that group in `skipped` and execute the other 12 verdicts. Intentional mismatches
+exit 1 inside the trial; the trial itself exits 0 when all executed outcomes agree.
 
 | You need to know | Command | Trial catches |
 | --- | --- | --- |
@@ -68,6 +72,7 @@ Look for `"trial_ok": true`. Nine real CLI verdicts exercise four kinds of deliv
 | Does an npm package select the approved export file? | `npm-export-review` | existing but wrong module target |
 | Does a settled SQLite file retain approved foreign keys and valid references? | `sqlite-fk-review` | integrity OK but orphan or missing constraint |
 | Did a repacked GLB preserve ordered local triangle positions? | `gltf-triangle-review` | same bounds but reversed winding |
+| Did a default morph pose survive? | `gltf-triangle-review --default-morph-pose` | same BIN, wrong node weight; baked equivalent passes |
 
 The trial is a source-only introduction; it creates and deletes its own temporary fixtures and does not install or execute package contents. These specific receipt commands are included in *current development* source and locally built zipapps/wheels, not the published v0.1.0. See the individual guides for exact scopes and real native calibration.
 

@@ -24,7 +24,7 @@
 查看 `"demo_ok": true`；发送方保持原样，只使用并清理自建的临时文件。
 新构建的开发版便携包也可运行 `demo`，已发布的 v0.1.0 不含此命令。
 
-## 一条命令体验四类交付验收（免安装）
+## 一条命令体验六类交付验收（免安装）
 
 在解压后的**当前开发源码**根目录执行：
 
@@ -32,7 +32,15 @@
 python -S -B -m examples.try_receipts
 ```
 
-输出 `"trial_ok": true`，表示九次真实命令结果符合预期。虚构样例覆盖文件夹同大小错版/缺件、wheel 内部标签与 RECORD 的独立差异、npm 安装入口选错文件、GLB 边界相同但三角顶点顺序改变。全程不联网、不安装第三方包、不执行待验收代码，临时样例自动清理。相关命令可在当前开发源码及本地构建的便携包/安装版使用，不属于已发布 v0.1.0；详细范围见 [wheel](examples/WHEEL-TAG-REVIEW.md)、[npm](examples/NPM-EXPORT-REVIEW.md) 与 [GLB](examples/GLTF-TRIANGLE-REVIEW.md)。
+看到 `"trial_ok": true`、`"all_receipts_exercised": true` 与 `"verdict_count": 15`，
+表示六组真实命令结果均符合预期。样例覆盖文件夹同大小错版／缺件、wheel 内部标签、
+npm 错入口、GLB 三角顶点顺序和默认变形姿态，以及 SQLite 外键。
+如果 Python 自带 SQLite 版本低于 3.37，报告会明确列出跳过的外键组，
+其余 12 次命令仍实际执行，不会冒充完整通过。全程不联网、不安装第三方包、
+不执行待验收代码，临时样例自动清理。命令可在当前开发源码及本地构建的
+便携包／安装版使用，不属于已发布 v0.1.0；详细范围见 [wheel](examples/WHEEL-TAG-REVIEW.md)、
+[npm](examples/NPM-EXPORT-REVIEW.md)、[GLB](examples/GLTF-TRIANGLE-REVIEW.md) 与
+[SQLite](examples/SQLITE-FK-REVIEW.md)。
 
 ## 使用已验证的开发源码
 
