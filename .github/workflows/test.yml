@@ -128,3 +128,14 @@ jobs:
           python -B -m examples.subtitle_delivery_handoff --batchreceipt-root _batchreceipt-recovery --cadencewitness-root _cadencewitness-subtitle > observed-subtitle-delivery.json
           cat observed-subtitle-delivery.json
           python -c 'import json; a=json.load(open("observed-subtitle-delivery.json")); b=json.load(open("examples/subtitle-delivery-observed.json")); assert all(a[k]==b[k] for k in ("cases","approved_source_unchanged","batchreceipt_revision","cadencewitness_revision"))'
+      - name: Reproduce native EPUB chapter declaration acceptance
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          if ! command -v pandoc >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends pandoc
+          fi
+          pandoc --version
+          python -B -m examples.epub_spine_replay > observed-epub-spine.json
+          cat observed-epub-spine.json
+          python -c 'import json; a=json.load(open("observed-epub-spine.json")); b=json.load(open("examples/epub-spine-observed.json")); a.pop("pandoc"); b.pop("pandoc"); assert a == b'

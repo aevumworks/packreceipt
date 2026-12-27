@@ -1,0 +1,84 @@
+{
+  "cases": {
+    "correct": {
+      "changed_members": [],
+      "crc_ok": true,
+      "declared_spine_match": true,
+      "expected_reader_order": true,
+      "inventory_equal": true,
+      "reader_markers": [
+        "NORTH_TOKEN",
+        "SOUTH_TOKEN"
+      ]
+    },
+    "duplicate": {
+      "changed_members": [
+        "EPUB/content.opf"
+      ],
+      "crc_ok": true,
+      "declared_spine_match": false,
+      "expected_reader_order": false,
+      "inventory_equal": true,
+      "reader_markers": [
+        "NORTH_TOKEN",
+        "NORTH_TOKEN"
+      ]
+    },
+    "nonlinear": {
+      "changed_members": [
+        "EPUB/content.opf"
+      ],
+      "crc_ok": true,
+      "declared_spine_match": false,
+      "expected_reader_order": false,
+      "inventory_equal": true,
+      "reader_markers": [
+        "SOUTH_TOKEN"
+      ]
+    },
+    "omitted": {
+      "changed_members": [
+        "EPUB/content.opf"
+      ],
+      "crc_ok": true,
+      "declared_spine_match": false,
+      "expected_reader_order": false,
+      "inventory_equal": true,
+      "reader_markers": [
+        "SOUTH_TOKEN"
+      ]
+    },
+    "renamed_ids": {
+      "changed_members": [
+        "EPUB/content.opf"
+      ],
+      "crc_ok": true,
+      "declared_spine_match": true,
+      "expected_reader_order": true,
+      "inventory_equal": true,
+      "reader_markers": [
+        "NORTH_TOKEN",
+        "SOUTH_TOKEN"
+      ]
+    },
+    "swapped": {
+      "changed_members": [
+        "EPUB/content.opf"
+      ],
+      "crc_ok": true,
+      "declared_spine_match": false,
+      "expected_reader_order": false,
+      "inventory_equal": true,
+      "reader_markers": [
+        "SOUTH_TOKEN",
+        "NORTH_TOKEN"
+      ]
+    }
+  },
+  "expected_markers": [
+    "NORTH_TOKEN",
+    "SOUTH_TOKEN"
+  ],
+  "pandoc": "pandoc 3.1.11.1",
+  "source_unchanged": true
+}

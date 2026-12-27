@@ -196,6 +196,14 @@ The [direct SVG image manifest review](examples/SVG-IMAGE-MANIFEST-REVIEW.md)
 checks the approved SVG and linked image paths against a pinned approval receipt,
 without fetching image URIs.
 
+### Electronic books: review ordered chapter references independently
+
+The [EPUB spine receipt](examples/EPUB-SPINE-REVIEW.md) compares ordered
+resolved local chapter member paths and linear declarations. Six native Pandoc
+controls retain complete ZIP inventories but four read reordered, repeated or
+omitted chapters. Consistent manifest ID renaming passes. This is a scoped
+read-only declaration comparison, not general EPUB compliance or rendering.
+
 ## Verify against the independently approved receipt bytes
 
 The current development source supports an optional receiver-side pin:
