@@ -30,7 +30,7 @@ def release_files():
     required = {"RELEASE-FILES.txt", "README.md", "README.zh-CN.md", "LICENSE",
                 "CHANGELOG.md", "pyproject.toml", "packreceipt/__init__.py",
                 "packreceipt/__main__.py", "packreceipt/core.py", "packreceipt/gltf_triangle_review.py", "packreceipt/npm_export_review.py",
-                "packreceipt/pip_plan_review.py", "packreceipt/portability.py", "packreceipt/report.py", "packreceipt/sqlite_fk_review.py",
+                "packreceipt/pip_plan_review.py", "packreceipt/local_lock_review.py", "packreceipt/portability.py", "packreceipt/report.py", "packreceipt/sqlite_fk_review.py",
                 "packreceipt/wheel_record.py", "packreceipt/wheel_tag_review.py",
                 "packreceipt/wheel_entrypoint_review.py", "packreceipt/wheel_review.py",
                 "packreceipt/wheel_dependency_review.py",

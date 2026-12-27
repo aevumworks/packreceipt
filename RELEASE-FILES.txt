@@ -25,6 +25,7 @@ examples/GLTF-VARIANT-REPLAY.md
 examples/IMAGEMAGICK-RECOVERY.md
 examples/LFS-PAYLOAD-REVIEW.md
 examples/LINE-ENDING-REVIEW.md
+examples/LOCAL-LOCK-SOURCE-REVIEW.md
 examples/MEDIA-HANDOFF-REPLAY.md
 examples/NPM-EXPORT-REVIEW.md
 examples/NPZ-NAMESPACE-REVIEW.md
@@ -96,6 +97,8 @@ examples/imagemagick_recovery_replay.py
 examples/lfs_batch_handoff.py
 examples/lfs_payload_review.py
 examples/line_ending_review.py
+examples/local-lock-source-observed.json
+examples/local_lock_source_replay.py
 examples/media_handoff_replay.py
 examples/npm-public-contracts.json
 examples/npm-public-observed.json
@@ -166,6 +169,7 @@ packreceipt/__init__.py
 packreceipt/__main__.py
 packreceipt/core.py
 packreceipt/gltf_triangle_review.py
+packreceipt/local_lock_review.py
 packreceipt/npm_export_review.py
 packreceipt/pip_plan_review.py
 packreceipt/portability.py
@@ -211,6 +215,7 @@ tests/test_gltf_triangle_review.py
 tests/test_gltf_variant_replay.py
 tests/test_lfs_payload_review.py
 tests/test_line_ending_review.py
+tests/test_local_lock_review.py
 tests/test_manifest_pin.py
 tests/test_npm_export_review.py
 tests/test_npz_namespace_review.py

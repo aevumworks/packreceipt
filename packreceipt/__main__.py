@@ -136,6 +136,16 @@ def main(argv: list[str] | None = None) -> int:
     lock_parser.add_argument("contract",type=Path)
     lock_parser.add_argument("--require-contract-sha256",required=True)
     lock_parser.add_argument("--out",type=Path,required=True)
+    local_capture=sub.add_parser("pip-local-source-contract",help="Pin source trees for an unconditional local pylock (Python 3.11+).")
+    local_capture.add_argument("root",type=Path)
+    local_capture.add_argument("lock",type=Path)
+    local_capture.add_argument("--require-lock-sha256",required=True)
+    local_capture.add_argument("--out",type=Path,required=True)
+    local_review=sub.add_parser("pip-local-source-review",help="Compare local pylock source files to a pinned approval (Python 3.11+).")
+    local_review.add_argument("root",type=Path)
+    local_review.add_argument("lock",type=Path)
+    local_review.add_argument("contract",type=Path)
+    local_review.add_argument("--require-contract-sha256",required=True)
     npm_parser = sub.add_parser("npm-export-review",help="Verify explicit Node 24 npm export bindings.")
     npm_parser.add_argument("archive",type=Path)
     npm_parser.add_argument("contract",type=Path)
@@ -202,6 +212,16 @@ def main(argv: list[str] | None = None) -> int:
             try:result=compile_requirements(args.contract,args.out,args.require_contract_sha256)
             except Exception as error:raise ReceiptError("pip lock unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True));return 0
+        if args.command == "pip-local-source-contract":
+            from .local_lock_review import capture
+            try:result=capture(args.root,args.lock,args.out,args.require_lock_sha256)
+            except Exception as error:raise ReceiptError("local lock evidence unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return 0
+        if args.command == "pip-local-source-review":
+            from .local_lock_review import review
+            try:result=review(args.root,args.lock,args.contract,args.require_contract_sha256)
+            except Exception as error:raise ReceiptError("local lock evidence unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return int(not result["matched"])
         if args.command == "npm-export-review":
             from .npm_export_review import run
             return run(args.archive,args.contract,args.require_contract_sha256)

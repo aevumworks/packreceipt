@@ -260,3 +260,5 @@ python -S -B -m packreceipt gltf-triangle-review approved.glb received.glb --def
 七个控制场景与 49 种原生权重到静态烘焙姿态的比较均和验收工具一致。
 仅比对单个恒等变换网格的默认局部顶点位置（float32 投影），不保证动画、
 材质、法线、渲染或整个 GLB 的等价性。0 匹配、1 差异、2 无法验收。
+
+本地目录 pylock 需要独立的源文件审批：[原生离线实验与本地验收命令](examples/LOCAL-LOCK-SOURCE-REVIEW.md)。同一锁文件下，两次实际安装的模块内容可能不同。

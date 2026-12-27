@@ -1,0 +1,13 @@
+{
+  "baseline_matches": true,
+  "changed_paths": [
+    "payload.py"
+  ],
+  "changed_source_matches": false,
+  "installed_file_different": true,
+  "lock_unchanged": true,
+  "native_pip_installs": 2,
+  "no_network": true,
+  "post_install_unchanged": true,
+  "source_files_approved": 3
+}

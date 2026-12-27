@@ -768,3 +768,5 @@ different archive with the same distribution name and version, as well
 as missing/extra entries and changed versions, in a supported local pip
 dry-run report. Four real offline resolver plans all succeed; only one
 matches the independently approved roster. [Runnable example and scope](examples/PIP-PLAN-REVIEW.md).
+
+For mutable local-directory pylock entries, [independent local source review](examples/LOCAL-LOCK-SOURCE-REVIEW.md) checks exact approved file membership and bytes before a build. Actual offline pip installs produced different module bytes while the path lock stayed byte-identical.
