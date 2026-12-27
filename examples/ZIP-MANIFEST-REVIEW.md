@@ -192,7 +192,7 @@ member names. The current review checks the name interpretation provided
 by Python's `zipfile` and refuses a discrepancy between original and
 effective names.
 
-The [read-only compatibility replay](zip_unicode_name_replay.py) builds
+The [read-only compatibility replay](zip_unicode_name_replay.py) originally built
 three invented regular single-member stored archives with identical
 three-byte data. It compares the actual reader name, CRC/payload, and
 CLI result against two independent manifests: ASCII `docs/cafe.txt`
@@ -202,7 +202,7 @@ and Unicode `docs/café.txt`. No archive is extracted.
 python -B -m examples.zip_unicode_name_replay
 ```
 
-Actual local CPython 3.12.16 results in
+Historical local CPython 3.12.16 results in
 [observed JSON](observed-zip-unicode-cpython312.json):
 
 | ZIP name declaration | Original → effective | ASCII manifest exit | Unicode manifest exit |
@@ -213,8 +213,31 @@ Actual local CPython 3.12.16 results in
 
 All three payload/CRC controls pass. The Unicode alternate is held as
 unsupported by the existing review even though its payload is readable.
-The hosted matrix runs this same replay under its actual Python 3.10
-and 3.12 interpreters to determine compatibility, rather than asserting
-a reader behavior based on version alone. This is not a security audit
-of ZIP extraction, a claim about all unzip tools, or an authorization to
-silently rename files.
+The first hosted matrix [run 52046053284](https://github.com/aevumworks/packreceipt/actions/runs/52046053284)
+confirmed that the *previous* receipt accepted the ASCII manifest for
+the alternate-name fixture on [Python 3.10.22](observed-zip-unicode-cpython310.json)
+(exit 0/1), while Linux 3.12.16 and [Windows 3.12.10](observed-zip-unicode-windows312.json)
+returned 2/2. All three native readers reported the same payload CRC
+and the same three archive fingerprints. These are archived observations
+of the old policy, not the current expected CLI result.
+
+### Consistent unsupported boundary
+
+The optional ZIP receipt now explicitly refuses 0x7075 in either the
+central entry or its local header even if the effective and primary
+names are identical. It reads bounded local header/name/extra metadata
+only, checks extra-field framing (including malformed trailing bytes),
+and imposes a 16 MiB combined extra-metadata budget. No alternate
+name is chosen and no member is extracted. Direct UTF-8 and valid
+unrelated extra metadata remain supported. The replay now includes
+central-only, local-only, same-name alternate, and a direct UTF-8
+timestamp-extra control. The [new local result](observed-zip-unicode-policy312.json)
+shows exit 2 against both manifests for each alternate-name fixture;
+the ASCII, UTF-8, and timestamp controls still match the correct manifest.
+CI requires this same conservative result under its actual interpreters.
+
+This deliberately narrows the accepted archive subset: re-export with
+unambiguous direct UTF-8 for a suitable receiver, then use the original
+approved manifest. It is not a general ZIP parser, archive security
+audit, proof about every extractor, or permission to silently rename
+files.

@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import stat
+import struct
 from zipfile import BadZipFile, ZipFile
 from zlib import error as CompressionError
 
@@ -12,6 +13,46 @@ from packreceipt.core import ReceiptError, file_stamp, load_manifest, validate_m
 MAX_FILES = 10000
 MAX_BYTES = 256 * 1024 * 1024
 MAX_MEMBER = 64 * 1024 * 1024
+MAX_NAME_METADATA = 16 * 1024 * 1024
+UNICODE_PATH_EXTRA = 0x7075
+
+
+def check_extra_fields(extra):
+    """Refuse alternate path declarations without choosing a filename."""
+    pos=0
+    while pos<len(extra):
+        if len(extra)-pos<4:
+            raise ReceiptError("unsupported trailing ZIP extra-field bytes")
+        kind,length=struct.unpack_from("<HH",extra,pos)
+        pos+=4
+        if length>len(extra)-pos:
+            raise ReceiptError("truncated ZIP extra field")
+        if kind==UNICODE_PATH_EXTRA:
+            raise ReceiptError("unsupported ZIP Unicode alternate path declaration (0x7075)")
+        pos+=length
+
+
+def local_name_extra(archive,info):
+    # ZipInfo.extra is central-directory metadata only. Check the
+    # corresponding local-header extra independently, without extraction.
+    stream=archive.fp
+    if stream is None or info.header_offset<0:
+        raise ReceiptError("local ZIP header unavailable")
+    here=stream.tell()
+    try:
+        stream.seek(info.header_offset)
+        header=stream.read(30)
+        if len(header)!=30 or header[:4]!=b"PK\x03\x04":
+            raise ReceiptError("invalid local ZIP header")
+        name_length,extra_length=struct.unpack_from("<HH",header,26)
+        if len(stream.read(name_length))!=name_length:
+            raise ReceiptError("truncated local ZIP name")
+        extra=stream.read(extra_length)
+        if len(extra)!=extra_length:
+            raise ReceiptError("truncated local ZIP extra metadata")
+        return extra
+    finally:
+        stream.seek(here)
 
 
 def inventory(archive, strip_prefix=None):
@@ -24,7 +65,14 @@ def inventory(archive, strip_prefix=None):
         raise ReceiptError("ZIP member count exceeds review budget")
     seen, files, directories = set(), {}, set()
     prefix_seen = False
+    metadata_bytes=0
     for info in infos:
+        check_extra_fields(info.extra)
+        local_extra=local_name_extra(archive,info)
+        metadata_bytes+=len(info.extra)+len(local_extra)
+        if metadata_bytes>MAX_NAME_METADATA:
+            raise ReceiptError("ZIP extra metadata exceeds review budget")
+        check_extra_fields(local_extra)
         if info.orig_filename != info.filename or info.flag_bits & 1:
             raise ReceiptError("unsupported member name or encrypted ZIP entry")
         directory = info.is_dir()

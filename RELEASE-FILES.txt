@@ -55,7 +55,10 @@ examples/observed-pdf-attachment-handoff.json
 examples/observed-qwen-public-headers.json
 examples/observed-qwen3b-public-headers.json
 examples/observed-report-browser.json
+examples/observed-zip-unicode-cpython310.json
 examples/observed-zip-unicode-cpython312.json
+examples/observed-zip-unicode-policy312.json
+examples/observed-zip-unicode-windows312.json
 examples/pdf_attachment_handoff.py
 examples/preview_capability_replay.py
 examples/public_safetensors_header_review.py
@@ -118,3 +121,4 @@ tests/test_wheel_record.py
 tests/test_wheel_resource_review.py
 tests/test_windows_name_review.py
 tests/test_zip_manifest_review.py
+tests/test_zip_unicode_policy.py

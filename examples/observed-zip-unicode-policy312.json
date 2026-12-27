@@ -1,0 +1,156 @@
+{
+  "implementation": "CPython",
+  "python": "3.12.16",
+  "rows": {
+    "central_only": {
+      "archive_sha256": "0e885a0dcab53d4b6cc314b0ff23c0cdc0c5b99542455255f9db2d1a9add4144",
+      "crc_payload_ok": true,
+      "filename": "docs/caf\u00e9.txt",
+      "orig_filename": "docs/cafe.txt",
+      "review": {
+        "ascii": {
+          "exit": 2
+        },
+        "unicode": {
+          "exit": 2
+        }
+      },
+      "utf8_flag": false
+    },
+    "direct_utf8": {
+      "archive_sha256": "3324cac56bf333cd71d383343663cf92125354f15696caceb34a50b9c1d91f34",
+      "crc_payload_ok": true,
+      "filename": "docs/caf\u00e9.txt",
+      "orig_filename": "docs/caf\u00e9.txt",
+      "review": {
+        "ascii": {
+          "exit": 1,
+          "issues": [
+            {
+              "path": "docs/cafe.txt",
+              "status": "missing"
+            },
+            {
+              "path": "docs/caf\u00e9.txt",
+              "status": "unexpected"
+            }
+          ],
+          "matched": false,
+          "members_hashed": 0
+        },
+        "unicode": {
+          "exit": 0,
+          "issues": [],
+          "matched": true,
+          "members_hashed": 1
+        }
+      },
+      "utf8_flag": true
+    },
+    "local_only": {
+      "archive_sha256": "279cd44d658b4b3fae5ce1393131407e7a0052fe0e4c2bd77734df258f7f1c1f",
+      "crc_payload_ok": true,
+      "filename": "docs/cafe.txt",
+      "orig_filename": "docs/cafe.txt",
+      "review": {
+        "ascii": {
+          "exit": 2
+        },
+        "unicode": {
+          "exit": 2
+        }
+      },
+      "utf8_flag": false
+    },
+    "plain_ascii": {
+      "archive_sha256": "39f49b08cbc617b62bbdc67ae3e6516d92a95ed64395cbbc85739dd74f803b33",
+      "crc_payload_ok": true,
+      "filename": "docs/cafe.txt",
+      "orig_filename": "docs/cafe.txt",
+      "review": {
+        "ascii": {
+          "exit": 0,
+          "issues": [],
+          "matched": true,
+          "members_hashed": 1
+        },
+        "unicode": {
+          "exit": 1,
+          "issues": [
+            {
+              "path": "docs/cafe.txt",
+              "status": "unexpected"
+            },
+            {
+              "path": "docs/caf\u00e9.txt",
+              "status": "missing"
+            }
+          ],
+          "matched": false,
+          "members_hashed": 0
+        }
+      },
+      "utf8_flag": false
+    },
+    "same_alternate": {
+      "archive_sha256": "cfd07061735f3983e2a0f21f62f9a5a330db1e1ff98f5b6a24f724ff14bd92eb",
+      "crc_payload_ok": true,
+      "filename": "docs/cafe.txt",
+      "orig_filename": "docs/cafe.txt",
+      "review": {
+        "ascii": {
+          "exit": 2
+        },
+        "unicode": {
+          "exit": 2
+        }
+      },
+      "utf8_flag": false
+    },
+    "unicode_extra": {
+      "archive_sha256": "2703f43c46af982e2b0f204f8d68264eb5c4d5179b0337ba3479a63393fe1ec6",
+      "crc_payload_ok": true,
+      "filename": "docs/caf\u00e9.txt",
+      "orig_filename": "docs/cafe.txt",
+      "review": {
+        "ascii": {
+          "exit": 2
+        },
+        "unicode": {
+          "exit": 2
+        }
+      },
+      "utf8_flag": false
+    },
+    "utf8_with_timestamp": {
+      "archive_sha256": "f96b1106924e7cef38813551c95d4a4c5a24847e0c179078e11a0dbc371ff504",
+      "crc_payload_ok": true,
+      "filename": "docs/caf\u00e9.txt",
+      "orig_filename": "docs/caf\u00e9.txt",
+      "review": {
+        "ascii": {
+          "exit": 1,
+          "issues": [
+            {
+              "path": "docs/cafe.txt",
+              "status": "missing"
+            },
+            {
+              "path": "docs/caf\u00e9.txt",
+              "status": "unexpected"
+            }
+          ],
+          "matched": false,
+          "members_hashed": 0
+        },
+        "unicode": {
+          "exit": 0,
+          "issues": [],
+          "matched": true,
+          "members_hashed": 1
+        }
+      },
+      "utf8_flag": true
+    }
+  }
+}
