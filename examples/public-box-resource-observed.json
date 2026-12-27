@@ -1,0 +1,232 @@
+{
+  "blender": "Blender 4.3.2",
+  "cases": {
+    "changed_buffer": {
+      "direct_buffers": [
+        "BoxTextured0.bin"
+      ],
+      "direct_images": [
+        "CesiumLogoFlat.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "BoxTextured.gltf": "matched",
+        "BoxTextured0.bin": "changed",
+        "CesiumLogoFlat.png": "matched"
+      },
+      "gltf": "BoxTextured.gltf",
+      "matches": false,
+      "native_import": {
+        "images": [
+          {
+            "has_data": true,
+            "size": [
+              256,
+              256
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "faces": 12,
+            "vertices": 24
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      }
+    },
+    "changed_image": {
+      "direct_buffers": [
+        "BoxTextured0.bin"
+      ],
+      "direct_images": [
+        "CesiumLogoFlat.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "BoxTextured.gltf": "matched",
+        "BoxTextured0.bin": "matched",
+        "CesiumLogoFlat.png": "changed"
+      },
+      "gltf": "BoxTextured.gltf",
+      "matches": false,
+      "native_import": {
+        "images": [
+          {
+            "has_data": true,
+            "size": [
+              2,
+              2
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "faces": 12,
+            "vertices": 24
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      }
+    },
+    "complete": {
+      "direct_buffers": [
+        "BoxTextured0.bin"
+      ],
+      "direct_images": [
+        "CesiumLogoFlat.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "BoxTextured.gltf": "matched",
+        "BoxTextured0.bin": "matched",
+        "CesiumLogoFlat.png": "matched"
+      },
+      "gltf": "BoxTextured.gltf",
+      "matches": true,
+      "native_import": {
+        "images": [
+          {
+            "has_data": true,
+            "size": [
+              256,
+              256
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "faces": 12,
+            "vertices": 24
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      }
+    },
+    "missing_buffer": {
+      "direct_buffers": [
+        "BoxTextured0.bin"
+      ],
+      "direct_images": [
+        "CesiumLogoFlat.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "BoxTextured.gltf": "matched",
+        "BoxTextured0.bin": "missing",
+        "CesiumLogoFlat.png": "matched"
+      },
+      "gltf": "BoxTextured.gltf",
+      "matches": false,
+      "native_import": {
+        "exception": "RuntimeError"
+      }
+    },
+    "missing_image": {
+      "direct_buffers": [
+        "BoxTextured0.bin"
+      ],
+      "direct_images": [
+        "CesiumLogoFlat.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "BoxTextured.gltf": "matched",
+        "BoxTextured0.bin": "matched",
+        "CesiumLogoFlat.png": "missing"
+      },
+      "gltf": "BoxTextured.gltf",
+      "matches": false,
+      "native_import": {
+        "images": [
+          {
+            "has_data": false,
+            "size": [
+              0,
+              0
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "faces": 12,
+            "vertices": 24
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      }
+    }
+  },
+  "fully_embedded_glb": {
+    "native_import": {
+      "images": [
+        {
+          "has_data": true,
+          "size": [
+            256,
+            256
+          ]
+        }
+      ],
+      "meshes": [
+        {
+          "faces": 12,
+          "vertices": 24
+        }
+      ],
+      "status": [
+        "FINISHED"
+      ]
+    },
+    "selected_review": "unavailable_no_direct_links",
+    "whole_file_matches": true
+  },
+  "revision": "6927e3f720516e33929f0361d564a2c075f4b3d2",
+  "source_files": {
+    "glTF-Binary/BoxTextured.glb": [
+      5956,
+      "b510eca2e2ef33f62f9ed57d6e7ce2d10ebb2bdebc4a8e59d347719ba81abdf4"
+    ],
+    "glTF/BoxTextured.gltf": [
+      3695,
+      "1e9003a4a2a8822ff60da529357bd8e4dec4a59b1a479017993e7e2ad5fcebef"
+    ],
+    "glTF/BoxTextured0.bin": [
+      840,
+      "2e8c0483fa6665c686ec345f89dcbb2a694a587442584d09f8a83a59633327bc"
+    ],
+    "glTF/CesiumLogoFlat.png": [
+      3750,
+      "9c22b05c5b136d03c5621a8765e50a8322be6c35b9de53e9fe22685840d7f469"
+    ]
+  },
+  "sources_unchanged": true
+}

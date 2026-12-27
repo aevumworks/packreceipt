@@ -112,3 +112,52 @@ padding-content validation, no full glTF validity claim. The other
 direct-resource restrictions remain, including at least one external
 resource; fully embedded-only assets can use the ordinary whole-file
 PackReceipt verification.
+
+## Independent public asset replay: Khronos Box Textured
+
+We also checked actual public sample-asset bytes, not only our synthetic
+triangle. Source: [Khronos glTF Sample Assets, Box Textured, pinned revision](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/BoxTextured),
+Cesium (2017), [CC BY 4.0 with logos/trademarks excluded](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/BoxTextured/LICENSE.md).
+No original model, image, geometry or logo is redistributed in this
+repository. The replay retains only file hashes, resource statuses,
+native import counts and image availability; the substitute image is
+an original solid blue test PNG.
+
+Retrieve the following four **pinned** files from that source directory,
+preserving their paths (do not download the entire asset repository):
+
+| Relative file | Bytes |
+| --- | ---: |
+| glTF/BoxTextured.gltf | 3,695 |
+| glTF/BoxTextured0.bin | 840 |
+| glTF/CesiumLogoFlat.png | 3,750 |
+| glTF-Binary/BoxTextured.glb | 5,956 |
+
+The [offline replay](public_box_resource_replay.py) verifies all four
+exact SHA-256 and size pins before making temporary controls; the input
+files are not modified. In the recorded Blender 4.3.2 runs:
+
+| External-package delivery | Native import | Receipt |
+| --- | --- | --- |
+| Original files | FINISHED, 24 vertices/12 faces, 256×256 image | match |
+| Missing PNG | FINISHED, same counts, image has no data | missing |
+| Substituted PNG | FINISHED, same counts, 2×2 image | changed |
+| Missing binary buffer | RuntimeError | missing |
+| One-byte corruption, same buffer size | FINISHED, same counts | changed |
+
+The last case is deliberately corrupted test data, not another upstream
+asset or proof of any particular visible deformation. The released
+fully embedded GLB imports with 24 vertices/12 faces and a 256×256 image.
+Direct-linked review is correctly unavailable for that control, and
+whole-file PackReceipt comparison matches. These are observations on
+one pinned public sample, not conclusions about all customer models.
+
+```sh
+python -S -B -m examples.public_box_resource_replay /path/to/BoxTextured
+python -S -B -m examples.public_box_resource_replay /path/to/BoxTextured --blender blender
+```
+
+The [recorded report](public-box-resource-observed.json) uses actual
+pinned source bytes. Hosted CI tests the replay's pin and case logic
+on original synthetic control files without Blender or third-party
+downloads; the public asset and Blender observations are local.
