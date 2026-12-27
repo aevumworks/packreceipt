@@ -111,6 +111,17 @@ class PackagedWheelReview(unittest.TestCase):
                 else:self.assertEqual(json.loads(outputs[0])["checks"]["dependencies"]["matched"],status==0)
             self.assertEqual(dep_original,{p:p.read_bytes() for p in dep_original})
             print("wheel dependency review: 9 source/zipapp/installed commands, exact agreement")
+            compiled=[]
+            for j,(prefix,cwd) in enumerate(prefixes):
+                output=root/f"compiled-{j}.json"
+                proc=subprocess.run(prefix+["wheel-dependency-contract",str(dep),
+                    "--require-approved-sha256",hashlib.sha256(dep_original[dep]).hexdigest(),
+                    "--out",str(output)],cwd=cwd,capture_output=True,timeout=60)
+                self.assertEqual(proc.returncode,0,proc.stderr)
+                self.assertEqual(json.loads(output.read_bytes()),dependency_approved)
+                compiled.append((proc.stdout,output.read_bytes()))
+            self.assertEqual(compiled[0],compiled[1]);self.assertEqual(compiled[0],compiled[2])
+
 
             # The same installed tools must support a semantic GLB comparison,
             # not just package-byte acceptance.

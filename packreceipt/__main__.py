@@ -123,6 +123,10 @@ def main(argv: list[str] | None = None) -> int:
     wheel_parser.add_argument("--console-contract", type=Path, help="independently approved JSON console-script bindings")
     wheel_parser.add_argument("--dependency-contract", type=Path, help="independently approved exact dependency declarations")
     wheel_parser.add_argument("--require-dependency-contract-sha256", help="independently approved exact dependency contract bytes")
+    dependency_parser=sub.add_parser("wheel-dependency-contract",help="Compile a new literal dependency contract from a pinned approved wheel.")
+    dependency_parser.add_argument("approved",type=Path)
+    dependency_parser.add_argument("--require-approved-sha256",required=True)
+    dependency_parser.add_argument("--out",type=Path,required=True)
     npm_parser = sub.add_parser("npm-export-review",help="Verify explicit Node 24 npm export bindings.")
     npm_parser.add_argument("archive",type=Path)
     npm_parser.add_argument("contract",type=Path)
@@ -171,6 +175,14 @@ def main(argv: list[str] | None = None) -> int:
                 raise ReceiptError(str(error)) from error
             print(json.dumps(result,sort_keys=True))
             return int(not result["matched"])
+        if args.command == "wheel-dependency-contract":
+            from .wheel_dependency_review import compile_contract
+            try:
+                result=compile_contract(args.approved,args.out,args.require_approved_sha256)
+            except Exception as error:
+                raise ReceiptError("dependency contract unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True))
+            return 0
         if args.command == "npm-export-review":
             from .npm_export_review import run
             return run(args.archive,args.contract,args.require_contract_sha256)

@@ -40,3 +40,36 @@ benign synthetic wheels and a closed local wheelhouse:
 python -B -m examples.wheel_dependency_replay
 ```
 [Expected results](wheel-dependency-observed.json).
+
+## Compile from an independently approved earlier wheel
+
+If a previous release is already approved and its exact wheel SHA-256
+is independently retained, create the contract without transcribing
+the selected headers:
+
+```sh
+python -S -B -m packreceipt wheel-dependency-contract approved.whl --require-approved-sha256 HEX --out approved.json
+```
+
+The command first checks the pinned bytes, RECORD and filename/internal tags,
+then writes the deterministic contract to a **new** path. It reports the
+new contract SHA-256 for the later `wheel-review` gate. It never overwrites,
+even if the output is an existing wheel. Review intended dependency
+changes independently rather than regenerating approval from the candidate.
+This is a baseline declaration projection, not a package authenticity or
+dependency-resolution guarantee.
+
+Five independently pinned [public wheel artifacts](public-wheel-observed.json)
+(packaging, six, Pillow, cryptography, NumPy) were read, without installation,
+using an independent standard-library email metadata parser. All five
+compiled contracts match that parser, including 50 declared requirements
+and 14 extras across the two nonempty inventories. The local calibration
+uses the already-downloaded files, not the local environment's installed
+dependency versions:
+
+```sh
+python -B -m examples.public_wheel_dependency_replay /path/to/pinned-wheels
+```
+
+[Observed calibration](public-wheel-dependency-observed.json). No wheel
+code execution or download is performed by this command.

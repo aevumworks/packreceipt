@@ -1,0 +1,51 @@
+{
+  "verified_wheels": 5,
+  "wheel_code_executed": false,
+  "wheels": [
+    {
+      "artifact_sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+      "contract_sha256": "4cdb0c1c0cb351f82d03c985ce1f9e950cec40ca6af5f31d0d9743f0e1ea146f",
+      "filename": "packaging-25.0-py3-none-any.whl",
+      "independent_metadata_match": true,
+      "provides_extra_count": 0,
+      "receipt_matches": true,
+      "requires_dist_count": 0
+    },
+    {
+      "artifact_sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "contract_sha256": "c47511bb8226783bb9b326a81797df9e673a46b2cdc4d396ba7f1f4eadc54917",
+      "filename": "six-1.17.0-py2.py3-none-any.whl",
+      "independent_metadata_match": true,
+      "provides_extra_count": 0,
+      "receipt_matches": true,
+      "requires_dist_count": 0
+    },
+    {
+      "artifact_sha256": "d49e2314c373f4c2b39446fb1a45ed333c850e09d0c59ac79b72eb3b95397363",
+      "contract_sha256": "1db632c01c3e7eaa9f2ed135d29bab22621aadd0f74b48a187e65203c0339336",
+      "filename": "pillow-12.0.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "independent_metadata_match": true,
+      "provides_extra_count": 6,
+      "receipt_matches": true,
+      "requires_dist_count": 26
+    },
+    {
+      "artifact_sha256": "01ca9ff2885f3acc98c29f1860552e37f6d7c7d013d7334ff2a9de43a449315d",
+      "contract_sha256": "e48683763f11e8b157752d2d7daf227248385f8b92f52b9fe59c07b36bb44692",
+      "filename": "cryptography-46.0.3-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "independent_metadata_match": true,
+      "provides_extra_count": 8,
+      "receipt_matches": true,
+      "requires_dist_count": 24
+    },
+    {
+      "artifact_sha256": "ffe22d2b05504f786c867c8395de703937f934272eb67586817b46188b4ded6d",
+      "contract_sha256": "cba17f5461843f7d67a424c18e9daea64b645e00e15cb0146e59a773803065dd",
+      "filename": "numpy-2.3.5-cp311-cp311-macosx_14_0_arm64.whl",
+      "independent_metadata_match": true,
+      "provides_extra_count": 0,
+      "receipt_matches": true,
+      "requires_dist_count": 0
+    }
+  ]
+}
