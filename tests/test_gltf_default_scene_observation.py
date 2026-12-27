@@ -22,3 +22,17 @@ class GLTFDefaultSceneObservationTest(unittest.TestCase):
         self.assertEqual(report["transfer"],{"scan_approved":0,"scan_wrong":0,
                                              "received_against_wrong_freeze":0,
                                              "received_against_approved_freeze":1})
+
+
+    def test_recorded_public_scene_and_resource_scope(self):
+        path=Path(__file__).resolve().parents[1]/"examples/gltf-public-default-scene-observed.json"
+        report=json.loads(path.read_text())
+        self.assertEqual(report["sample_revision"],"6927e3f720516e33929f0361d564a2c075f4b3d2")
+        self.assertTrue(report["source_unchanged"])
+        self.assertEqual(len(report["verified_files"]),3)
+        cases=report["cases"]
+        self.assertEqual({k for k,v in cases.items() if v["contract"]=="match"},{"baseline","reordered"})
+        self.assertEqual({k for k,v in cases.items() if v["contract"]=="unverified"},{"missing_default","missing_after_reorder"})
+        for case in cases.values():
+            self.assertEqual(case["all"],[[3,3],[4,6]])
+            self.assertEqual(case["resolved_uris"],["MultipleScenes_square.bin","MultipleScenes_triangle.bin"])

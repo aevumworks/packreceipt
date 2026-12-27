@@ -1,0 +1,122 @@
+{
+  "three": "0.182.0",
+  "sample_revision": "6927e3f720516e33929f0361d564a2c075f4b3d2",
+  "verified_files": {
+    "MultipleScenes.gltf": "ae2aac8c01c8e9acd588d699fa6fceebb8ba1b5c2b5cc4a9c7ed64c60f356348",
+    "MultipleScenes_triangle.bin": "898ed7f560dca9907a80c98be57fbbc0f3a092d2e3683b964ffcfa75c549ac62",
+    "MultipleScenes_square.bin": "2d73fc484aab11784e8773862e69b28cb7e0d7d1aadac6032ceea7c490cfd15e"
+  },
+  "source_unchanged": true,
+  "cases": {
+    "baseline": {
+      "explicit": true,
+      "selected": [
+        4,
+        6
+      ],
+      "all": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "contract": "match",
+      "resolved_uris": [
+        "MultipleScenes_square.bin",
+        "MultipleScenes_triangle.bin"
+      ]
+    },
+    "wrong_default": {
+      "explicit": true,
+      "selected": [
+        3,
+        3
+      ],
+      "all": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "contract": "different",
+      "resolved_uris": [
+        "MultipleScenes_square.bin",
+        "MultipleScenes_triangle.bin"
+      ]
+    },
+    "reordered": {
+      "explicit": true,
+      "selected": [
+        4,
+        6
+      ],
+      "all": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "contract": "match",
+      "resolved_uris": [
+        "MultipleScenes_square.bin",
+        "MultipleScenes_triangle.bin"
+      ]
+    },
+    "missing_default": {
+      "explicit": false,
+      "selected": [
+        3,
+        3
+      ],
+      "all": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "contract": "unverified",
+      "resolved_uris": [
+        "MultipleScenes_square.bin",
+        "MultipleScenes_triangle.bin"
+      ]
+    },
+    "missing_after_reorder": {
+      "explicit": false,
+      "selected": [
+        4,
+        6
+      ],
+      "all": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "contract": "unverified",
+      "resolved_uris": [
+        "MultipleScenes_square.bin",
+        "MultipleScenes_triangle.bin"
+      ]
+    }
+  }
+}

@@ -62,3 +62,34 @@ replay validates the actual npm package digest and checks these same
 observations. The [direct glTF and GLB resource receipt](GLTF-RESOURCE-MANIFEST-REVIEW.md)
 remains a separate exact-byte tool; the [variant replay](GLTF-VARIANT-REPLAY.md)
 examines another distinct selection contract.
+
+
+## Independently reproduce with Khronos's public-domain MultipleScenes fixture
+
+The official [MultipleScenes sample](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/MultipleScenes)
+is CC0, with the square explicitly preferred. The separate optional actual
+loader test checks the exact three files at that revision (1,913-byte JSON,
+44-byte triangle buffer and 60-byte square buffer); no public sample files
+are redistributed here. Both URI declarations and both independently
+digest-pinned buffers remain identical in all five locally derived JSON arms.
+The local loader URL modifier maps only the two expected filenames to data
+URLs from already verified bytes, so the loader does not fetch remote
+resources. A small Node ProgressEvent adapter supports the browser-origin
+FileLoader progress callback; it does not change selection or mesh decoding.
+All five actual selected/all-scene mesh counts and explicit-default verdicts
+match the original-geometry experiment above. The source files are unchanged.
+
+Obtain the three files from the [pinned glTF directory](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/MultipleScenes/glTF)
+and use the same trusted r182 npm package:
+
+```sh
+node examples/gltf_public_default_scene_replay.mjs /path/to/three/package /path/to/MultipleScenes/glTF
+```
+
+The [independently retained external sample observation](gltf-public-default-scene-observed.json)
+includes exact input SHA-256s, each loader-resolved URI set and selection.
+This is another bounded native loader result, not a Khronos compliance
+test, browser-rendered scene or general semantic identity tool. Core CI
+checks the recorded expectations; the optional real public-sample load
+was performed separately on the verified public files, not downloaded
+by CI.
