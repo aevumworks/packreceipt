@@ -13,7 +13,8 @@ not merely from the delivery being reviewed.
    the received directory (not individual files).
 2. Choose **Verify selected files**. The JSON reports modified, missing and
    unexpected paths, unchanged count, and the exact matching manifest pin.
-3. A null match means review was unavailable, not that the files passed.
+3. Choose **Save picked-file report (.json)** to retain the displayed report locally after a completed comparison. The file is unsigned and exposes relative changed paths and the approved manifest digest; review it before sharing. Unavailable or stale results cannot be downloaded. No file content, manifest label, absolute filesystem path or folder root is exported.
+4. A null match means review was unavailable, not that the files passed.
    Changing an input clears an old result.
 
 This is a **picked paths and bytes** check, not a complete directory scan:
@@ -65,3 +66,5 @@ without requiring all Chrome versions to omit the same paths:
 ```sh
 python -B examples/browser_folder_scope_replay.py --browser google-chrome
 ```
+
+The native browser replay downloads both the matching and differing reports, verifies their bytes equal the visible JSON plus a newline, verifies that unavailable and stale results cannot be saved, and observes zero HTTP(S) requests from the page during the trial. The browser itself may have independent activity; this is not a network-wide traffic guarantee.
