@@ -121,6 +121,10 @@ def main(argv: list[str] | None = None) -> int:
     wheel_parser.add_argument("wheel", type=Path)
     wheel_parser.add_argument("--require-universal", action="store_true", help="require exact py3-none-any and purelib true")
     wheel_parser.add_argument("--console-contract", type=Path, help="independently approved JSON console-script bindings")
+    npm_parser = sub.add_parser("npm-export-review",help="Verify explicit Node 24 npm export bindings.")
+    npm_parser.add_argument("archive",type=Path)
+    npm_parser.add_argument("contract",type=Path)
+    npm_parser.add_argument("--require-contract-sha256",help="independently approved exact contract bytes")
     triangle_parser = sub.add_parser("gltf-triangle-review", help="Verify exact ordered GLB local triangle positions.")
     triangle_parser.add_argument("approved",type=Path)
     triangle_parser.add_argument("received",type=Path)
@@ -160,6 +164,9 @@ def main(argv: list[str] | None = None) -> int:
                 raise ReceiptError(str(error)) from error
             print(json.dumps(result,sort_keys=True))
             return int(not result["matched"])
+        if args.command == "npm-export-review":
+            from .npm_export_review import run
+            return run(args.archive,args.contract,args.require_contract_sha256)
         if args.command == "gltf-triangle-review":
             from .gltf_triangle_review import run
             return run(args.approved,args.received,args.require_approved_sha256)

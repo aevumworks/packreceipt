@@ -90,9 +90,9 @@ class NPMExportTests(unittest.TestCase):
                         self.assertIn("MODULE_NOT_FOUND",r.stderr)
                         self.assertFalse(row["present"])
                         self.assertFalse(row["matched"])
-                cli=subprocess.run([sys.executable,"-B","-m","examples.npm_export_review",str(tarball),str(contract)],
+                cli=subprocess.run([sys.executable,"-B","-m","packreceipt","npm-export-review",str(tarball),str(contract)],
                                    capture_output=True,timeout=30)
                 self.assertEqual(cli.returncode,int(case!="good"),cli.stderr)
-                self.assertEqual(json.loads(cli.stdout),result)
+                self.assertEqual(json.loads(cli.stdout),{**result,"contract_sha256":hashlib.sha256(contract.read_bytes()).hexdigest()})
                 self.assertEqual(original,tarball.read_bytes())
             print("npm pack/install succeeded for all four original tarballs; 12 native Node loads, three wrong/missing export targets detected")

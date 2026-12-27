@@ -149,6 +149,7 @@ packreceipt/__init__.py
 packreceipt/__main__.py
 packreceipt/core.py
 packreceipt/gltf_triangle_review.py
+packreceipt/npm_export_review.py
 packreceipt/portability.py
 packreceipt/report.css
 packreceipt/report.js

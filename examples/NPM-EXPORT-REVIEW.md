@@ -16,13 +16,14 @@ The three failures are package authoring/release errors, not claims of an npm or
 ## Verify a local tarball against a separately approved contract
 
 ```sh
-python -B -m examples.npm_export_review package.tgz approved-exports.json
+python -B -m packreceipt npm-export-review package.tgz approved-exports.json
+# optional: add --require-contract-sha256 <independently-approved-sha256>
 python -m unittest discover -s tests -p test_npm_export_review.py -v
 ```
 
 The JSON contract is an object with `package` (package name) and `targets` (list of objects with `subpath`, `mode`, `path`, `sha256`). For example, for an independently approved CommonJS entry, use subpath `"."`, mode `"require"`, relative file path `"cjs.cjs"`, and its exact lowercase SHA-256 from the approved staging source. A subpath such as `"./feature"` can be separately approved. Do not derive approvals from the received archive.
 
-Exit 0 means selected explicit targets, file presence and approved SHA-256 values match; 1 means mismatch; 2 means evidence unavailable. The tool reads a bounded trusted `package/` tar.gz, refuses ambiguous members, and never extracts or executes package code. No dependency is needed. Scope: ordinary exact local export targets, explicit subpaths, ordered nested `node`, `import`, `require` and `default` conditions; known `types` branches are inactive under ordinary Node 24 resolution (no custom conditions or TypeScript checks), and exact ASCII paths. Arrays, wildcards, custom and other conditions (including module-sync), percent encoding, legacy main lookup, ambiguous case-folded file names, and nonordinary TAR entries are outside the subset. Selected targets must be ordinary files, not directories.
+Exit 0 means selected explicit targets, file presence and approved SHA-256 values match; 1 means mismatch; 2 means evidence unavailable. The same command is included in locally built portable zipapps and installed wheels. The optional independent contract pin prevents a changed approval file from silently replacing the reference; both exact contract and artifact SHA-256 values are reported. 18 actual source/zipapp/installed invocations agree across approved, wrong binding, missing target, wrong target bytes, invalid archive and wrong approval pin cases. The tool reads a bounded trusted `package/` tar.gz, refuses ambiguous members, and never extracts or executes package code. No dependency is needed. Scope: ordinary exact local export targets, explicit subpaths, ordered nested `node`, `import`, `require` and `default` conditions; known `types` branches are inactive under ordinary Node 24 resolution (no custom conditions or TypeScript checks), and exact ASCII paths. Arrays, wildcards, custom and other conditions (including module-sync), percent encoding, legacy main lookup, ambiguous case-folded file names, and nonordinary TAR entries are outside the subset. Selected targets must be ordinary files, not directories.
 
 The receipt is not a full Node resolver, transitive dependency or runtime test, package security audit, provenance proof, or guarantee for all Node versions/flags/platforms. Use trusted small settled artifacts only. Native CI checks the four original packages on Linux Node 24, with no network dependency or execution of downloaded package code.
 

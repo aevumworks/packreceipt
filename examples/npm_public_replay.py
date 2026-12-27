@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
-from .npm_export_review import inspect, relative, bounded, LIMIT
+from packreceipt.npm_export_review import inspect, relative, bounded, LIMIT
 
 
 PINS = Path(__file__).with_name("npm-public-contracts.json")

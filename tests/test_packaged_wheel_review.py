@@ -1,6 +1,8 @@
 """Confirm source, portable and actually installed commands use the same receipt."""
 import hashlib
 import importlib.metadata
+import io
+import tarfile
 import json
 from pathlib import Path
 import struct
@@ -128,3 +130,51 @@ class PackagedWheelReview(unittest.TestCase):
                     self.assertEqual(result["received"]["glb_sha256"],hashlib.sha256(inventory[target]).hexdigest())
             self.assertEqual(inventory,{p:p.read_bytes() for p in inventory})
             print("gltf-triangle-review: 15 source/zipapp/installed commands, exact agreement, zero input modification")
+
+            # Source, portable and installed npm export review must agree as well.
+            target=b"module.exports = 17;\n"
+            alternate=b"module.exports = 71;\n"
+            npm_contract=root/"npm-contract.json"
+            npm_contract.write_text(json.dumps({"package":"fixture","targets":[
+                {"subpath":".","mode":"require","path":"index.cjs",
+                 "sha256":hashlib.sha256(target).hexdigest()}]}),encoding="utf8")
+            contract_pin=hashlib.sha256(npm_contract.read_bytes()).hexdigest()
+            def npm_archive(name,export,payload,include=True):
+                path=folder/(name+".tgz")
+                data={"package/package.json":json.dumps({"name":"fixture","exports":{"require":export}}).encode(),
+                      "package/alternate.cjs":alternate}
+                if include:data["package/index.cjs"]=payload
+                with tarfile.open(path,"w:gz") as ar:
+                    for key,val in data.items():
+                        info=tarfile.TarInfo(key);info.size=len(val)
+                        ar.addfile(info,io.BytesIO(val))
+                return path
+            good=npm_archive("good","./index.cjs",target)
+            wrong_binding=npm_archive("wrong_binding","./alternate.cjs",target)
+            missing=npm_archive("missing","./index.cjs",target,False)
+            wrong_bytes=npm_archive("wrong_bytes","./index.cjs",alternate)
+            bad=root/"bad.tgz";bad.write_bytes(b"not gzip")
+            archives={p:p.read_bytes() for p in (good,wrong_binding,missing,wrong_bytes,bad,npm_contract)}
+            for archive,approval,expected in [(good,contract_pin,0),(wrong_binding,contract_pin,1),
+                                              (missing,contract_pin,1),(wrong_bytes,contract_pin,1),
+                                              (bad,contract_pin,2),(good,"0"*64,2)]:
+                outputs=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["npm-export-review",str(archive),str(npm_contract),
+                                                 "--require-contract-sha256",approval],cwd=cwd,
+                                        timeout=60,capture_output=True)
+                    self.assertEqual(proc.returncode,expected,proc.stderr)
+                    outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                if expected==2:self.assertEqual(outputs[0],b"")
+                else:
+                    result=json.loads(outputs[0])
+                    self.assertEqual(result["matched"],expected==0)
+                    self.assertEqual(result["artifact_sha256"],hashlib.sha256(archives[archive]).hexdigest())
+                    self.assertEqual(result["contract_sha256"],contract_pin)
+                    row=result["targets"][0]
+                    if archive==wrong_binding:self.assertFalse(row["path_matches"])
+                    if archive==missing:self.assertFalse(row["present"])
+                    if archive==wrong_bytes:self.assertTrue(row["path_matches"]);self.assertFalse(row["sha256_matches"])
+            self.assertEqual(archives,{p:p.read_bytes() for p in archives})
+            print("npm-export-review: 18 source/zipapp/installed commands, exact agreement, zero input modification")
