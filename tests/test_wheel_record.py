@@ -3,8 +3,9 @@ import base64
 import csv
 import hashlib
 import io
+import stat
 import unittest
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 from scripts.wheel_record import review
 
@@ -41,6 +42,43 @@ class WheelRecordTest(unittest.TestCase):
                 self.assertEqual(result["matched"], status is None)
                 self.assertEqual([a["status"] for a in result["issues"]], [] if status is None else [status])
                 self.assertEqual(binary.getvalue(), raw)
+
+    def test_directory_entries_do_not_weaken_file_coverage(self):
+        record="fixture-1.0.dist-info/RECORD"
+        payload=b"file bytes"
+        digest="sha256="+base64.urlsafe_b64encode(hashlib.sha256(payload).digest()).decode().rstrip("=")
+        def archive(extra, rows=None):
+            result=io.BytesIO()
+            text=io.StringIO(newline="")
+            csv.writer(text).writerows(rows if rows is not None else
+                                        [["pkg/data.txt",digest,str(len(payload))],[record,"",""]])
+            with ZipFile(result,"w") as z:
+                z.writestr("pkg/data.txt",payload)
+                z.writestr(record,text.getvalue())
+                for member, data in extra:z.writestr(member,data)
+            return ZipFile(result)
+        with archive([("pkg/",b""),("fixture-1.0.dist-info/",b"")]) as z:
+            out=review(z)
+            self.assertTrue(out["matched"])
+            self.assertEqual((out["archive_members"],out["directory_entries"],out["distinct_record_rows"]),(2,2,2))
+        with archive([("pkg/",b"")],[[record,"",""]]) as z:
+            self.assertEqual(review(z)["issues"],[{"path":"pkg/data.txt","status":"not_in_record"}])
+        with archive([("pkg/",b"")],[["pkg/data.txt",digest,str(len(payload))],[record,"",""],["pkg/","",""]]) as z:
+            self.assertEqual(review(z)["issues"],[{"path":"pkg/","status":"not_in_archive"}])
+        fake_dir=ZipInfo("other/");fake_dir.create_system=3
+        fake_dir.external_attr=(stat.S_IFREG|0o644)<<16
+        symlink=ZipInfo("sym");symlink.create_system=3;symlink.external_attr=(stat.S_IFLNK|0o777)<<16
+        for extras in ([("pkg/",b"nonempty")], [("pkg",b"file")],
+                       [("pkg/data.txt/",b"")], [("pkg/data.txt/other",b"x")],
+                       [("../bad/",b"")], [("pkg//bad/",b"")], [("C:/bad/",b"")],
+                       [(fake_dir,b"")], [(symlink,b"path")]):
+            with self.subTest(extras=extras), archive(extras) as z:
+                with self.assertRaises(ValueError):review(z)
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore",UserWarning)
+            with archive([("pkg/",b""),("pkg/",b"")]) as z:
+                with self.assertRaises(ValueError):review(z)
 
 
 if __name__ == "__main__":

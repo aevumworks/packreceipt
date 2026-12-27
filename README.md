@@ -686,3 +686,5 @@ wheel rewrites with recalculated RECORD pass the five prior release-set
 checks but fail `wheel_compatibility`. A staged build with changed tag
 metadata is rejected before writing a wheel. This is a declaration gate,
 not proof of actual cross-platform runtime behavior.
+
+The [same receipt's public-wheel calibration](examples/WHEEL-TAG-REVIEW.md#independent-public-artifact-calibration) verifies five checksum-pinned PyPI artifacts spanning pure Python, Linux ARM64, abi3, and macOS ARM64. Real directory entries are handled separately from file hashes. No wheel is installed or executed during review.

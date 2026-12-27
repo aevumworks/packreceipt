@@ -1,0 +1,158 @@
+[
+  {
+    "filename": "packaging-25.0-py3-none-any.whl",
+    "receipt": {
+      "filename_tags": [
+        "py3-none-any"
+      ],
+      "matched": true,
+      "metadata_tags": [
+        "py3-none-any"
+      ],
+      "only_filename": [],
+      "only_metadata": [],
+      "record_matches": true,
+      "require_universal": false,
+      "root_is_purelib": true,
+      "scope": "wheel_declared_compatibility",
+      "tag_sets_match": true,
+      "universal_declared": true
+    },
+    "record": {
+      "archive_members": 23,
+      "directory_entries": 0,
+      "distinct_record_rows": 23,
+      "issues": [],
+      "matched": true
+    },
+    "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+    "size": 66469,
+    "url": "https://files.pythonhosted.org/packages/20/12/38679034af332785aac8774540895e234f4d07f7545804097de4b666afd8/packaging-25.0-py3-none-any.whl"
+  },
+  {
+    "filename": "six-1.17.0-py2.py3-none-any.whl",
+    "receipt": {
+      "filename_tags": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "matched": true,
+      "metadata_tags": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "only_filename": [],
+      "only_metadata": [],
+      "record_matches": true,
+      "require_universal": false,
+      "root_is_purelib": true,
+      "scope": "wheel_declared_compatibility",
+      "tag_sets_match": true,
+      "universal_declared": false
+    },
+    "record": {
+      "archive_members": 6,
+      "directory_entries": 0,
+      "distinct_record_rows": 6,
+      "issues": [],
+      "matched": true
+    },
+    "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+    "size": 11050,
+    "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl"
+  },
+  {
+    "filename": "pillow-12.0.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+    "receipt": {
+      "filename_tags": [
+        "cp310-cp310-manylinux2014_aarch64",
+        "cp310-cp310-manylinux_2_17_aarch64"
+      ],
+      "matched": true,
+      "metadata_tags": [
+        "cp310-cp310-manylinux2014_aarch64",
+        "cp310-cp310-manylinux_2_17_aarch64"
+      ],
+      "only_filename": [],
+      "only_metadata": [],
+      "record_matches": true,
+      "require_universal": false,
+      "root_is_purelib": false,
+      "scope": "wheel_declared_compatibility",
+      "tag_sets_match": true,
+      "universal_declared": false
+    },
+    "record": {
+      "archive_members": 138,
+      "directory_entries": 4,
+      "distinct_record_rows": 138,
+      "issues": [],
+      "matched": true
+    },
+    "sha256": "d49e2314c373f4c2b39446fb1a45ed333c850e09d0c59ac79b72eb3b95397363",
+    "size": 6221023,
+    "url": "https://files.pythonhosted.org/packages/4b/e0/1fa492aa9f77b3bc6d471c468e62bfea1823056bf7e5e4f1914d7ab2565e/pillow-12.0.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl"
+  },
+  {
+    "filename": "cryptography-46.0.3-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "receipt": {
+      "filename_tags": [
+        "cp311-abi3-manylinux2014_x86_64",
+        "cp311-abi3-manylinux_2_17_x86_64"
+      ],
+      "matched": true,
+      "metadata_tags": [
+        "cp311-abi3-manylinux2014_x86_64",
+        "cp311-abi3-manylinux_2_17_x86_64"
+      ],
+      "only_filename": [],
+      "only_metadata": [],
+      "record_matches": true,
+      "require_universal": false,
+      "root_is_purelib": false,
+      "scope": "wheel_declared_compatibility",
+      "tag_sets_match": true,
+      "universal_declared": false
+    },
+    "record": {
+      "archive_members": 107,
+      "directory_entries": 20,
+      "distinct_record_rows": 107,
+      "issues": [],
+      "matched": true
+    },
+    "sha256": "01ca9ff2885f3acc98c29f1860552e37f6d7c7d013d7334ff2a9de43a449315d",
+    "size": 4450807,
+    "url": "https://files.pythonhosted.org/packages/5c/49/498c86566a1d80e978b42f0d702795f69887005548c041636df6ae1ca64c/cryptography-46.0.3-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  },
+  {
+    "filename": "numpy-2.3.5-cp311-cp311-macosx_14_0_arm64.whl",
+    "receipt": {
+      "filename_tags": [
+        "cp311-cp311-macosx_14_0_arm64"
+      ],
+      "matched": true,
+      "metadata_tags": [
+        "cp311-cp311-macosx_14_0_arm64"
+      ],
+      "only_filename": [],
+      "only_metadata": [],
+      "record_matches": true,
+      "require_universal": false,
+      "root_is_purelib": false,
+      "scope": "wheel_declared_compatibility",
+      "tag_sets_match": true,
+      "universal_declared": false
+    },
+    "record": {
+      "archive_members": 1026,
+      "directory_entries": 96,
+      "distinct_record_rows": 1026,
+      "issues": [],
+      "matched": true
+    },
+    "sha256": "ffe22d2b05504f786c867c8395de703937f934272eb67586817b46188b4ded6d",
+    "size": 5356872,
+    "url": "https://files.pythonhosted.org/packages/4d/1a/e85f0eea4cf03d6a0228f5c0256b53f2df4bc794706e7df019fc622e47f1/numpy-2.3.5-cp311-cp311-macosx_14_0_arm64.whl"
+  }
+]

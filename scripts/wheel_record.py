@@ -20,16 +20,36 @@ def review(archive):
     if len(infos) > MAX_FILES or sum(i.file_size for i in infos) > MAX_BYTES:
         raise ValueError("wheel review budget exceeded")
     files = {}
+    directories = set()
+    paths = set()
     for info in infos:
         name = info.filename
         mode = stat.S_IFMT(info.external_attr >> 16) if info.create_system == 3 else 0
-        if (not name or name != info.orig_filename or name in files
-                or name != PurePosixPath(name).as_posix() or name.startswith("/")
-                or ".." in PurePosixPath(name).parts or "\\" in name
-                or info.is_dir() or info.flag_bits & 1 or mode not in (0, stat.S_IFREG)
-                or info.file_size > MAX_MEMBER):
+        is_dir = info.is_dir()
+        logical = name[:-1] if is_dir else name
+        rel = PurePosixPath(logical)
+        if (not logical or logical == "." or len(logical)>4096 or len(rel.parts)>128
+                or name != info.orig_filename
+                or logical in paths or logical != rel.as_posix() or rel.is_absolute()
+                or ".." in rel.parts or "\\" in logical or ":" in logical
+                or info.flag_bits & 1 or info.file_size > MAX_MEMBER):
             raise ValueError("unsupported, oversized or ambiguous wheel member")
-        files[name] = info
+        paths.add(logical)
+        if is_dir:
+            if mode not in (0, stat.S_IFDIR) or info.file_size or info.CRC:
+                raise ValueError("nonempty or non-directory ZIP directory member")
+            # Check actual empty data/CRC too, not just central directory claims.
+            if archive.read(info) != b"":
+                raise ValueError("nonempty ZIP directory member")
+            directories.add(logical)
+        else:
+            if mode not in (0, stat.S_IFREG):
+                raise ValueError("unsupported wheel member type")
+            files[logical] = info
+    # Refuse file/parent collisions, including implicit directories.
+    for path in paths:
+        if any(parent.as_posix() in files for parent in PurePosixPath(path).parents):
+            raise ValueError("wheel file conflicts with directory ancestry")
     records = [name for name in files if name.endswith(".dist-info/RECORD")]
     if len(records) != 1 or any(name.endswith((".dist-info/RECORD.jws", ".dist-info/RECORD.p7s"))
                                for name in files):
@@ -72,6 +92,7 @@ def review(archive):
             if rows[name][1] != str(length):
                 issues.append({"path": name, "status": "wrong_size"})
     return {"matched": not issues, "archive_members": len(files),
+            "directory_entries": len(directories),
             "distinct_record_rows": len(rows), "issues": issues}
 
 

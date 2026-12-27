@@ -59,3 +59,38 @@ In a separate actual staged build the altered tag is rejected before output.
 
 See [observed JSON](wheel-tag-observed.json) for the exact per-variant
 receipts.
+
+## Independent public artifact calibration
+
+Five exact wheels were downloaded from PyPI and SHA-256 verified against
+the official version-specific JSON index. Nothing was installed or
+executed. The original receipt accepted the two pure Python wheels but
+refused the three platform-specific wheels because their archives contain
+ordinary empty directory entries, which are not file rows in RECORD.
+Following the [wheel format specification](https://packaging.python.org/en/latest/specifications/binary-distribution-format/),
+the revised receipt handles those directory entries separately from file
+coverage, refuses path collisions or nonempty directories, and retains the
+same file hash and size checks.
+
+| Published wheel | File entries | Directory entries |
+| --- | ---: | ---: |
+| packaging 25.0, universal | 23 | 0 |
+| six 1.17.0, compressed Python tags | 6 | 0 |
+| Pillow 12.0.0, Linux ARM64 | 138 | 4 |
+| cryptography 46.0.3, Linux x86-64 abi3 | 107 | 20 |
+| NumPy 2.3.5, macOS ARM64 | 1026 | 96 |
+
+All five now have exact file coverage and matching expanded compatibility
+sets, independently cross-checked using packaging 26.4's filename and
+tag parser. Only the packaging wheel satisfies the narrower exact
+`py3-none-any` PackReceipt policy; the others are not defective.
+The pinned [source URLs, hashes and observed receipts](public-wheel-observed.json)
+allow independent offline verification. Download the listed URLs into an
+empty directory without installing the wheels, then run:
+
+```sh
+python -m examples.public_wheel_replay /path/to/downloads
+```
+
+This is an artifact-level calibration, not a claim that the native code
+runs here, nor an upstream PR or a full wheel security audit.
