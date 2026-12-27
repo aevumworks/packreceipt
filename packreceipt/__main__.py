@@ -121,6 +121,8 @@ def main(argv: list[str] | None = None) -> int:
     wheel_parser.add_argument("wheel", type=Path)
     wheel_parser.add_argument("--require-universal", action="store_true", help="require exact py3-none-any and purelib true")
     wheel_parser.add_argument("--console-contract", type=Path, help="independently approved JSON console-script bindings")
+    wheel_parser.add_argument("--dependency-contract", type=Path, help="independently approved exact dependency declarations")
+    wheel_parser.add_argument("--require-dependency-contract-sha256", help="independently approved exact dependency contract bytes")
     npm_parser = sub.add_parser("npm-export-review",help="Verify explicit Node 24 npm export bindings.")
     npm_parser.add_argument("archive",type=Path)
     npm_parser.add_argument("contract",type=Path)
@@ -164,7 +166,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "wheel-review":
             from .wheel_review import inspect, ReviewUnavailable
             try:
-                result=inspect(args.wheel,args.require_universal,args.console_contract)
+                result=inspect(args.wheel,args.require_universal,args.console_contract,args.dependency_contract,args.require_dependency_contract_sha256)
             except ReviewUnavailable as error:
                 raise ReceiptError(str(error)) from error
             print(json.dumps(result,sort_keys=True))

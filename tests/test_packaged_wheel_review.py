@@ -90,6 +90,28 @@ class PackagedWheelReview(unittest.TestCase):
             self.assertEqual(original,{p:p.read_bytes() for p in original})
             print("wheel-review: 15 source/zipapp/installed commands, exact agreement, zero input modification")
 
+            from examples.wheel_dependency_replay import wheel as dependency_wheel, APPROVED as dependency_approved
+            dep_folder=root/"dependency";dep_folder.mkdir()
+            dep_bad_folder=root/"dependency-bad";dep_bad_folder.mkdir()
+            dep=dependency_wheel(dep_folder,"packreceipt_demo_app","1.0",
+                "Requires-Python: >=3.10\nRequires-Dist: packreceipt_demo_dep==1.0\nProvides-Extra: demo\n")
+            dep_bad=dependency_wheel(dep_bad_folder,"packreceipt_demo_app","1.0",
+                "Requires-Python: >=3.10\nProvides-Extra: demo\n")
+            dep_contract=root/"dep.json";dep_contract.write_text(json.dumps(dependency_approved),encoding="utf8")
+            dep_pin=hashlib.sha256(dep_contract.read_bytes()).hexdigest()
+            dep_original={p:p.read_bytes() for p in (dep,dep_bad,dep_contract)}
+            for path,pin,status in ((dep,dep_pin,0),(dep_bad,dep_pin,1),(dep,"0"*64,2)):
+                outputs=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["wheel-review",str(path),"--dependency-contract",str(dep_contract),
+                        "--require-dependency-contract-sha256",pin],cwd=cwd,capture_output=True,timeout=60)
+                    self.assertEqual(proc.returncode,status,proc.stderr);outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                if status==2:self.assertEqual(outputs[0],b"")
+                else:self.assertEqual(json.loads(outputs[0])["checks"]["dependencies"]["matched"],status==0)
+            self.assertEqual(dep_original,{p:p.read_bytes() for p in dep_original})
+            print("wheel dependency review: 9 source/zipapp/installed commands, exact agreement")
+
             # The same installed tools must support a semantic GLB comparison,
             # not just package-byte acceptance.
             def make(doc,data):

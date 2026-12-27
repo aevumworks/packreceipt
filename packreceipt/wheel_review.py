@@ -12,11 +12,14 @@ from .wheel_tag_review import review_declarations as review_tags
 from .wheel_entrypoint_review import decode_contract, review_declarations as review_entries
 
 
+from .wheel_dependency_review import decode_contract as decode_dependencies, review_declarations as review_dependencies
+
+
 class ReviewUnavailable(ValueError):
     pass
 
 
-def inspect(path, require_universal=False, console_contract=None):
+def inspect(path, require_universal=False, console_contract=None, dependency_contract=None, dependency_pin=None):
     try:
         path=Path(path)
         if not path.is_file():
@@ -34,15 +37,25 @@ def inspect(path, require_universal=False, console_contract=None):
                 expected=decode_contract(stream.read(128*1024+1))
             if not expected:
                 raise ValueError("nonempty approved console scripts required")
+        dep=None
+        if dependency_pin is not None and dependency_contract is None:
+            raise ValueError("dependency pin requires contract")
+        if dependency_contract is not None:
+            contract=Path(dependency_contract)
+            if not contract.is_file():raise ValueError("ordinary dependency contract required")
+            with contract.open("rb") as stream:
+                dep=decode_dependencies(stream.read(128*1024+1),dependency_pin)
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
             record=review_record(archive)
             checks={"record":record,
                     "compatibility":review_tags(archive,path.name,record,require_universal)}
             if expected is not None:
                 checks["console_scripts"]=review_entries(archive,expected,record)
+            if dep is not None:
+                checks["dependencies"]=review_dependencies(archive,*dep,record)
         return {"scope":"wheel_review","artifact_sha256":hashlib.sha256(raw).hexdigest(),
                 "matched":all(check["matched"] for check in checks.values()),
                 "checks":checks}
     except (OSError,ValueError,RuntimeError,configparser.Error,csv.Error,
-            zipfile.BadZipFile,NotImplementedError,zlib.error,EOFError,KeyError) as exc:
+            zipfile.BadZipFile,NotImplementedError,zlib.error,EOFError,KeyError,RecursionError) as exc:
         raise ReviewUnavailable("wheel review unavailable: "+type(exc).__name__) from exc

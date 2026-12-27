@@ -750,3 +750,13 @@ For default shape-key/morph delivery, opt in to
 show that identical base positions, BIN bytes and posed bounds can still hide the wrong
 default mesh or node weights; a consistent target reorder matches. Scoped to a single
 identity mesh node and exact float32 default local positions.
+
+#### Check the wheel's literal dependency declarations before installation
+
+`packreceipt wheel-review received.whl --dependency-contract approved.json`
+also compares independently approved Requires-Python, Requires-Dist and
+Provides-Extra declarations from the same RECORD-verified archive.
+Actual offline pip dry-run resolution of seven synthetic wheels shows
+consistent RECORD/tags and successful resolver exit can still omit a
+dependency or select the wrong version. This opt-in local checker does
+not resolve dependencies or execute code. [Recipe and runnable evidence](examples/WHEEL-DEPENDENCY-REVIEW.md).

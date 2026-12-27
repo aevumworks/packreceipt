@@ -1,0 +1,48 @@
+{
+  "candidate_code_executed": false,
+  "cases": {
+    "approved": {
+      "dependency_contract_matches": true,
+      "existing_checks_match": true,
+      "pip_exit": 0,
+      "selected_dependency_version": "1.0"
+    },
+    "dependency_dropped": {
+      "dependency_contract_matches": false,
+      "existing_checks_match": true,
+      "pip_exit": 0,
+      "selected_dependency_version": null
+    },
+    "extra_changed": {
+      "dependency_contract_matches": false,
+      "existing_checks_match": true,
+      "pip_exit": 0,
+      "selected_dependency_version": "1.0"
+    },
+    "marker_disabled": {
+      "dependency_contract_matches": false,
+      "existing_checks_match": true,
+      "pip_exit": 0,
+      "selected_dependency_version": null
+    },
+    "python_changed": {
+      "dependency_contract_matches": false,
+      "existing_checks_match": true,
+      "pip_exit": 0,
+      "selected_dependency_version": "1.0"
+    },
+    "reordered": {
+      "dependency_contract_matches": true,
+      "existing_checks_match": true,
+      "pip_exit": 0,
+      "selected_dependency_version": "1.0"
+    },
+    "version_changed": {
+      "dependency_contract_matches": false,
+      "existing_checks_match": true,
+      "pip_exit": 0,
+      "selected_dependency_version": "2.0"
+    }
+  },
+  "network_index_used": false
+}
