@@ -43,6 +43,9 @@ jobs:
           python -B examples/browser_folder_replay.py > observed-browser-folder.json
           cat observed-browser-folder.json
           python -c 'import json; a=json.load(open("observed-browser-folder.json")); b=json.load(open("examples/browser-folder-observed.json")); a.pop("chrome"); b.pop("chrome"); assert a == b'
+      - name: Observe real browser folder-selection scope independently of native scan
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: python -B examples/browser_folder_scope_replay.py
       - name: Checkout pinned public companion schema verifier
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         uses: actions/checkout@v4

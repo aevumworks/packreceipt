@@ -42,3 +42,26 @@ noninteger/unsafe sizes and file-directory conflict. The native CLI agrees
 on the three changed paths; approval and delivery snapshots are unchanged
 by review. This is a synthetic fixture, not a claim of unseen files,
 large-directory performance, or compatibility with every browser.
+
+## Why a browser match is not a directory pass
+
+[Native file-selection scope replay](browser-folder-scope-observed.json)
+uses actual Chrome 151 with Playwright's directory selection, not a hand-built
+FileList. On the Linux fixture, selecting a regular nested directory exposes
+the additional `target/item.txt`. With an internal symbolic directory link
+present, the same selection exposes only `file.txt`; a native PackReceipt
+scan refuses the linked directory (exit 2). A symbolic file link is also
+omitted by that browser selection, while the native scan refuses it. The
+empty folder produces no files and therefore an unavailable result; the
+empty child directory cannot be distinguished from its absence.
+
+No external file targets were used. This is evidence for this browser and
+selection mechanism, not a universal claim about interactive file pickers.
+The page now explicitly says **Full directory NOT verified** alongside each
+result, and the report always has `full_filesystem_verified: false`. The
+developer replay tests native refusal and records the browser's actual scope,
+without requiring all Chrome versions to omit the same paths:
+
+```sh
+python -B examples/browser_folder_scope_replay.py --browser google-chrome
+```

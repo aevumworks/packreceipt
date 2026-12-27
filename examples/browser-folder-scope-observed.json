@@ -1,0 +1,103 @@
+{
+  "cases": {
+    "empty": {
+      "native_scan_exit": 0,
+      "picker_paths": [],
+      "result": {
+        "full_filesystem_verified": false,
+        "matches": null,
+        "reason": "folder picker returned no files or exceeded entry limit",
+        "status": "review_unavailable"
+      }
+    },
+    "empty_child": {
+      "native_scan_exit": 0,
+      "picker_paths": [
+        "file.txt"
+      ],
+      "result": {
+        "full_filesystem_verified": false,
+        "matches": true,
+        "missing": [],
+        "modified": [],
+        "scope": "browser_picker_visible_paths_and_bytes",
+        "selected_bytes": 7,
+        "selected_files": 1,
+        "unchanged": 1,
+        "unexpected": []
+      }
+    },
+    "linked": {
+      "native_scan_exit": 2,
+      "picker_paths": [
+        "file.txt"
+      ],
+      "result": {
+        "full_filesystem_verified": false,
+        "matches": true,
+        "missing": [],
+        "modified": [],
+        "scope": "browser_picker_visible_paths_and_bytes",
+        "selected_bytes": 7,
+        "selected_files": 1,
+        "unchanged": 1,
+        "unexpected": []
+      }
+    },
+    "nested_linked": {
+      "native_scan_exit": 2,
+      "picker_paths": [
+        "file.txt"
+      ],
+      "result": {
+        "full_filesystem_verified": false,
+        "matches": true,
+        "missing": [],
+        "modified": [],
+        "scope": "browser_picker_visible_paths_and_bytes",
+        "selected_bytes": 7,
+        "selected_files": 1,
+        "unchanged": 1,
+        "unexpected": []
+      }
+    },
+    "nested_plain": {
+      "native_scan_exit": 0,
+      "picker_paths": [
+        "file.txt",
+        "target/item.txt"
+      ],
+      "result": {
+        "full_filesystem_verified": false,
+        "matches": false,
+        "missing": [],
+        "modified": [],
+        "scope": "browser_picker_visible_paths_and_bytes",
+        "selected_bytes": 13,
+        "selected_files": 2,
+        "unchanged": 1,
+        "unexpected": [
+          "target/item.txt"
+        ]
+      }
+    },
+    "plain": {
+      "native_scan_exit": 0,
+      "picker_paths": [
+        "file.txt"
+      ],
+      "result": {
+        "full_filesystem_verified": false,
+        "matches": true,
+        "missing": [],
+        "modified": [],
+        "scope": "browser_picker_visible_paths_and_bytes",
+        "selected_bytes": 7,
+        "selected_files": 1,
+        "unchanged": 1,
+        "unexpected": []
+      }
+    }
+  },
+  "chrome": "151.0.7922.34"
+}

@@ -22,6 +22,7 @@
 <small>Trusted, quiet folders only; this cannot attest hidden, omitted or special entries, filesystem metadata, an empty folder, or an atomic snapshot.</small>
 <button id="review" type="button">Verify selected files</button>
 </form>
+<p id="scope-status" role="status">Full directory verification unavailable in this browser preview.</p>
 <pre id="result" aria-live="polite">Waiting for files.</pre>
 <script>
 "use strict";
@@ -126,20 +127,21 @@ async function verifyFolder(receipt,pin,files){
   for(const [p,e] of expected){const a=actual.get(p);if(!a)missing.push(p);else if(a.size!==e.size||a.sha256!==e.sha256)modified.push(p);else unchanged++;}
   for(const p of actual.keys())if(!expected.has(p))unexpected.push(p);
   const matches=!(missing.length||unexpected.length||modified.length);
-  return {scope:"browser_picker_visible_paths_and_bytes",matches,approved_manifest_sha256:pin,missing:missing.sort(),unexpected:unexpected.sort(),modified:modified.sort(),unchanged,selected_files:actual.size,selected_bytes:total};
+  return {scope:"browser_picker_visible_paths_and_bytes",full_filesystem_verified:false,matches,approved_manifest_sha256:pin,missing:missing.sort(),unexpected:unexpected.sort(),modified:modified.sort(),unchanged,selected_files:actual.size,selected_bytes:total};
 }
 const result=document.querySelector("#result");
+const scopeStatus=document.querySelector("#scope-status");
 const inputs=[...document.querySelectorAll("input")];
 let generation=0;
 for(const input of inputs)for(const event of ["input","change"])input.addEventListener(event,()=>{
- generation++;result.textContent="Inputs changed. Verify again.";
+ generation++;scopeStatus.textContent="Full directory verification unavailable in this browser preview.";result.textContent="Inputs changed. Verify again.";
 });
 document.querySelector("#review").addEventListener("click",async ()=>{
  const button=document.querySelector("#review");const selected=generation;button.disabled=true;inputs.forEach(input=>input.disabled=true);
  result.textContent="Reviewing selected files…";
  try{const receipt=document.querySelector("#receipt").files[0],pin=document.querySelector("#pin").value.trim(),files=Array.from(document.querySelector("#folder").files);
- const report=await verifyFolder(receipt,pin,files);if(selected===generation)result.textContent=JSON.stringify(report,null,2);}
- catch(error){if(selected===generation)result.textContent=JSON.stringify({matches:null,status:"review_unavailable",reason:String(error.message||error)},null,2);}
+ const report=await verifyFolder(receipt,pin,files);if(selected===generation){scopeStatus.textContent=report.matches?"Selected files match. Full directory NOT verified.":"Selected files differ. Full directory NOT verified.";result.textContent=JSON.stringify(report,null,2);}}
+ catch(error){if(selected===generation){scopeStatus.textContent="Review unavailable. Full directory NOT verified.";result.textContent=JSON.stringify({matches:null,full_filesystem_verified:false,status:"review_unavailable",reason:String(error.message||error)},null,2);}}
  finally{button.disabled=false;inputs.forEach(input=>input.disabled=false);}
 });
 </script>

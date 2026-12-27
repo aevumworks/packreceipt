@@ -1,6 +1,7 @@
 {
   "cases": {
     "changed_missing_extra": {
+      "full_filesystem_verified": false,
       "matches": false,
       "missing": [
         "report.json"
@@ -18,6 +19,7 @@
       ]
     },
     "complete": {
+      "full_filesystem_verified": false,
       "matches": true,
       "missing": [],
       "modified": [],
@@ -29,36 +31,43 @@
       "unexpected": []
     },
     "duplicate": {
+      "full_filesystem_verified": false,
       "matches": null,
       "reason": "duplicate JSON member",
       "status": "review_unavailable"
     },
     "escaped_duplicate": {
+      "full_filesystem_verified": false,
       "matches": null,
       "reason": "duplicate JSON member",
       "status": "review_unavailable"
     },
     "noninteger": {
+      "full_filesystem_verified": false,
       "matches": null,
       "reason": "noninteger JSON number",
       "status": "review_unavailable"
     },
     "path_conflict": {
+      "full_filesystem_verified": false,
       "matches": null,
       "reason": "file/directory conflict",
       "status": "review_unavailable"
     },
     "stale_receipt": {
+      "full_filesystem_verified": false,
       "matches": null,
       "reason": "manifest does not match independently approved pin",
       "status": "review_unavailable"
     },
     "unsafe_integer": {
+      "full_filesystem_verified": false,
       "matches": null,
       "reason": "unsafe JSON integer",
       "status": "review_unavailable"
     },
     "wrong_pin": {
+      "full_filesystem_verified": false,
       "matches": null,
       "reason": "manifest does not match independently approved pin",
       "status": "review_unavailable"

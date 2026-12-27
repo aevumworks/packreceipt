@@ -57,6 +57,8 @@ def replay(root, chrome):
                         raise RuntimeError("review timeout")
                     time.sleep(.05)
                 result = json.loads(page.locator("#result").inner_text())
+                assert result["full_filesystem_verified"] is False
+                assert "Full directory NOT verified." in page.locator("#scope-status").inner_text()
                 if "approved_manifest_sha256" in result:
                     assert result.pop("approved_manifest_sha256") == expected
                     result["pin_matches"] = True

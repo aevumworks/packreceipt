@@ -47,7 +47,9 @@ examples/allocation_review.py
 examples/atwater_supplement_replay.py
 examples/bagit_scope_replay.py
 examples/browser-folder-observed.json
+examples/browser-folder-scope-observed.json
 examples/browser_folder_replay.py
+examples/browser_folder_scope_replay.py
 examples/checkpoint_delivery_replay.py
 examples/contract_pin_handoff.py
 examples/create_demo.py
