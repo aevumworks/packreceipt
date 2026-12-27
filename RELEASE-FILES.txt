@@ -16,6 +16,7 @@ examples/FILE-IDENTITY-REVIEW.md
 examples/GITLINK-ARCHIVE-REPLAY.md
 examples/GLTF-RESOURCE-MANIFEST-REVIEW.md
 examples/GLTF-VARIANT-REPLAY.md
+examples/IMAGEMAGICK-RECOVERY.md
 examples/LFS-PAYLOAD-REVIEW.md
 examples/LINE-ENDING-REVIEW.md
 examples/MEDIA-HANDOFF-REPLAY.md
@@ -55,6 +56,8 @@ examples/gltf-variant-observed.json
 examples/gltf_resource_manifest_review.py
 examples/gltf_resource_replay.py
 examples/gltf_variant_replay.py
+examples/imagemagick-recovery-observed.json
+examples/imagemagick_recovery_replay.py
 examples/lfs_batch_handoff.py
 examples/lfs_payload_review.py
 examples/line_ending_review.py

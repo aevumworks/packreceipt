@@ -94,3 +94,19 @@ jobs:
           python -B -m examples.recovery_handoff_replay --batchreceipt-root _batchreceipt-recovery > observed-recovery-handoff.json
           cat observed-recovery-handoff.json
           python -c 'import json; assert json.load(open("observed-recovery-handoff.json")) == json.load(open("examples/recovery-handoff-observed.json"))'
+      - name: Reproduce real ImageMagick recovery and selected-source delivery
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          if command -v magick >/dev/null; then
+            tool="$(command -v magick)"
+          else
+            if ! command -v convert >/dev/null; then
+              sudo apt-get update
+              sudo apt-get install -y imagemagick
+            fi
+            tool="$(command -v convert)"
+          fi
+          "$tool" -version
+          python -B -m examples.imagemagick_recovery_replay --batchreceipt-root _batchreceipt-recovery --imagemagick "$tool" > observed-imagemagick-recovery.json
+          cat observed-imagemagick-recovery.json
+          python -c 'import json; a=json.load(open("observed-imagemagick-recovery.json")); b=json.load(open("examples/imagemagick-recovery-observed.json")); a.pop("imagemagick"); b.pop("imagemagick"); assert a == b'

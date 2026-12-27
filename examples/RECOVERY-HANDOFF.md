@@ -80,3 +80,12 @@ byte-for-byte unchanged. The adapter accepts trusted verified receipts and revie
 not arbitrary untrusted evidence. The example is not a general assembly command,
 an atomic snapshot, receipt authenticity, a retry authorization, or a
 proof of external effects. It never copies or transfers user files.
+
+
+### Real producer: recover an ImageMagick batch
+
+[Run the native image recovery example](IMAGEMAGICK-RECOVERY.md) with
+the same pinned BatchReceipt source. A deliberately incomplete wrapper
+returns zero even after one actual image conversion fails; a separate run
+with a corrected fictional input recovers only its whole group. Correct
+pixel output and stale same-identity metadata are independently checked.
