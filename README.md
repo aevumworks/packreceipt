@@ -6,7 +6,7 @@ PackReceipt reads ordinary folders and creates SHA-256 manifests. Compare two ve
 
 The current development report shows literal escapes for filename control characters (for example `\r` versus `\n`), so distinct paths stay distinct after HTML parsing. [Search replay](examples/SEARCH-REPLAY.md); the JSON receipt preserves the original exact paths.
 
-[中文说明](README.zh-CN.md) · [Download current development source (ZIP)](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip)
+**[Start here: download the tested development trial (ZIP)](https://github.com/aevumworks/packreceipt/archive/369622d8e7e48cf8b57bb6914da1acf786f7a1de.zip)** · [中文说明](README.zh-CN.md) · [Latest development source](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip)
 
 
 > **Published v0.1.0 compatibility notice (2026-12-26).** The downloaded
@@ -20,6 +20,33 @@ The current development report shows literal escapes for filename control charac
 > Until a new release is available, use **new output filenames without
 > `--force`** with v0.1.0, and prefer the corrected source for verification
 > of externally generated manifests. The [legacy v0.1.0 download](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0) is unchanged.
+
+## Six delivery checks in one local trial (no installation)
+
+Requires Python 3.10+. [Download the pinned, tested source ZIP](https://github.com/aevumworks/packreceipt/archive/369622d8e7e48cf8b57bb6914da1acf786f7a1de.zip), extract it and open a terminal in the extracted project root. Run:
+
+```sh
+python -S -B -m examples.try_receipts
+```
+
+Look for `"trial_ok": true`, `"all_receipts_exercised": true` and `"verdict_count": 17`.
+Six receipt groups use invented files only, with no network or third-party dependencies.
+SQLite 3.37+ is required for the foreign-key group; older bundled SQLite versions explicitly
+report that group in `skipped` and execute the other 14 verdicts. Intentional mismatches
+exit 1 inside the trial; the trial itself exits 0 when all executed outcomes agree.
+
+| You need to know | Command | Trial catches |
+| --- | --- | --- |
+| Did the delivered folder change? | `scan` / `verify` | same-size changed file, missing file |
+| Does a wheel match compatibility, RECORD and independently approved dependencies? | `wheel-review` / `wheel-dependency-contract` | RECORD passes but platform tag differs or required dependency disappears |
+| Does an npm package select the approved export file? | `npm-export-review` | existing but wrong module target |
+| Does a settled SQLite file retain approved foreign keys and valid references? | `sqlite-fk-review` | integrity OK but orphan or missing constraint |
+| Did a repacked GLB preserve ordered local triangle positions? | `gltf-triangle-review` | same bounds but reversed winding |
+| Did a default morph pose survive? | `gltf-triangle-review --default-morph-pose` | same BIN, wrong node weight; baked equivalent passes |
+
+[Cross-platform source CI](https://github.com/aevumworks/packreceipt/actions/runs/52175293849). I independently downloaded this exact archive (SHA-256 `37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672`) and executed all 17 verdicts using Python 3.12.16. This is a development snapshot, not a new release.
+
+The trial is a source-only introduction; it creates and deletes its own temporary fixtures and does not install or execute package contents. These specific receipt commands are included in *current development* source and locally built zipapps/wheels, not the published v0.1.0. See the individual guides for exact scopes and real native calibration.
 
 ![Real report from the original synthetic exhibition-design demo](docs/preview.png)
 
@@ -50,31 +77,6 @@ The installed wheel also refused duplicate manifest members and an
 existing linked output without changing the input. This verifies
 a specific development source, not a new published package.
 
-
-## Six delivery checks in one local trial (no installation)
-
-From the extracted **current development source**, run:
-
-```sh
-python -S -B -m examples.try_receipts
-```
-
-Look for `"trial_ok": true`, `"all_receipts_exercised": true` and `"verdict_count": 17`.
-Six receipt groups use invented files only, with no network or third-party dependencies.
-SQLite 3.37+ is required for the foreign-key group; older bundled SQLite versions explicitly
-report that group in `skipped` and execute the other 14 verdicts. Intentional mismatches
-exit 1 inside the trial; the trial itself exits 0 when all executed outcomes agree.
-
-| You need to know | Command | Trial catches |
-| --- | --- | --- |
-| Did the delivered folder change? | `scan` / `verify` | same-size changed file, missing file |
-| Does a wheel match compatibility, RECORD and independently approved dependencies? | `wheel-review` / `wheel-dependency-contract` | RECORD passes but platform tag differs or required dependency disappears |
-| Does an npm package select the approved export file? | `npm-export-review` | existing but wrong module target |
-| Does a settled SQLite file retain approved foreign keys and valid references? | `sqlite-fk-review` | integrity OK but orphan or missing constraint |
-| Did a repacked GLB preserve ordered local triangle positions? | `gltf-triangle-review` | same bounds but reversed winding |
-| Did a default morph pose survive? | `gltf-triangle-review --default-morph-pose` | same BIN, wrong node weight; baked equivalent passes |
-
-The trial is a source-only introduction; it creates and deletes its own temporary fixtures and does not install or execute package contents. These specific receipt commands are included in *current development* source and locally built zipapps/wheels, not the published v0.1.0. See the individual guides for exact scopes and real native calibration.
 
 ## Check explicit npm export bindings before releasing a package
 

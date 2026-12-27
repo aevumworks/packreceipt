@@ -1,5 +1,6 @@
 """Check the documented installation-free trial against real CLI subprocesses."""
 import json
+import re
 import sqlite3
 from pathlib import Path
 import subprocess
@@ -10,6 +11,21 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class FirstUse(unittest.TestCase):
+    def test_bilingual_first_run_points_to_same_pinned_source(self):
+        pattern = r"https://github\.com/aevumworks/packreceipt/archive/([a-f0-9]{40})\.zip"
+        pins = []
+        for name in ("README.md","README.zh-CN.md"):
+            body = (ROOT/name).read_text(encoding="utf-8")
+            commands = re.findall(r"(?m)^python [^\n]+", body)
+            self.assertEqual(commands[0],"python -S -B -m examples.try_receipts")
+            introductory = body[:body.index(commands[0])]
+            match = re.search(pattern,introductory)
+            self.assertIsNotNone(match)
+            self.assertIn("--force",introductory)  # keep old release warning visible
+            self.assertIn("v0.1.0",introductory)
+            pins.append(match.group(1))
+        self.assertEqual(pins[0],pins[1])
+
     def test_all_supported_receipts_without_site_packages(self):
         result=subprocess.run([sys.executable,"-S","-B","-m","examples.try_receipts"],
                               cwd=ROOT,check=True,capture_output=True,timeout=120)

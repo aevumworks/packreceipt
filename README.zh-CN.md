@@ -4,7 +4,7 @@
 
 适合交设计稿、模型导出或素材包时使用。扫描普通文件夹，记录相对路径、字节数和 SHA-256；输出可以搜索、筛选、展开明细和打印的单文件 HTML。全部在本地完成。正常扫描与核验只读源文件；已发布的 v0.1.0 强制覆盖风险见下方提醒。
 
-[English](README.md) · [下载当前开发源码 (ZIP)](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip)
+**[从这里开始：下载实测开发版试用 ZIP](https://github.com/aevumworks/packreceipt/archive/369622d8e7e48cf8b57bb6914da1acf786f7a1de.zip)** · [English](README.md) · [最新开发源码](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip)
 
 
 > **v0.1.0 已发布版本提醒（2026-12-26）：** 独立下载并实测发现，
@@ -15,18 +15,9 @@
 > **v0.1.0 请使用新的输出文件名，不要使用 `--force`**；
 > 核验外部生成的清单时建议使用修复后的源码。[旧 v0.1.0 下载包](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0)尚未更新。
 
-![原创示例的真实运行报告](docs/preview.png)
-
-## 先体验，不用你的文件（当前开发源码）
-
-先[下载当前开发源码 ZIP](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip)，解压到干净目录，在解压后的项目根目录打开终端并执行 `python -S -B -m packreceipt demo`。真实命令会核验三种虚构
-交付：完整（0）、同字节长度的错误版本（1）、错误版本且缺少素材（1）。
-查看 `"demo_ok": true`；发送方保持原样，只使用并清理自建的临时文件。
-新构建的开发版便携包也可运行 `demo`，已发布的 v0.1.0 不含此命令。
-
 ## 一条命令体验六类交付验收（免安装）
 
-在解压后的**当前开发源码**根目录执行：
+需要 Python 3.10 或更新版本。[下载固定版本的实测源码 ZIP](https://github.com/aevumworks/packreceipt/archive/369622d8e7e48cf8b57bb6914da1acf786f7a1de.zip)，解压后在项目根目录执行：
 
 ```sh
 python -S -B -m examples.try_receipts
@@ -41,6 +32,18 @@ npm 错入口、GLB 三角顶点顺序和默认变形姿态，以及 SQLite 外�
 便携包／安装版使用，不属于已发布 v0.1.0；详细范围见 [wheel 标签](examples/WHEEL-TAG-REVIEW.md)、[wheel 依赖](examples/WHEEL-DEPENDENCY-REVIEW.md)、
 [npm](examples/NPM-EXPORT-REVIEW.md)、[GLB](examples/GLTF-TRIANGLE-REVIEW.md) 与
 [SQLite](examples/SQLITE-FK-REVIEW.md)。
+
+
+[跨平台源码 CI](https://github.com/aevumworks/packreceipt/actions/runs/52175293849)。独立下载的 ZIP SHA-256 为 `37801be3fd4544b0a0b8021c8ef64e2bb3599bbdda86de000a22d2eb2a500672`，Python 3.12.16 下 17 个结果全部复验通过。这是固定开发源码，不是新发行版。
+
+![原创示例的真实运行报告](docs/preview.png)
+
+## 先体验，不用你的文件（当前开发源码）
+
+先[下载当前开发源码 ZIP](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip)，解压到干净目录，在解压后的项目根目录打开终端并执行 `python -S -B -m packreceipt demo`。真实命令会核验三种虚构
+交付：完整（0）、同字节长度的错误版本（1）、错误版本且缺少素材（1）。
+查看 `"demo_ok": true`；发送方保持原样，只使用并清理自建的临时文件。
+新构建的开发版便携包也可运行 `demo`，已发布的 v0.1.0 不含此命令。
 
 ## 使用已验证的开发源码
 
