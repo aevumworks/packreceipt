@@ -82,3 +82,35 @@ class PipPlanTests(unittest.TestCase):
         self.assertEqual(data,json.loads((ROOT/"examples/pip-wheelhouse-observed.json").read_text()))
         self.assertEqual(sum(row["matched"] for row in data["cases"].values()),1)
         self.assertTrue(all(row["plan_matched"] for row in data["cases"].values()))
+
+    def test_pip_lock_pin_and_exclusive_output(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp);a=root/"approved.json";out=root/"requirements.txt"
+            data={"z-package":{"version":"2.0rc1","sha256":"b"*64},"a-package":{"version":"1.0+local","sha256":SHA}}
+            a.write_text(json.dumps(data),encoding="utf8")
+            pin=hashlib.sha256(a.read_bytes()).hexdigest()
+            cmd=[sys.executable,"-S","-B","-m","packreceipt","pip-lock",str(a),"--require-contract-sha256",pin,"--out",str(out)]
+            r=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=20)
+            self.assertEqual(r.returncode,0,r.stderr)
+            expected=f"a-package==1.0+local --hash=sha256:{SHA}\nz-package==2.0rc1 --hash=sha256:{'b'*64}\n".encode()
+            self.assertEqual(out.read_bytes(),expected)
+            self.assertEqual(json.loads(r.stdout)["requirements_sha256"],hashlib.sha256(expected).hexdigest())
+            self.assertEqual(subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=20).returncode,2)
+            self.assertEqual(out.read_bytes(),expected)
+            command=cmd.copy();bad=root/"invalid.txt";command[-1]=str(bad);command[command.index(pin)]="0"*64
+            self.assertEqual(subprocess.run(command,cwd=ROOT,capture_output=True,timeout=20).returncode,2)
+            self.assertFalse(bad.exists())
+            data["a-package"]["version"]="not-a-version";a.write_text(json.dumps(data),encoding="utf8")
+            command[command.index("0"*64)]=hashlib.sha256(a.read_bytes()).hexdigest()
+            self.assertEqual(subprocess.run(command,cwd=ROOT,capture_output=True,timeout=20).returncode,2)
+            self.assertFalse(bad.exists())
+
+    @unittest.skipUnless(importlib.util.find_spec("pip"),"optional native pip required")
+    def test_actual_hash_enforcement(self):
+        from examples.pip_lock_replay import replay as lock_replay
+        data=lock_replay()
+        self.assertEqual(data,json.loads((ROOT/"examples/pip-lock-observed.json").read_text()))
+        self.assertTrue(data["cases"]["approved"]["pip_accepted"])
+        self.assertFalse(data["cases"]["substitute"]["pip_accepted"])
+        self.assertTrue(data["cases"]["extra_unselected"]["pip_accepted"])
+        self.assertFalse(data["cases"]["extra_unselected"]["inventory_matches"])

@@ -154,6 +154,15 @@ class PackagedWheelReview(unittest.TestCase):
                 self.assertTrue(json.loads(outputs[0])["plan_matched"])
                 self.assertEqual(json.loads(outputs[0])["wheelhouse"]["matched"],status==0)
             print("pip wheelhouse review: 6 source/zipapp/installed commands, exact agreement")
+            requirements=[]
+            for j,(prefix,cwd) in enumerate(prefixes):
+                output=root/f"lock-{j}.txt"
+                proc=subprocess.run(prefix+["pip-lock",str(plan_contract),"--require-contract-sha256",plan_pin,
+                     "--out",str(output)],cwd=cwd,capture_output=True,timeout=60)
+                self.assertEqual(proc.returncode,0,proc.stderr)
+                requirements.append((proc.stdout,output.read_bytes()))
+            self.assertEqual(requirements[0],requirements[1]);self.assertEqual(requirements[0],requirements[2])
+
 
             # The same installed tools must support a semantic GLB comparison,
             # not just package-byte acceptance.

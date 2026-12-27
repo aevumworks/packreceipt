@@ -117,8 +117,10 @@ examples/observed-zip-unicode-policy312.json
 examples/observed-zip-unicode-windows312.json
 examples/onnx_external_range_review.py
 examples/pdf_attachment_handoff.py
+examples/pip-lock-observed.json
 examples/pip-plan-observed.json
 examples/pip-wheelhouse-observed.json
+examples/pip_lock_replay.py
 examples/pip_plan_replay.py
 examples/pip_wheelhouse_replay.py
 examples/preview_capability_replay.py

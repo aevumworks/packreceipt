@@ -1,0 +1,25 @@
+{
+  "candidate_code_executed": false,
+  "cases": {
+    "approved": {
+      "inventory_matches": true,
+      "pip_accepted": true,
+      "plan_matches": true
+    },
+    "extra_unselected": {
+      "inventory_matches": false,
+      "pip_accepted": true,
+      "plan_matches": true
+    },
+    "missing": {
+      "pip_accepted": false
+    },
+    "newer": {
+      "pip_accepted": false
+    },
+    "substitute": {
+      "pip_accepted": false
+    }
+  },
+  "network_index_used": false
+}

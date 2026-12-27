@@ -139,3 +139,21 @@ def review(contract,report,pin=None,wheelhouse=None):
         downloaded=wheelhouse_review(a,wheelhouse,filenames)
         result.update({"plan_matched":planned,"wheelhouse":downloaded,"matched":planned and downloaded["matched"]})
     return result
+
+
+def compile_requirements(contract,out,pin):
+    """Generate exact hash-pinned requirements, without executing pip."""
+    if not isinstance(pin,str) or not HEX.fullmatch(pin):raise ValueError("approved contract SHA-256 required")
+    data,digest=read(contract)
+    if digest!=pin:raise ValueError("approved contract pin mismatch")
+    approved=approved_contract(data)
+    # Conservative PEP 440-shaped subset. No markers, extras, URLs or
+    # resolver options are synthesized; fail closed on unusual versions.
+    version_token=re.compile(r"(?:[0-9]+!)?[0-9]+(?:\.[0-9]+)*(?:(?:a|b|rc)[0-9]+)?(?:\.post[0-9]+)?(?:\.dev[0-9]+)?(?:\+[a-z0-9]+(?:\.[a-z0-9]+)*)?\Z")
+    if any(not version_token.fullmatch(row["version"]) for row in approved.values()):
+        raise ValueError("unsupported pinned requirement version")
+    lines=[f'{name}=={approved[name]["version"]} --hash=sha256:{approved[name]["sha256"]}' for name in sorted(approved)]
+    raw=("\n".join(lines)+"\n").encode("ascii")
+    with Path(out).open("xb") as f:f.write(raw)
+    return {"scope":"pip_hash_pinned_requirements_from_approved_contract","contract_sha256":digest,
+            "requirements_sha256":hashlib.sha256(raw).hexdigest(),"requirement_count":len(lines)}

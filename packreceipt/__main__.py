@@ -132,6 +132,10 @@ def main(argv: list[str] | None = None) -> int:
     pip_plan.add_argument("report",type=Path)
     pip_plan.add_argument("--require-contract-sha256")
     pip_plan.add_argument("--wheelhouse",type=Path,help="also verify actual quiet flat wheelhouse contents")
+    lock_parser=sub.add_parser("pip-lock",help="Create a new conventional hash-pinned pip requirements file from an approved contract.")
+    lock_parser.add_argument("contract",type=Path)
+    lock_parser.add_argument("--require-contract-sha256",required=True)
+    lock_parser.add_argument("--out",type=Path,required=True)
     npm_parser = sub.add_parser("npm-export-review",help="Verify explicit Node 24 npm export bindings.")
     npm_parser.add_argument("archive",type=Path)
     npm_parser.add_argument("contract",type=Path)
@@ -193,6 +197,11 @@ def main(argv: list[str] | None = None) -> int:
             try:result=review(args.contract,args.report,args.require_contract_sha256,args.wheelhouse)
             except Exception as error:raise ReceiptError("pip plan evidence unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True));return int(not result["matched"])
+        if args.command == "pip-lock":
+            from .pip_plan_review import compile_requirements
+            try:result=compile_requirements(args.contract,args.out,args.require_contract_sha256)
+            except Exception as error:raise ReceiptError("pip lock unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return 0
         if args.command == "npm-export-review":
             from .npm_export_review import run
             return run(args.archive,args.contract,args.require_contract_sha256)

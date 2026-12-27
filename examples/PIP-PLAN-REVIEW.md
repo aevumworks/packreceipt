@@ -77,3 +77,38 @@ For real deployment, retain the independently approved plan contract,
 then freeze only an accepted local wheelhouse and use the existing
 folder manifest for transport verification. The checker cannot establish
 what a later install actually loads.
+
+## Enforce the independently approved identities using conventional pip hashes
+
+The same independently pinned JSON contract can be compiled to a new
+plain requirements file, rather than requiring manual duplication:
+
+```sh
+python -S -B -m packreceipt pip-lock approved.json --require-contract-sha256 HEX --out requirements.txt
+```
+
+This creates one sorted literal `name==version --hash=sha256:...` line
+per approved distribution. It refuses an existing output, invalid source
+pin, unsupported version form or inventory. It does not run pip;
+the requirements file is for the **complete approved roster for one
+intended environment** (not a general multi-platform dependency lock,
+resolver, or project metadata compiler).
+
+For the approved local wheelhouse, the corresponding ordinary pip dry-run
+hash-enforcement invocation is:
+
+```sh
+python -m pip install --dry-run --ignore-installed --require-hashes --no-index --only-binary=:all: --find-links downloaded-wheels -r requirements.txt --report resolved.json
+```
+
+The actual five-case [native replay](pip-lock-observed.json) confirms pip
+accepts the approved pair and rejects same-version substituted bytes,
+missing files and a different version. Pip also succeeds with an
+**unselected extra wheel**, which the separate wheelhouse inventory
+gate rejects. Hash enforcement, exact plan and whole delivered directory
+are different questions. The demonstration uses a closed local
+wheelhouse of invented packages and does not install code or make API calls.
+
+```sh
+python -B -m examples.pip_lock_replay
+```
