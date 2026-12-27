@@ -165,6 +165,15 @@ artifact's report. This demonstrates loss of one intended file, **not**
 corrupted bytes or a guarantee of which file wins. Local oracle controls
 also reject either surviving original and unexpected replacement bytes.
 
+### Validate recovered whole input groups before packaging
+
+The [BatchReceipt × PackReceipt recovery handoff replay](examples/RECOVERY-HANDOFF.md)
+uses a separately reviewed selected-source byte manifest, not a manifest
+of an already assembled directory. Four actual ZIP controls show a
+valid but stale JSON can pass the semantic check and naive transport
+receipt if copied before freezing. Independently compare the intended
+whole groups to the proposed assembly before delivery.
+
 ### Model checkpoints: verify tensor-to-shard delivery
 
 A [native safetensors shard review](examples/SAFETENSORS-SHARD-REVIEW.md)

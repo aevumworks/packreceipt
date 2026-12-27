@@ -21,6 +21,7 @@ examples/MEDIA-HANDOFF-REPLAY.md
 examples/PDF-ATTACHMENT-HANDOFF.md
 examples/PREVIEW-CAPABILITIES.md
 examples/PUBLIC-SAFETENSORS-HEADER-REVIEW.md
+examples/RECOVERY-HANDOFF.md
 examples/SAFETENSORS-SHARD-REVIEW.md
 examples/SEARCH-REPLAY.md
 examples/SQLITE-ROWID-REVIEW.md
@@ -74,6 +75,8 @@ examples/public-box-resource-observed.json
 examples/public_box_resource_replay.py
 examples/public_safetensors_header_review.py
 examples/qwen_public_header_replay.py
+examples/recovery-handoff-observed.json
+examples/recovery_handoff_replay.py
 examples/report_browser_replay.py
 examples/safetensors_shard_review.py
 examples/sqlite_rowid_review.py

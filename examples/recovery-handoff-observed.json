@@ -1,0 +1,47 @@
+{
+  "batchreceipt_core_sha256": "134f8d57365b12a7dc1b07941fffa9118aec49eab79e809acd9b6f7799f0601b",
+  "batchreceipt_revision": "d8616b81fa20af2b8d9e1655c7a9d694f08b2bb0",
+  "cases": {
+    "correct": {
+      "assembly_matches_selected_sources": true,
+      "logical_recovery_matches": true,
+      "naive_frozen_assembly_matches_receiver": true,
+      "received_file_count": 3,
+      "recipient_semantic_exit": 0,
+      "selected_sources_match_receiver": true,
+      "sender_semantic_exit": 0,
+      "zip_crc_ok": true
+    },
+    "missing_after_freeze": {
+      "assembly_matches_selected_sources": true,
+      "logical_recovery_matches": true,
+      "naive_frozen_assembly_matches_receiver": false,
+      "received_file_count": 2,
+      "recipient_semantic_exit": 1,
+      "selected_sources_match_receiver": false,
+      "sender_semantic_exit": 0,
+      "zip_crc_ok": true
+    },
+    "stale_after_freeze": {
+      "assembly_matches_selected_sources": true,
+      "logical_recovery_matches": true,
+      "naive_frozen_assembly_matches_receiver": false,
+      "received_file_count": 3,
+      "recipient_semantic_exit": 0,
+      "selected_sources_match_receiver": false,
+      "sender_semantic_exit": 0,
+      "zip_crc_ok": true
+    },
+    "stale_before_freeze": {
+      "assembly_matches_selected_sources": false,
+      "logical_recovery_matches": true,
+      "naive_frozen_assembly_matches_receiver": true,
+      "received_file_count": 3,
+      "recipient_semantic_exit": 0,
+      "selected_sources_match_receiver": false,
+      "sender_semantic_exit": 0,
+      "zip_crc_ok": true
+    }
+  },
+  "source_stages_unchanged": true
+}

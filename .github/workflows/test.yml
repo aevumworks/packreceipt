@@ -80,3 +80,17 @@ jobs:
           python -B -m examples.xlsx_declaration_handoff --batchreceipt-root _batchreceipt-xlsx > observed-xlsx-replay.json
           cat observed-xlsx-replay.json
           python -c 'import json; assert json.load(open("observed-xlsx-replay.json")) == json.load(open("examples/observed-xlsx-declaration-handoff.json"))'
+      - name: Checkout pinned public recovery verifier
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        uses: actions/checkout@v4
+        with:
+          repository: aevumworks/batchreceipt
+          ref: d8616b81fa20af2b8d9e1655c7a9d694f08b2bb0
+          path: _batchreceipt-recovery
+          persist-credentials: false
+      - name: Reproduce selected-source recovery and ZIP handoff matrix
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -B -m examples.recovery_handoff_replay --batchreceipt-root _batchreceipt-recovery > observed-recovery-handoff.json
+          cat observed-recovery-handoff.json
+          python -c 'import json; assert json.load(open("observed-recovery-handoff.json")) == json.load(open("examples/recovery-handoff-observed.json"))'
