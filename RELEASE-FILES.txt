@@ -26,6 +26,7 @@ examples/IMAGEMAGICK-RECOVERY.md
 examples/LFS-PAYLOAD-REVIEW.md
 examples/LINE-ENDING-REVIEW.md
 examples/MEDIA-HANDOFF-REPLAY.md
+examples/NPM-EXPORT-REVIEW.md
 examples/NPZ-NAMESPACE-REVIEW.md
 examples/ONNX-EXTERNAL-RANGE-REVIEW.md
 examples/PDF-ATTACHMENT-HANDOFF.md
@@ -91,6 +92,7 @@ examples/lfs_batch_handoff.py
 examples/lfs_payload_review.py
 examples/line_ending_review.py
 examples/media_handoff_replay.py
+examples/npm_export_review.py
 examples/npz_namespace_review.py
 examples/observed-checkpoint-delivery.json
 examples/observed-media-handoff.json
@@ -185,6 +187,7 @@ tests/test_gltf_variant_replay.py
 tests/test_lfs_payload_review.py
 tests/test_line_ending_review.py
 tests/test_manifest_pin.py
+tests/test_npm_export_review.py
 tests/test_npz_namespace_review.py
 tests/test_onnx_external_range_review.py
 tests/test_onnx_external_shape_length.py

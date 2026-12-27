@@ -51,6 +51,10 @@ existing linked output without changing the input. This verifies
 a specific development source, not a new published package.
 
 
+## Check explicit npm export bindings before releasing a package
+
+[Native npm pack/install export receipt](examples/NPM-EXPORT-REVIEW.md): four original tarballs all install successfully, but one omits a required CommonJS target, one changes require resolution through condition order, and one points a feature at the wrong existing module. Read-only check against independently approved target paths and hashes; no package execution for the review itself.
+
 ## Review a Python wheel before installing it (current development source)
 
 The read-only command checks exact file coverage, supported SHA-2 digests,
