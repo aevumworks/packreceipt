@@ -176,6 +176,13 @@ jobs:
       - name: Require actual npm pack/install conditional export replay
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_npm_export_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
+      - name: Require public npm artifact metadata-only resolution replay
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          root="$(mktemp -d)"
+          (cd "$root"; npm pack yocto-queue@1.2.1 p-limit@6.2.0 strip-ansi@7.1.0 kleur@4.1.5 --ignore-scripts --silent)
+          python -B -m examples.npm_public_replay "$root" > observed-npm-public.json
+          python -c 'import json; assert json.load(open("observed-npm-public.json")) == json.load(open("examples/npm-public-observed.json"))'
       - name: Require real wheel console-script binding replay
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: |

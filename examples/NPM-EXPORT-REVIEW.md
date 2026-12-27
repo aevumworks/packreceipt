@@ -22,6 +22,20 @@ python -m unittest discover -s tests -p test_npm_export_review.py -v
 
 The JSON contract is an object with `package` (package name) and `targets` (list of objects with `subpath`, `mode`, `path`, `sha256`). For example, for an independently approved CommonJS entry, use subpath `"."`, mode `"require"`, relative file path `"cjs.cjs"`, and its exact lowercase SHA-256 from the approved staging source. A subpath such as `"./feature"` can be separately approved. Do not derive approvals from the received archive.
 
-Exit 0 means selected explicit targets, file presence and approved SHA-256 values match; 1 means mismatch; 2 means evidence unavailable. The tool reads a bounded trusted `package/` tar.gz, refuses ambiguous members, and never extracts or executes package code. No dependency is needed. Scope: ordinary exact local export targets, explicit subpaths, ordered nested `node`, `import`, `require` and `default` conditions, and exact ASCII paths. Arrays, wildcards, custom and other conditions (including module-sync and types), percent encoding, legacy main lookup, ambiguous case-folded file names, and nonordinary TAR entries are outside the subset. Selected targets must be ordinary files, not directories.
+Exit 0 means selected explicit targets, file presence and approved SHA-256 values match; 1 means mismatch; 2 means evidence unavailable. The tool reads a bounded trusted `package/` tar.gz, refuses ambiguous members, and never extracts or executes package code. No dependency is needed. Scope: ordinary exact local export targets, explicit subpaths, ordered nested `node`, `import`, `require` and `default` conditions; known `types` branches are inactive under ordinary Node 24 resolution (no custom conditions or TypeScript checks), and exact ASCII paths. Arrays, wildcards, custom and other conditions (including module-sync), percent encoding, legacy main lookup, ambiguous case-folded file names, and nonordinary TAR entries are outside the subset. Selected targets must be ordinary files, not directories.
 
 The receipt is not a full Node resolver, transitive dependency or runtime test, package security audit, provenance proof, or guarantee for all Node versions/flags/platforms. Use trusted small settled artifacts only. Native CI checks the four original packages on Linux Node 24, with no network dependency or execution of downloaded package code.
+
+## Calibration against four actual public packages (no package execution)
+
+Four exact npm registry tarballs totaled 15,202 bytes: yocto-queue 1.2.1, p-limit 6.2.0, strip-ansi 7.1.0 and kleur 4.1.5. The [independent contracts](npm-public-contracts.json) pin the public registry SHA-512 integrity and the Git source commit reported for each release. The selected module bytes were fetched independently from those commits and checked against their Git blob IDs; all five distinct module files match the packed contents. Eight selected import/require/subpath targets agree with actual Node 24 resolution. Kleur's generated CommonJS targets are not independently approved in this study, so only its two ESM exports are checked. A require path resolution is not evidence that the module can actually execute.
+
+Native Node `import.meta.resolve` and `require.resolve` run against a temporary metadata-only tree: the relevant package.json fields plus empty ordinary file placeholders. This checks resolution without loading any third-party package code or installing its dependencies. The archives are never executed, modified, or bundled here.
+
+Fetch these four exact artifacts into an empty directory with `npm pack <name>@<version> --ignore-scripts`, or download the pinned registry URLs in the contract file. Then run from the extracted PackReceipt source root:
+
+```sh
+python -B -m examples.npm_public_replay path/to/downloads
+```
+
+The replay verifies the SHA-512 pins and compares the exact observations in [npm-public-observed.json](npm-public-observed.json). This calibrates the explicit Node target receipt, not complete package acceptance or TypeScript type resolution. The tool accepts the common `types` branch as inactive in ordinary Node 24 resolution, while continuing to reject unsupported custom conditions and patterns.

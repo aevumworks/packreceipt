@@ -53,7 +53,7 @@ a specific development source, not a new published package.
 
 ## Check explicit npm export bindings before releasing a package
 
-[Native npm pack/install export receipt](examples/NPM-EXPORT-REVIEW.md): four original tarballs all install successfully, but one omits a required CommonJS target, one changes require resolution through condition order, and one points a feature at the wrong existing module. Read-only check against independently approved target paths and hashes; no package execution for the review itself.
+[Native npm pack/install export receipt](examples/NPM-EXPORT-REVIEW.md): four original tarballs all install successfully, but one omits a required CommonJS target, one changes require resolution through condition order, and one points a feature at the wrong existing module. Read-only check against independently approved target paths and hashes; no package execution for the review itself. Four real checksum-pinned npm packages calibrate eight source-matched selected targets without executing third-party code.
 
 ## Review a Python wheel before installing it (current development source)
 

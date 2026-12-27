@@ -21,6 +21,7 @@ CONTRACT={"package":PKG,"targets":[{"subpath":s,"mode":m,"path":f,"sha256":hashl
 class NPMExportTests(unittest.TestCase):
     def test_explicit_condition_order_and_refusals(self):
         self.assertEqual(choose({"default":"./a.js","require":"./b.js"},"require"),"a.js")
+        self.assertEqual(choose({"types":"./index.d.ts","import":"./a.js","require":"./b.js"},"require"),"b.js")
         self.assertEqual(choose({"node":{"import":"./a.js"},"require":"./b.js"},"require"),"b.js")
         self.assertIsNone(choose({"node":None,"require":"./b.js"},"require"))
         self.assertIs(choose({"import":"./a.js"},"require"),ABSENT)
@@ -51,7 +52,9 @@ class NPMExportTests(unittest.TestCase):
                 for name,data in FILES.items():
                     (folder/name).write_bytes(data)
                 files=list(FILES)
-                exports={".":{"import":"./esm.mjs","require":"./cjs.cjs","default":"./esm.mjs"},
+                (folder/"index.d.ts").write_text("declare const value: string; export default value;")
+                files.append("index.d.ts")
+                exports={".":{"types":"./index.d.ts","import":"./esm.mjs","require":"./cjs.cjs","default":"./esm.mjs"},
                          "./feature":"./feature.mjs"}
                 if case=="missing_require":
                     files.remove("cjs.cjs")

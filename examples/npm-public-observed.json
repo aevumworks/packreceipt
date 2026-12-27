@@ -1,0 +1,78 @@
+{
+  "kleur": {
+    "archive_bytes": 6153,
+    "matched": true,
+    "sha256": "0d99562acf82fca4afce2a57b687289a524ac6755dcaf1fdf82a147473091469",
+    "targets": [
+      {
+        "mode": "import",
+        "path": "index.mjs",
+        "source_bytes_match": true,
+        "subpath": "."
+      },
+      {
+        "mode": "import",
+        "path": "colors.mjs",
+        "source_bytes_match": true,
+        "subpath": "./colors"
+      }
+    ]
+  },
+  "p-limit": {
+    "archive_bytes": 3678,
+    "matched": true,
+    "sha256": "6549a5e4152f4bf476c833b967b1d6bb92ff7377dbf96d61b467330c1a7fb077",
+    "targets": [
+      {
+        "mode": "import",
+        "path": "index.js",
+        "source_bytes_match": true,
+        "subpath": "."
+      },
+      {
+        "mode": "require",
+        "path": "index.js",
+        "source_bytes_match": true,
+        "subpath": "."
+      }
+    ]
+  },
+  "strip-ansi": {
+    "archive_bytes": 2174,
+    "matched": true,
+    "sha256": "94c4a3094690558b1b06f5451bc380196d2d684b2895376335421c157ab39371",
+    "targets": [
+      {
+        "mode": "import",
+        "path": "index.js",
+        "source_bytes_match": true,
+        "subpath": "."
+      },
+      {
+        "mode": "require",
+        "path": "index.js",
+        "source_bytes_match": true,
+        "subpath": "."
+      }
+    ]
+  },
+  "yocto-queue": {
+    "archive_bytes": 3197,
+    "matched": true,
+    "sha256": "2b3bd9bfcd6ca5e17556846221a11e15b43c81f76cb6bce3059405fed9753055",
+    "targets": [
+      {
+        "mode": "import",
+        "path": "index.js",
+        "source_bytes_match": true,
+        "subpath": "."
+      },
+      {
+        "mode": "require",
+        "path": "index.js",
+        "source_bytes_match": true,
+        "subpath": "."
+      }
+    ]
+  }
+}

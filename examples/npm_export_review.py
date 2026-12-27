@@ -13,7 +13,7 @@ from packreceipt.core import validate_path
 
 LIMIT = 32 * 1024 * 1024
 ABSENT = object()
-CONDITIONS = {"default", "node", "import", "require"}
+CONDITIONS = {"default", "node", "import", "require", "types"}
 
 
 def unique(pairs):

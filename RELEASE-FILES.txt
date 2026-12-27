@@ -92,7 +92,10 @@ examples/lfs_batch_handoff.py
 examples/lfs_payload_review.py
 examples/line_ending_review.py
 examples/media_handoff_replay.py
+examples/npm-public-contracts.json
+examples/npm-public-observed.json
 examples/npm_export_review.py
+examples/npm_public_replay.py
 examples/npz_namespace_review.py
 examples/observed-checkpoint-delivery.json
 examples/observed-media-handoff.json
