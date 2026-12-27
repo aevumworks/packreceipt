@@ -1,0 +1,275 @@
+{
+  "blender": "Blender 4.3.2",
+  "cases": {
+    "complete": {
+      "direct_buffers": [
+        "mesh data.bin"
+      ],
+      "direct_images": [
+        "tex blue.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "mesh data.bin": "matched",
+        "model.gltf": "matched",
+        "tex blue.png": "matched"
+      },
+      "gltf": "model.gltf",
+      "matches": true,
+      "native_import": {
+        "images": [
+          {
+            "has_data": true,
+            "pixel": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "size": [
+              2,
+              2
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "faces": 1,
+            "positions": [
+              [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0
+              ]
+            ],
+            "vertices": 3
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      }
+    },
+    "missing_buffer": {
+      "direct_buffers": [
+        "mesh data.bin"
+      ],
+      "direct_images": [
+        "tex blue.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "mesh data.bin": "missing",
+        "model.gltf": "matched",
+        "tex blue.png": "matched"
+      },
+      "gltf": "model.gltf",
+      "matches": false,
+      "native_import": {
+        "exception": "RuntimeError"
+      }
+    },
+    "missing_image": {
+      "direct_buffers": [
+        "mesh data.bin"
+      ],
+      "direct_images": [
+        "tex blue.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "mesh data.bin": "matched",
+        "model.gltf": "matched",
+        "tex blue.png": "missing"
+      },
+      "gltf": "model.gltf",
+      "matches": false,
+      "native_import": {
+        "images": [
+          {
+            "has_data": false,
+            "pixel": null,
+            "size": [
+              0,
+              0
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "faces": 1,
+            "positions": [
+              [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0
+              ]
+            ],
+            "vertices": 3
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      }
+    },
+    "replaced_buffer": {
+      "direct_buffers": [
+        "mesh data.bin"
+      ],
+      "direct_images": [
+        "tex blue.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "mesh data.bin": "changed",
+        "model.gltf": "matched",
+        "tex blue.png": "matched"
+      },
+      "gltf": "model.gltf",
+      "matches": false,
+      "native_import": {
+        "images": [
+          {
+            "has_data": true,
+            "pixel": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "size": [
+              2,
+              2
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "faces": 1,
+            "positions": [
+              [
+                0.5,
+                -0.0,
+                0.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0
+              ]
+            ],
+            "vertices": 3
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      }
+    },
+    "replaced_image": {
+      "direct_buffers": [
+        "mesh data.bin"
+      ],
+      "direct_images": [
+        "tex blue.png"
+      ],
+      "embedded_declarations": {
+        "buffer_data_uri": 0,
+        "image_buffer_view": 0,
+        "image_data_uri": 0
+      },
+      "files": {
+        "mesh data.bin": "matched",
+        "model.gltf": "matched",
+        "tex blue.png": "changed"
+      },
+      "gltf": "model.gltf",
+      "matches": false,
+      "native_import": {
+        "images": [
+          {
+            "has_data": true,
+            "pixel": [
+              1.0,
+              0.0,
+              0.0,
+              1.0
+            ],
+            "size": [
+              2,
+              2
+            ]
+          }
+        ],
+        "meshes": [
+          {
+            "faces": 1,
+            "positions": [
+              [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              [
+                1.0,
+                -0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -0.0,
+                1.0
+              ]
+            ],
+            "vertices": 3
+          }
+        ],
+        "status": [
+          "FINISHED"
+        ]
+      }
+    }
+  }
+}
