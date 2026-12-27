@@ -35,6 +35,7 @@ examples/PUBLIC-SAFETENSORS-HEADER-REVIEW.md
 examples/RECOVERY-HANDOFF.md
 examples/SAFETENSORS-SHARD-REVIEW.md
 examples/SEARCH-REPLAY.md
+examples/SQLITE-FK-REVIEW.md
 examples/SQLITE-ROWID-REVIEW.md
 examples/SQLITE-WAL-REPLAY.md
 examples/SUBTITLE-DELIVERY-HANDOFF.md
@@ -126,6 +127,7 @@ examples/recovery-handoff-observed.json
 examples/recovery_handoff_replay.py
 examples/report_browser_replay.py
 examples/safetensors_shard_review.py
+examples/sqlite_fk_review.py
 examples/sqlite_rowid_review.py
 examples/sqlite_wal_replay.py
 examples/subtitle-delivery-observed.json
@@ -208,6 +210,7 @@ tests/test_report_browser_observation.py
 tests/test_report_search.py
 tests/test_repro_build.py
 tests/test_safetensors_shard_review.py
+tests/test_sqlite_fk_review.py
 tests/test_sqlite_rowid_review.py
 tests/test_sqlite_wal_replay.py
 tests/test_supplement_receipt.py

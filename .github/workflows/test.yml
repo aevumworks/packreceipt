@@ -173,6 +173,9 @@ jobs:
           python -c 'import json; assert json.load(open("observed-gltf-triangle.json"))==json.load(open("examples/gltf-triangle-observed.json"))'
           cat observed-gltf-default-scene.json
           python -c 'import json; assert json.load(open("observed-gltf-default-scene.json"))==json.load(open("examples/gltf-default-scene-observed.json"))'
+      - name: Require native SQLite foreign-key declaration and row-integrity replay
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_sqlite_fk_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped"
       - name: Require actual npm pack/install conditional export replay
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_npm_export_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"

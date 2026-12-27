@@ -432,6 +432,10 @@ now verifies all 114 source files in the independent BatchReceipt beta.2
 GitHub tar.gz; use the same approved manifest, not a manifest inferred
 from the received archive.
 
+## SQLite delivery: integrity does not establish the approved foreign-key contract
+
+[Read-only foreign-key receipt](examples/SQLITE-FK-REVIEW.md): native SQLite reports integrity OK in four databases with equal row counts. An orphan, missing constraint and changed delete action require separate rejection. Two additional composite-key controls agree on row validity but differ in the declared column pairing. No database changes or row values are emitted.
+
 ## SQLite packages: byte completeness is not database completeness
 
 A database may have committed records outside its main file. In the
