@@ -74,6 +74,7 @@ examples/observed-zip-unicode-policy312.json
 examples/observed-zip-unicode-windows312.json
 examples/pdf_attachment_handoff.py
 examples/preview_capability_replay.py
+examples/project_recovery_roster.py
 examples/public-box-resource-observed.json
 examples/public_box_resource_replay.py
 examples/public_safetensors_header_review.py
@@ -129,6 +130,7 @@ tests/test_packreceipt.py
 tests/test_portability.py
 tests/test_public_box_resource_replay.py
 tests/test_public_safetensors_header_review.py
+tests/test_recovery_roster_projection.py
 tests/test_release_set_review.py
 tests/test_report_browser_observation.py
 tests/test_report_search.py

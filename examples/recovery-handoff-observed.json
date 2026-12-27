@@ -1,6 +1,6 @@
 {
-  "batchreceipt_core_sha256": "134f8d57365b12a7dc1b07941fffa9118aec49eab79e809acd9b6f7799f0601b",
-  "batchreceipt_revision": "d8616b81fa20af2b8d9e1655c7a9d694f08b2bb0",
+  "batchreceipt_core_sha256": "68cc8d20999060ffab028eaceffb2281032ac7ce06cb16590a1d45311b32de58",
+  "batchreceipt_revision": "b6b696203c744ae102febe0db727873be90f52ce",
   "cases": {
     "correct": {
       "assembly_matches_selected_sources": true,
@@ -43,5 +43,7 @@
       "zip_crc_ok": true
     }
   },
+  "projection_cli_matches": true,
+  "receipt_roster_matches_independent_scans": true,
   "source_stages_unchanged": true
 }

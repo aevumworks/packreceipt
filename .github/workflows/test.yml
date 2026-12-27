@@ -85,7 +85,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: aevumworks/batchreceipt
-          ref: d8616b81fa20af2b8d9e1655c7a9d694f08b2bb0
+          ref: b6b696203c744ae102febe0db727873be90f52ce
           path: _batchreceipt-recovery
           persist-credentials: false
       - name: Reproduce selected-source recovery and ZIP handoff matrix

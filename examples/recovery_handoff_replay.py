@@ -8,16 +8,16 @@ import sys
 from tempfile import TemporaryDirectory
 import zipfile
 
-from packreceipt.core import compare, scan, validate_manifest
+from packreceipt.core import SCHEMA, ReceiptError, compare, scan, validate_manifest
 
-BATCH_REVISION = "d8616b81fa20af2b8d9e1655c7a9d694f08b2bb0"
-BATCH_CORE_SHA256 = "134f8d57365b12a7dc1b07941fffa9118aec49eab79e809acd9b6f7799f0601b"
+BATCH_REVISION = "b6b696203c744ae102febe0db727873be90f52ce"
+BATCH_CORE_SHA256 = "68cc8d20999060ffab028eaceffb2281032ac7ce06cb16590a1d45311b32de58"
 CASES = ("correct", "stale_before_freeze", "stale_after_freeze", "missing_after_freeze")
 ARTIFACTS = ("a.json", "b.json", "b.bin")
 
 
 def invoke(batch, *args):
-    result = subprocess.run([sys.executable, "-B", str(batch / "batchreceipt.py"), *map(str, args)],
+    result = subprocess.run([sys.executable, "-I", "-S", "-B", str(batch / "batchreceipt.py"), *map(str, args)],
                             capture_output=True, text=True, timeout=30)
     return result.returncode, json.loads(result.stdout)
 
@@ -38,6 +38,62 @@ def assembly_manifest(original, recovered, plan, selected):
     template["files"] = sorted(rows, key=lambda r: r["path"])
     template["label"] = "selected whole-group source bytes"
     return validate_manifest(template)
+
+
+
+def manifest_from_recovery(logical, plan, selected, contract_pin, receipt_pin):
+    """Project a trusted successful receipt into an independently scoped manifest."""
+    if (not isinstance(logical, dict) or type(logical.get("version")) is not int or logical.get("version") != 1
+            or logical.get("phase") != "recovery_verification"
+            or logical.get("artifacts_match") is not True
+            or logical.get("producer_executed") is not False
+            or logical.get("stage_identities_stable") is not True
+            or logical.get("unmatched_inputs") != []
+            or logical.get("source_contract_sha256") != contract_pin
+            or logical.get("receipt_sha256") != receipt_pin):
+        raise ReceiptError("Expected a successful recovery receipt for the independently pinned inputs.")
+    expected = {}
+    if not isinstance(plan, dict) or type(plan.get("version")) is not int or plan["version"] != 1:
+        raise ReceiptError("Expected a version 1 reviewed contract.")
+    groups = plan.get("inputs")
+    if not isinstance(groups, list) or not groups:
+        raise ReceiptError("Expected reviewed input groups.")
+    group_ids = set()
+    for group in groups:
+        if (not isinstance(group, dict) or not isinstance(group.get("id"), str)
+                or not group["id"] or group["id"] in group_ids
+                or not isinstance(group.get("artifacts"), list) or not group["artifacts"]):
+            raise ReceiptError("Malformed or duplicate reviewed input group.")
+        group_ids.add(group["id"])
+    if not selected or not selected <= group_ids:
+        raise ReceiptError("Expected a nonempty subset of reviewed input IDs.")
+    for group in plan["inputs"]:
+        stage = "recovered" if group["id"] in selected else "original"
+        for artifact in group["artifacts"]:
+            if not isinstance(artifact, dict) or not isinstance(artifact.get("path"), str):
+                raise ReceiptError("Malformed reviewed artifact.")
+            path = artifact["path"]
+            if path in expected:
+                raise ReceiptError("Duplicate path in reviewed plan.")
+            expected[path] = (group["id"], stage)
+    roster = logical.get("selected_byte_roster")
+    if not isinstance(roster, list) or len(roster) != len(expected):
+        raise ReceiptError("A complete selected-source byte roster is required.")
+    rows = []
+    seen = set()
+    for row in roster:
+        if not isinstance(row, dict) or not isinstance(row.get("path"), str):
+            raise ReceiptError("Malformed roster row.")
+        path = row["path"]
+        if path in seen or expected.get(path) != (row.get("input_id"), row.get("source_stage")):
+            raise ReceiptError("Roster does not match the independently reviewed input and source scope.")
+        seen.add(path)
+        rows.append({name: row.get(name) for name in ("path", "size", "sha256")})
+    if seen != set(expected):
+        raise ReceiptError("Roster membership differs from reviewed plan.")
+    return validate_manifest({"schema": SCHEMA, "algorithm": "sha256",
+                              "label": "selected whole-group source bytes",
+                              "files": sorted(rows, key=lambda row: row["path"])})
 
 
 def replay(batch):
@@ -64,7 +120,7 @@ def replay(batch):
                     "(p/'b.json').write_text('{\"id\":\"002\",\"note\":\"old\"}');"
                     "(p/'b.bin').write_bytes(b'NO')")
         rc, first = invoke(batch, "--contract", contract, "--require-contract-sha256", pin,
-                           "--stage", original, "--exact-stage", "--", sys.executable, "-c", producer, "{out}")
+                           "--stage", original, "--exact-stage", "--", sys.executable, "-I", "-S", "-c", producer, "{out}")
         if rc != 1 or first["retry_candidates"] != ["002"]:
             raise RuntimeError("unexpected original synthetic result")
         receipt = root / "first.json"
@@ -80,15 +136,31 @@ def replay(batch):
                      "(p/'b.bin').write_bytes(b'OK')")
         rc, _ = invoke(batch, "--contract", selected_contract, "--require-contract-sha256",
                        selection["selected_contract_sha256"], "--stage", recovered, "--exact-stage", "--",
-                       sys.executable, "-c", producer2, "{out}")
+                       sys.executable, "-I", "-S", "-c", producer2, "{out}")
         if rc:
             raise RuntimeError("fictional recovery failed")
         code, logical = invoke(batch, "--verify-recovery", "--contract", contract, "--receipt", receipt,
                                "--require-contract-sha256", pin, "--original-stage", original,
-                               "--recovered-stage", recovered)
+                               "--recovered-stage", recovered, "--include-byte-roster")
         if code or not logical["artifacts_match"]:
             raise RuntimeError("logical recovery failed")
-        expected = assembly_manifest(original, recovered, plan, {"002"})
+        expected = manifest_from_recovery(logical, plan, {"002"}, pin,
+                                          hashlib.sha256(receipt.read_bytes()).hexdigest())
+        independent = assembly_manifest(original, recovered, plan, {"002"})
+        roster_matches = expected["files"] == independent["files"]
+        logical_file = root / "logical.json"
+        logical_file.write_bytes(json.dumps(logical, ensure_ascii=True).encode("utf-8"))
+        projected = subprocess.run(
+            [sys.executable, "-S", "-B", "-m", "examples.project_recovery_roster",
+             "--contract", str(contract), "--require-contract-sha256", pin,
+             "--require-initial-receipt-sha256", hashlib.sha256(receipt.read_bytes()).hexdigest(),
+             "--recovery-receipt", str(logical_file),
+             "--require-recovery-sha256", hashlib.sha256(logical_file.read_bytes()).hexdigest(),
+             "--selected-id", "002"],
+            cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True, timeout=30)
+        cli_matches = projected.returncode == 0 and json.loads(projected.stdout) == expected
+        if not roster_matches or not cli_matches:
+            raise RuntimeError("selected byte roster projection disagrees with independent stage scans")
         originals = {folder.name: scan(folder)["files"] for folder in (original, recovered)}
         results = {}
         for case in CASES:
@@ -132,6 +204,8 @@ def replay(batch):
                 "received_file_count": len(received["files"]),
             }
         return {"batchreceipt_revision": BATCH_REVISION, "batchreceipt_core_sha256": BATCH_CORE_SHA256, "cases": results,
+                "receipt_roster_matches_independent_scans": roster_matches,
+                "projection_cli_matches": cli_matches,
                 "source_stages_unchanged": originals == {folder.name: scan(folder)["files"]
                                                           for folder in (original, recovered)}}
 
