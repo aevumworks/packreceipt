@@ -3,6 +3,7 @@ import argparse
 import collections
 import hashlib
 import json
+import math
 import re
 import urllib.request
 import urllib.error
@@ -35,7 +36,22 @@ def ranged(root,name,start,end):
         if len(data)!=expected: raise ValueError("range size mismatch")
         return data,size
 
-def review(repo,revision,index_sha):
+# Explicit byte-aligned subset, not the evolving complete native dtype enum.
+WIDTHS = {"BOOL":1,"I8":1,"U8":1,"I16":2,"U16":2,"F16":2,"BF16":2,
+          "I32":4,"U32":4,"F32":4,"I64":8,"U64":8,"F64":8}
+
+def validate_tensor_span(field,start,end):
+    dtype=field.get("dtype")
+    shape=field.get("shape")
+    if (not isinstance(dtype,str) or dtype not in WIDTHS or
+            not isinstance(shape,list) or len(shape)>64 or
+            any(type(dim) is not int or not 0<=dim<=2**63-1 for dim in shape)):
+        raise ValueError("unsupported tensor span schema")
+    if math.prod(shape)*WIDTHS[dtype] != end-start:
+        raise ValueError("declared tensor shape and dtype do not match byte span")
+
+
+def review(repo,revision,index_sha,*,require_tensor_span_schema=False):
     if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}/[A-Za-z0-9][A-Za-z0-9_.-]{0,95}",repo)
         or not re.fullmatch(r"[0-9a-f]{40}",revision)
         or not re.fullmatch(r"[0-9a-f]{64}",index_sha)):
@@ -83,6 +99,7 @@ def review(repo,revision,index_sha):
             start,end=field["data_offsets"]
             if type(start) is not int or type(end) is not int or not 0<=start<=end:
                 raise ValueError("unsupported offset")
+            if require_tensor_span_schema:validate_tensor_span(field,start,end)
             spans.append((start,end));dtypes[field["dtype"]]+=1
         cursor=0
         for start,end in sorted(spans):
@@ -100,6 +117,7 @@ def review(repo,revision,index_sha):
          "rows":rows,"metadata_bytes_read":len(raw)+sum(8+r["header_bytes"] for r in rows),
          "declared_payload_bytes":payload,"index_total_size_matches":payload==total_expected,
          "all_rosters_match":all(not r["missing"] and not r["unexpected"] for r in rows)}
+    if require_tensor_span_schema:out['tensor_span_schema_verified']=True
     return out
 
 def main():
@@ -107,8 +125,10 @@ def main():
     p.add_argument("--repo",required=True)
     p.add_argument("--revision",required=True)
     p.add_argument("--index-sha256",required=True)
+    p.add_argument('--require-tensor-span-schema',action='store_true',
+                   help='require exact shape/dtype byte-span consistency for supported byte-aligned dtypes')
     a=p.parse_args()
-    out=review(a.repo,a.revision,a.index_sha256)
+    out=review(a.repo,a.revision,a.index_sha256,require_tensor_span_schema=a.require_tensor_span_schema)
     print(json.dumps(out,indent=2))
     return 0 if out["all_rosters_match"] and out["index_total_size_matches"] else 1
 

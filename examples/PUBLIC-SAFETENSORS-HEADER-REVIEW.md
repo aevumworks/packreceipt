@@ -33,7 +33,48 @@ limits are application-read limits, not a claim about TCP buffering.
 Exit 0: the declared metadata matches; exit 1: roster or total-size
 mismatch; exit 2: unavailable or invalid review. It does not supply
 credentials, access private/gated payloads, or use model inference APIs. No weight payload is
-validated or authenticated. It is not a native tensor parser, shape/dtype
+validated or authenticated. It is not a native tensor parser, full shape/dtype
 validator, model loader, download verifier or remote code checker. It
 cannot establish local delivery integrity; follow up with the local
 [shard review](SAFETENSORS-SHARD-REVIEW.md) and an independent byte receipt.
+
+## Optional exact shape × dtype byte-span check
+
+Append `--require-tensor-span-schema` to the pinned metadata command
+above. This additionally compares the declared byte span of each
+observed tensor with the product of its shape dimensions and the
+explicit fixed-byte dtype width. The default roster/offset policy is
+unchanged. The stricter check supports BOOL, I/U8, I/U16, F16, BF16,
+I/U32, F32, I/U64 and F64, rank at most 64, and nonnegative integer
+dimensions within signed 64-bit range. Other dtypes (including
+sub-byte forms) and unsupported declarations are unavailable (exit 2)
+rather than implicitly treated as passing. Scalar and empty tensor
+shapes are handled separately by their normal element counts.
+
+A synthetic native safetensors 0.6.2 / NumPy 2.3.5 fixture contains an
+F32 tensor of shape [2,3], a scalar I16, and an empty F16 tensor.
+The three candidates have the same file length, tensor keys, offset
+spans, and all 26 payload bytes. The test feeds only exact local
+prefix/header ranges into the metadata review; the native loader
+independently reads each tiny local file. Changing the first tensor's
+shape to [2,4] or dtype to F64 leaves the old roster/offset receipt
+matching, while the native loader rejects both and the strict header
+policy also refuses them. The ordinary valid control is accepted by
+both. No remote payload is involved in this experiment.
+
+```sh
+python -m pip install safetensors==0.6.2 numpy==2.3.5
+python -B -m unittest discover -s tests -p test_public_safetensors_header_review.py -v
+```
+
+An independent actual recheck of the pinned Qwen 3B index and both headers
+with strict mode passed all 434 BF16 declarations, using the same 85,197
+metadata body bytes. Excluding the added verification field, the new report
+exactly matches the earlier observation, including both header SHA-256 values.
+See [the recorded strict result](observed-qwen3b-span-headers.json). No tensor
+payload was read.
+
+This is a bounded arithmetic consistency check, not general native
+format validation; the native parser may enforce additional constraints.
+A positive strict result does not establish that tensor values are
+correct or authentic, all tensors can be loaded, or a model will run.
