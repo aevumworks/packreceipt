@@ -177,6 +177,9 @@ jobs:
           python -B -m examples.wheel_entrypoint_replay > observed-wheel-entrypoint.json
           cat observed-wheel-entrypoint.json
           python -c 'import json; assert json.load(open("observed-wheel-entrypoint.json")) == json.load(open("examples/wheel-entrypoint-observed.json"))'
+      - name: Require actual wheel filename and internal tag replay
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_tag_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
       - name: Require actual PackReceipt entry-point release gate
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_release_set_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"

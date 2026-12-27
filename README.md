@@ -674,3 +674,9 @@ The wheel passes all four former checks, but the fifth detects
 Changing an intended public command requires an explicit review of
 the contract and ordinary runtime smoke tests, not simply updating it
 from a received wheel. No release is created by these tests.
+
+
+The [wheel compatibility declaration review](examples/WHEEL-TAG-REVIEW.md)
+checks filename versus internal WHEEL tag sets and an optional universal
+purelib policy. An actual pip install passed a fictional wheel despite
+its inconsistent internal compatibility tag and valid RECORD.

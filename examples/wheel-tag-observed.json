@@ -1,0 +1,98 @@
+[
+  {
+    "install_exit": 0,
+    "receipt": {
+      "filename_tags": [
+        "py3-none-any"
+      ],
+      "matched": true,
+      "metadata_tags": [
+        "py3-none-any"
+      ],
+      "only_filename": [],
+      "only_metadata": [],
+      "record_matches": true,
+      "require_universal": true,
+      "root_is_purelib": true,
+      "scope": "wheel_declared_compatibility",
+      "tag_sets_match": true,
+      "universal_declared": true
+    },
+    "runtime_output": "APPROVED",
+    "variant": "approved"
+  },
+  {
+    "install_exit": 0,
+    "receipt": {
+      "filename_tags": [
+        "py3-none-any"
+      ],
+      "matched": false,
+      "metadata_tags": [
+        "cp39-cp39-win_amd64"
+      ],
+      "only_filename": [
+        "py3-none-any"
+      ],
+      "only_metadata": [
+        "cp39-cp39-win_amd64"
+      ],
+      "record_matches": true,
+      "require_universal": true,
+      "root_is_purelib": true,
+      "scope": "wheel_declared_compatibility",
+      "tag_sets_match": false,
+      "universal_declared": false
+    },
+    "runtime_output": "APPROVED",
+    "variant": "wrong_internal"
+  },
+  {
+    "install_exit": 0,
+    "receipt": {
+      "filename_tags": [
+        "py3-none-any"
+      ],
+      "matched": false,
+      "metadata_tags": [
+        "py3-none-any"
+      ],
+      "only_filename": [],
+      "only_metadata": [],
+      "record_matches": true,
+      "require_universal": true,
+      "root_is_purelib": false,
+      "scope": "wheel_declared_compatibility",
+      "tag_sets_match": true,
+      "universal_declared": false
+    },
+    "runtime_output": "APPROVED",
+    "variant": "nonpure_flag"
+  },
+  {
+    "install_exit": 1,
+    "receipt": {
+      "filename_tags": [
+        "cp39-cp39-win_amd64"
+      ],
+      "matched": false,
+      "metadata_tags": [
+        "py3-none-any"
+      ],
+      "only_filename": [
+        "cp39-cp39-win_amd64"
+      ],
+      "only_metadata": [
+        "py3-none-any"
+      ],
+      "record_matches": true,
+      "require_universal": true,
+      "root_is_purelib": true,
+      "scope": "wheel_declared_compatibility",
+      "tag_sets_match": false,
+      "universal_declared": false
+    },
+    "runtime_output": null,
+    "variant": "wrong_filename"
+  }
+]
