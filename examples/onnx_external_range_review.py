@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -47,6 +48,9 @@ def declarations(data):
         for attr in node.attribute:
             if attr.HasField("t") or attr.tensors or attr.HasField("g") or attr.graphs or attr.HasField("sparse_tensor") or attr.sparse_tensors:
                 raise ValueError("unsupported tensor or graph attribute")
+    names=[tensor.name for tensor in graph.initializer]
+    if len(set(names))!=len(names) or not all(names):
+        raise ValueError("ambiguous initializer names")
     found = {}
     for tensor in graph.initializer:
         if tensor.data_location != onnx.TensorProto.EXTERNAL and not tensor.external_data:
@@ -135,13 +139,54 @@ def compare(approved,delivered):
     return {**result,"matches":all(v["status"]=="match" for v in results.values()),"ranges":results}
 
 
+# Only ordinary fixed-width numeric types; packed, string, complex and
+# untested encodings are not guessed.
+FIXED_WIDTH={"FLOAT":4,"DOUBLE":8,"FLOAT16":2,"BFLOAT16":2,
+             "INT8":1,"UINT8":1,"INT16":2,"UINT16":2,
+             "INT32":4,"UINT32":4,"INT64":8,"UINT64":8}
+
+
+def shape_length_report(path):
+    """Metadata-only comparison; the external file may not exist."""
+    import onnx
+    data=graph_bytes(Path(path))
+    ranges=declarations(data)
+    model=onnx.load_model_from_string(data)
+    results={}
+    for tensor in model.graph.initializer:
+        if tensor.name not in ranges:
+            continue
+        dtype=onnx.TensorProto.DataType.Name(tensor.data_type)
+        dims=list(tensor.dims)
+        if dtype not in FIXED_WIDTH or len(dims)>32 or any(d<=0 for d in dims):
+            raise ValueError("unsupported fixed-width tensor shape")
+        expected=math.prod(dims)*FIXED_WIDTH[dtype]
+        if expected>MAX_SELECTED_BYTES:
+            raise ValueError("expected tensor byte budget")
+        actual=ranges[tensor.name][2]
+        results[tensor.name]={"dtype":dtype,"shape":dims,"declared_length":actual,
+                              "expected_length":expected,"matches":expected==actual}
+    if set(results)!=set(ranges):
+        raise ValueError("ambiguous tensor roster")
+    return {"scope":"explicit_fixed_width_root_initializer_lengths_only",
+            "graph_sha256":hashlib.sha256(data).hexdigest(),
+            "matches":all(row["matches"] for row in results.values()),
+            "external_files_read":False,"ranges":results}
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("approved",type=Path)
-    parser.add_argument("delivered",type=Path)
+    parser.add_argument("delivered",type=Path,nargs="?")
+    parser.add_argument("--shape-only",action="store_true",help="explicit fixed-width lengths, no external files opened")
     args=parser.parse_args()
     try:
-        result=compare(args.approved,args.delivered)
+        if args.shape_only:
+            if args.delivered is not None:raise ValueError("shape-only requires a single model")
+            result=shape_length_report(args.approved)
+        else:
+            if args.delivered is None:raise ValueError("range comparison requires approved and delivered graph")
+            result=compare(args.approved,args.delivered)
     except Exception:
         # Invalid protobuf, unsupported structure, optional dependency,
         # or changing/missing approved evidence are not a match.
