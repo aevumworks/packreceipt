@@ -55,6 +55,7 @@ examples/observed-pdf-attachment-handoff.json
 examples/observed-qwen-public-headers.json
 examples/observed-qwen3b-public-headers.json
 examples/observed-report-browser.json
+examples/observed-zip-unicode-cpython312.json
 examples/pdf_attachment_handoff.py
 examples/preview_capability_replay.py
 examples/public_safetensors_header_review.py
@@ -71,6 +72,7 @@ examples/wheel_resource_replay.py
 examples/wheel_resource_review.py
 examples/windows_name_review.py
 examples/zip_manifest_review.py
+examples/zip_unicode_name_replay.py
 packreceipt/__init__.py
 packreceipt/__main__.py
 packreceipt/core.py

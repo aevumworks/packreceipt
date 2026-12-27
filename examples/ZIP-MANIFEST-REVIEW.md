@@ -182,3 +182,39 @@ operate without extraction or mutation of the input artifacts.
 For a separately approved executable-path requirement, add
 `--require-executable run.sh` (repeatable). The same content can have a
 different Unix file mode. See the [native Git ZIP and TAR comparison](TAR-TRANSPORT-REPLAY.md#require-an-independently-approved-executable-path).
+
+## Legacy Unicode alternate names: a reader compatibility boundary
+
+The ZIP specification [PKWARE APPNOTE §4.6.9](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
+defines an alternate UTF-8 member name in extra field 0x7075, with version
+and a CRC of the primary name. This differs from ordinary bit-11 UTF-8
+member names. The current review checks the name interpretation provided
+by Python's `zipfile` and refuses a discrepancy between original and
+effective names.
+
+The [read-only compatibility replay](zip_unicode_name_replay.py) builds
+three invented regular single-member stored archives with identical
+three-byte data. It compares the actual reader name, CRC/payload, and
+CLI result against two independent manifests: ASCII `docs/cafe.txt`
+and Unicode `docs/café.txt`. No archive is extracted.
+
+```sh
+python -B -m examples.zip_unicode_name_replay
+```
+
+Actual local CPython 3.12.16 results in
+[observed JSON](observed-zip-unicode-cpython312.json):
+
+| ZIP name declaration | Original → effective | ASCII manifest exit | Unicode manifest exit |
+| --- | --- | ---: | ---: |
+| Plain ASCII | cafe → cafe | 0 | 1 |
+| Direct UTF-8 | café → café | 1 | 0 |
+| Valid 0x7075 alternate | cafe → café | 2 | 2 |
+
+All three payload/CRC controls pass. The Unicode alternate is held as
+unsupported by the existing review even though its payload is readable.
+The hosted matrix runs this same replay under its actual Python 3.10
+and 3.12 interpreters to determine compatibility, rather than asserting
+a reader behavior based on version alone. This is not a security audit
+of ZIP extraction, a claim about all unzip tools, or an authorization to
+silently rename files.
