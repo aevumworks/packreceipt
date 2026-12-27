@@ -75,7 +75,7 @@ python -S -B -m packreceipt scan ./delivery-v2 --out ./v2.json --label "Exhibiti
 python -S -B -m packreceipt compare ./delivery-receipt.json ./v2.json --html ./changes.html --json ./changes.json
 ```
 
-Open the `.html` directly in a browser. The recipient needs Python to **perform verification**, but can **read a generated report** with only a browser. Use `--lang zh` for Chinese reports; English is the default. Existing output files are refused unless you pass `--force`. In the current development source (not v0.1.0), replacement requires a single hard link; use a new output path if the existing output has another name or its link count cannot establish that. Output directories must already exist.
+Open the `.html` directly in a browser. The native verifier needs Python; a recipient can **read a generated report** in a browser. For small folders, the development source also includes a [no-install local browser preview](examples/BROWSER-FOLDER-REVIEW.md) for the exact paths and bytes exposed by the picker (not a complete filesystem verification). Use `--lang zh` for Chinese reports; English is the default. Existing output files are refused unless you pass `--force`. In the current development source (not v0.1.0), replacement requires a single hard link; use a new output path if the existing output has another name or its link count cannot establish that. Output directories must already exist.
 
 The downloaded source ZIP above (revision `bdf1161`, 351,183 bytes,
 SHA-256 `84fd2105ca4f002f9dfb3dece2696bda6bab1db6dee370e1337708edd95a9efc`)

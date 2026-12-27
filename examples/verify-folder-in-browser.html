@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PackReceipt — local folder review</title>
+<style>
+:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:48px auto;padding:0 20px}h1{font-size:1.7rem;line-height:1.2}label{display:block;font-weight:600;margin-top:1rem}input{max-width:100%;margin:.35rem 0 .6rem}input[type=text]{width:100%;font:14px monospace;padding:.65rem;box-sizing:border-box}button{font:inherit;padding:.6rem 1.2rem;margin:1.1rem 0;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #8887;border-radius:8px;padding:1rem}small{display:block}
+</style>
+</head>
+<body>
+<h1>Review delivered files locally</h1>
+<p>Choose a trusted PackReceipt manifest, its independently approved SHA-256, and the received folder. The page compares only files exposed by your browser's picker. It does not upload, edit, or extract files.</p>
+<form>
+<label for="receipt">Sender receipt (.json)</label>
+<input id="receipt" type="file" accept=".json,application/json">
+<label for="pin">Independently approved manifest SHA-256</label>
+<input id="pin" type="text" autocomplete="off" spellcheck="false" placeholder="64 lowercase hexadecimal characters">
+<label for="folder">Received folder</label>
+<input id="folder" type="file" webkitdirectory multiple>
+<small>Trusted, quiet folders only; this cannot attest hidden, omitted or special entries, filesystem metadata, an empty folder, or an atomic snapshot.</small>
+<button id="review" type="button">Verify selected files</button>
+</form>
+<pre id="result" aria-live="polite">Waiting for files.</pre>
+<script>
+"use strict";
+const LIMITS={manifest:2*1024*1024,file:32*1024*1024,total:128*1024*1024,files:10000,depth:32};
+const DIGEST=/^[0-9a-f]{64}$/;
+function refuse(message){throw new Error(message);}
+function utf8String(value){return typeof value==="string"&&[...value].every(c=>{const p=c.codePointAt(0);return p<0xd800||p>0xdfff;});}
+function pathParts(path){
+  if(!utf8String(path)||!path||/[\\\x00]/.test(path)||/^[A-Za-z]:/.test(path))refuse("unsupported relative path");
+  const parts=path.split("/");
+  if(parts.some(p=>!p||p==="."||p===".."))refuse("unsupported relative path");
+  return parts;
+}
+// Strict bounded subset of JSON: duplicate member names, floats/exponents
+// and unsafe integers refused. Generated PackReceipt manifests only need ints.
+function uniqueJSON(text){
+  let i=0;
+  function ws(){while(i<text.length&&/[ \t\n\r]/.test(text[i]))i++;}
+  function string(){
+    if(text[i++]!=='"')refuse("expected JSON string");
+    const start=i-1;
+    while(i<text.length){
+      const ch=text[i++];
+      if(ch==='\\'){if(i===text.length)refuse("invalid JSON string");i++;}
+      else if(ch==='"'){
+        const value=JSON.parse(text.slice(start,i));
+        if(!utf8String(value))refuse("invalid Unicode string");
+        return value;
+      }
+    }
+    refuse("unterminated JSON string");
+  }
+  function value(depth){
+    ws();if(depth>LIMITS.depth)refuse("manifest nesting limit");
+    const ch=text[i];
+    if(ch==='"')return string();
+    if(ch==='{'){
+      i++;ws();const obj=Object.create(null),seen=new Set();
+      if(text[i]==='}'){i++;return obj;}
+      while(true){
+        ws();const key=string();if(seen.has(key))refuse("duplicate JSON member");seen.add(key);
+        ws();if(text[i++]!==':')refuse("expected colon");obj[key]=value(depth+1);ws();
+        if(text[i]==='}'){i++;return obj;}if(text[i++]!==',')refuse("expected object separator");
+      }
+    }
+    if(ch==='['){
+      i++;ws();const out=[];if(text[i]===']'){i++;return out;}
+      while(true){out.push(value(depth+1));ws();if(text[i]===']'){i++;return out;}if(text[i++]!==',')refuse("expected array separator");}
+    }
+    for(const [literal,result] of [["true",true],["false",false],["null",null]]){
+      if(text.startsWith(literal,i)){i+=literal.length;return result;}
+    }
+    const integer=/-?(?:0|[1-9][0-9]*)/y;integer.lastIndex=i;const match=integer.exec(text);
+    if(!match)refuse("invalid JSON value");
+    i+=match[0].length;if(/[.eE]/.test(text[i]||" "))refuse("noninteger JSON number");
+    const n=Number(match[0]);if(!Number.isSafeInteger(n))refuse("unsafe JSON integer");return n;
+  }
+  const result=value(0);ws();if(i!==text.length)refuse("trailing JSON data");return result;
+}
+function parseManifest(bytes){
+  const doc=uniqueJSON(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+  if(!doc||doc.schema!=="packreceipt.manifest.v1"||doc.algorithm!=="sha256"||!utf8String(doc.label)||!doc.label.trim()||!Array.isArray(doc.files)||doc.files.length>LIMITS.files)
+    refuse("unsupported manifest");
+  const entries=new Map();
+  for(const item of doc.files){
+    if(!item||typeof item!=="object"||Array.isArray(item))refuse("invalid manifest entry");
+    pathParts(item.path);
+    if(entries.has(item.path)||!Number.isSafeInteger(item.size)||item.size<0||typeof item.sha256!=="string"||!DIGEST.test(item.sha256))refuse("invalid or duplicate manifest entry");
+    entries.set(item.path,{size:item.size,sha256:item.sha256});
+  }
+  for(const path of entries.keys()){
+    const parts=pathParts(path);for(let n=1;n<parts.length;n++){if(entries.has(parts.slice(0,n).join("/")))refuse("file/directory conflict");}
+  }
+  return entries;
+}
+async function digest(bytes){
+  if(!globalThis.crypto?.subtle)refuse("local browser cryptography unavailable");
+  return [...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+async function verifyFolder(receipt,pin,files){
+  if(!DIGEST.test(pin)||!receipt||receipt.size>LIMITS.manifest)refuse("manifest or approved pin unavailable");
+  const bytes=await receipt.arrayBuffer();
+  if(bytes.byteLength!==receipt.size||await digest(bytes)!==pin)refuse("manifest does not match independently approved pin");
+  const expected=parseManifest(bytes);
+  if(!files.length||files.length>LIMITS.files)refuse("folder picker returned no files or exceeded entry limit");
+  const actual=new Map();let root=null,total=0;
+  for(const f of files){
+    const parts=pathParts(f.webkitRelativePath);
+    if(parts.length<2)refuse("folder-relative paths unavailable");
+    if(root===null)root=parts[0];
+    if(parts[0]!==root)refuse("multiple folder roots");
+    const path=parts.slice(1).join("/");pathParts(path);
+    if(actual.has(path)||f.size>LIMITS.file||!Number.isSafeInteger(f.size)||f.size<0)refuse("duplicate selected path or file size limit");
+    total+=f.size;if(total>LIMITS.total)refuse("selected byte budget exceeded");
+    const payload=await f.arrayBuffer();if(payload.byteLength!==f.size)refuse("picked file read incomplete");
+    actual.set(path,{size:f.size,sha256:await digest(payload)});
+  }
+  for(const path of actual.keys()){
+    const parts=pathParts(path);for(let n=1;n<parts.length;n++){if(actual.has(parts.slice(0,n).join("/")))refuse("picked file/directory conflict");}
+  }
+  const missing=[],unexpected=[],modified=[];let unchanged=0;
+  for(const [p,e] of expected){const a=actual.get(p);if(!a)missing.push(p);else if(a.size!==e.size||a.sha256!==e.sha256)modified.push(p);else unchanged++;}
+  for(const p of actual.keys())if(!expected.has(p))unexpected.push(p);
+  const matches=!(missing.length||unexpected.length||modified.length);
+  return {scope:"browser_picker_visible_paths_and_bytes",matches,approved_manifest_sha256:pin,missing:missing.sort(),unexpected:unexpected.sort(),modified:modified.sort(),unchanged,selected_files:actual.size,selected_bytes:total};
+}
+const result=document.querySelector("#result");
+const inputs=[...document.querySelectorAll("input")];
+let generation=0;
+for(const input of inputs)for(const event of ["input","change"])input.addEventListener(event,()=>{
+ generation++;result.textContent="Inputs changed. Verify again.";
+});
+document.querySelector("#review").addEventListener("click",async ()=>{
+ const button=document.querySelector("#review");const selected=generation;button.disabled=true;inputs.forEach(input=>input.disabled=true);
+ result.textContent="Reviewing selected files…";
+ try{const receipt=document.querySelector("#receipt").files[0],pin=document.querySelector("#pin").value.trim(),files=Array.from(document.querySelector("#folder").files);
+ const report=await verifyFolder(receipt,pin,files);if(selected===generation)result.textContent=JSON.stringify(report,null,2);}
+ catch(error){if(selected===generation)result.textContent=JSON.stringify({matches:null,status:"review_unavailable",reason:String(error.message||error)},null,2);}
+ finally{button.disabled=false;inputs.forEach(input=>input.disabled=false);}
+});
+</script>
+</body></html>

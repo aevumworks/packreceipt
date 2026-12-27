@@ -36,6 +36,13 @@ jobs:
           google-chrome --version
           chromedriver --version
           python -B examples/report_browser_replay.py
+      - name: Reproduce local browser recipient folder verification
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -m pip install playwright==1.62.0
+          python -B examples/browser_folder_replay.py > observed-browser-folder.json
+          cat observed-browser-folder.json
+          python -c 'import json; a=json.load(open("observed-browser-folder.json")); b=json.load(open("examples/browser-folder-observed.json")); a.pop("chrome"); b.pop("chrome"); assert a == b'
       - name: Checkout pinned public companion schema verifier
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         uses: actions/checkout@v4

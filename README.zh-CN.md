@@ -40,7 +40,7 @@ python -S -B -m packreceipt scan ./交付文件夹 --out ./交付清单.json
 python -S -B -m packreceipt verify ./交付清单.json ./收到的文件夹 --html ./接收核验.html --lang zh
 ```
 
-双击打开 `接收核验.html`。运行核验需要 Python；只阅读已生成的报告只需浏览器。
+双击打开 `接收核验.html`。完整的本机核验需要 Python；阅读已生成的报告只需浏览器。开发版另有[免安装本地浏览器核验预览](examples/BROWSER-FOLDER-REVIEW.md)，仅验证浏览器文件夹选择器实际交付的路径与字节，不代表完整文件系统核验。
 
 ## CI 已经校验摘要，为什么还需要交付清单？
 

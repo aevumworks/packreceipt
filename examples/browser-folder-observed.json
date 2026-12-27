@@ -1,0 +1,77 @@
+{
+  "cases": {
+    "changed_missing_extra": {
+      "matches": false,
+      "missing": [
+        "report.json"
+      ],
+      "modified": [
+        "\u8bf4\u660e.txt"
+      ],
+      "pin_matches": true,
+      "scope": "browser_picker_visible_paths_and_bytes",
+      "selected_bytes": 9,
+      "selected_files": 3,
+      "unchanged": 1,
+      "unexpected": [
+        "unexpected.txt"
+      ]
+    },
+    "complete": {
+      "matches": true,
+      "missing": [],
+      "modified": [],
+      "pin_matches": true,
+      "scope": "browser_picker_visible_paths_and_bytes",
+      "selected_bytes": 10,
+      "selected_files": 3,
+      "unchanged": 3,
+      "unexpected": []
+    },
+    "duplicate": {
+      "matches": null,
+      "reason": "duplicate JSON member",
+      "status": "review_unavailable"
+    },
+    "escaped_duplicate": {
+      "matches": null,
+      "reason": "duplicate JSON member",
+      "status": "review_unavailable"
+    },
+    "noninteger": {
+      "matches": null,
+      "reason": "noninteger JSON number",
+      "status": "review_unavailable"
+    },
+    "path_conflict": {
+      "matches": null,
+      "reason": "file/directory conflict",
+      "status": "review_unavailable"
+    },
+    "stale_receipt": {
+      "matches": null,
+      "reason": "manifest does not match independently approved pin",
+      "status": "review_unavailable"
+    },
+    "unsafe_integer": {
+      "matches": null,
+      "reason": "unsafe JSON integer",
+      "status": "review_unavailable"
+    },
+    "wrong_pin": {
+      "matches": null,
+      "reason": "manifest does not match independently approved pin",
+      "status": "review_unavailable"
+    }
+  },
+  "changed_pin_cleared_result": true,
+  "chrome": "151.0.7922.34",
+  "input_snapshots_unchanged_by_review": true,
+  "native_changed_counts": {
+    "added": 1,
+    "modified": 1,
+    "moved": 0,
+    "removed": 1,
+    "unchanged": 1
+  }
+}
