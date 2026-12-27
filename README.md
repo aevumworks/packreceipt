@@ -573,3 +573,5 @@ using locally installed supported wheel build dependencies.
 - [Approved plan, output identity and transfer handoff](examples/CONTRACT-PIN-HANDOFF.md): actual two-program replay demonstrates why a valid receipt can preserve the wrong package.
 
 For a combined document-delivery example, see [PDF attachment acceptance and ZIP transport](examples/PDF-ATTACHMENT-HANDOFF.md): a semantically altered PDF may pass a receipt of the already-altered sender folder, while a correct PDF may arrive without its guide.
+
+[Workbook declaration acceptance and ZIP transport](examples/XLSX-DECLARATION-HANDOFF.md) also distinguishes a reviewed package-only rewrite from an unapproved byte substitution, even when the underlying workbook members and data agree.

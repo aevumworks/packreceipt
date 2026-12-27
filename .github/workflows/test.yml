@@ -65,3 +65,18 @@ jobs:
           python -B -m examples.pdf_attachment_handoff --sheetrelink-root _sheetrelink-replay > observed-pdf-replay.json
           cat observed-pdf-replay.json
           python -c 'import json; assert json.load(open("observed-pdf-replay.json")) == json.load(open("examples/observed-pdf-attachment-handoff.json"))'
+      - name: Checkout pinned public workbook declaration verifier
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        uses: actions/checkout@v4
+        with:
+          repository: aevumworks/batchreceipt
+          ref: 56e0d523eccce7eb53497d1e61c59ba323a76ae3
+          path: _batchreceipt-xlsx
+          persist-credentials: false
+      - name: Reproduce combined workbook declaration and ZIP transport matrix
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -m pip install openpyxl==3.1.5 pandas==2.2.3 numpy==2.3.5
+          python -B -m examples.xlsx_declaration_handoff --batchreceipt-root _batchreceipt-xlsx > observed-xlsx-replay.json
+          cat observed-xlsx-replay.json
+          python -c 'import json; assert json.load(open("observed-xlsx-replay.json")) == json.load(open("examples/observed-xlsx-declaration-handoff.json"))'

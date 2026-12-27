@@ -1,0 +1,170 @@
+{
+  "cases": {
+    "accepted": {
+      "all_three_gates_pass": true,
+      "archive_crc_ok": true,
+      "dataframe_equal": true,
+      "recipient": {
+        "checks": {
+          "autofilter": "match",
+          "print-scope": "match"
+        },
+        "exit": 0
+      },
+      "sender": {
+        "checks": {
+          "autofilter": "match",
+          "print-scope": "match"
+        },
+        "exit": 0
+      },
+      "transport_issues": [],
+      "transport_matched": true
+    },
+    "changed_after_freeze": {
+      "all_three_gates_pass": false,
+      "archive_crc_ok": true,
+      "dataframe_equal": true,
+      "recipient": {
+        "checks": {
+          "autofilter": "different",
+          "print-scope": "different"
+        },
+        "exit": 1
+      },
+      "sender": {
+        "checks": {
+          "autofilter": "match",
+          "print-scope": "match"
+        },
+        "exit": 0
+      },
+      "transport_issues": [
+        {
+          "path": "report.xlsx",
+          "status": "size_mismatch"
+        }
+      ],
+      "transport_matched": false
+    },
+    "changed_before_freeze": {
+      "all_three_gates_pass": false,
+      "archive_crc_ok": true,
+      "dataframe_equal": true,
+      "recipient": {
+        "checks": {
+          "autofilter": "different",
+          "print-scope": "different"
+        },
+        "exit": 1
+      },
+      "sender": {
+        "checks": {
+          "autofilter": "different",
+          "print-scope": "different"
+        },
+        "exit": 1
+      },
+      "transport_issues": [],
+      "transport_matched": true
+    },
+    "guide_missing": {
+      "all_three_gates_pass": false,
+      "archive_crc_ok": true,
+      "dataframe_equal": true,
+      "recipient": {
+        "checks": {
+          "autofilter": "match",
+          "print-scope": "match"
+        },
+        "exit": 0
+      },
+      "sender": {
+        "checks": {
+          "autofilter": "match",
+          "print-scope": "match"
+        },
+        "exit": 0
+      },
+      "transport_issues": [
+        {
+          "path": "guide.txt",
+          "status": "missing"
+        }
+      ],
+      "transport_matched": false
+    },
+    "repack_after_freeze": {
+      "all_three_gates_pass": false,
+      "archive_crc_ok": true,
+      "dataframe_equal": true,
+      "recipient": {
+        "checks": {
+          "autofilter": "match",
+          "print-scope": "match"
+        },
+        "exit": 0
+      },
+      "sender": {
+        "checks": {
+          "autofilter": "match",
+          "print-scope": "match"
+        },
+        "exit": 0
+      },
+      "transport_issues": [
+        {
+          "path": "report.xlsx",
+          "status": "size_mismatch"
+        }
+      ],
+      "transport_matched": false
+    },
+    "repack_reviewed_before_freeze": {
+      "all_three_gates_pass": true,
+      "archive_crc_ok": true,
+      "dataframe_equal": true,
+      "recipient": {
+        "checks": {
+          "autofilter": "match",
+          "print-scope": "match"
+        },
+        "exit": 0
+      },
+      "sender": {
+        "checks": {
+          "autofilter": "match",
+          "print-scope": "match"
+        },
+        "exit": 0
+      },
+      "transport_issues": [],
+      "transport_matched": true
+    },
+    "unsupported_before_freeze": {
+      "all_three_gates_pass": false,
+      "archive_crc_ok": true,
+      "dataframe_equal": true,
+      "recipient": {
+        "checks": {
+          "autofilter": "unavailable",
+          "print-scope": "different"
+        },
+        "exit": 2
+      },
+      "sender": {
+        "checks": {
+          "autofilter": "unavailable",
+          "print-scope": "different"
+        },
+        "exit": 2
+      },
+      "transport_issues": [],
+      "transport_matched": true
+    }
+  },
+  "count_total": 6,
+  "records": 3,
+  "repacked_inner_member_bytes_equal": true,
+  "repacked_workbook_bytes_equal": false
+}
