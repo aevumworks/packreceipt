@@ -180,3 +180,13 @@ jobs:
       - name: Require actual PackReceipt entry-point release gate
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_release_set_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
+  onnx-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install onnx==1.20.0 onnxruntime==1.23.2 numpy==2.5.5 protobuf==7.37.1 ml_dtypes==0.7.0
+      - name: Require actual ONNX external data and CPU replay
+        run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_onnx_external_range_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"

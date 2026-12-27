@@ -360,6 +360,11 @@ It does not infer approval or file identity from names.
 
 ## Optional: compare a trusted ZIP without extracting it
 
+The [ONNX external range review](examples/ONNX-EXTERNAL-RANGE-REVIEW.md) verifies
+explicit selected weight bytes against an approved identical graph without
+executing the delivered model. A native CPU replay shows why a successful
+checker can miss changed or truncated external weight ranges.
+
 The [NPZ namespace review](examples/NPZ-NAMESPACE-REVIEW.md) demonstrates a
 real NumPy writer/reader alias collision with two distinct stored arrays,
 and offers a bounded member-name preflight without loading array payloads.
