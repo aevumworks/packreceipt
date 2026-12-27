@@ -1,0 +1,135 @@
+{
+  "base_pdf_pixels_equal": true,
+  "cases": {
+    "approved": {
+      "archive_crc_ok": true,
+      "producer": {
+        "exit": 0,
+        "scopes": {
+          "catalog": "match",
+          "page": "match"
+        }
+      },
+      "recipient": {
+        "exit": 0,
+        "scopes": {
+          "catalog": "match",
+          "page": "match"
+        }
+      },
+      "transport_issues": [],
+      "transport_matched": true
+    },
+    "guide_changed_after_freeze": {
+      "archive_crc_ok": true,
+      "producer": {
+        "exit": 0,
+        "scopes": {
+          "catalog": "match",
+          "page": "match"
+        }
+      },
+      "recipient": {
+        "exit": 0,
+        "scopes": {
+          "catalog": "match",
+          "page": "match"
+        }
+      },
+      "transport_issues": [
+        {
+          "path": "guide.txt",
+          "status": "digest_mismatch"
+        }
+      ],
+      "transport_matched": false
+    },
+    "guide_missing_after_freeze": {
+      "archive_crc_ok": true,
+      "producer": {
+        "exit": 0,
+        "scopes": {
+          "catalog": "match",
+          "page": "match"
+        }
+      },
+      "recipient": {
+        "exit": 0,
+        "scopes": {
+          "catalog": "match",
+          "page": "match"
+        }
+      },
+      "transport_issues": [
+        {
+          "path": "guide.txt",
+          "status": "missing"
+        }
+      ],
+      "transport_matched": false
+    },
+    "relocated_after_freeze": {
+      "archive_crc_ok": true,
+      "producer": {
+        "exit": 0,
+        "scopes": {
+          "catalog": "match",
+          "page": "match"
+        }
+      },
+      "recipient": {
+        "exit": 1,
+        "scopes": {
+          "catalog": "different",
+          "page": "different"
+        }
+      },
+      "transport_issues": [
+        {
+          "path": "evidence.pdf",
+          "status": "size_mismatch"
+        }
+      ],
+      "transport_matched": false
+    },
+    "relocated_before_freeze": {
+      "archive_crc_ok": true,
+      "producer": {
+        "exit": 1,
+        "scopes": {
+          "catalog": "different",
+          "page": "different"
+        }
+      },
+      "recipient": {
+        "exit": 1,
+        "scopes": {
+          "catalog": "different",
+          "page": "different"
+        }
+      },
+      "transport_issues": [],
+      "transport_matched": true
+    },
+    "repacked": {
+      "archive_crc_ok": true,
+      "producer": {
+        "exit": 0,
+        "scopes": {
+          "catalog": "match",
+          "page": "match"
+        }
+      },
+      "recipient": {
+        "exit": 0,
+        "scopes": {
+          "catalog": "match",
+          "page": "match"
+        }
+      },
+      "transport_issues": [],
+      "transport_matched": true
+    }
+  },
+  "relocated_payload_equal": true
+}

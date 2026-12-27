@@ -48,3 +48,18 @@ jobs:
           python -B examples/checkpoint_delivery_replay.py --batchreceipt-dir _batchreceipt-replay > observed-replay.json
           cat observed-replay.json
           python -c 'import json; assert json.load(open("observed-replay.json")) == json.load(open("examples/observed-checkpoint-delivery.json"))'
+      - name: Checkout pinned public PDF attachment verifier
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        uses: actions/checkout@v4
+        with:
+          repository: aevumworks/sheetrelink
+          ref: 360aff7652bab40013542bcb9e67d7d5142f7411
+          path: _sheetrelink-replay
+          persist-credentials: false
+      - name: Reproduce combined PDF attachment and ZIP transport matrix
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -m pip install pymupdf==1.26.6 pypdf==6.21.4
+          python -B -m examples.pdf_attachment_handoff --sheetrelink-root _sheetrelink-replay > observed-pdf-replay.json
+          cat observed-pdf-replay.json
+          python -c 'import json; assert json.load(open("observed-pdf-replay.json")) == json.load(open("examples/observed-pdf-attachment-handoff.json"))'

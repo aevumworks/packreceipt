@@ -17,6 +17,7 @@ examples/GITLINK-ARCHIVE-REPLAY.md
 examples/LFS-PAYLOAD-REVIEW.md
 examples/LINE-ENDING-REVIEW.md
 examples/MEDIA-HANDOFF-REPLAY.md
+examples/PDF-ATTACHMENT-HANDOFF.md
 examples/PREVIEW-CAPABILITIES.md
 examples/PUBLIC-SAFETENSORS-HEADER-REVIEW.md
 examples/SAFETENSORS-SHARD-REVIEW.md
@@ -50,9 +51,11 @@ examples/line_ending_review.py
 examples/media_handoff_replay.py
 examples/observed-checkpoint-delivery.json
 examples/observed-media-handoff.json
+examples/observed-pdf-attachment-handoff.json
 examples/observed-qwen-public-headers.json
 examples/observed-qwen3b-public-headers.json
 examples/observed-report-browser.json
+examples/pdf_attachment_handoff.py
 examples/preview_capability_replay.py
 examples/public_safetensors_header_review.py
 examples/qwen_public_header_replay.py
