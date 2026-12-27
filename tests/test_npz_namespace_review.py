@@ -9,7 +9,7 @@ import unittest
 import warnings
 from zipfile import ZipFile
 
-from examples.npz_namespace_review import MAX_BYTES, review
+from examples.npz_namespace_review import BudgetedReader, MAX_METADATA_READ, review
 
 
 class NamespaceReviewTests(unittest.TestCase):
@@ -49,9 +49,45 @@ class NamespaceReviewTests(unittest.TestCase):
             proc = subprocess.run([sys.executable, "-m", "examples.npz_namespace_review",
                                    str(archive)], capture_output=True)
             self.assertEqual(proc.returncode, 2)
-            with archive.open("wb") as stream:
-                stream.truncate(MAX_BYTES + 1)
+            # A metadata budget rejects a requested read before allocation.
+            limited = BudgetedReader(io.BytesIO(b"abcde"), 5, budget=3)
+            self.assertEqual(limited.read(2), b"ab")
             with self.assertRaises(ValueError):
+                limited.read()
+            self.assertEqual(limited.tell(), 2)
+            self.assertEqual(limited.read_bytes, 2)
+
+    def test_large_real_zip_member_and_oversize_directory(self):
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp) / "large.npz"
+            # Native ZIP writer streams a large member in bounded chunks.
+            # The payload is intentionally not an NPY array.
+            with ZipFile(archive, "w") as z:
+                with z.open("weight.npy", "w", force_zip64=True) as out:
+                    for _ in range(65):
+                        out.write(b"x" * (1024 * 1024))
+            self.assertGreater(archive.stat().st_size, 64 * 1024 * 1024)
+            report = review(archive)
+            self.assertTrue(report["matched"])
+            self.assertLess(report["metadata_bytes_read"], 128 * 1024)
+            # Exercise the actual ZIP64 end-of-central-directory path too,
+            # without requiring multi-gigabyte test fixtures.
+            from unittest.mock import patch
+            with patch.object(zipfile, "ZIP64_LIMIT", 100):
+                with ZipFile(archive, "w") as z:
+                    z.writestr("weight.npy", b"x" * 200)
+                self.assertIn(b"PK\x06\x06", archive.read_bytes())
+                self.assertTrue(review(archive)["matched"])
+            # A genuine central directory above the byte budget is
+            # rejected before ZipFile can allocate/read that directory.
+            with ZipFile(archive, "w") as z:
+                for n in range(140):
+                    info = zipfile.ZipInfo(f"array{n}.npy")
+                    info.comment = b"c" * 65535
+                    z.writestr(info, b"")
+            self.assertGreater(archive.stat().st_size, MAX_METADATA_READ)
+            with self.assertRaisesRegex(ValueError, "metadata read budget"):
                 review(archive)
 
     @unittest.skipUnless(importlib.util.find_spec("numpy"), "optional NumPy")
@@ -81,6 +117,11 @@ class NamespaceReviewTests(unittest.TestCase):
                     report = review(archive)
                     self.assertFalse(report["matched"])
                     self.assertEqual(len(report["raw_alias_conflicts"]), 1)
+            np.savez(archive, weight=np.zeros(65 * 1024 * 1024, dtype=np.uint8))
+            self.assertGreater(archive.stat().st_size, 64 * 1024 * 1024)
+            large = review(archive)
+            self.assertTrue(large["matched"])
+            self.assertLess(large["metadata_bytes_read"], 128 * 1024)
             np.savez(archive, weight=np.array([11]), bias=np.array([22]))
             self.assertTrue(review(archive)["matched"])
             with np.load(archive, allow_pickle=False) as bundle:

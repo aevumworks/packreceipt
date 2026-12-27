@@ -7,15 +7,44 @@ from pathlib import Path
 import stat
 from zipfile import BadZipFile, ZipFile
 
-MAX_BYTES = 64 * 1024 * 1024
+MAX_BYTES = 256 * 1024 ** 3
+MAX_METADATA_READ = 8 * 1024 * 1024
 MAX_MEMBERS = 8192
 MAX_NAME = 1024
+
+
+class BudgetedReader:
+    """Bound reads requested by ZipFile, including its end-record search."""
+    def __init__(self, stream, size, budget=MAX_METADATA_READ):
+        self.stream = stream
+        self.size = size
+        self.remaining = budget
+        self.read_bytes = 0
+
+    def tell(self):
+        return self.stream.tell()
+
+    def seek(self, offset, whence=os.SEEK_SET):
+        return self.stream.seek(offset, whence)
+
+    def seekable(self):
+        return True
+
+    def read(self, size=-1):
+        available = max(0, self.size - self.tell())
+        requested = available if size < 0 else min(size, available)
+        if requested > self.remaining:
+            raise ValueError("ZIP metadata read budget exceeded")
+        data = self.stream.read(requested)
+        self.remaining -= len(data)
+        self.read_bytes += len(data)
+        return data
 
 
 def review(path):
     """Check exact raw duplicates and logical-key/raw-member alias collisions.
 
-    Only regular .npy member names are supported. No payload is read or loaded;
+    Only regular .npy member names are supported. No array member is opened;
     this is not a ZIP integrity or NumPy array schema check.
     """
     path = Path(path)
@@ -25,7 +54,8 @@ def review(path):
         before = os.fstat(stream.fileno())
         if not stat.S_ISREG(before.st_mode) or before.st_size > MAX_BYTES:
             raise ValueError("ordinary local archive within byte budget required")
-        with ZipFile(stream) as archive:
+        reader = BudgetedReader(stream, before.st_size)
+        with ZipFile(reader) as archive:
             members = archive.infolist()
             if not members or len(members) > MAX_MEMBERS:
                 raise ValueError("member budget or empty archive")
@@ -43,7 +73,7 @@ def review(path):
                 after.st_size, after.st_mtime_ns, after.st_ctime_ns):
             raise ValueError("archive changed during review")
     raw = Counter(names)
-    # NumPy 2.3.5 maps both stripped names and full member names to members,
+    # NumPy 2.3.5 and 2.5.5 map both stripped names and full member names to members,
     # then gives full member names precedence. This is a conservative
     # namespace uniqueness policy, independent of member order.
     logical = {name[:-4]: name for name in raw}
@@ -57,7 +87,7 @@ def review(path):
             "matched": not (duplicates or conflicts),
             "members": len(names), "distinct_member_names": len(raw),
             "duplicate_members": duplicates, "raw_alias_conflicts": conflicts,
-            "payload_checked": False}
+            "payload_checked": False, "metadata_bytes_read": reader.read_bytes}
 
 
 def main(argv=None):
