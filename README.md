@@ -648,3 +648,17 @@ dependency metadata, actual callable behavior and complete installation
 safety are intentionally outside this receipt. A separate native smoke
 test remains necessary for runtime behavior. This is expected build
 configuration semantics, not a pip defect.
+
+The actual PackReceipt staged build and release-set acceptance now
+consume the checked-in, independently reviewed
+[`release_console_contract.json`](scripts/release_console_contract.json).
+The release-set comparison adds a fifth gate, `wheel_console_scripts`,
+alongside source/zipapp membership, package bytes and RECORD.
+A native regression builds the actual PackReceipt package from a
+disposable copy with only `project.scripts` changed to another callable.
+The wheel passes all four former checks, but the fifth detects
+`target_changed`; the staged builder also returns 2 and emits
+**zero** wheels. The alternate entry point is not invoked.
+Changing an intended public command requires an explicit review of
+the contract and ordinary runtime smoke tests, not simply updating it
+from a received wheel. No release is created by these tests.

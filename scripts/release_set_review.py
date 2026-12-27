@@ -1,5 +1,6 @@
 """Compare PackReceipt build artifacts against the explicitly approved source checkout."""
 import argparse
+import configparser
 import csv
 import hashlib
 import io
@@ -11,6 +12,7 @@ import zlib
 
 from build_release import ROOT, VERSION, ENTRYPOINT, release_files
 from wheel_record import review as review_record, MAX_BYTES, MAX_MEMBER, MAX_FILES
+from wheel_entrypoint_review import decode_contract, review_archive as review_entrypoints
 
 
 def bounded(path, limit):
@@ -65,6 +67,8 @@ def review(app, bundle, wheel):
         data = bounded(path, min(MAX_MEMBER, remaining))
         remaining -= len(data)
         sources[path.relative_to(ROOT).as_posix()] = data
+    if "scripts/release_console_contract.json" not in sources:
+        raise ValueError("approved console-script contract missing from release scope")
     package = {n: data for n, data in sources.items() if n.startswith("packreceipt/")}
     app_data, bundle_data, wheel_data = (bounded(p, MAX_BYTES) for p in (app, bundle, wheel))
     bundle_prefix = f"packreceipt-{VERSION}/"
@@ -77,8 +81,10 @@ def review(app, bundle, wheel):
     with zipfile.ZipFile(io.BytesIO(wheel_data)) as archive:
         wheel_record = review_record(archive)
         wheel_result = compare_members(archive, package, f"packreceipt-{VERSION}.dist-info/")
+        wheel_entrypoints = review_entrypoints(archive, decode_contract(sources["scripts/release_console_contract.json"]))
     results = {"zipapp": app_result, "source_bundle": bundle_result,
-               "wheel_package": wheel_result, "wheel_record": wheel_record}
+               "wheel_package": wheel_result, "wheel_record": wheel_record,
+               "wheel_console_scripts": wheel_entrypoints}
     return {"scope": "packreceipt_release_set_against_approved_checkout",
             "source_version": VERSION, "matched": all(v["matched"] for v in results.values()),
             "artifact_sha256": {n: hashlib.sha256(data).hexdigest() for n, data in
@@ -95,7 +101,7 @@ def main(argv=None):
     try:
         result = review(a.zipapp, a.bundle, a.wheel)
     except (OSError, ValueError, RuntimeError, zipfile.BadZipFile, csv.Error,
-            NotImplementedError, zlib.error, EOFError) as exc:
+            NotImplementedError, zlib.error, EOFError, configparser.Error) as exc:
         p.exit(2, f"Release set review unavailable: {type(exc).__name__}\n")
     print(json.dumps(result, sort_keys=True))
     return int(not result["matched"])

@@ -47,17 +47,46 @@ class ReleaseSetTest(unittest.TestCase):
             saved = {p: p.read_bytes() for p in (*good, *stale)}
             self.assertEqual(good[2].name, stale[2].name)
             for inputs, exits, expected in (
-                    (good, 0, [True, True, True, True]),
-                    ((good[0], good[1], stale[2]), 1, [True, True, False, True]),
-                    ((stale[0], good[1], good[2]), 1, [False, False, True, True]),
-                    (stale, 1, [False, False, False, True])):
+                    (good, 0, [True, True, True, True, True]),
+                    ((good[0], good[1], stale[2]), 1, [True, True, False, True, True]),
+                    ((stale[0], good[1], good[2]), 1, [False, False, True, True, True]),
+                    (stale, 1, [False, False, False, True, True])):
                 cmd = [sys.executable, "scripts/release_set_review.py", "--zipapp", str(inputs[0]),
                        "--bundle", str(inputs[1]), "--wheel", str(inputs[2])]
                 r = subprocess.run(cmd, cwd=root / "approved", capture_output=True, timeout=120)
                 self.assertEqual(r.returncode, exits, r.stderr)
                 result = json.loads(r.stdout)
                 self.assertEqual([result["checks"][k]["matched"] for k in
-                                  ("zipapp", "source_bundle", "wheel_package", "wheel_record")], expected)
+                                  ("zipapp", "source_bundle", "wheel_package", "wheel_record", "wheel_console_scripts")], expected)
+            # Same package bytes and valid RECORD; only project.scripts changes.
+            bad_src=root/"wrong-entry"
+            shutil.copytree(root/"approved",bad_src)
+            project=bad_src/"pyproject.toml"
+            text=project.read_text(encoding="utf-8")
+            self.assertIn('packreceipt = "packreceipt.__main__:main"',text)
+            project.write_text(text.replace('packreceipt = "packreceipt.__main__:main"',
+                                           'packreceipt = "packreceipt.__main__:demo"'),encoding="utf-8")
+            wrong_out=root/"wrong-direct";wrong_out.mkdir()
+            subprocess.run([sys.executable,"-m","pip","wheel","--no-index","--no-deps","--no-build-isolation",
+                            "--wheel-dir",str(wrong_out),str(bad_src)],
+                           check=True,capture_output=True,timeout=120)
+            wrong_wheel,=wrong_out.glob("*.whl")
+            cmd=[sys.executable,"scripts/release_set_review.py","--zipapp",str(good[0]),
+                 "--bundle",str(good[1]),"--wheel",str(wrong_wheel)]
+            r=subprocess.run(cmd,cwd=root/"approved",capture_output=True,timeout=120)
+            self.assertEqual(r.returncode,1,r.stderr)
+            result=json.loads(r.stdout)
+            self.assertEqual([result["checks"][k]["matched"] for k in
+                              ("zipapp","source_bundle","wheel_package","wheel_record","wheel_console_scripts")],
+                             [True,True,True,True,False])
+            self.assertEqual(result["checks"]["wheel_console_scripts"]["entries"],{"packreceipt":"target_changed"})
+            blocked=root/"wrong-staged";blocked.mkdir()
+            r=subprocess.run([sys.executable,"scripts/build_wheel.py","--out-dir",str(blocked)],
+                             cwd=bad_src,capture_output=True,timeout=120)
+            self.assertEqual(r.returncode,2,r.stderr)
+            self.assertEqual(list(blocked.iterdir()),[])
+            print(json.dumps({"wrong_entry_previous_checks_match":4,"entrypoint_check_matches":False,
+                              "staged_builder_exit":r.returncode,"emitted_wheels":0}))
             self.assertEqual(saved, {p: p.read_bytes() for p in saved})
             invalid = root / "invalid.pyz"
             invalid.write_bytes(b"not a zipapp")

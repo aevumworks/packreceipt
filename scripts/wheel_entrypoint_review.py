@@ -40,33 +40,38 @@ def parse(raw):
     return validate(dict(cfg["console_scripts"]) if cfg.has_section("console_scripts") else {})
 
 
-def review(path,expected):
+def review_archive(archive,expected):
+    """Inspect the same open archive used for the release's package checks."""
     expected=validate(expected)
     if not expected:raise ValueError("nonempty approved console scripts required")
-    path=Path(path)
-    if not path.is_file():raise ValueError("local wheel required")
-    with path.open("rb") as source:raw=source.read(MAX_BYTES+1)
-    if len(raw)>MAX_BYTES:raise ValueError("wheel byte budget")
-    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-        record=record_review(archive)
-        if not record["matched"]:
-            return {"matched":False,"record_matches":False,"entries":None}
-        names=archive.namelist()
-        record_name,=[n for n in names if n.endswith(".dist-info/RECORD")]
-        prefix=record_name.rsplit("/",1)[0]
-        if "/" in prefix:raise ValueError("non-root dist-info")
-        metadata=[n for n in names if n.endswith(".dist-info/entry_points.txt")]
-        if metadata and metadata!=[prefix+"/entry_points.txt"]:
-            raise ValueError("ambiguous entry-point metadata")
-        actual={}
-        if metadata:
-            if archive.getinfo(metadata[0]).file_size>128*1024:raise ValueError("metadata budget")
-            actual=parse(archive.read(metadata[0]))
+    record=record_review(archive)
+    if not record["matched"]:
+        return {"matched":False,"record_matches":False,"entries":None}
+    names=archive.namelist()
+    record_name,=[n for n in names if n.endswith(".dist-info/RECORD")]
+    prefix=record_name.rsplit("/",1)[0]
+    if "/" in prefix:raise ValueError("non-root dist-info")
+    metadata=[n for n in names if n.endswith(".dist-info/entry_points.txt")]
+    if metadata and metadata!=[prefix+"/entry_points.txt"]:
+        raise ValueError("ambiguous entry-point metadata")
+    actual={}
+    if metadata:
+        if archive.getinfo(metadata[0]).file_size>128*1024:raise ValueError("metadata budget")
+        actual=parse(archive.read(metadata[0]))
     entries={}
     for name in sorted(expected.keys()|actual.keys()):
         entries[name]=("unexpected" if name not in expected else "missing" if name not in actual
                        else "matched" if actual[name]==expected[name] else "target_changed")
     return {"matched":all(v=="matched" for v in entries.values()),"record_matches":True,"entries":entries}
+
+
+def review(path,expected):
+    path=Path(path)
+    if not path.is_file():raise ValueError("local wheel required")
+    with path.open("rb") as source:raw=source.read(MAX_BYTES+1)
+    if len(raw)>MAX_BYTES:raise ValueError("wheel byte budget")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        return review_archive(archive,expected)
 
 
 def unique(pairs):
@@ -77,14 +82,17 @@ def unique(pairs):
     return d
 
 
+def decode_contract(raw):
+    if len(raw)>128*1024:raise ValueError("contract budget")
+    return validate(json.loads(raw.decode("utf-8"),object_pairs_hook=unique))
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("wheel",type=Path);p.add_argument("contract",type=Path)
     a=p.parse_args()
     try:
         with a.contract.open("rb") as stream:raw=stream.read(128*1024+1)
-        if len(raw)>128*1024:raise ValueError("contract budget")
-        result=review(a.wheel,json.loads(raw.decode("utf-8"),object_pairs_hook=unique))
+        result=review(a.wheel,decode_contract(raw))
     except Exception:
         p.exit(2,"wheel console-script evidence unavailable\n")
     print(json.dumps(result,sort_keys=True))

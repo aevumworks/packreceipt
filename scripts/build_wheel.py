@@ -1,5 +1,6 @@
 """Build an inspected wheel from only the declared release source files."""
 import argparse
+import configparser
 import hashlib
 import os
 from datetime import datetime, timezone
@@ -11,7 +12,7 @@ from tempfile import TemporaryDirectory
 import zipfile
 
 from build_release import ROOT, release_files
-from wheel_record import review as review_record
+from wheel_entrypoint_review import decode_contract, review_archive as review_entrypoints
 
 
 def wheel_timestamp(epoch):
@@ -54,8 +55,13 @@ def build(out_dir, source_date_epoch=None):
             if expected_timestamp is not None and any(
                     info.date_time != expected_timestamp for info in z.infolist()):
                 raise ValueError("wheel did not honor requested source date epoch")
-            if not review_record(z)["matched"]:
+            contract=source/"scripts/release_console_contract.json"
+            with contract.open("rb") as stream:approved=decode_contract(stream.read(128*1024+1))
+            entrypoints=review_entrypoints(z,approved)
+            if not entrypoints["record_matches"]:
                 raise ValueError("generated wheel RECORD disagrees with archive")
+            if not entrypoints["matched"]:
+                raise ValueError("generated console scripts disagree with release contract")
             actual={n for n in names if n.startswith("packreceipt/")}
             if actual!=expected or any(not (n in expected or n.startswith("packreceipt-") and ".dist-info/" in n) for n in names):
                 raise ValueError("wheel members differ from declared package scope")
@@ -76,7 +82,7 @@ def main():
                    help="explicit UTC ZIP timestamp (Unix seconds), verified in the wheel")
     a=p.parse_args()
     try:build(a.out_dir, a.source_date_epoch)
-    except (OSError,ValueError,zipfile.BadZipFile,subprocess.SubprocessError) as exc:
+    except (OSError,ValueError,zipfile.BadZipFile,subprocess.SubprocessError,configparser.Error) as exc:
         p.exit(2,f"Wheel build unavailable: {type(exc).__name__}\n")
 
 
