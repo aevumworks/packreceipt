@@ -7,6 +7,7 @@ import unittest
 import zipfile
 
 from examples.epub_navigation_review import compare, review
+from examples.epub_navigation_replay import swap, add_fragment
 
 CONTAINER=b'<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="book/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'
 OPF=b'<package xmlns="http://www.idpf.org/2007/opf" version="3.0"><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="a" href="a.xhtml" media-type="application/xhtml+xml"/><item id="b" href="b.xhtml" media-type="application/xhtml+xml"/><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/></manifest><spine toc="ncx"><itemref idref="a"/><itemref idref="b"/></spine></package>'
@@ -70,3 +71,18 @@ class NavigationReviewTest(unittest.TestCase):
             self.assertEqual(p.returncode,code,p.stderr)
             self.assertIs(json.loads(p.stdout)["matched"],match)
             self.assertEqual(before,(self.baseline.read_bytes(),path.read_bytes()))
+
+
+class NativeReplayTargetMutationTest(unittest.TestCase):
+    def test_mutates_complete_targets_with_or_without_heading_fragments(self):
+        for attribute in (b"href",b"src"):
+            for quote in (b'"',b"'"):
+                for a_frag,b_frag in ((b"",b""),(b"#north",b"#south")):
+                    a=b"text/ch001.xhtml"+a_frag
+                    b=b"text/ch002.xhtml"+b_frag
+                    def element(value):
+                        return attribute+b"="+quote+value+quote
+                    data=element(a)+b" "+element(b)
+                    self.assertEqual(swap(data),element(b)+b" "+element(a))
+                    self.assertEqual(add_fragment(data,b"north-alt"),
+                                     element(b"text/ch001.xhtml#north-alt")+b" "+element(b))

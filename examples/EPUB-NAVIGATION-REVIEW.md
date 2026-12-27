@@ -15,11 +15,11 @@ Only navigation declarations were changed.
 | Modern TOC targets swapped | Different | Equal | 1 |
 | Legacy NCX targets swapped | Equal | Different | 1 |
 | Both targets swapped | Different | Different | 1 |
-| Existing section fragment added | Different | Equal | 1 |
+| Existing section fragment selected | Different | Equal | 1 |
 | Missing section fragment | Unavailable | Unavailable | 2 |
 
 The two unchanged chapter members contain separate NORTH and SOUTH markers;
-labels remain unchanged in the swapped controls. Adding a valid fragment may
+labels remain unchanged in the swapped controls. Selecting a different valid fragment may
 be intentional and semantically equivalent; the exact declaration change
 requires review, not a claim of a broken link. This experiment does not run
 or make assertions about a reading system's interactive TOC or rendering.
@@ -63,4 +63,7 @@ python -B -m unittest discover -s tests -p test_epub_navigation_review.py -v
 The [observed JSON](epub-navigation-observed.json) records actual Pandoc
 body equality, ZIP integrity, independent spine results, and CLI tri-state.
 All fixtures are invented and removed after the replay; approved source bytes
-are unchanged.
+are unchanged. Fixture mutation handles both chapter-only URLs and URLs with
+existing heading fragments: it swaps complete targets and selects a separately
+created valid anchor for the fragment control. The production receipt is
+unchanged by this replay correction.
