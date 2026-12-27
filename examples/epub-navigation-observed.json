@@ -1,0 +1,77 @@
+{
+  "cases": {
+    "add_existing_fragment": {
+      "changed_members": [
+        "EPUB/nav.xhtml"
+      ],
+      "crc_ok": true,
+      "inventory_equal": true,
+      "nav_exit": 1,
+      "same_ncx": true,
+      "same_pandoc_plain_body": true,
+      "same_spine": true,
+      "same_toc": false
+    },
+    "both_swapped": {
+      "changed_members": [
+        "EPUB/nav.xhtml",
+        "EPUB/toc.ncx"
+      ],
+      "crc_ok": true,
+      "inventory_equal": true,
+      "nav_exit": 1,
+      "same_ncx": false,
+      "same_pandoc_plain_body": true,
+      "same_spine": true,
+      "same_toc": false
+    },
+    "correct": {
+      "changed_members": [],
+      "crc_ok": true,
+      "inventory_equal": true,
+      "nav_exit": 0,
+      "same_ncx": true,
+      "same_pandoc_plain_body": true,
+      "same_spine": true,
+      "same_toc": true
+    },
+    "legacy_swapped": {
+      "changed_members": [
+        "EPUB/toc.ncx"
+      ],
+      "crc_ok": true,
+      "inventory_equal": true,
+      "nav_exit": 1,
+      "same_ncx": false,
+      "same_pandoc_plain_body": true,
+      "same_spine": true,
+      "same_toc": true
+    },
+    "missing_fragment": {
+      "changed_members": [
+        "EPUB/nav.xhtml"
+      ],
+      "crc_ok": true,
+      "inventory_equal": true,
+      "nav_exit": 2,
+      "same_ncx": null,
+      "same_pandoc_plain_body": true,
+      "same_spine": true,
+      "same_toc": null
+    },
+    "modern_swapped": {
+      "changed_members": [
+        "EPUB/nav.xhtml"
+      ],
+      "crc_ok": true,
+      "inventory_equal": true,
+      "nav_exit": 1,
+      "same_ncx": true,
+      "same_pandoc_plain_body": true,
+      "same_spine": true,
+      "same_toc": false
+    }
+  },
+  "pandoc": "pandoc 3.1.11.1",
+  "source_unchanged": true
+}

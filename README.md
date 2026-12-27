@@ -215,7 +215,7 @@ The [EPUB spine receipt](examples/EPUB-SPINE-REVIEW.md) compares ordered
 resolved local chapter member paths and linear declarations. Six native Pandoc
 controls retain complete ZIP inventories but four read reordered, repeated or
 omitted chapters. Consistent manifest ID renaming passes. This is a scoped
-read-only declaration comparison, not general EPUB compliance or rendering.
+read-only declaration comparison, not general EPUB compliance or rendering. The separate [EPUB navigation receipt](examples/EPUB-NAVIGATION-REVIEW.md) checks modern TOC and referenced legacy NCX labels and local destinations independently. Native Pandoc controls preserve the entire chapter body and spine while navigation links differ.
 
 ## Verify against the independently approved receipt bytes
 

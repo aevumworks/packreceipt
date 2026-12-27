@@ -11,6 +11,7 @@ examples/CHECKPOINT-DELIVERY-REPLAY.md
 examples/CONTRACT-PIN-HANDOFF.md
 examples/DIRECTORY-REVIEW.md
 examples/EPUB-MIMETYPE-REPLAY.md
+examples/EPUB-NAVIGATION-REVIEW.md
 examples/EPUB-SPINE-REVIEW.md
 examples/EXECUTABLE-REVIEW.md
 examples/FILE-IDENTITY-REVIEW.md
@@ -46,9 +47,12 @@ examples/checkpoint_delivery_replay.py
 examples/contract_pin_handoff.py
 examples/create_demo.py
 examples/directory_review.py
+examples/epub-navigation-observed.json
 examples/epub-spine-observed.json
 examples/epub_mimetype_replay.py
 examples/epub_mimetype_review.py
+examples/epub_navigation_replay.py
+examples/epub_navigation_review.py
 examples/epub_spine_replay.py
 examples/epub_spine_review.py
 examples/executable_review.py
@@ -126,6 +130,7 @@ tests/test_bagit_scope_replay.py
 tests/test_compact_report.py
 tests/test_directory_review.py
 tests/test_epub_mimetype_review.py
+tests/test_epub_navigation_review.py
 tests/test_epub_spine_review.py
 tests/test_executable_review.py
 tests/test_file_identity_review.py

@@ -22,11 +22,15 @@ def relative(value):
         raise ValueError("unsupported resource path")
     return value
 
-def parse_xml(archive, name):
+def parse_xml(archive, name, *, allow_html_doctype=False):
     info = archive.getinfo(name)
     if info.file_size > MAX_XML or info.flag_bits & 1:
         raise ValueError("XML member unavailable within review budget")
     data = archive.read(info).decode("utf-8-sig")
+    # EPUB XHTML may start with the simple HTML doctype; no subset,
+    # external identifier, or other declaration is accepted.
+    if allow_html_doctype:
+        data = re.sub(r"^(\s*(?:<\?xml[^?]*\?>\s*)?)<!DOCTYPE html>", r"\1", data, count=1)
     if "\x00" in data or "<!DOCTYPE" in data.upper() or "<!ENTITY" in data.upper():
         raise ValueError("unsupported XML declaration")
     declaration = re.match(r"^<\?xml\s+[^?]*encoding\s*=\s*(['\"])([^'\"]+)\1", data)

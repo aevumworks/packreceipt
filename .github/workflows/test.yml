@@ -139,3 +139,9 @@ jobs:
           python -B -m examples.epub_spine_replay > observed-epub-spine.json
           cat observed-epub-spine.json
           python -c 'import json; a=json.load(open("observed-epub-spine.json")); b=json.load(open("examples/epub-spine-observed.json")); a.pop("pandoc"); b.pop("pandoc"); assert a == b'
+      - name: Reproduce independent EPUB TOC and legacy NCX declarations
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -B -m examples.epub_navigation_replay > observed-epub-navigation.json
+          cat observed-epub-navigation.json
+          python -c 'import json; a=json.load(open("observed-epub-navigation.json")); b=json.load(open("examples/epub-navigation-observed.json")); a.pop("pandoc"); b.pop("pandoc"); assert a == b'
