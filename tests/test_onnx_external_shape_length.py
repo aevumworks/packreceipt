@@ -60,6 +60,7 @@ class ShapeLengthTests(unittest.TestCase):
             p=Path(tmp)/"metadata.onnx"
             for dtype,dims,length,expected in (
                 (TensorProto.FLOAT16,[2,3],12,12),
+                (TensorProto.FLOAT16,[400_000_000],800_000_000,800_000_000),
                 (TensorProto.INT64,[],8,8),
                 (TensorProto.UINT8,[3,4],11,12),
                 (TensorProto.INT4,[3],2,None),
@@ -78,7 +79,42 @@ class ShapeLengthTests(unittest.TestCase):
                     report=shape_length_report(p)
                     self.assertEqual(report["ranges"]["W"]["expected_length"],expected)
                     self.assertEqual(report["matches"],length==expected)
+                    self.assertEqual(report["locations"],{"weights.bin":{"range_count":1,"declared_bytes_sum":length,"max_end":length}})
                 self.assertFalse((p.parent/"weights.bin").exists())
+
+    def test_inline_tensor_attributes_not_external_payloads(self):
+        import onnx
+        from onnx import helper,TensorProto
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"metadata.onnx"
+            tensor=TensorProto(name="W",data_type=TensorProto.FLOAT,dims=[2],data_location=TensorProto.EXTERNAL)
+            for k,v in (("location","weights.bin"),("offset","0"),("length","8")):
+                entry=tensor.external_data.add();entry.key=k;entry.value=v
+            inline=helper.make_tensor("constant",TensorProto.FLOAT,[1],[1.0])
+            node=helper.make_node("Constant",[],["c"],value=inline)
+            graph=helper.make_graph([node],"metadata",[],[],[tensor])
+            model=helper.make_model(graph);p.write_bytes(model.SerializeToString())
+            self.assertTrue(shape_length_report(p)["matches"])
+            model.graph.node[0].attribute[0].t.CopyFrom(tensor)
+            p.write_bytes(model.SerializeToString())
+            with self.assertRaisesRegex(ValueError,"external tensor attribute"):
+                shape_length_report(p)
+
+    def test_public_summary_requires_exact_pinned_metadata(self):
+        from examples.public_onnx_graph_replay import summarize
+        spec={"repo":"fixture","revision":"pinned","graph_sha256":"abc",
+              "graph_bytes":100,"external_count":1,"advertised_external_bytes":8}
+        receipt={"graph_sha256":"abc","matches":True,"external_files_read":False,
+                 "ranges":{"W":{}},
+                 "locations":{"model_fp16.onnx_data":{"range_count":1,
+                     "declared_bytes_sum":8,"max_end":8}}}
+        self.assertEqual(summarize(spec,receipt)["max_end"],8)
+        for patch in ({"graph_sha256":"wrong"},{"external_files_read":True},
+                      {"matches":False},{"ranges":{}},
+                      {"locations":{"model_fp16.onnx_data":{"range_count":1,
+                           "declared_bytes_sum":8,"max_end":9}}}):
+            with self.assertRaises(ValueError):
+                summarize(spec,{**receipt,**patch})
 
     @unittest.skipUnless(importlib.util.find_spec("onnxruntime"), "optional ONNX Runtime")
     def test_native_runtime_fixed_width_length_boundary(self):

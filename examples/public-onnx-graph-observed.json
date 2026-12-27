@@ -1,0 +1,29 @@
+{
+  "models": [
+    {
+      "advertised_external_bytes": 3104177152,
+      "declarations_match": true,
+      "declared_bytes_sum": 3104177152,
+      "external_files_read": false,
+      "graph_bytes": 1098300,
+      "graph_sha256": "5b8e920affc39b892c54cb2109f9357405f45aa1a055136fcf2f598cae14b659",
+      "max_end": 3104177152,
+      "range_count": 284,
+      "repo": "onnx-community/Qwen2.5-1.5B-Instruct",
+      "revision": "d54957e3af1be04546436e874a60fe386041b244"
+    },
+    {
+      "advertised_external_bytes": 3451621376,
+      "declarations_match": true,
+      "declared_bytes_sum": 3451621376,
+      "external_files_read": false,
+      "graph_bytes": 275553,
+      "graph_sha256": "4962fda65ca44ce1a47eb4af5c2af6b1e643417640819c298df12ea9b6eea955",
+      "max_end": 3451621376,
+      "range_count": 256,
+      "repo": "onnx-community/Qwen3-1.7B-ONNX",
+      "revision": "3231b522c6e703b2f9b3cd8ea27426a1289a02f2"
+    }
+  ],
+  "scope": "pinned_public_graph_metadata_only"
+}

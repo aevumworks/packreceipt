@@ -12,6 +12,7 @@ import stat
 MAX_GRAPH = 16 * 1024 * 1024
 MAX_RANGES = 4096
 MAX_SELECTED_BYTES = 512 * 1024 * 1024
+MAX_METADATA_DECLARED_BYTES = 16 * 1024 ** 4
 LOCATION = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\Z")
 DECIMAL = re.compile(r"(?:0|[1-9][0-9]{0,18})\Z")
 
@@ -36,18 +37,22 @@ def graph_bytes(path):
     return data
 
 
-def declarations(data):
+def declarations(data, *, selected_byte_budget=MAX_SELECTED_BYTES):
     import onnx
     model = onnx.load_model_from_string(data)
     graph = model.graph
-    # Explicit narrow scope: no nested graph, tensor attributes, sparse
-    # initializers or functions that might hide additional external tensors.
+    # Explicit narrow scope: no nested graph, external tensor attributes,
+    # sparse initializers or functions that could hide external tensors.
     if model.functions or model.training_info or graph.sparse_initializer:
         raise ValueError("unsupported graph structure")
     for node in graph.node:
         for attr in node.attribute:
-            if attr.HasField("t") or attr.tensors or attr.HasField("g") or attr.graphs or attr.HasField("sparse_tensor") or attr.sparse_tensors:
-                raise ValueError("unsupported tensor or graph attribute")
+            if attr.HasField("g") or attr.graphs or attr.HasField("sparse_tensor") or attr.sparse_tensors:
+                raise ValueError("unsupported sparse or nested graph attribute")
+            inline=[attr.t] if attr.HasField("t") else []
+            inline.extend(attr.tensors)
+            if any(t.data_location==onnx.TensorProto.EXTERNAL or t.external_data for t in inline):
+                raise ValueError("unsupported external tensor attribute")
     names=[tensor.name for tensor in graph.initializer]
     if len(set(names))!=len(names) or not all(names):
         raise ValueError("ambiguous initializer names")
@@ -75,7 +80,7 @@ def declarations(data):
         if not tensor.name or len(tensor.name)>1024 or tensor.name in found:
             raise ValueError("ambiguous external tensor name")
         found[tensor.name]=(loc,start,length)
-    if not found or len(found)>MAX_RANGES or sum(v[2] for v in found.values())>MAX_SELECTED_BYTES:
+    if not found or len(found)>MAX_RANGES or sum(v[2] for v in found.values())>selected_byte_budget:
         raise ValueError("external range count or selected byte budget")
     return found
 
@@ -150,7 +155,7 @@ def shape_length_report(path):
     """Metadata-only comparison; the external file may not exist."""
     import onnx
     data=graph_bytes(Path(path))
-    ranges=declarations(data)
+    ranges=declarations(data, selected_byte_budget=MAX_METADATA_DECLARED_BYTES)
     model=onnx.load_model_from_string(data)
     results={}
     for tensor in model.graph.initializer:
@@ -161,17 +166,23 @@ def shape_length_report(path):
         if dtype not in FIXED_WIDTH or len(dims)>32 or any(d<=0 for d in dims):
             raise ValueError("unsupported fixed-width tensor shape")
         expected=math.prod(dims)*FIXED_WIDTH[dtype]
-        if expected>MAX_SELECTED_BYTES:
+        if expected>MAX_METADATA_DECLARED_BYTES:
             raise ValueError("expected tensor byte budget")
         actual=ranges[tensor.name][2]
         results[tensor.name]={"dtype":dtype,"shape":dims,"declared_length":actual,
                               "expected_length":expected,"matches":expected==actual}
     if set(results)!=set(ranges):
         raise ValueError("ambiguous tensor roster")
+    locations={}
+    for loc,start,length in ranges.values():
+        info=locations.setdefault(loc,{"range_count":0,"declared_bytes_sum":0,"max_end":0})
+        info["range_count"]+=1
+        info["declared_bytes_sum"]+=length
+        info["max_end"]=max(info["max_end"],start+length)
     return {"scope":"explicit_fixed_width_root_initializer_lengths_only",
             "graph_sha256":hashlib.sha256(data).hexdigest(),
             "matches":all(row["matches"] for row in results.values()),
-            "external_files_read":False,"ranges":results}
+            "external_files_read":False,"locations":locations,"ranges":results}
 
 
 def main():

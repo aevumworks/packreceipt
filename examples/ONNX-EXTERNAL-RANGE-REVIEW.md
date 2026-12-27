@@ -20,7 +20,7 @@ the review is unavailable (including missing approved evidence).
 
 Scope: trusted, ordinary local graph files up to 16 MiB; external
 initializer basename plus explicit decimal offset/length only, with
-at most 4096 ranges and 512 MiB total selected bytes. Tensor/graph
+at most 4096 ranges and 512 MiB total selected bytes. External tensor/nested graph
 attributes, functions, sparse initializers and training graphs are
 outside the scope. Nested locations, symlinks and unsupported metadata
 are refused. Only the declared byte ranges are read, in bounded chunks;
@@ -100,3 +100,46 @@ two-float model.
 ```sh
 python -m unittest discover -s tests -p test_onnx_external_shape_length.py -v
 ```
+
+
+## Actual public model graph metadata, before external-payload download
+
+The two pinned Hugging Face model graph files below are small compared
+with their independently listed external payloads. Only the graph files
+were downloaded; no external weights were fetched or model executed.
+Inline graph constants may be present.
+
+| Pinned model (FP16 graph) | Graph bytes | External initializer declarations | Explicit declared bytes / maximum end |
+| --- | ---: | ---: | ---: |
+| [Qwen2.5-1.5B-Instruct](https://huggingface.co/onnx-community/Qwen2.5-1.5B-Instruct/tree/d54957e3af1be04546436e874a60fe386041b244/onnx) | 1,098,300 | 284 | 3,104,177,152 |
+| [Qwen3-1.7B-ONNX](https://huggingface.co/onnx-community/Qwen3-1.7B-ONNX/tree/3231b522c6e703b2f9b3cd8ea27426a1289a02f2/onnx) | 275,553 | 256 | 3,451,621,376 |
+
+All 540 scoped explicit FP16 lengths matched the declared shapes.
+For each, the maximum external end matched the size listed by that
+repository for model_fp16.onnx_data. This is a metadata observation,
+not evidence the remote file's content is correct. Graph SHA-256:
+
+- Qwen2.5: `5b8e920affc39b892c54cb2109f9357405f45aa1a055136fcf2f598cae14b659`
+- Qwen3: `4962fda65ca44ce1a47eb4af5c2af6b1e643417640819c298df12ea9b6eea955`
+
+Shape-only mode now permits up to 16 TiB of *declared* bytes because
+it performs arithmetic instead of reading weights; the actual
+range-byte comparison keeps its separate 512 MiB read budget. Ordinary
+inline tensor attributes are allowed; external tensor attributes,
+nested graphs and sparse attributes still refuse the narrow review.
+Location summaries include count, declared byte sum and maximum end
+(not a union length or a guarantee of disjoint ranges).
+
+Replay the exact pinned observations by obtaining just the two listed graph files:
+
+```sh
+mkdir -p graph-only
+curl -fL --max-filesize 1098300 'https://huggingface.co/onnx-community/Qwen2.5-1.5B-Instruct/resolve/d54957e3af1be04546436e874a60fe386041b244/onnx/model_fp16.onnx' -o graph-only/Qwen2.5-1.5B-Instruct.onnx
+curl -fL --max-filesize 275553 'https://huggingface.co/onnx-community/Qwen3-1.7B-ONNX/resolve/3231b522c6e703b2f9b3cd8ea27426a1289a02f2/onnx/model_fp16.onnx' -o graph-only/Qwen3-1.7B-ONNX.onnx
+python -m examples.public_onnx_graph_replay --graph-dir graph-only
+```
+
+The local replay verifies both graph digests and compares their declarations
+with the pinned repository listing sizes; it never contacts the network
+itself or opens an external tensor file. The public graph bytes themselves
+are not redistributed in this repository. See the [observed JSON](public-onnx-graph-observed.json).
