@@ -611,3 +611,40 @@ using locally installed supported wheel build dependencies.
 For a combined document-delivery example, see [PDF attachment acceptance and ZIP transport](examples/PDF-ATTACHMENT-HANDOFF.md): a semantically altered PDF may pass a receipt of the already-altered sender folder, while a correct PDF may arrive without its guide.
 
 [Workbook declaration acceptance and ZIP transport](examples/XLSX-DECLARATION-HANDOFF.md) also distinguishes a reviewed package-only rewrite from an unapproved byte substitution, even when the underlying workbook members and data agree.
+
+#### Verify the intended installed console-script target
+
+An archive can contain the expected package bytes and a valid RECORD
+yet install an unintended command. The separate
+[console-script receipt](scripts/wheel_entrypoint_review.py) first
+checks the wheel's complete SHA-256 RECORD, then compares exact
+`console_scripts` names and targets against independently approved JSON.
+
+```sh
+# Example approved contract for the fictional test package:
+printf '%s\n' '{"receipt-fixture":"entryreceiptfixture:approved"}' > approved.json
+python scripts/wheel_entrypoint_review.py received.whl approved.json
+python -B -m examples.wheel_entrypoint_replay
+```
+
+Actual local pip 26.3, setuptools 84.2.1 and wheel 0.48.0 built two
+fictional wheels without external dependencies or index access.
+Both contain the exact same Python package source with two harmless
+functions, both have valid RECORD, and both install and invoke the
+generated executable with exit 0. Only the approved target prints
+`APPROVED`; the other prints `OTHER`. The
+[frozen native receipt](examples/wheel-entrypoint-observed.json)
+rejects the second target, though its metadata and RECORD are
+internally consistent. No third-party package executes in this replay.
+
+Exit 0 means valid RECORD and exact approved console-script bindings;
+1 means a mismatch; 2 means unavailable/unsupported evidence.
+The read-only checker never installs or executes the reviewed wheel.
+It accepts trusted bounded wheel files, one unsigned RECORD,
+unambiguous metadata, and simple `module:callable` declarations;
+it refuses default inheritance, duplicate or case-colliding command
+names and extras syntax. Other entry-point groups, wheel scripts,
+dependency metadata, actual callable behavior and complete installation
+safety are intentionally outside this receipt. A separate native smoke
+test remains necessary for runtime behavior. This is expected build
+configuration semantics, not a pip defect.

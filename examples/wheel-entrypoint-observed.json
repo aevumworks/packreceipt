@@ -1,0 +1,32 @@
+[
+  {
+    "build_exit": 0,
+    "install_exit": 0,
+    "package_source_matches": true,
+    "receipt": {
+      "entries": {
+        "receipt-fixture": "matched"
+      },
+      "matched": true,
+      "record_matches": true
+    },
+    "runtime_exit": 0,
+    "runtime_output": "APPROVED",
+    "variant": "approved"
+  },
+  {
+    "build_exit": 0,
+    "install_exit": 0,
+    "package_source_matches": true,
+    "receipt": {
+      "entries": {
+        "receipt-fixture": "target_changed"
+      },
+      "matched": false,
+      "record_matches": true
+    },
+    "runtime_exit": 0,
+    "runtime_output": "OTHER",
+    "variant": "other"
+  }
+]
