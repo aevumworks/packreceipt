@@ -592,7 +592,7 @@ archive, and the wheel's internal RECORD separately. The wheel's
 generated version-specific dist-info files are excluded from source
 byte comparison but remain covered by RECORD. It checks fixed bounded
 archive bytes without extracting or executing those artifacts.
-Exit 0 means all four checks match; exit 1 identifies differences;
+Exit 0 means all six checks match (including the two declaration gates below); exit 1 identifies differences;
 exit 2 means review unavailable. Reports include artifact hashes and
 changed path names. The approved source checkout is the reference,
 not a manifest reconstructed from the delivered archives.
@@ -679,4 +679,10 @@ from a received wheel. No release is created by these tests.
 The [wheel compatibility declaration review](examples/WHEEL-TAG-REVIEW.md)
 checks filename versus internal WHEEL tag sets and an optional universal
 purelib policy. An actual pip install passed a fictional wheel despite
-its inconsistent internal compatibility tag and valid RECORD.
+its inconsistent internal compatibility tag and valid RECORD. The staged
+builder and release-set checker now require `py3-none-any` in both tag
+sets plus `Root-Is-Purelib: true` for PackReceipt. Two real same-source
+wheel rewrites with recalculated RECORD pass the five prior release-set
+checks but fail `wheel_compatibility`. A staged build with changed tag
+metadata is rejected before writing a wheel. This is a declaration gate,
+not proof of actual cross-platform runtime behavior.

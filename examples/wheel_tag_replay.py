@@ -61,8 +61,11 @@ def replay():
                                     "--target",str(installed),str(candidate)],capture_output=True,env=env,timeout=60)
             output=None
             if install.returncode==0:
-                command=installed/("Scripts/receipt-fixture.exe" if os.name=="nt" else "bin/receipt-fixture")
-                run=subprocess.run([str(command)],cwd=root,env=dict(env,PYTHONPATH=str(installed)),
+                command=[sys.executable,"-I","-c",
+                         "import sys; sys.path.insert(0,sys.argv[1]); import entryreceiptfixture as f; "
+                         "assert f.__file__ and __import__('pathlib').Path(f.__file__).resolve().is_relative_to(__import__('pathlib').Path(sys.argv[1]).resolve()); raise SystemExit(f.approved())",
+                         str(installed)]
+                run=subprocess.run(command,cwd=root,env=env,
                                    text=True,capture_output=True,check=True,timeout=30)
                 output=run.stdout.strip()
             results.append({"variant":name,"install_exit":install.returncode,"runtime_output":output,"receipt":receipt})

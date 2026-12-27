@@ -40,13 +40,22 @@ RECORD. In local CPython 3.12.16 with pip 26.3:
 | Nonpure flag | py3-none-any | py3-none-any | false | 0 | different |
 | Wrong filename | cp39-cp39-win_amd64 | py3-none-any | true | 1 | different |
 
-The installed commands in all three successful cases printed APPROVED.
+In all three successful installs, the installed package function printed APPROVED.
+The replay calls that function in an isolated Python process, verifying its
+module path belongs to the installed target, independently of platform-specific
+console launcher placement.
 The incompatible filename is rejected on this runtime; the incompatible
 internal tag was not rejected by pip in the tested build. This is a
 scoped observed behavior, not a claim that the installer is defective.
 The explicit compatibility receipt independently rejects both
 inconsistent tag sets, and the optional universal policy rejects the
-nonpure declaration. No real release was modified or installed.
+nonpure declaration. No published release was modified or installed.
+
+PackReceipt now applies the explicit universal policy in its staged wheel
+builder and release-set review. The native regression changes the internal
+tag or purelib flag on a disposable real PackReceipt wheel, repairs RECORD,
+and verifies all five existing gates still pass while compatibility fails.
+In a separate actual staged build the altered tag is rejected before output.
 
 See [observed JSON](wheel-tag-observed.json) for the exact per-variant
 receipts.

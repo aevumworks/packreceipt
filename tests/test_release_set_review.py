@@ -6,6 +6,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
+from examples.wheel_tag_replay import write_variant
 from packreceipt import __version__
 from scripts.build_release import release_files
 
@@ -47,17 +49,17 @@ class ReleaseSetTest(unittest.TestCase):
             saved = {p: p.read_bytes() for p in (*good, *stale)}
             self.assertEqual(good[2].name, stale[2].name)
             for inputs, exits, expected in (
-                    (good, 0, [True, True, True, True, True]),
-                    ((good[0], good[1], stale[2]), 1, [True, True, False, True, True]),
-                    ((stale[0], good[1], good[2]), 1, [False, False, True, True, True]),
-                    (stale, 1, [False, False, False, True, True])):
+                    (good, 0, [True, True, True, True, True, True]),
+                    ((good[0], good[1], stale[2]), 1, [True, True, False, True, True, True]),
+                    ((stale[0], good[1], good[2]), 1, [False, False, True, True, True, True]),
+                    (stale, 1, [False, False, False, True, True, True])):
                 cmd = [sys.executable, "scripts/release_set_review.py", "--zipapp", str(inputs[0]),
                        "--bundle", str(inputs[1]), "--wheel", str(inputs[2])]
                 r = subprocess.run(cmd, cwd=root / "approved", capture_output=True, timeout=120)
                 self.assertEqual(r.returncode, exits, r.stderr)
                 result = json.loads(r.stdout)
                 self.assertEqual([result["checks"][k]["matched"] for k in
-                                  ("zipapp", "source_bundle", "wheel_package", "wheel_record", "wheel_console_scripts")], expected)
+                                  ("zipapp", "source_bundle", "wheel_package", "wheel_record", "wheel_console_scripts", "wheel_compatibility")], expected)
             # Same package bytes and valid RECORD; only project.scripts changes.
             bad_src=root/"wrong-entry"
             shutil.copytree(root/"approved",bad_src)
@@ -77,8 +79,8 @@ class ReleaseSetTest(unittest.TestCase):
             self.assertEqual(r.returncode,1,r.stderr)
             result=json.loads(r.stdout)
             self.assertEqual([result["checks"][k]["matched"] for k in
-                              ("zipapp","source_bundle","wheel_package","wheel_record","wheel_console_scripts")],
-                             [True,True,True,True,False])
+                              ("zipapp","source_bundle","wheel_package","wheel_record","wheel_console_scripts", "wheel_compatibility")],
+                             [True,True,True,True,False,True])
             self.assertEqual(result["checks"]["wheel_console_scripts"]["entries"],{"packreceipt":"target_changed"})
             blocked=root/"wrong-staged";blocked.mkdir()
             r=subprocess.run([sys.executable,"scripts/build_wheel.py","--out-dir",str(blocked)],
@@ -86,6 +88,61 @@ class ReleaseSetTest(unittest.TestCase):
             self.assertEqual(r.returncode,2,r.stderr)
             self.assertEqual(list(blocked.iterdir()),[])
             print(json.dumps({"wrong_entry_previous_checks_match":4,"entrypoint_check_matches":False,
+                              "staged_builder_exit":r.returncode,"emitted_wheels":0}))
+            # Real approved wheel; change only declared tag/purelib and rehash RECORD.
+            with zipfile.ZipFile(good[2]) as archive:
+                parts={n:archive.read(n) for n in archive.namelist()}
+            member,=[n for n in parts if n.endswith(".dist-info/WHEEL")]
+            record,=[n for n in parts if n.endswith(".dist-info/RECORD")]
+            for label,old,new in (
+                    ("tag",b"Tag: py3-none-any",b"Tag: cp39-cp39-win_amd64"),
+                    ("pure",b"Root-Is-Purelib: true",b"Root-Is-Purelib: false")):
+                self.assertIn(old,parts[member])
+                folder=root/label;folder.mkdir()
+                altered=folder/good[2].name
+                write_variant(altered,{**parts,member:parts[member].replace(old,new)},record)
+                r=subprocess.run([sys.executable,"scripts/release_set_review.py","--zipapp",str(good[0]),
+                                  "--bundle",str(good[1]),"--wheel",str(altered)],
+                                 cwd=root/"approved",capture_output=True,timeout=120)
+                self.assertEqual(r.returncode,1,r.stderr)
+                checks=json.loads(r.stdout)["checks"]
+                self.assertTrue(all(v["matched"] for k,v in checks.items() if k!="wheel_compatibility"))
+                self.assertFalse(checks["wheel_compatibility"]["matched"])
+            # Intercept only the wheel produced by a genuine staged build, before inspection.
+            # A fresh valid RECORD makes this a declaration failure rather than corruption.
+            driver=root/"approved"/"tag_test_driver.py"
+            driver.write_text("""
+import pathlib, subprocess, sys, zipfile
+from examples.wheel_tag_replay import write_variant
+sys.path.insert(0, "scripts")
+import build_wheel
+actual_run=subprocess.run
+def run(command, **kwargs):
+    result=actual_run(command, **kwargs)
+    wheel,=pathlib.Path(command[command.index("-w")+1]).glob("*.whl")
+    with zipfile.ZipFile(wheel) as archive:
+        parts={n:archive.read(n) for n in archive.namelist()}
+    member,=[n for n in parts if n.endswith(".dist-info/WHEEL")]
+    record,=[n for n in parts if n.endswith(".dist-info/RECORD")]
+    assert b"Tag: py3-none-any" in parts[member]
+    parts[member]=parts[member].replace(b"Tag: py3-none-any",b"Tag: cp39-cp39-win_amd64")
+    write_variant(wheel,parts,record)
+    return result
+build_wheel.subprocess.run=run
+try:
+    build_wheel.build(pathlib.Path(sys.argv[1]))
+except ValueError as exc:
+    if str(exc)!="generated wheel compatibility declarations disagree with universal pure-wheel policy":
+        raise
+    raise SystemExit(2)
+raise AssertionError("altered wheel escaped compatibility inspection")
+""",encoding="utf-8")
+            tag_blocked=root/"tag-staged";tag_blocked.mkdir()
+            r=subprocess.run([sys.executable,str(driver),str(tag_blocked)],cwd=root/"approved",
+                             capture_output=True,timeout=120)
+            self.assertEqual(r.returncode,2,r.stderr)
+            self.assertEqual(list(tag_blocked.iterdir()),[])
+            print(json.dumps({"incompatible_tag_previous_checks_match":5,"compatibility_check_matches":False,
                               "staged_builder_exit":r.returncode,"emitted_wheels":0}))
             self.assertEqual(saved, {p: p.read_bytes() for p in saved})
             invalid = root / "invalid.pyz"

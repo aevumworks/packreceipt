@@ -13,6 +13,7 @@ import zlib
 from build_release import ROOT, VERSION, ENTRYPOINT, release_files
 from wheel_record import review as review_record, MAX_BYTES, MAX_MEMBER, MAX_FILES
 from wheel_entrypoint_review import decode_contract, review_archive as review_entrypoints
+from wheel_tag_review import review_archive as review_tags
 
 
 def bounded(path, limit):
@@ -82,9 +83,10 @@ def review(app, bundle, wheel):
         wheel_record = review_record(archive)
         wheel_result = compare_members(archive, package, f"packreceipt-{VERSION}.dist-info/")
         wheel_entrypoints = review_entrypoints(archive, decode_contract(sources["scripts/release_console_contract.json"]))
+        wheel_tags = review_tags(archive, Path(wheel).name, require_universal=True)
     results = {"zipapp": app_result, "source_bundle": bundle_result,
                "wheel_package": wheel_result, "wheel_record": wheel_record,
-               "wheel_console_scripts": wheel_entrypoints}
+               "wheel_console_scripts": wheel_entrypoints, "wheel_compatibility": wheel_tags}
     return {"scope": "packreceipt_release_set_against_approved_checkout",
             "source_version": VERSION, "matched": all(v["matched"] for v in results.values()),
             "artifact_sha256": {n: hashlib.sha256(data).hexdigest() for n, data in
