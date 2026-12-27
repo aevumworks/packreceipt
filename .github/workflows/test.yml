@@ -24,6 +24,9 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -m pip install safetensors==0.6.2 numpy==2.3.5
       - run: python -m unittest discover -s tests -v
+      - name: Require native NumPy NPZ key collision replay
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_npz_namespace_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
       - name: Observe native ZIP Unicode name interpretation
         run: python -B -m examples.zip_unicode_name_replay
       - run: python -m pip install .

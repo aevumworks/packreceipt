@@ -360,6 +360,10 @@ It does not infer approval or file identity from names.
 
 ## Optional: compare a trusted ZIP without extracting it
 
+The [NPZ namespace review](examples/NPZ-NAMESPACE-REVIEW.md) demonstrates a
+real NumPy writer/reader alias collision with two distinct stored arrays,
+and offers a bounded member-name preflight without loading array payloads.
+
 The [ZIP manifest review](examples/ZIP-MANIFEST-REVIEW.md) compares
 ordinary member paths and bytes against an independently approved
 folder receipt. Valid internal CRCs do not establish delivery

@@ -25,6 +25,7 @@ examples/IMAGEMAGICK-RECOVERY.md
 examples/LFS-PAYLOAD-REVIEW.md
 examples/LINE-ENDING-REVIEW.md
 examples/MEDIA-HANDOFF-REPLAY.md
+examples/NPZ-NAMESPACE-REVIEW.md
 examples/PDF-ATTACHMENT-HANDOFF.md
 examples/PREVIEW-CAPABILITIES.md
 examples/PUBLIC-SAFETENSORS-HEADER-REVIEW.md
@@ -85,6 +86,7 @@ examples/lfs_batch_handoff.py
 examples/lfs_payload_review.py
 examples/line_ending_review.py
 examples/media_handoff_replay.py
+examples/npz_namespace_review.py
 examples/observed-checkpoint-delivery.json
 examples/observed-media-handoff.json
 examples/observed-pdf-attachment-handoff.json
@@ -163,6 +165,7 @@ tests/test_gltf_variant_replay.py
 tests/test_lfs_payload_review.py
 tests/test_line_ending_review.py
 tests/test_manifest_pin.py
+tests/test_npz_namespace_review.py
 tests/test_packreceipt.py
 tests/test_portability.py
 tests/test_public_box_resource_replay.py
