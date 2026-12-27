@@ -117,6 +117,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--version", action="version", version=f"PackReceipt {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("demo", help="Run a self-contained delivery experiment without user files.")
+    wheel_parser = sub.add_parser("wheel-review", help="Verify a local wheel without installing or executing it.")
+    wheel_parser.add_argument("wheel", type=Path)
+    wheel_parser.add_argument("--require-universal", action="store_true", help="require exact py3-none-any and purelib true")
+    wheel_parser.add_argument("--console-contract", type=Path, help="independently approved JSON console-script bindings")
     scan_parser = sub.add_parser("scan", help="Hash a folder into a SHA-256 manifest.")
     scan_parser.add_argument("folder", type=Path)
     scan_parser.add_argument("--out", required=True, type=Path)
@@ -144,6 +148,14 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "demo":
             return demo()
+        if args.command == "wheel-review":
+            from .wheel_review import inspect, ReviewUnavailable
+            try:
+                result=inspect(args.wheel,args.require_universal,args.console_contract)
+            except ReviewUnavailable as error:
+                raise ReceiptError(str(error)) from error
+            print(json.dumps(result,sort_keys=True))
+            return int(not result["matched"])
         if args.command == "scan":
             if args.label is not None and not args.label.strip():
                 raise ReceiptError("Label must not be empty.")

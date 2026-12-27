@@ -144,6 +144,10 @@ packreceipt/portability.py
 packreceipt/report.css
 packreceipt/report.js
 packreceipt/report.py
+packreceipt/wheel_entrypoint_review.py
+packreceipt/wheel_record.py
+packreceipt/wheel_review.py
+packreceipt/wheel_tag_review.py
 pyproject.toml
 scripts/build_release.py
 scripts/build_wheel.py
@@ -178,6 +182,7 @@ tests/test_manifest_pin.py
 tests/test_npz_namespace_review.py
 tests/test_onnx_external_range_review.py
 tests/test_onnx_external_shape_length.py
+tests/test_packaged_wheel_review.py
 tests/test_packreceipt.py
 tests/test_portability.py
 tests/test_public_box_resource_replay.py

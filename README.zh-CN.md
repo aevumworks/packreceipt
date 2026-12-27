@@ -220,3 +220,11 @@ python -m packreceipt verify ./delivery-receipt.json ./received --html ./receive
 记录已核验的摘要。添加 BOM 等字节变化，即使 JSON 语义一致也会拒绝。
 未使用该参数时保持原行为。此功能属于当前开发源码，不是数字签名、
 身份认证或原子快照，尚未包含在 v0.1.0。
+
+## 安装前检查 Python wheel（当前开发源码）
+
+```sh
+python -S -B -m packreceipt wheel-review path/to/package.whl
+```
+
+只读检查 RECORD 文件覆盖、受支持的 SHA-2、长度与兼容标签；可选 `--require-universal` 和 `--console-contract approved.json`。不安装、导入或执行待验收包；0 匹配、1 差异、2 无法验收。新构建的开发版 zipapp 和 wheel 可用；旧发布版没有此命令。

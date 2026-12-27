@@ -1,0 +1,48 @@
+"""One read-only receipt for an ordinary, settled and trusted local wheel."""
+import configparser
+import csv
+import hashlib
+import io
+from pathlib import Path
+import zipfile
+import zlib
+
+from .wheel_record import review as review_record, MAX_BYTES
+from .wheel_tag_review import review_declarations as review_tags
+from .wheel_entrypoint_review import decode_contract, review_declarations as review_entries
+
+
+class ReviewUnavailable(ValueError):
+    pass
+
+
+def inspect(path, require_universal=False, console_contract=None):
+    try:
+        path=Path(path)
+        if not path.is_file():
+            raise ValueError("local regular wheel required")
+        with path.open("rb") as stream:
+            raw=stream.read(MAX_BYTES+1)
+        if len(raw)>MAX_BYTES:
+            raise ValueError("wheel byte budget")
+        expected=None
+        if console_contract is not None:
+            contract=Path(console_contract)
+            if not contract.is_file():
+                raise ValueError("ordinary approved contract required")
+            with contract.open("rb") as stream:
+                expected=decode_contract(stream.read(128*1024+1))
+            if not expected:
+                raise ValueError("nonempty approved console scripts required")
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            record=review_record(archive)
+            checks={"record":record,
+                    "compatibility":review_tags(archive,path.name,record,require_universal)}
+            if expected is not None:
+                checks["console_scripts"]=review_entries(archive,expected,record)
+        return {"scope":"wheel_review","artifact_sha256":hashlib.sha256(raw).hexdigest(),
+                "matched":all(check["matched"] for check in checks.values()),
+                "checks":checks}
+    except (OSError,ValueError,RuntimeError,configparser.Error,csv.Error,
+            zipfile.BadZipFile,NotImplementedError,zlib.error,EOFError,KeyError) as exc:
+        raise ReviewUnavailable("wheel review unavailable: "+type(exc).__name__) from exc

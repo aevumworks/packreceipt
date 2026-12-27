@@ -51,6 +51,26 @@ existing linked output without changing the input. This verifies
 a specific development source, not a new published package.
 
 
+## Review a Python wheel before installing it (current development source)
+
+The read-only command checks exact file coverage, supported SHA-2 digests,
+declared lengths and filename versus internal compatibility tags together.
+It optionally checks a strict universal policy and independently approved
+console-script bindings. It does not install, import or execute the wheel.
+
+```sh
+python -S -B -m packreceipt wheel-review path/to/package.whl
+python -S -B -m packreceipt wheel-review path/to/package.whl --require-universal --console-contract approved.json
+```
+
+The same command is available in a freshly built development zipapp and
+installed development wheel, not the published v0.1.0. Exit 0 means the
+requested checks agree, 1 means a difference, 2 means unavailable evidence.
+The SHA-256 of the reviewed artifact is included in the JSON output.
+A passing receipt does not prove the code is safe or runs on a platform.
+See [the native tests and real public artifacts](examples/WHEEL-TAG-REVIEW.md).
+Use the [current development source ZIP](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip) or a current Git checkout for this new command.
+
 ## Use the tested development source
 
 Requires **Python 3.10+**. No third-party packages, account, server or

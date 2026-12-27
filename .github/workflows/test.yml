@@ -180,6 +180,9 @@ jobs:
       - name: Require actual wheel filename and internal tag replay
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_tag_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
+      - name: Require source portable and installed wheel-review agreement
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_packaged_wheel_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Require independent native wheel RECORD verifier
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_record.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped"
