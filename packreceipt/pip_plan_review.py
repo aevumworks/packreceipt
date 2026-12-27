@@ -3,6 +3,8 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import stat
+from itertools import islice
 from urllib.parse import unquote, urlsplit
 
 LIMIT=4*1024*1024
@@ -73,7 +75,52 @@ def observed_plan(report):
     return out
 
 
-def review(contract,report,pin=None):
+def wheelhouse_review(expected,folder,planned_filenames=None):
+    from .core import scan,is_link
+    from .wheel_tag_review import filename_tags
+    folder=Path(folder).absolute()
+    info=folder.lstat()
+    if is_link(info) or not stat.S_ISDIR(info.st_mode) or any(is_link(p.lstat()) for p in folder.parents):
+        raise ValueError("ordinary unlinked flat wheelhouse required")
+    # Bound flat inventory before hashing; the shared scanner also checks
+    # ordinary filesystem changes during its read. No atomic snapshot.
+    paths=list(islice(folder.iterdir(),4097))
+    if len(paths)>4096:raise ValueError("wheelhouse inventory budget")
+    total=0
+    for path in paths:
+        info=path.lstat()
+        if is_link(info) or not stat.S_ISREG(info.st_mode) or not path.name.endswith(".whl"):
+            raise ValueError("only ordinary flat wheel files supported")
+        total+=info.st_size
+        if total>2*1024**3:raise ValueError("wheelhouse byte budget")
+    receipt=scan(folder)
+    if len(receipt["files"])!=len(paths) or sum(r["size"] for r in receipt["files"])!=total:
+        raise ValueError("wheelhouse inventory changed")
+    actual={}
+    names={}
+    duplicates=set()
+    for row in receipt["files"]:
+        name=row["path"]
+        if "/" in name:raise ValueError("flat wheelhouse required")
+        filename_tags(name)
+        package=name[:-4].rsplit("-",3)[0].split("-")
+        if len(package) not in (2,3) or (len(package)==3 and not re.fullmatch(r"[0-9][A-Za-z0-9_]{0,63}",package[2])):
+            raise ValueError("ordinary wheel filename identity required")
+        dist=canonical(package[0]);value=identifier(package[1],row["sha256"])
+        if dist in actual:duplicates.add(dist)
+        else:actual[dist]=value;names[dist]=name
+    shared=(expected.keys()&actual.keys())-duplicates
+    missing=sorted(expected.keys()-actual.keys());extra=sorted(actual.keys()-expected.keys())
+    version=sorted(n for n in shared if expected[n]["version"]!=actual[n]["version"])
+    digest=sorted(n for n in shared if expected[n]["sha256"]!=actual[n]["sha256"])
+    plan_names=planned_filenames or {}
+    filename=sorted(n for n in shared if n in plan_names and names[n]!=plan_names[n])
+    return {"matched":not(missing or extra or duplicates or version or digest or filename),"file_count":len(receipt["files"]),
+            "total_bytes":total,"missing":missing,"unexpected":extra,"duplicate_distributions":sorted(duplicates),
+            "version_changed":version,"sha256_changed":digest,"plan_filename_changed":filename}
+
+
+def review(contract,report,pin=None,wheelhouse=None):
     expected,contract_sha=read(contract)
     if pin is not None and pin!=contract_sha:raise ValueError("approved contract pin mismatch")
     recorded,report_sha=read(report)
@@ -82,6 +129,13 @@ def review(contract,report,pin=None):
     missing=sorted(a.keys()-b.keys());extra=sorted(b.keys()-a.keys())
     version=sorted(n for n in shared if a[n]["version"]!=b[n]["version"])
     digest=sorted(n for n in shared if a[n]["sha256"]!=b[n]["sha256"])
-    return {"scope":"pip_report_planned_wheel_identities","matched":not(missing or extra or version or digest),
+    result={"scope":"pip_report_planned_wheel_identities","matched":not(missing or extra or version or digest),
             "contract_sha256":contract_sha,"report_sha256":report_sha,"expected_count":len(a),"planned_count":len(b),
             "missing":missing,"unexpected":extra,"version_changed":version,"sha256_changed":digest}
+    if wheelhouse is not None:
+        planned=result["matched"]
+        filenames={canonical(row["metadata"]["name"]):unquote(urlsplit(row["download_info"]["url"]).path).rsplit("/",1)[-1]
+                   for row in recorded["install"]}
+        downloaded=wheelhouse_review(a,wheelhouse,filenames)
+        result.update({"plan_matched":planned,"wheelhouse":downloaded,"matched":planned and downloaded["matched"]})
+    return result

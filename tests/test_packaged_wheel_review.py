@@ -138,6 +138,23 @@ class PackagedWheelReview(unittest.TestCase):
 
 
 
+            # Check actual wheelhouse bytes with each packaged scanner.
+            house=root/"wheelhouse";house.mkdir()
+            local=house/dep.name;local.write_bytes(dep_original[dep])
+            plan.write_text(json.dumps({"version":"1","install":[{"metadata":{"name":"packreceipt_demo_app","version":"1.0"},
+                "download_info":{"url":"file:///fictional/"+dep.name,"archive_info":{"hashes":{"sha256":artifact}}}}]}),encoding="utf8")
+            for status in (0,1):
+                if status:local.write_bytes(dep_original[dep_bad])
+                outputs=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["pip-plan-review",str(plan_contract),str(plan),"--require-contract-sha256",plan_pin,
+                         "--wheelhouse",str(house)],cwd=cwd,capture_output=True,timeout=60)
+                    self.assertEqual(proc.returncode,status,proc.stderr);outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                self.assertTrue(json.loads(outputs[0])["plan_matched"])
+                self.assertEqual(json.loads(outputs[0])["wheelhouse"]["matched"],status==0)
+            print("pip wheelhouse review: 6 source/zipapp/installed commands, exact agreement")
+
             # The same installed tools must support a semantic GLB comparison,
             # not just package-byte acceptance.
             def make(doc,data):

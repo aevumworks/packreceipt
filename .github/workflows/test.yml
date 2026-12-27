@@ -199,7 +199,7 @@ jobs:
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_dependency_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped"
       - name: Require actual offline pip exact wheel plan
         if: matrix.os == 'ubuntu-latest'
-        run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_pip_plan_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
+        run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_pip_plan_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==4 and not r.skipped"
       - name: Require actual wheel filename and internal tag replay
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_tag_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"

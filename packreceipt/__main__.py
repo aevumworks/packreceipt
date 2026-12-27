@@ -131,6 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     pip_plan.add_argument("contract",type=Path)
     pip_plan.add_argument("report",type=Path)
     pip_plan.add_argument("--require-contract-sha256")
+    pip_plan.add_argument("--wheelhouse",type=Path,help="also verify actual quiet flat wheelhouse contents")
     npm_parser = sub.add_parser("npm-export-review",help="Verify explicit Node 24 npm export bindings.")
     npm_parser.add_argument("archive",type=Path)
     npm_parser.add_argument("contract",type=Path)
@@ -189,7 +190,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "pip-plan-review":
             from .pip_plan_review import review
-            try:result=review(args.contract,args.report,args.require_contract_sha256)
+            try:result=review(args.contract,args.report,args.require_contract_sha256,args.wheelhouse)
             except Exception as error:raise ReceiptError("pip plan evidence unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True));return int(not result["matched"])
         if args.command == "npm-export-review":

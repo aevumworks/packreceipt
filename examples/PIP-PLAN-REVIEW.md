@@ -40,3 +40,40 @@ a receipt of admitted resolver evidence, not proof of installed contents,
 report provenance, signatures, dependency correctness or future resolution.
 Exit 0 matches, 1 differs, 2 unavailable. The checker does not run pip or
 fetch/install/execute anything.
+
+## Qualify the actual downloaded wheelhouse, too
+
+Even an admitted correct resolver report is only an observation of the
+plan. Compare a separate, settled, flat directory of downloaded wheel files
+before installation:
+
+```sh
+python -S -B -m packreceipt pip-plan-review approved.json pip-report.json --wheelhouse downloaded-wheels
+```
+
+The opt-in result separates `plan_matched` and `wheelhouse.matched`;
+the combined verdict requires both. It checks normalized distribution
+names, literal versions from filenames, exact SHA-256 of local bytes,
+missing/extra files and repeated distributions. It refuses links,
+subdirectories, special/unsupported files and over-budget inventory
+(4,096 direct files, 2 GiB total). The existing quiet-folder scanner
+detects ordinary mutation during hashing; this is not an atomic snapshot
+or hostile filesystem guarantee. A wheel with an unchanged hash but
+renamed version or platform tag is rejected; the admitted plan's URL basename is compared separately, not treated as independent authentication. No local path is echoed, no
+archive is installed, no downloads occur during verification.
+
+The [native six-case example](pip-wheelhouse-observed.json) actually
+runs pip dry-run and pip download against a closed local wheelhouse.
+After the same correct plan and download, five synthetic changes are
+rejected: same-version byte substitution, missing dependency, duplicate
+distribution, renamed version and renamed platform tag. Only the untouched wheelhouse passes.
+The example is safe to run locally using trusted fictional packages:
+
+```sh
+python -B -m examples.pip_wheelhouse_replay
+```
+
+For real deployment, retain the independently approved plan contract,
+then freeze only an accepted local wheelhouse and use the existing
+folder manifest for transport verification. The checker cannot establish
+what a later install actually loads.

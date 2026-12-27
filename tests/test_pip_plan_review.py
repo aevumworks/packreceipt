@@ -50,3 +50,35 @@ class PipPlanTests(unittest.TestCase):
         self.assertEqual(data["cases"]["substitute"]["sha256_changed"],["packreceipt-demo-dep"])
         self.assertEqual(data["cases"]["missing"]["missing"],["packreceipt-demo-dep"])
         self.assertEqual(data,json.loads((ROOT/"examples/pip-plan-observed.json").read_text()))
+
+    def test_wheelhouse_conjunction_and_flat_scope(self):
+        from packreceipt.pip_plan_review import wheelhouse_review
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp);folder=root/"wheelhouse";folder.mkdir()
+            path=folder/"demo_one-1.0-py3-none-any.whl";path.write_bytes(b"synthetic known bytes")
+            digest=hashlib.sha256(path.read_bytes()).hexdigest()
+            expected={"demo-one":{"version":"1.0","sha256":digest}}
+            a=root/"approved.json";b=root/"plan.json"
+            a.write_text(json.dumps(expected),encoding="utf8")
+            b.write_text(json.dumps({"version":"1","install":[row(digest="b"*64,url="file:///private/demo_one-1.0-py3-none-any.whl")]}),encoding="utf8")
+            result=review(a,b,wheelhouse=folder)
+            self.assertFalse(result["plan_matched"]);self.assertTrue(result["wheelhouse"]["matched"]);self.assertFalse(result["matched"])
+            other=folder/"notes.txt";other.write_text("unrelated")
+            with self.assertRaises(ValueError):wheelhouse_review(expected,folder)
+            other.unlink()
+            sub=folder/"unrelated";sub.mkdir()
+            with self.assertRaises(ValueError):wheelhouse_review(expected,folder)
+            sub.rmdir()
+            link=folder/"other-1.0-py3-none-any.whl"
+            try:link.symlink_to(path)
+            except (OSError,NotImplementedError):pass
+            else:
+                with self.assertRaises(ValueError):wheelhouse_review(expected,folder)
+
+    @unittest.skipUnless(importlib.util.find_spec("pip"),"optional native pip required")
+    def test_actual_offline_download_and_post_plan_controls(self):
+        from examples.pip_wheelhouse_replay import replay as wheelhouse_replay
+        data=wheelhouse_replay()
+        self.assertEqual(data,json.loads((ROOT/"examples/pip-wheelhouse-observed.json").read_text()))
+        self.assertEqual(sum(row["matched"] for row in data["cases"].values()),1)
+        self.assertTrue(all(row["plan_matched"] for row in data["cases"].values()))

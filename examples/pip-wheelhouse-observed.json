@@ -1,0 +1,79 @@
+{
+  "actual_pip_download": true,
+  "candidate_code_executed": false,
+  "cases": {
+    "approved": {
+      "duplicate_distributions": [],
+      "file_count": 2,
+      "matched": true,
+      "missing": [],
+      "plan_filename_changed": [],
+      "plan_matched": true,
+      "sha256_changed": [],
+      "version_changed": []
+    },
+    "duplicate_distribution": {
+      "duplicate_distributions": [
+        "packreceipt-demo-dep"
+      ],
+      "file_count": 3,
+      "matched": false,
+      "missing": [],
+      "plan_filename_changed": [],
+      "plan_matched": true,
+      "sha256_changed": [],
+      "version_changed": []
+    },
+    "missing_wheel": {
+      "duplicate_distributions": [],
+      "file_count": 1,
+      "matched": false,
+      "missing": [
+        "packreceipt-demo-dep"
+      ],
+      "plan_filename_changed": [],
+      "plan_matched": true,
+      "sha256_changed": [],
+      "version_changed": []
+    },
+    "post_plan_substitution": {
+      "duplicate_distributions": [],
+      "file_count": 2,
+      "matched": false,
+      "missing": [],
+      "plan_filename_changed": [],
+      "plan_matched": true,
+      "sha256_changed": [
+        "packreceipt-demo-dep"
+      ],
+      "version_changed": []
+    },
+    "renamed_platform_tag": {
+      "duplicate_distributions": [],
+      "file_count": 2,
+      "matched": false,
+      "missing": [],
+      "plan_filename_changed": [
+        "packreceipt-demo-dep"
+      ],
+      "plan_matched": true,
+      "sha256_changed": [],
+      "version_changed": []
+    },
+    "renamed_version": {
+      "duplicate_distributions": [],
+      "file_count": 2,
+      "matched": false,
+      "missing": [],
+      "plan_filename_changed": [
+        "packreceipt-demo-dep"
+      ],
+      "plan_matched": true,
+      "sha256_changed": [],
+      "version_changed": [
+        "packreceipt-demo-dep"
+      ]
+    }
+  },
+  "network_index_used": false
+}
