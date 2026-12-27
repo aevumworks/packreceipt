@@ -163,5 +163,10 @@
       ],
       "matched": false
     }
+  },
+  "stress": {
+    "baked_matches": 49,
+    "nontrivially_rounded": 38,
+    "digest": "292365f761b5c4c6f5e738a1669f1db65d2d0a41d76419d0f18b869cfdebfddf"
   }
 }

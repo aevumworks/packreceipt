@@ -131,6 +131,48 @@ class PackagedWheelReview(unittest.TestCase):
             self.assertEqual(inventory,{p:p.read_bytes() for p in inventory})
             print("gltf-triangle-review: 15 source/zipapp/installed commands, exact agreement, zero input modification")
 
+            # Morph positions use an explicit opt-in. The same base and target
+            # bytes may resolve to a different pose, and a baked pose can match.
+            import copy
+            morph_doc=copy.deepcopy(doc)
+            morph_doc["buffers"][0]["byteLength"]=78
+            morph_doc["bufferViews"][1]["byteOffset"]=72
+            morph_doc["bufferViews"].append({"buffer":0,"byteOffset":36,"byteLength":36})
+            morph_doc["accessors"].append({"bufferView":2,"componentType":5126,"count":3,
+                "type":"VEC3","min":[0,0,0],"max":[0,0,1]})
+            morph_doc["meshes"][0]["weights"]=[1]
+            morph_doc["meshes"][0]["primitives"][0]["targets"]=[{"POSITION":2}]
+            morph_bins=coords+struct.pack("<9f",0,0,1,0,0,0,0,0,0)+indices+b"\0\0"
+            morph=folder/"morph.glb";morph.write_bytes(make(morph_doc,morph_bins))
+            changed=copy.deepcopy(morph_doc);changed["nodes"][0]["weights"]=[0]
+            wrong_pose=folder/"wrong-pose.glb";wrong_pose.write_bytes(make(changed,morph_bins))
+            baked_doc=copy.deepcopy(doc);baked_doc["accessors"][0]["max"]=[1,1,1]
+            baked=folder/"baked.glb";baked.write_bytes(make(baked_doc,struct.pack("<9f",0,0,1,1,0,0,0,1,0)+indices+b"\0\0"))
+            before={p:p.read_bytes() for p in (morph,wrong_pose,baked)}
+            pose_pin=hashlib.sha256(before[morph]).hexdigest()
+            for target,pin,flag,status in [(morph,pose_pin,True,0),(wrong_pose,pose_pin,True,1),
+                                           (baked,pose_pin,True,0),(morph,pose_pin,False,2),
+                                           (morph,"0"*64,True,2),(invalid,pose_pin,True,2)]:
+                outputs=[]
+                for prefix,cwd in prefixes:
+                    args=["gltf-triangle-review",str(morph),str(target),"--require-approved-sha256",pin]
+                    if flag:args+=["--default-morph-pose"]
+                    proc=subprocess.run(prefix+args,cwd=cwd,timeout=60,capture_output=True)
+                    self.assertEqual(proc.returncode,status,proc.stderr)
+                    outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                if status==2:self.assertEqual(outputs[0],b"")
+                else:
+                    result=json.loads(outputs[0])
+                    self.assertEqual(result["scope"],"ordered_triangle_default_morph_pose_f32")
+                    self.assertEqual(result["matched"],status==0)
+                    self.assertEqual(result["approved"]["glb_sha256"],pose_pin)
+                    self.assertEqual(result["received"]["glb_sha256"],hashlib.sha256(before[target]).hexdigest())
+                    if target==wrong_pose:self.assertEqual(result["approved"]["bin_sha256"],result["received"]["bin_sha256"])
+                    if target==baked:self.assertNotEqual(result["approved"]["bin_sha256"],result["received"]["bin_sha256"])
+            self.assertEqual(before,{p:p.read_bytes() for p in before})
+            print("default morph pose: 18 source/zipapp/installed commands; baked match, wrong default reject")
+
             # Source, portable and installed npm export review must agree as well.
             target=b"module.exports = 17;\n"
             alternate=b"module.exports = 71;\n"

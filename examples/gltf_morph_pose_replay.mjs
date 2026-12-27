@@ -70,5 +70,39 @@ for(const [name,change,want] of cases){
  assert.equal(receipt.received.ordered_position_sha256,pose);assert.equal(receipt.received.bin_sha256,sha(bin));assert.deepEqual(receipt.received.bounds,bounds);
  report.cases[name]={vertices:p.count,triangles:i.count/3,base_sha256:baseHash,pose_sha256:pose,bounds,weights:mesh.morphTargetInfluences,matched:want};
 }
+// Stress decimal weights, negative weights, cancellation and rounding.
+// For every native CPU pose, bake the rounded positions into a separate
+// no-target GLB. This is a projection equivalence check, not shader equivalence.
+const stress=Buffer.from(bin);
+const shifted=[0.1,-0.2,0.3,0,0.5,-0.1,-0.7,0,0.1,0,0,0].map(Math.fround);
+shifted.forEach((v,k)=>stress.writeFloatLE(v,96+k*4));
+const stressDoc=structuredClone(doc);
+const boundsOf=values=>[Math.min,Math.max].map(fn=>[0,1,2].map(k=>fn(...values.filter((_,i)=>i%3===k))));
+[stressDoc.accessors[2].min,stressDoc.accessors[2].max]=boundsOf(shifted);
+const weights=[-4,-0.3,0,0.1,0.3333333333333333,1,4];
+let checks=0,rounded=0;const digest=createHash('sha256');
+for(const a of weights)for(const b of weights){
+ const d=structuredClone(stressDoc);d.nodes[0].weights=[a,b];
+ const bytes=glb(d,stress);
+ const parsed=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+ let mesh;parsed.scene.traverse(o=>{if(o.isMesh)mesh=o});assert(mesh);
+ const raw=[];const vec=new Vector3();
+ for(let i=0;i<4;i++){mesh.getVertexPosition(i,vec);raw.push(...vec.toArray());}
+ const pose=raw.map(Math.fround);
+ if(raw.some((x,i)=>x!==pose[i]))rounded++;
+ const bakedDoc=structuredClone(doc);delete bakedDoc.meshes[0].weights;
+ delete bakedDoc.meshes[0].primitives[0].targets;
+ [bakedDoc.accessors[0].min,bakedDoc.accessors[0].max]=boundsOf(pose);
+ const bakedBin=Buffer.from(stress);pose.forEach((x,i)=>bakedBin.writeFloatLE(x,i*4));
+ const source=join(temp,'stress.glb'),baked=join(temp,'baked.glb');
+ writeFileSync(source,bytes);writeFileSync(baked,glb(bakedDoc,bakedBin));
+ const cli=spawnSync(process.env.PYTHON||'python3',['-B','-m','packreceipt','gltf-triangle-review',source,baked,'--default-morph-pose'],{encoding:'utf8',timeout:30000});
+ assert.equal(cli.status,0,cli.stderr);const receipt=JSON.parse(cli.stdout);
+ assert(receipt.matched);assert.deepEqual(receipt.received.bounds,boundsOf(pose));
+ assert.equal(receipt.received.ordered_position_sha256,receipt.approved.ordered_position_sha256);
+ digest.update(receipt.received.ordered_position_sha256);
+ checks++;
+}
+report.stress={baked_matches:checks,nontrivially_rounded:rounded,digest: digest.digest('hex')};
 console.log(JSON.stringify(report,null,2));
 } finally {rmSync(temp,{recursive:true,force:true});}

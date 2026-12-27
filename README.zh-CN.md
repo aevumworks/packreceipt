@@ -240,3 +240,15 @@ python -S -B -m packreceipt wheel-review path/to/package.whl
 只读检查 RECORD 文件覆盖、受支持的 SHA-2、长度与兼容标签；可选 `--require-universal` 和 `--console-contract approved.json`。不安装、导入或执行待验收包；0 匹配、1 差异、2 无法验收。新构建的开发版 zipapp 和 wheel 可用；旧发布版没有此命令。
 
 SQLite 交付验收：当前开发源码、便携包与安装版支持 `packreceipt sqlite-fk-review received.db approved.json`，独立核查数据库完整性、实际外键违规和事先确认的外键声明；详见[范围及复现](examples/SQLITE-FK-REVIEW.md)。仅适用于已停止写入、无 WAL 或日志边车的小型可信数据库。
+
+### 验收 GLB 的默认变形姿态（当前开发源码）
+
+```sh
+python -S -B -m packreceipt gltf-triangle-review approved.glb received.glb --default-morph-pose
+```
+
+两个模型即使基础顶点、三角面、二进制数据和姿态包围盒都相同，也可能因
+默认形态权重或节点覆盖而抬起不同顶点。[实际 Three.js 复现](examples/GLTF-TRIANGLE-REVIEW.md#default-morph-pose-is-a-separate-acceptance-boundary)
+七个控制场景与 49 种原生权重到静态烘焙姿态的比较均和验收工具一致。
+仅比对单个恒等变换网格的默认局部顶点位置（float32 投影），不保证动画、
+材质、法线、渲染或整个 GLB 的等价性。0 匹配、1 差异、2 无法验收。

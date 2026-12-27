@@ -23,7 +23,12 @@ Mesh.getVertexPosition show that changing default mesh weights or overriding the
 on the node changes which vertex rises while the posed bounds remain identical.
 Consistent target reorder and a compensating node override preserve the pose.
 The seven native comparisons agree with the CLI; [observations](gltf-morph-pose-observed.json)
-include exact base and posed digests. Use the original approved GLB hash to bind input.
+include exact base and posed digests. An additional 49 native weight combinations
+include negative and non-binary decimal weights, overlapping target deltas, and 38
+poses with nontrivial float32 rounding; all match an independently baked no-target
+GLB. The source, zipapp and actually installed wheel also agree on 18 commands
+across six cases including the baked pose, incorrect override, wrong pin and legacy
+refusal. Use the original approved GLB hash to bind input.
 
 Scope: one identity node and one indexed triangle primitive, at most 16 POSITION-only
 relative targets on embedded non-sparse FLOAT VEC3 accessors; finite weights from -4 to 4,
