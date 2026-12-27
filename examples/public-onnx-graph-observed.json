@@ -3,26 +3,79 @@
     {
       "advertised_external_bytes": 3104177152,
       "declarations_match": true,
-      "declared_bytes_sum": 3104177152,
       "external_files_read": false,
       "graph_bytes": 1098300,
       "graph_sha256": "5b8e920affc39b892c54cb2109f9357405f45aa1a055136fcf2f598cae14b659",
-      "max_end": 3104177152,
+      "locations": {
+        "model_fp16.onnx_data": {
+          "declared_bytes_sum": 3104177152,
+          "max_end": 3104177152,
+          "range_count": 284
+        }
+      },
       "range_count": 284,
       "repo": "onnx-community/Qwen2.5-1.5B-Instruct",
-      "revision": "d54957e3af1be04546436e874a60fe386041b244"
+      "revision": "d54957e3af1be04546436e874a60fe386041b244",
+      "variant": "fp16"
     },
     {
       "advertised_external_bytes": 3451621376,
       "declarations_match": true,
-      "declared_bytes_sum": 3451621376,
       "external_files_read": false,
       "graph_bytes": 275553,
       "graph_sha256": "4962fda65ca44ce1a47eb4af5c2af6b1e643417640819c298df12ea9b6eea955",
-      "max_end": 3451621376,
+      "locations": {
+        "model_fp16.onnx_data": {
+          "declared_bytes_sum": 3451621376,
+          "max_end": 3451621376,
+          "range_count": 256
+        }
+      },
       "range_count": 256,
       "repo": "onnx-community/Qwen3-1.7B-ONNX",
-      "revision": "3231b522c6e703b2f9b3cd8ea27426a1289a02f2"
+      "revision": "3231b522c6e703b2f9b3cd8ea27426a1289a02f2",
+      "variant": "fp16"
+    },
+    {
+      "advertised_external_bytes": 2488406016,
+      "declarations_match": true,
+      "external_files_read": false,
+      "graph_bytes": 108488,
+      "graph_sha256": "561ac10639085ebaec099ab2b498ba7bd2b98f4683a2f1d08fe2e3329599e925",
+      "locations": {
+        "model_fp16.onnx_data": {
+          "declared_bytes_sum": 2089918464,
+          "max_end": 2089918464,
+          "range_count": 119
+        },
+        "model_fp16.onnx_data_1": {
+          "declared_bytes_sum": 398487552,
+          "max_end": 398487552,
+          "range_count": 29
+        }
+      },
+      "range_count": 148,
+      "repo": "onnx-community/Llama-3.2-1B-Instruct",
+      "revision": "82ac69368916173bad498ad390290faab92d4fb0",
+      "variant": "fp16"
+    },
+    {
+      "advertised_external_bytes": 1692672000,
+      "declarations_match": true,
+      "external_files_read": false,
+      "graph_bytes": 149112,
+      "graph_sha256": "a3a6f10916f79379d15cfa9270b7be0d09be2b80fe0872bd7030eaf9001baf46",
+      "locations": {
+        "model_q4.onnx_data": {
+          "declared_bytes_sum": 1692672000,
+          "max_end": 1692672000,
+          "range_count": 260
+        }
+      },
+      "range_count": 260,
+      "repo": "onnx-community/Llama-3.2-1B-Instruct",
+      "revision": "82ac69368916173bad498ad390290faab92d4fb0",
+      "variant": "q4"
     }
   ],
   "scope": "pinned_public_graph_metadata_only"

@@ -130,16 +130,47 @@ nested graphs and sparse attributes still refuse the narrow review.
 Location summaries include count, declared byte sum and maximum end
 (not a union length or a guarantee of disjoint ranges).
 
-Replay the exact pinned observations by obtaining just the two listed graph files:
+### Multi-shard and quantized model controls
+
+A second actual public snapshot checks two Llama-3.2-1B-Instruct
+variants from the same [pinned repository revision](https://huggingface.co/onnx-community/Llama-3.2-1B-Instruct/tree/82ac69368916173bad498ad390290faab92d4fb0/onnx).
+
+| Variant | Graph bytes | Scoped declarations | External location | Declared bytes / maximum end |
+| --- | ---: | ---: | --- | ---: |
+| FP16 | 108,488 | 119 | model_fp16.onnx_data | 2,089,918,464 |
+| FP16 (same graph) | — | 29 | model_fp16.onnx_data_1 | 398,487,552 |
+| Q4 | 149,112 | 260 | model_q4.onnx_data | 1,692,672,000 |
+
+Both graphs pass metadata-only shape checking. Q4 checks the declared
+storage tensors, not logical four-bit parameter counts or numerical
+accuracy. Each location is compared independently against the pinned
+repository listing, not just against a combined total. The test
+rejects replacing two expected shards with one same-total shard,
+or shifting one byte from one advertised size to another.
+
+Graph SHA-256:
+
+- Llama FP16: `561ac10639085ebaec099ab2b498ba7bd2b98f4683a2f1d08fe2e3329599e925`
+- Llama Q4: `a3a6f10916f79379d15cfa9270b7be0d09be2b80fe0872bd7030eaf9001baf46`
+
+Across the four graph files, only 1,631,453 graph bytes were downloaded
+to inspect 948 declarations across five external payload locations
+(10,736,876,544 bytes in the listings). These are comparisons of
+metadata, not external payload integrity, a real inference test,
+or a claim that every public model uses this representation.
+
+Replay the exact pinned observations by obtaining just the four listed graph files:
 
 ```sh
 mkdir -p graph-only
 curl -fL --max-filesize 1098300 'https://huggingface.co/onnx-community/Qwen2.5-1.5B-Instruct/resolve/d54957e3af1be04546436e874a60fe386041b244/onnx/model_fp16.onnx' -o graph-only/Qwen2.5-1.5B-Instruct.onnx
 curl -fL --max-filesize 275553 'https://huggingface.co/onnx-community/Qwen3-1.7B-ONNX/resolve/3231b522c6e703b2f9b3cd8ea27426a1289a02f2/onnx/model_fp16.onnx' -o graph-only/Qwen3-1.7B-ONNX.onnx
+curl -fL --max-filesize 108488 'https://huggingface.co/onnx-community/Llama-3.2-1B-Instruct/resolve/82ac69368916173bad498ad390290faab92d4fb0/onnx/model_fp16.onnx' -o graph-only/llama-model_fp16.onnx
+curl -fL --max-filesize 149112 'https://huggingface.co/onnx-community/Llama-3.2-1B-Instruct/resolve/82ac69368916173bad498ad390290faab92d4fb0/onnx/model_q4.onnx' -o graph-only/llama-model_q4.onnx
 python -m examples.public_onnx_graph_replay --graph-dir graph-only
 ```
 
-The local replay verifies both graph digests and compares their declarations
+The local replay verifies all four graph digests and compares their declarations
 with the pinned repository listing sizes; it never contacts the network
 itself or opens an external tensor file. The public graph bytes themselves
 are not redistributed in this repository. See the [observed JSON](public-onnx-graph-observed.json).

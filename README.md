@@ -363,7 +363,10 @@ It does not infer approval or file identity from names.
 The [ONNX external range review](examples/ONNX-EXTERNAL-RANGE-REVIEW.md) verifies
 explicit selected weight bytes against an approved identical graph without
 executing the delivered model. A native CPU replay shows why a successful
-checker can miss changed or truncated external weight ranges.
+checker can miss changed or truncated external weight ranges. The [public graph
+preflight](examples/ONNX-EXTERNAL-RANGE-REVIEW.md#actual-public-model-graph-metadata-before-external-payload-download)
+checks pinned Qwen and Llama graph declarations without downloading the
+external weights, including a two-shard FP16 model and Q4 storage tensors.
 
 The [NPZ namespace review](examples/NPZ-NAMESPACE-REVIEW.md) demonstrates a
 real NumPy writer/reader alias collision with two distinct stored arrays,

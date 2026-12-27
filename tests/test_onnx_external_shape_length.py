@@ -101,18 +101,17 @@ class ShapeLengthTests(unittest.TestCase):
                 shape_length_report(p)
 
     def test_public_summary_requires_exact_pinned_metadata(self):
-        from examples.public_onnx_graph_replay import summarize
-        spec={"repo":"fixture","revision":"pinned","graph_sha256":"abc",
-              "graph_bytes":100,"external_count":1,"advertised_external_bytes":8}
+        from examples.public_onnx_graph_replay import location,summarize
+        expected={"weights.bin":location(1,8),"weights.bin_1":location(2,12)}
+        spec={"repo":"fixture","revision":"pinned","variant":"fixture",
+              "graph_sha256":"abc","graph_bytes":100,"locations":expected}
         receipt={"graph_sha256":"abc","matches":True,"external_files_read":False,
-                 "ranges":{"W":{}},
-                 "locations":{"model_fp16.onnx_data":{"range_count":1,
-                     "declared_bytes_sum":8,"max_end":8}}}
-        self.assertEqual(summarize(spec,receipt)["max_end"],8)
+                 "ranges":{"W":{},"V":{},"B":{}},"locations":expected}
+        self.assertEqual(summarize(spec,receipt)["advertised_external_bytes"],20)
         for patch in ({"graph_sha256":"wrong"},{"external_files_read":True},
                       {"matches":False},{"ranges":{}},
-                      {"locations":{"model_fp16.onnx_data":{"range_count":1,
-                           "declared_bytes_sum":8,"max_end":9}}}):
+                      {"locations":{"weights.bin":location(3,20)}},
+                      {"locations":{"weights.bin":location(1,9),"weights.bin_1":location(2,11)}}):
             with self.assertRaises(ValueError):
                 summarize(spec,{**receipt,**patch})
 
