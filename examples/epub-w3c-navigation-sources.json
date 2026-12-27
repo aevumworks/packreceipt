@@ -1,0 +1,336 @@
+{
+  "files": [
+    {
+      "git_blob": "d7f01bea666c151910870897657568869090230e",
+      "path": "tests/nav-access/EPUB/content_001.xhtml",
+      "sha256": "d0d2bc77a7cb93009817d01f14a04a9c55ca247dbf7613ed87948e979a9cc0e7",
+      "size": 292
+    },
+    {
+      "git_blob": "8cb49a4f0ebdbea4dc10845e45b136c65a5893c8",
+      "path": "tests/nav-access/EPUB/nav.xhtml",
+      "sha256": "5de1bf6b153b89986bf0503d24ccaf0a65e0237b5338fe8389faf5396108d371",
+      "size": 313
+    },
+    {
+      "git_blob": "6fb469f6faf5745652a32a8383417e3cb2aa0204",
+      "path": "tests/nav-access/EPUB/package.opf",
+      "sha256": "8b3679e80398b1ef65daba98e0466775cbecfd1bacd278f880a701a43776ce55",
+      "size": 1356
+    },
+    {
+      "git_blob": "6f306506fce2d455c3d3ae658ea28ca8b1709e0d",
+      "path": "tests/nav-access/META-INF/container.xml",
+      "sha256": "14fc237be8e5e999249bb96f1671ab39b962068f8003a568c351b685dbffdec3",
+      "size": 261
+    },
+    {
+      "git_blob": "57ef03f24a4351df334da53af3b9161bdeac6b1b",
+      "path": "tests/nav-access/mimetype",
+      "sha256": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b",
+      "size": 20
+    },
+    {
+      "git_blob": "cb8b8047eb9b2235ebce80c6251df5c7e2c1b1f1",
+      "path": "tests/nav-activation/EPUB/content_001.xhtml",
+      "sha256": "e1d0a12e1aed10fcd2dc6cd268f6efafc441b5193842cf1e572770bd9f9f3a27",
+      "size": 310
+    },
+    {
+      "git_blob": "33d8f67dc7bd3ea8198239ff0f30603520fd2d4f",
+      "path": "tests/nav-activation/EPUB/content_002.xhtml",
+      "sha256": "12c3e7da7057767d75c328c156bc205c8f451296b74c0b8a226362cdaed52756",
+      "size": 267
+    },
+    {
+      "git_blob": "ea3875e983340aaba68713be780e15620d0f4fe7",
+      "path": "tests/nav-activation/EPUB/nav.xhtml",
+      "sha256": "fc3fa6840ca83dcfc13ac3a40f00fc1d998b865d41fe85290dd3167650c472cb",
+      "size": 426
+    },
+    {
+      "git_blob": "9fdaafa0fb5f83957060ec098866b158c12ecc05",
+      "path": "tests/nav-activation/EPUB/package.opf",
+      "sha256": "50345e4c1606126d83bc11d050fece4fa13287aa03882d05dcf0cd7a919f7729",
+      "size": 1520
+    },
+    {
+      "git_blob": "63c04a48f750d96e570bd64ea8d4ca11bf99cf88",
+      "path": "tests/nav-activation/META-INF/container.xml",
+      "sha256": "b871e7745e5d2bfa067a032b9b9a771185adcf0e8173b36fdbeed181163ef93c",
+      "size": 257
+    },
+    {
+      "git_blob": "57ef03f24a4351df334da53af3b9161bdeac6b1b",
+      "path": "tests/nav-activation/mimetype",
+      "sha256": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b",
+      "size": 20
+    },
+    {
+      "git_blob": "2c250dd9b134b8da24ab6d8dcf49610c943d03f3",
+      "path": "tests/nav-non-text_img/EPUB/content_001.xhtml",
+      "sha256": "61989218722b8b6b005e0a050fb2cc26edef75359ced44476c7e55592fffa482",
+      "size": 647
+    },
+    {
+      "git_blob": "3eb88ec5bfcfef3a75eb5813cb69f9d5ea486197",
+      "path": "tests/nav-non-text_img/EPUB/imgs/senanque.jpg",
+      "sha256": "6c79de21b6b311520f2c93ad1c7e0705a7de0ee767cfd7e4fa4484a073f816d3",
+      "size": 240068
+    },
+    {
+      "git_blob": "9072d4352c3a768bed7f67aad1df01b5b8c9d5a6",
+      "path": "tests/nav-non-text_img/EPUB/nav.xhtml",
+      "sha256": "4d5c41f8d8c31824738acf5fc4d2e1b00d8f4c85a4f7ef94014760c4a0b6161b",
+      "size": 627
+    },
+    {
+      "git_blob": "55891f805b0f2e0bedd771750dfd841c5637cce9",
+      "path": "tests/nav-non-text_img/EPUB/package.opf",
+      "sha256": "487a71f934b029cfcf5124f95d2b767c131f70fde2ab0255f78279b4b8e49709",
+      "size": 1642
+    },
+    {
+      "git_blob": "3917e93c42b3caf2c7cc00a641658033c358fb11",
+      "path": "tests/nav-non-text_img/EPUB/senanque.xhtml",
+      "sha256": "0678afd055cf4788163be07c034b475c7487e3fd9d1096f0eb8cd9adaac959f5",
+      "size": 262
+    },
+    {
+      "git_blob": "6f306506fce2d455c3d3ae658ea28ca8b1709e0d",
+      "path": "tests/nav-non-text_img/META-INF/container.xml",
+      "sha256": "14fc237be8e5e999249bb96f1671ab39b962068f8003a568c351b685dbffdec3",
+      "size": 261
+    },
+    {
+      "git_blob": "57ef03f24a4351df334da53af3b9161bdeac6b1b",
+      "path": "tests/nav-non-text_img/mimetype",
+      "sha256": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b",
+      "size": 20
+    },
+    {
+      "git_blob": "e37d8ad63757e6ceb5cd01618cdca0364cd57131",
+      "path": "tests/nav-non-text_img_title/EPUB/content_001.xhtml",
+      "sha256": "706e55836d5e7b3627f323b30d9350977105ddfe7d3b96908763ab75a5a09a83",
+      "size": 644
+    },
+    {
+      "git_blob": "3eb88ec5bfcfef3a75eb5813cb69f9d5ea486197",
+      "path": "tests/nav-non-text_img_title/EPUB/imgs/senanque.jpg",
+      "sha256": "6c79de21b6b311520f2c93ad1c7e0705a7de0ee767cfd7e4fa4484a073f816d3",
+      "size": 240068
+    },
+    {
+      "git_blob": "cd851e94c40613fbff3f8617b0bfa250b3019d28",
+      "path": "tests/nav-non-text_img_title/EPUB/nav.xhtml",
+      "sha256": "1d7570e2eb760571d71166bf51b3021bec5e1063c9012cdbae387d99c7c5cbbb",
+      "size": 651
+    },
+    {
+      "git_blob": "797a2fccd27904e545ae612c8626df5a6e44fccc",
+      "path": "tests/nav-non-text_img_title/EPUB/package.opf",
+      "sha256": "3f11c7b09ed887121bccc97bed6201590ae27acda970836b745126cdcac5b931",
+      "size": 1664
+    },
+    {
+      "git_blob": "99fe2e4e89335fe15189a6141ead4721f33954bc",
+      "path": "tests/nav-non-text_img_title/EPUB/senanque.xhtml",
+      "sha256": "04658c384345ecaeafc07c0adef1b7d506b155def7f3104eb4628229cb30cea2",
+      "size": 259
+    },
+    {
+      "git_blob": "6f306506fce2d455c3d3ae658ea28ca8b1709e0d",
+      "path": "tests/nav-non-text_img_title/META-INF/container.xml",
+      "sha256": "14fc237be8e5e999249bb96f1671ab39b962068f8003a568c351b685dbffdec3",
+      "size": 261
+    },
+    {
+      "git_blob": "57ef03f24a4351df334da53af3b9161bdeac6b1b",
+      "path": "tests/nav-non-text_img_title/mimetype",
+      "sha256": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b",
+      "size": 20
+    },
+    {
+      "git_blob": "594c2410c0e0cf33a392037b9c1dce744057e9c9",
+      "path": "tests/nav-spine_in-spine-hidden-toc-css/EPUB/content_001.xhtml",
+      "sha256": "4c524937aa1272905a3ef30479a6e01e88dd9395eedaf064ff3e8d8e5f471e21",
+      "size": 567
+    },
+    {
+      "git_blob": "f4d5869a80f16c5d05054de1e223f802f05cc66c",
+      "path": "tests/nav-spine_in-spine-hidden-toc-css/EPUB/content_002.xhtml",
+      "sha256": "f7a4b338a4d75da07b9df4fda0c7881672f2b4af5b818e711255a6d2d2df64e0",
+      "size": 243
+    },
+    {
+      "git_blob": "6898324210cb45f1d2bca9c7a8135874db327087",
+      "path": "tests/nav-spine_in-spine-hidden-toc-css/EPUB/nav.xhtml",
+      "sha256": "6cc87c3d9c6ca6a38151facf5abdc47ca1a53558f0abad32fdae3917f75bfc75",
+      "size": 611
+    },
+    {
+      "git_blob": "262fa7541e0399a5ca32cd564babcfcb11172030",
+      "path": "tests/nav-spine_in-spine-hidden-toc-css/EPUB/package.opf",
+      "sha256": "81e5ed9623782781b79fab305d2321bf71d052b8ee2f0d7995562586e42c0316",
+      "size": 1608
+    },
+    {
+      "git_blob": "6f306506fce2d455c3d3ae658ea28ca8b1709e0d",
+      "path": "tests/nav-spine_in-spine-hidden-toc-css/META-INF/container.xml",
+      "sha256": "14fc237be8e5e999249bb96f1671ab39b962068f8003a568c351b685dbffdec3",
+      "size": 261
+    },
+    {
+      "git_blob": "57ef03f24a4351df334da53af3b9161bdeac6b1b",
+      "path": "tests/nav-spine_in-spine-hidden-toc-css/mimetype",
+      "sha256": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b",
+      "size": 20
+    },
+    {
+      "git_blob": "dd228b5361fd2ca67ed1d28d45d62ceec79006d0",
+      "path": "tests/nav-spine_in-spine-hidden-toc-html/EPUB/content_001.xhtml",
+      "sha256": "f8dc2f7ddb605a685ced02263c89dde8fac809dca1de8f3ac71a538825c4f7ed",
+      "size": 558
+    },
+    {
+      "git_blob": "c5d37883f83b978d7bb1ab8bc0ad40e96f378ade",
+      "path": "tests/nav-spine_in-spine-hidden-toc-html/EPUB/content_002.xhtml",
+      "sha256": "83bddc39218f9ee58e05846cd5cc29db7228cecec646690b37d2e9effd712e9b",
+      "size": 244
+    },
+    {
+      "git_blob": "d1bccf5dee66927bee07a9e5aae3fae288c04dd2",
+      "path": "tests/nav-spine_in-spine-hidden-toc-html/EPUB/nav.xhtml",
+      "sha256": "431a7f86d9473ade1b60635836cbd1a6d27aa0419d043f2cbf59092f800f80f3",
+      "size": 592
+    },
+    {
+      "git_blob": "f11c07fa5d021e2659b33c0b477fe96ae8ab1d5a",
+      "path": "tests/nav-spine_in-spine-hidden-toc-html/EPUB/package.opf",
+      "sha256": "a55e8119b20df1a4afcffcd95b499aee3a3db013eb9707a2647206551f49842d",
+      "size": 1611
+    },
+    {
+      "git_blob": "6f306506fce2d455c3d3ae658ea28ca8b1709e0d",
+      "path": "tests/nav-spine_in-spine-hidden-toc-html/META-INF/container.xml",
+      "sha256": "14fc237be8e5e999249bb96f1671ab39b962068f8003a568c351b685dbffdec3",
+      "size": 261
+    },
+    {
+      "git_blob": "57ef03f24a4351df334da53af3b9161bdeac6b1b",
+      "path": "tests/nav-spine_in-spine-hidden-toc-html/mimetype",
+      "sha256": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b",
+      "size": 20
+    },
+    {
+      "git_blob": "9285ef5de486dcb7578f4492403144eeae1b8111",
+      "path": "tests/nav-spine_in-spine-no-list-style/EPUB/content_001.xhtml",
+      "sha256": "7b2020e6cedd670e435d4b5cc6b32ff741c814a4d4a179045646efea945e74c2",
+      "size": 393
+    },
+    {
+      "git_blob": "cc53ac1df92c3861dc69e62164b31e783570396d",
+      "path": "tests/nav-spine_in-spine-no-list-style/EPUB/content_002.xhtml",
+      "sha256": "291b2238860bc1c36e18f51967256a4eb4c66fae19c06c795df56ed2bcb2f380",
+      "size": 223
+    },
+    {
+      "git_blob": "724f8ddbe22d7efd7d7cc96172a70fce8797ff0a",
+      "path": "tests/nav-spine_in-spine-no-list-style/EPUB/nav.xhtml",
+      "sha256": "30034e5bf42e71a27412240e5dec3199ee4ee422c3011d5490575be47cb339d1",
+      "size": 708
+    },
+    {
+      "git_blob": "dcc6c8f284cec1806f4557dac63e093dad44af9d",
+      "path": "tests/nav-spine_in-spine-no-list-style/EPUB/package.opf",
+      "sha256": "1ca9683784ab580976a0f03992411fef3a85e7923e984867d413f7dfad52417a",
+      "size": 1595
+    },
+    {
+      "git_blob": "6f306506fce2d455c3d3ae658ea28ca8b1709e0d",
+      "path": "tests/nav-spine_in-spine-no-list-style/META-INF/container.xml",
+      "sha256": "14fc237be8e5e999249bb96f1671ab39b962068f8003a568c351b685dbffdec3",
+      "size": 261
+    },
+    {
+      "git_blob": "57ef03f24a4351df334da53af3b9161bdeac6b1b",
+      "path": "tests/nav-spine_in-spine-no-list-style/mimetype",
+      "sha256": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b",
+      "size": 20
+    },
+    {
+      "git_blob": "a43fa4f1ced11b23b639b9ab851f1d59eaf48c22",
+      "path": "tests/nav-spine_in-spine/EPUB/content_001.xhtml",
+      "sha256": "798e770173b335680de059542009b3b708a09227bea98ffde52fa293c648a04b",
+      "size": 308
+    },
+    {
+      "git_blob": "c91726695404a5e73fecec62e370527367892383",
+      "path": "tests/nav-spine_in-spine/EPUB/content_002.xhtml",
+      "sha256": "b4aaf67ca3e807a7e05bb77081904912b57117bcbc547fdc828bd2bd8868e886",
+      "size": 219
+    },
+    {
+      "git_blob": "5538cf79106c194a629a96aefadcfed1a8e1a8c2",
+      "path": "tests/nav-spine_in-spine/EPUB/nav.xhtml",
+      "sha256": "9850d8c711bd9032e1dbf86304b410044c92a3debc60ed78a45d8dd68adeafd7",
+      "size": 413
+    },
+    {
+      "git_blob": "f8747233ec7df666d6835564ea2bc56b44e2e100",
+      "path": "tests/nav-spine_in-spine/EPUB/package.opf",
+      "sha256": "2015057f57fc9eb53cc9ffb8cfcf9527be6f1bf04b4e209b2cf848ace03e6533",
+      "size": 1524
+    },
+    {
+      "git_blob": "6f306506fce2d455c3d3ae658ea28ca8b1709e0d",
+      "path": "tests/nav-spine_in-spine/META-INF/container.xml",
+      "sha256": "14fc237be8e5e999249bb96f1671ab39b962068f8003a568c351b685dbffdec3",
+      "size": 261
+    },
+    {
+      "git_blob": "57ef03f24a4351df334da53af3b9161bdeac6b1b",
+      "path": "tests/nav-spine_in-spine/mimetype",
+      "sha256": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b",
+      "size": 20
+    },
+    {
+      "git_blob": "e295fce16c4d43e2bf5068a375c22da9036438eb",
+      "path": "tests/nav-spine_not-in-spine/EPUB/content_001.xhtml",
+      "sha256": "514355489ec18874c9094edb2c46a8118911c012ada3fa1054d96e119165df44",
+      "size": 316
+    },
+    {
+      "git_blob": "bf710b660ad1caa0e73cd9bcb42183a86d8940cb",
+      "path": "tests/nav-spine_not-in-spine/EPUB/content_002.xhtml",
+      "sha256": "5f511b89c94332b4e68eb7400a10f9bd6ebdcbaa2549c132d2368ebaeee358fd",
+      "size": 223
+    },
+    {
+      "git_blob": "ac38e4b07adf51bda63024d465223ea0a7bba14e",
+      "path": "tests/nav-spine_not-in-spine/EPUB/nav.xhtml",
+      "sha256": "a0fdf1ea0b3a94bcc4a9da6ce8b3984b86e6c17783c5026b0c81a47cbc800bf8",
+      "size": 465
+    },
+    {
+      "git_blob": "209a0d631ac5ef125275d9e9457d0e472bf93a29",
+      "path": "tests/nav-spine_not-in-spine/EPUB/package.opf",
+      "sha256": "4134d8e58ab1cf359a2454ebe7a89831d7a4ab96a415c0da9db840ee9bd0aa3d",
+      "size": 1516
+    },
+    {
+      "git_blob": "63c04a48f750d96e570bd64ea8d4ca11bf99cf88",
+      "path": "tests/nav-spine_not-in-spine/META-INF/container.xml",
+      "sha256": "b871e7745e5d2bfa067a032b9b9a771185adcf0e8173b36fdbeed181163ef93c",
+      "size": 257
+    },
+    {
+      "git_blob": "57ef03f24a4351df334da53af3b9161bdeac6b1b",
+      "path": "tests/nav-spine_not-in-spine/mimetype",
+      "sha256": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b",
+      "size": 20
+    }
+  ],
+  "repository": "https://github.com/w3c/epub-tests",
+  "revision": "dbbe050e4c68311514fbd36bf513376598747e0b"
+}

@@ -1,0 +1,125 @@
+{
+  "locally_mutated_nav_activation": {
+    "missing_target": {
+      "changed_members": [
+        "EPUB/nav.xhtml"
+      ],
+      "labels_equal": null,
+      "nav_exit": 2,
+      "same_spine": true,
+      "targets_reversed": null
+    },
+    "swapped": {
+      "changed_members": [
+        "EPUB/nav.xhtml"
+      ],
+      "labels_equal": true,
+      "nav_exit": 1,
+      "same_spine": true,
+      "targets_reversed": true
+    },
+    "unchanged": {
+      "changed_members": [],
+      "labels_equal": true,
+      "nav_exit": 0,
+      "same_spine": true,
+      "targets_reversed": false
+    }
+  },
+  "samples": {
+    "nav-access": {
+      "navigation": {
+        "available": true,
+        "rows": 1
+      },
+      "spine": {
+        "available": true,
+        "rows": 1
+      }
+    },
+    "nav-activation": {
+      "navigation": {
+        "available": true,
+        "rows": 2
+      },
+      "spine": {
+        "available": true,
+        "rows": 3
+      }
+    },
+    "nav-non-text_img": {
+      "navigation": {
+        "available": false,
+        "reason": "unsupported navigation label"
+      },
+      "spine": {
+        "available": true,
+        "rows": 2
+      }
+    },
+    "nav-non-text_img_title": {
+      "navigation": {
+        "available": false,
+        "reason": "unsupported navigation label"
+      },
+      "spine": {
+        "available": true,
+        "rows": 2
+      }
+    },
+    "nav-spine_in-spine": {
+      "navigation": {
+        "available": true,
+        "rows": 2
+      },
+      "spine": {
+        "available": true,
+        "rows": 3
+      }
+    },
+    "nav-spine_in-spine-hidden-toc-css": {
+      "navigation": {
+        "available": true,
+        "rows": 2
+      },
+      "spine": {
+        "available": true,
+        "rows": 3
+      }
+    },
+    "nav-spine_in-spine-hidden-toc-html": {
+      "navigation": {
+        "available": true,
+        "rows": 2
+      },
+      "spine": {
+        "available": true,
+        "rows": 3
+      }
+    },
+    "nav-spine_in-spine-no-list-style": {
+      "navigation": {
+        "available": true,
+        "rows": 2
+      },
+      "spine": {
+        "available": true,
+        "rows": 3
+      }
+    },
+    "nav-spine_not-in-spine": {
+      "navigation": {
+        "available": true,
+        "rows": 2
+      },
+      "spine": {
+        "available": true,
+        "rows": 2
+      }
+    }
+  },
+  "source_revision": "dbbe050e4c68311514fbd36bf513376598747e0b",
+  "source_unchanged": true,
+  "verified_bytes": 507474,
+  "verified_files": 55
+}

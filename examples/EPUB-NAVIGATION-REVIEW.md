@@ -51,6 +51,10 @@ audit. It does not review other nav categories or nonreferenced NCX files.
 Use [spine order review](EPUB-SPINE-REVIEW.md) and an independent [byte receipt](ZIP-MANIFEST-REVIEW.md)
 as separate evidence.
 
+## External sample scope (not conformance)
+
+The [nine pinned W3C navigation samples](EPUB-W3C-NAVIGATION-SCOPE.md) exercise the scoped declaration reviewer on public test sources: all nine spine declarations and seven TOCs are available; two non-text labels explicitly remain unavailable. A separate local mutation of the official navigation activation fixture retains all non-navigation bytes while reversing the two targets. Availability is not a claim about reading-system test success.
+
 ## Reproduce
 
 Install Pandoc with EPUB3 export/import support, then:
