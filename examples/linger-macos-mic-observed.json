@@ -1,0 +1,61 @@
+{
+  "archive_sha256": "26d957561b544ad501a0921f63d1f02c0458419f663227080da8c98b45e827aa",
+  "bundles": [
+    {
+      "architecture": "arm64",
+      "bundle": "Linger.app",
+      "bundle_id": "com.simplexai.linger.desktop.preview",
+      "der_entitlements_present": true,
+      "executable_sha256": "ed3c418d111fb0f34b139ab2645f81186573ebe111414c2ea0a58ba480b034f5",
+      "primary_hardened_runtime": true,
+      "purpose_string_present": true,
+      "xml_audio_input_true": true,
+      "xml_entitlements_present": true
+    },
+    {
+      "architecture": "arm64",
+      "bundle": "Linger.app/Contents/Frameworks/Linger Helper.app",
+      "bundle_id": "com.simplexai.linger.desktop.preview.helper",
+      "der_entitlements_present": true,
+      "executable_sha256": "37dc5a51a2ff39757cfdf6f0ff4a3d8f53985e3649b3adccabf858a13796f1dc",
+      "primary_hardened_runtime": true,
+      "purpose_string_present": false,
+      "xml_audio_input_true": true,
+      "xml_entitlements_present": true
+    },
+    {
+      "architecture": "arm64",
+      "bundle": "Linger.app/Contents/Frameworks/Linger Helper (Renderer).app",
+      "bundle_id": "com.simplexai.linger.desktop.preview.helper.renderer",
+      "der_entitlements_present": true,
+      "executable_sha256": "cc6d964bf39ed4dcf1e65bb42a92cc7e7f87441cb68d09a6570ad3ab57c0ca0b",
+      "primary_hardened_runtime": true,
+      "purpose_string_present": false,
+      "xml_audio_input_true": true,
+      "xml_entitlements_present": true
+    },
+    {
+      "architecture": "arm64",
+      "bundle": "Linger.app/Contents/Frameworks/Linger Helper (GPU).app",
+      "bundle_id": "com.simplexai.linger.desktop.preview.helper.gpu",
+      "der_entitlements_present": true,
+      "executable_sha256": "3ebd163494548fa18e2ec23aeb82c1a52691210156e179ddb3da5a3c3b90102f",
+      "primary_hardened_runtime": true,
+      "purpose_string_present": false,
+      "xml_audio_input_true": true,
+      "xml_entitlements_present": true
+    },
+    {
+      "architecture": "arm64",
+      "bundle": "Linger.app/Contents/Frameworks/Linger Helper (Plugin).app",
+      "bundle_id": "com.simplexai.linger.desktop.preview.helper.plugin",
+      "der_entitlements_present": true,
+      "executable_sha256": "73d440e8d721431b48c9bee1226902ee8c16889987b0bbf38d22b324b44d6f38",
+      "primary_hardened_runtime": true,
+      "purpose_string_present": false,
+      "xml_audio_input_true": true,
+      "xml_entitlements_present": true
+    }
+  ],
+  "signature_verified": false
+}

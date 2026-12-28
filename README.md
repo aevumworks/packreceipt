@@ -103,6 +103,10 @@ existing linked output without changing the input. This verifies
 a specific development source, not a new published package.
 
 
+## Inspect macOS microphone release declarations
+
+[Exact Linger 0.2.9 update archive replay](examples/MACOS-MIC-ENTITLEMENT-REVIEW.md): main app and four helper executables all declare XML audio input under Hardened Runtime. The read-only metadata tool distinguishes installed release evidence from source entitlements; it does not validate code signatures or Mac permissions.
+
 ## Check explicit npm export bindings before releasing a package
 
 [Native npm pack/install export receipt](examples/NPM-EXPORT-REVIEW.md) (`packreceipt npm-export-review package.tgz approved-exports.json` in source, portable or installed CLI): four original tarballs all install successfully, but one omits a required CommonJS target, one changes require resolution through condition order, and one points a feature at the wrong existing module. Read-only check against independently approved target paths and hashes; no package execution for the review itself. Four real checksum-pinned npm packages calibrate eight source-matched selected targets without executing third-party code. An explicit browser-import approval also catches wrong/missing esbuild browser bindings while Node import succeeds.
