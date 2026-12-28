@@ -92,7 +92,8 @@ def inspect_stream(stream, available, file_size):
         raise ValueError("tensor or metadata count outside budget")
     metadata={}; keys=set()
     selected={"general.architecture","general.file_type","general.alignment",
-              "general.quantization_version","tokenizer.ggml.tokens","tokenizer.ggml.merges"}
+              "general.quantization_version","tokenizer.ggml.tokens","tokenizer.ggml.merges",
+              "split.no","split.count","split.tensors.count"}
     suffixes=(".context_length",".block_count",".attention.head_count",
               ".attention.head_count_kv",".embedding_length")
     for _ in range(k):
@@ -106,6 +107,10 @@ def inspect_stream(stream, available, file_size):
             raise ValueError("architecture must be a string")
         if key in {"tokenizer.ggml.tokens","tokenizer.ggml.merges"} and t!=9:
             raise ValueError("selected tokenizer declaration must be an array")
+        if key in {"split.no","split.count"} and t!=2:
+            raise ValueError("split index/count must be uint16")
+        if key=="split.tensors.count" and t!=5:
+            raise ValueError("split tensor count must be int32")
         keep=key in selected or key.endswith(suffixes)
         v=p.value(t,keep)
         if keep:

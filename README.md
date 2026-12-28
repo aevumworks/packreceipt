@@ -924,3 +924,7 @@ F32 tensors (~5.0031 actual declared payload bits/element), while Q8_0
 has ~8.5019. The [bounded GGUF header review](examples/GGUF-HEADER-REVIEW.md)
 (`python -S -m packreceipt gguf-header-review model.gguf` in development) checks tensor extents without loading weights; both complete inventories
 match native gguf 0.17.1, and invented overlap/unaligned layouts are refused.
+
+### GGUF numbered shard delivery
+
+Check the complete adjacent numbered family and optional independently approved per-file SHA-256, not just each header. See [GGUF shard review](examples/GGUF-SHARD-REVIEW.md).

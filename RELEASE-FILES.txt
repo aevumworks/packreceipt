@@ -19,6 +19,7 @@ examples/EPUB-W3C-NAVIGATION-SCOPE.md
 examples/EXECUTABLE-REVIEW.md
 examples/FILE-IDENTITY-REVIEW.md
 examples/GGUF-HEADER-REVIEW.md
+examples/GGUF-SHARD-REVIEW.md
 examples/GITLINK-ARCHIVE-REPLAY.md
 examples/GLTF-DEFAULT-SCENE-REPLAY.md
 examples/GLTF-RESOURCE-MANIFEST-REVIEW.md
@@ -88,6 +89,7 @@ examples/executable_review.py
 examples/file_identity_review.py
 examples/folder_scale_replay.py
 examples/gguf_header_review.py
+examples/gguf_shards_native.py
 examples/git_tree_zip_review.py
 examples/glb-resource-observed.json
 examples/gltf-default-scene-observed.json
@@ -233,6 +235,7 @@ packreceipt/__init__.py
 packreceipt/__main__.py
 packreceipt/core.py
 packreceipt/gguf_header_review.py
+packreceipt/gguf_shard_review.py
 packreceipt/gltf_triangle_review.py
 packreceipt/import_origin_review.py
 packreceipt/local_lock_review.py
@@ -281,6 +284,7 @@ tests/test_executable_review.py
 tests/test_file_identity_review.py
 tests/test_first_use.py
 tests/test_gguf_header_review.py
+tests/test_gguf_shard_review.py
 tests/test_git_tar_transport_replay.py
 tests/test_gitlink_archive_replay.py
 tests/test_glb_resource_manifest_review.py
