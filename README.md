@@ -875,3 +875,13 @@ without pip or installing anything:
 import/require condition, selected root-relative path and hash without
 executing package modules. Eight synthetic cases plus the actual
 Agents SDK/MCP binding expose missing dependencies masked by ancestors.
+
+### Verify ONNX input and output interface separately from weights
+
+[ONNX interface review](examples/ONNX-INTERFACE-REVIEW.md) qualifies
+nine actual CPU-runtime synthetic graphs with identical initializer
+bytes. Input names, ordered outputs, dtype, fixed and symbolic
+dimensions, and overridable initializer declarations can change
+without changing a weight. The metadata-only receipt verifies the
+approved tensor interface, with optional consistent symbolic rename,
+and never runs an untrusted delivered model or loads external weights.

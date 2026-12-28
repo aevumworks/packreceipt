@@ -1,0 +1,690 @@
+{
+  "cases": [
+    {
+      "case": "baseline",
+      "initializer_bytes_equal": true,
+      "input_names": [
+        "X",
+        "Y"
+      ],
+      "interface_exact": {
+        "inputs_match": true,
+        "matches": true,
+        "outputs_match": true,
+        "symbol_policy": "exact"
+      },
+      "interface_relation": {
+        "inputs_match": true,
+        "matches": true,
+        "outputs_match": true,
+        "symbol_policy": "relation"
+      },
+      "named_success": true,
+      "named_values": [
+        [
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ]
+        ],
+        [
+          [
+            -5.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            3.0
+          ],
+          [
+            3.0,
+            7.0
+          ]
+        ]
+      ],
+      "output_names": [
+        "sum",
+        "delta"
+      ],
+      "overridable": [],
+      "positional_dtypes": [
+        "float32",
+        "float32"
+      ],
+      "positional_success": true,
+      "positional_values": [
+        [
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ]
+        ],
+        [
+          [
+            -5.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            3.0
+          ],
+          [
+            3.0,
+            7.0
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "input_name",
+      "initializer_bytes_equal": true,
+      "input_names": [
+        "features",
+        "Y"
+      ],
+      "interface_exact": {
+        "inputs_match": false,
+        "matches": false,
+        "outputs_match": true,
+        "symbol_policy": "exact"
+      },
+      "interface_relation": {
+        "inputs_match": false,
+        "matches": false,
+        "outputs_match": true,
+        "symbol_policy": "relation"
+      },
+      "named_success": false,
+      "named_values": null,
+      "output_names": [
+        "sum",
+        "delta"
+      ],
+      "overridable": [],
+      "positional_dtypes": null,
+      "positional_success": false,
+      "positional_values": null
+    },
+    {
+      "case": "output_name",
+      "initializer_bytes_equal": true,
+      "input_names": [
+        "X",
+        "Y"
+      ],
+      "interface_exact": {
+        "inputs_match": true,
+        "matches": false,
+        "outputs_match": false,
+        "symbol_policy": "exact"
+      },
+      "interface_relation": {
+        "inputs_match": true,
+        "matches": false,
+        "outputs_match": false,
+        "symbol_policy": "relation"
+      },
+      "named_success": false,
+      "named_values": null,
+      "output_names": [
+        "renamed_sum",
+        "delta"
+      ],
+      "overridable": [],
+      "positional_dtypes": [
+        "float32",
+        "float32"
+      ],
+      "positional_success": true,
+      "positional_values": [
+        [
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ]
+        ],
+        [
+          [
+            -5.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            3.0
+          ],
+          [
+            3.0,
+            7.0
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "output_order",
+      "initializer_bytes_equal": true,
+      "input_names": [
+        "X",
+        "Y"
+      ],
+      "interface_exact": {
+        "inputs_match": true,
+        "matches": false,
+        "outputs_match": false,
+        "symbol_policy": "exact"
+      },
+      "interface_relation": {
+        "inputs_match": true,
+        "matches": false,
+        "outputs_match": false,
+        "symbol_policy": "relation"
+      },
+      "named_success": true,
+      "named_values": [
+        [
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ]
+        ],
+        [
+          [
+            -5.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            3.0
+          ],
+          [
+            3.0,
+            7.0
+          ]
+        ]
+      ],
+      "output_names": [
+        "delta",
+        "sum"
+      ],
+      "overridable": [],
+      "positional_dtypes": [
+        "float32",
+        "float32"
+      ],
+      "positional_success": true,
+      "positional_values": [
+        [
+          [
+            -5.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            3.0
+          ],
+          [
+            3.0,
+            7.0
+          ]
+        ],
+        [
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "output_dtype",
+      "initializer_bytes_equal": true,
+      "input_names": [
+        "X",
+        "Y"
+      ],
+      "interface_exact": {
+        "inputs_match": true,
+        "matches": false,
+        "outputs_match": false,
+        "symbol_policy": "exact"
+      },
+      "interface_relation": {
+        "inputs_match": true,
+        "matches": false,
+        "outputs_match": false,
+        "symbol_policy": "relation"
+      },
+      "named_success": true,
+      "named_values": [
+        [
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ]
+        ],
+        [
+          [
+            -5.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            3.0
+          ],
+          [
+            3.0,
+            7.0
+          ]
+        ]
+      ],
+      "output_names": [
+        "sum",
+        "delta"
+      ],
+      "overridable": [],
+      "positional_dtypes": [
+        "float64",
+        "float32"
+      ],
+      "positional_success": true,
+      "positional_values": [
+        [
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ]
+        ],
+        [
+          [
+            -5.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            3.0
+          ],
+          [
+            3.0,
+            7.0
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "fixed_batch",
+      "initializer_bytes_equal": true,
+      "input_names": [
+        "X",
+        "Y"
+      ],
+      "interface_exact": {
+        "inputs_match": false,
+        "matches": false,
+        "outputs_match": false,
+        "symbol_policy": "exact"
+      },
+      "interface_relation": {
+        "inputs_match": false,
+        "matches": false,
+        "outputs_match": false,
+        "symbol_policy": "relation"
+      },
+      "named_success": false,
+      "named_values": null,
+      "output_names": [
+        "sum",
+        "delta"
+      ],
+      "overridable": [],
+      "positional_dtypes": null,
+      "positional_success": false,
+      "positional_values": null
+    },
+    {
+      "case": "symbol_alias",
+      "initializer_bytes_equal": true,
+      "input_names": [
+        "X",
+        "Y"
+      ],
+      "interface_exact": {
+        "inputs_match": false,
+        "matches": false,
+        "outputs_match": false,
+        "symbol_policy": "exact"
+      },
+      "interface_relation": {
+        "inputs_match": true,
+        "matches": true,
+        "outputs_match": true,
+        "symbol_policy": "relation"
+      },
+      "named_success": true,
+      "named_values": [
+        [
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ]
+        ],
+        [
+          [
+            -5.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            3.0
+          ],
+          [
+            3.0,
+            7.0
+          ]
+        ]
+      ],
+      "output_names": [
+        "sum",
+        "delta"
+      ],
+      "overridable": [],
+      "positional_dtypes": [
+        "float32",
+        "float32"
+      ],
+      "positional_success": true,
+      "positional_values": [
+        [
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ]
+        ],
+        [
+          [
+            -5.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            3.0
+          ],
+          [
+            3.0,
+            7.0
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "symbol_split",
+      "initializer_bytes_equal": true,
+      "input_names": [
+        "X",
+        "Y"
+      ],
+      "interface_exact": {
+        "inputs_match": false,
+        "matches": false,
+        "outputs_match": true,
+        "symbol_policy": "exact"
+      },
+      "interface_relation": {
+        "inputs_match": false,
+        "matches": false,
+        "outputs_match": true,
+        "symbol_policy": "relation"
+      },
+      "named_success": true,
+      "named_values": [
+        [
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ]
+        ],
+        [
+          [
+            -5.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            3.0
+          ],
+          [
+            3.0,
+            7.0
+          ]
+        ]
+      ],
+      "output_names": [
+        "sum",
+        "delta"
+      ],
+      "overridable": [],
+      "positional_dtypes": [
+        "float32",
+        "float32"
+      ],
+      "positional_success": true,
+      "positional_values": [
+        [
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ]
+        ],
+        [
+          [
+            -5.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            3.0
+          ],
+          [
+            3.0,
+            7.0
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "overridable_weight",
+      "initializer_bytes_equal": true,
+      "input_names": [
+        "X",
+        "Y"
+      ],
+      "interface_exact": {
+        "inputs_match": false,
+        "matches": false,
+        "outputs_match": true,
+        "symbol_policy": "exact"
+      },
+      "interface_relation": {
+        "inputs_match": false,
+        "matches": false,
+        "outputs_match": true,
+        "symbol_policy": "relation"
+      },
+      "named_success": true,
+      "named_values": [
+        [
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ]
+        ],
+        [
+          [
+            -5.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            3.0
+          ],
+          [
+            3.0,
+            7.0
+          ]
+        ]
+      ],
+      "output_names": [
+        "sum",
+        "delta"
+      ],
+      "overridable": [
+        "W"
+      ],
+      "positional_dtypes": [
+        "float32",
+        "float32"
+      ],
+      "positional_success": true,
+      "positional_values": [
+        [
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ],
+          [
+            13.0,
+            15.0
+          ]
+        ],
+        [
+          [
+            -5.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            3.0
+          ],
+          [
+            3.0,
+            7.0
+          ]
+        ]
+      ]
+    }
+  ],
+  "cli": {
+    "baseline": 0,
+    "output_order": 1,
+    "symbol_alias": 0,
+    "wrong_pin": 2
+  },
+  "cpu": true,
+  "onnx": "1.20.0",
+  "ort": "1.23.2",
+  "same_symbol_broadcast": {
+    "accepted": true,
+    "output_shape": [
+      3,
+      2
+    ]
+  }
+}

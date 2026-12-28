@@ -32,6 +32,7 @@ examples/NODE-IMPORT-REVIEW.md
 examples/NPM-EXPORT-REVIEW.md
 examples/NPZ-NAMESPACE-REVIEW.md
 examples/ONNX-EXTERNAL-RANGE-REVIEW.md
+examples/ONNX-INTERFACE-REVIEW.md
 examples/PDF-ATTACHMENT-HANDOFF.md
 examples/PIP-PLAN-REVIEW.md
 examples/PREVIEW-CAPABILITIES.md
@@ -130,7 +131,10 @@ examples/observed-zip-unicode-cpython310.json
 examples/observed-zip-unicode-cpython312.json
 examples/observed-zip-unicode-policy312.json
 examples/observed-zip-unicode-windows312.json
+examples/onnx-interface-observed.json
 examples/onnx_external_range_review.py
+examples/onnx_interface_replay.py
+examples/onnx_interface_review.py
 examples/pdf_attachment_handoff.py
 examples/pip-lock-observed.json
 examples/pip-plan-library-observed.json
@@ -269,6 +273,7 @@ tests/test_npm_export_review.py
 tests/test_npz_namespace_review.py
 tests/test_onnx_external_range_review.py
 tests/test_onnx_external_shape_length.py
+tests/test_onnx_interface_review.py
 tests/test_packaged_wheel_review.py
 tests/test_packreceipt.py
 tests/test_pip_plan_library_replay.py
