@@ -50,7 +50,7 @@ def replay(root):
             expected={t["name"]:t for t in tensors}
             assert native==expected and len(native)==339
             del reader; gc.collect(); sparse.unlink()
-            cli=subprocess.run([sys.executable,"-S","-B","-m","examples.gguf_header_review",str(path),
+            cli=subprocess.run([sys.executable,"-S","-B","-m","packreceipt","gguf-header-review",str(path),
                                "--declared-file-size",str(pin["size"]),"--require-header-sha256",pin["sha"]],
                                capture_output=True,text=True)
             assert cli.returncode==0 and json.loads(cli.stdout)==result
@@ -68,7 +68,7 @@ def replay(root):
                 inspect_bytes(b,len(b));structural=True
             except ValueError:
                 structural=False
-            cli=subprocess.run([sys.executable,"-S","-B","-m","examples.gguf_header_review",str(path)],capture_output=True)
+            cli=subprocess.run([sys.executable,"-S","-B","-m","packreceipt","gguf-header-review",str(path)],capture_output=True)
             assert cli.returncode==(0 if structural else 2)
             synthetic.append({"case":name,"native_readable":native_readable,"structural_pass":structural,"cli_exit":cli.returncode})
     assert [(x["native_readable"],x["structural_pass"]) for x in synthetic]==[(True,True),(True,False),(True,False),(False,False)]

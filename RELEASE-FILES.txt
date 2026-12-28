@@ -232,6 +232,7 @@ examples/zip_unicode_name_replay.py
 packreceipt/__init__.py
 packreceipt/__main__.py
 packreceipt/core.py
+packreceipt/gguf_header_review.py
 packreceipt/gltf_triangle_review.py
 packreceipt/import_origin_review.py
 packreceipt/local_lock_review.py

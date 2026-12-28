@@ -273,6 +273,36 @@ class PackagedWheelReview(unittest.TestCase):
             self.assertEqual(requirements[0],requirements[1]);self.assertEqual(requirements[0],requirements[2])
 
 
+            # The official GGUF command uses the same read-only parser from
+            # source, portable zipapp and actually installed wheel.
+            from examples.public_gguf_header_replay import fixture
+            from packreceipt.gguf_header_review import inspect_bytes
+            gguf=folder/"approved.gguf";gguf.write_bytes(fixture())
+            overlap=folder/"overlap.gguf";overlap.write_bytes(fixture(0))
+            unaligned=folder/"unaligned.gguf";unaligned.write_bytes(fixture(17))
+            report=inspect_bytes(gguf.read_bytes(),gguf.stat().st_size)
+            header=folder/"header.gguf";header.write_bytes(gguf.read_bytes()[:report["header_bytes"]])
+            pin=report["header_sha256"]
+            inventory={p:p.read_bytes() for p in (gguf,overlap,unaligned,header)}
+            full_size=str(gguf.stat().st_size)
+            for args,status in [
+                ([str(gguf)],0),([str(overlap)],2),([str(unaligned)],2),
+                ([str(header),"--declared-file-size",full_size,"--require-header-sha256",pin],0),
+                ([str(header),"--declared-file-size",full_size,"--require-header-sha256","0"*64],2),
+                ([str(header)],2)]:
+                results=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["gguf-header-review"]+args,cwd=cwd,capture_output=True,timeout=60)
+                    self.assertEqual(proc.returncode,status,proc.stderr)
+                    results.append(proc.stdout)
+                self.assertEqual(results[0],results[1]);self.assertEqual(results[0],results[2])
+                if status==0:
+                    self.assertEqual(json.loads(results[0])["declared_tensor_payload_bytes"],32)
+                else:
+                    self.assertEqual(results[0],b"")
+            self.assertEqual(inventory,{p:p.read_bytes() for p in inventory})
+            print("gguf-header-review: 18 source/zipapp/installed commands, exact agreement, zero input modification")
+
             # The same installed tools must support a semantic GLB comparison,
             # not just package-byte acceptance.
             def make(doc,data):

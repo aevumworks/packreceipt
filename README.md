@@ -922,5 +922,5 @@ uses independently approved exact names and a pinned graph file.
 Two pinned public Qwen GGUF headers show Q4_K_M contains Q4_K, Q6_K and
 F32 tensors (~5.0031 actual declared payload bits/element), while Q8_0
 has ~8.5019. The [bounded GGUF header review](examples/GGUF-HEADER-REVIEW.md)
-checks tensor extents without loading weights; both complete inventories
+(`python -S -m packreceipt gguf-header-review model.gguf` in development) checks tensor extents without loading weights; both complete inventories
 match native gguf 0.17.1, and invented overlap/unaligned layouts are refused.

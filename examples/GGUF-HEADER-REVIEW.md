@@ -37,7 +37,7 @@ The aligned control passes both; an out-of-file extent fails both.
 ## Local use (Python 3.10+, no installation or inference)
 
 ```sh
-python -S -m examples.gguf_header_review ./model.gguf
+python -S -m packreceipt gguf-header-review ./model.gguf
 ```
 
 By default the reader inspects only a bounded header and uses the size of
@@ -51,7 +51,7 @@ A separate, explicit header-only mode requires an independently obtained
 header SHA-256 and declared remote file size:
 
 ```sh
-python -S -m examples.gguf_header_review header.gguf \
+python -S -m packreceipt gguf-header-review header.gguf \
   --declared-file-size FILE_BYTES --require-header-sha256 HEADER_SHA256
 ```
 
@@ -64,3 +64,8 @@ size to 16 MiB and refuses unknown layouts. It is not a general parser or
 security scanner; skipped metadata content, payload hashes, tokenizer
 semantics, architecture completeness, runtime compatibility and memory
 requirements need separate checks. Unused gaps/tail bytes are not hashed.
+
+The supported development command also ships in newly built PackReceipt
+zipapps and wheels. The old source example remains a compatibility alias.
+From a built development zipapp: `python packreceipt-0.1.1.dev0.pyz gguf-header-review model.gguf`.
+The published v0.1.0 release is unchanged and does not provide this command.
