@@ -34,7 +34,7 @@ text-only chat fixtures with unique IDs and explicit booleans. For example:
 python -m pip install transformers==4.57.1 tokenizers==0.22.2 jinja2==3.1.6
 python -m examples.chat_token_review observe approved-tokenizer cases.json > approved.json
 python -m examples.chat_token_review observe delivered-tokenizer cases.json > delivered.json
-python -S -m examples.chat_token_review review approved.json delivered.json --require-approved-sha256 APPROVED_SHA256
+python -S -m packreceipt chat-token-review approved.json delivered.json --require-approved-sha256 APPROVED_SHA256
 ```
 
 Use an independently approved digest for APPROVED_SHA256. Review exits
@@ -47,3 +47,5 @@ must be settled. This is a finite fixture receipt, not a proof for every
 prompt, tool schema, multimodal format, tokenizer version, or model quality.
 The [normalized native observations](public-chat-token-observed.json) are
 entirely invented prompts.
+
+The review-only command runs in the development portable zipapp and installed wheel without Transformers. Observation still requires the pinned native tokenizer dependencies in the source environment.

@@ -192,6 +192,8 @@ def main(argv: list[str] | None = None) -> int:
     add_shards_arguments(sub.add_parser("gguf-shard-review",help="Review numbered GGUF shards and optional approved hashes."))
     from .generation_stop_review import add_arguments as add_stop_arguments
     add_stop_arguments(sub.add_parser("generation-stop-review",help="Compare explicitly pinned EOS token declarations."))
+    from .chat_token_review import add_review_arguments as add_chat_arguments
+    add_chat_arguments(sub.add_parser("chat-token-review",help="Compare pinned chat prompt token receipts without a tokenizer."))
     scan_parser = sub.add_parser("scan", help="Hash a folder into a SHA-256 manifest.")
     scan_parser.add_argument("folder", type=Path)
     scan_parser.add_argument("--out", required=True, type=Path)
@@ -298,6 +300,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "generation-stop-review":
             from .generation_stop_review import run_args
             return run_args(args)
+        if args.command == "chat-token-review":
+            from .chat_token_review import run_review
+            return run_review(args)
         if args.command == "scan":
             if args.label is not None and not args.label.strip():
                 raise ReceiptError("Label must not be empty.")

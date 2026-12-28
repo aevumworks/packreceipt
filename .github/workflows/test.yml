@@ -233,6 +233,8 @@ jobs:
       - name: Require source portable and installed wheel/GLB/npm receipt agreement
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_packaged_wheel_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
+      - name: Verify packaged chat-token command without skips
+        run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_packaged_chat_token_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Require independent native wheel RECORD verifier
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_record.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped"
@@ -375,6 +377,12 @@ jobs:
       - run: |
           python -B -m examples.public_chat_token_replay tokenizer-only > observed-chat-token.json
           cmp observed-chat-token.json examples/public-chat-token-observed.json
+          mkdir -p tokenizer-only/qwen3-original
+          for f in config.json tokenizer_config.json tokenizer.json; do
+            curl -fsSL --retry 2 --max-time 40 --max-filesize 20000000 "https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/$f" -o "tokenizer-only/qwen3-original/$f"
+          done
+          python -B -m examples.public_prompt_contract_replay tokenizer-only/qwen3-original > observed-prompt-contract.json
+          cmp observed-prompt-contract.json examples/public-prompt-contract-observed.json
           python -S -B -m unittest discover -s tests -p test_chat_token_review.py -v
           python -B -m examples.public_generation_stop_replay tokenizer-only > observed-generation-stop.json
           cmp observed-generation-stop.json examples/public-generation-stop-observed.json
