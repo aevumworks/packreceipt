@@ -196,6 +196,8 @@ def main(argv: list[str] | None = None) -> int:
     add_capture_pad_arguments(sub.add_parser("padded-token-capture",help="Summarize an explicit local batch of token IDs and masks."))
     from .padded_token_review import add_review_arguments as add_pad_arguments
     add_pad_arguments(sub.add_parser("padded-token-review",help="Compare pinned padded token and attention-mask receipts."))
+    from .overflow_window_review import add_arguments as add_overflow_arguments
+    add_overflow_arguments(sub.add_parser("overflow-window-review",help="Compare pinned overflow token row ownership and offsets."))
     from .chat_token_review import add_review_arguments as add_chat_arguments
     add_chat_arguments(sub.add_parser("chat-token-review",help="Compare pinned chat prompt token receipts without a tokenizer."))
     from .wheel_target_review import add_arguments as add_target_arguments
@@ -313,6 +315,9 @@ def main(argv: list[str] | None = None) -> int:
             return run_capture(args)
         if args.command == "padded-token-review":
             from .padded_token_review import run_review
+            return run_review(args)
+        if args.command == "overflow-window-review":
+            from .overflow_window_review import run_review
             return run_review(args)
         if args.command == "chat-token-review":
             from .chat_token_review import run_review

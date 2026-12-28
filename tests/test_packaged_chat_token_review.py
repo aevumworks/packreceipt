@@ -107,3 +107,20 @@ class PackagedChatTokenReview(unittest.TestCase):
                 self.assertEqual(results[0],results[1]);self.assertEqual(results[0],results[2])
                 self.assertEqual(capture.read_bytes(),body)
             print("padded-token-capture: 12 exact source/zipapp/installed controls")
+
+            rows=[{"source_id":"a","window":0,"input_ids":[1,2],"offset_mapping":[[0,1],[2,3]]},
+                  {"source_id":"b","window":0,"input_ids":[1,2],"offset_mapping":[[0,1],[2,3]]}]
+            raw=json.dumps(rows).encode()
+            approved.write_bytes(raw);pin=hashlib.sha256(raw).hexdigest()
+            swapped=json.dumps([{**r,"source_id":name} for r,name in zip(rows,("b","a"))]).encode()
+            shifted=json.dumps([{**rows[0],"offset_mapping":[[1,2],[3,4]]},rows[1]]).encode()
+            for body,h,expected in ((raw,pin,0),(swapped,pin,1),(shifted,pin,1),
+                                    (raw,"0"*64,2),(b"{}",pin,2)):
+                observed.write_bytes(body);results=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["overflow-window-review",str(approved),str(observed),
+                                      "--require-approved-sha256",h],cwd=cwd,capture_output=True,timeout=30)
+                    self.assertEqual(proc.returncode,expected,proc.stderr);results.append((proc.stdout,proc.stderr))
+                self.assertEqual(results[0],results[1]);self.assertEqual(results[0],results[2])
+                self.assertEqual(approved.read_bytes(),raw);self.assertEqual(observed.read_bytes(),body)
+            print("overflow-window-review: 15 exact source/zipapp/installed controls")

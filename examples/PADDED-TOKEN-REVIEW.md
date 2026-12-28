@@ -55,7 +55,7 @@ a claim the tokenizer itself reordered the data.
 
 ```sh
 python -B -m examples.public_overflow_window_replay tokenizer-only/qwen3-original
-python -S -B -m examples.overflow_window_receipt approved.json delivered.json --require-approved-sha256 APPROVED_SHA256
+python -S -B -m packreceipt overflow-window-review approved.json delivered.json --require-approved-sha256 APPROVED_SHA256
 ```
 
 The local review input is an ordered JSON array of explicit rows, for example
@@ -67,5 +67,7 @@ token and offset digests, not raw contents. Unknown/duplicate JSON members,
 invalid arrays or noncontiguous window ordinals fail closed. It does not
 assume a universal stride, validate original text from offsets, infer
 a source ID from equal text, or establish the quality of retrieval.
-Exit 0 matches, 1 differs, 2 unavailable. This is a source example,
-not yet a packaged PackReceipt CLI. Native replay is required in tokenizer CI.
+Exit 0 matches, 1 differs, 2 unavailable. The review command is part of the development source, generated zipapp
+and installed wheel. Fifteen source/portable/installed controls
+compare equal outputs and exit statuses. No published release changed.
+Native replay is required in tokenizer CI.
