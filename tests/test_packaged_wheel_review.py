@@ -434,6 +434,41 @@ class PackagedWheelReview(unittest.TestCase):
             self.assertEqual(archives,{p:p.read_bytes() for p in archives})
             print("npm-export-review: 18 source/zipapp/installed commands, exact agreement, zero input modification")
 
+            # Opt-in browser mode must also be identical in the packaged CLI.
+            browser_contract=root/"browser-contract.json"
+            browser_contract.write_text(json.dumps({"package":"fixture","targets":[
+                {"subpath":".","mode":"browser-import","path":"client.mjs",
+                 "sha256":hashlib.sha256(target).hexdigest()},
+                {"subpath":".","mode":"import","path":"server.mjs",
+                 "sha256":hashlib.sha256(alternate).hexdigest()}]}),encoding="utf8")
+            browser_pin=hashlib.sha256(browser_contract.read_bytes()).hexdigest()
+            for case,conditions,client,expected in [
+                ("browser-correct",{"browser":"./client.mjs","default":"./server.mjs"},target,0),
+                ("browser-shadowed",{"default":"./server.mjs","browser":"./client.mjs"},target,1),
+                ("browser-absent",{"browser":"./client.mjs","default":"./server.mjs"},None,1),
+                ("browser-wrong-bytes",{"browser":"./client.mjs","default":"./server.mjs"},alternate,1),
+            ]:
+                archive=folder/(case+".tgz")
+                members={"package/package.json":json.dumps({"name":"fixture","exports":conditions}).encode(),
+                         "package/server.mjs":alternate}
+                if client is not None:members["package/client.mjs"]=client
+                with tarfile.open(archive,"w:gz") as ar:
+                    for key,val in members.items():
+                        info=tarfile.TarInfo(key);info.size=len(val);ar.addfile(info,io.BytesIO(val))
+                before=archive.read_bytes()
+                outputs=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["npm-export-review",str(archive),str(browser_contract),
+                                                 "--require-contract-sha256",browser_pin],cwd=cwd,
+                                        timeout=60,capture_output=True)
+                    self.assertEqual(proc.returncode,expected,proc.stderr)
+                    outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                self.assertEqual(json.loads(outputs[0])["matched"],expected==0)
+                self.assertTrue(json.loads(outputs[0])["targets"][1]["matched"])
+                self.assertEqual(archive.read_bytes(),before)
+            print("npm browser export: 12 source/zipapp/installed commands, exact agreement")
+
             # SQLite metadata and reference acceptance uses the exact same command
             # on source, portable and installed builds.
             import sqlite3

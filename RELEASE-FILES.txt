@@ -334,6 +334,7 @@ tests/test_lfs_payload_review.py
 tests/test_line_ending_review.py
 tests/test_local_lock_review.py
 tests/test_manifest_pin.py
+tests/test_npm_browser_export_review.py
 tests/test_npm_export_review.py
 tests/test_npz_namespace_review.py
 tests/test_onnx_cache_route_review.py

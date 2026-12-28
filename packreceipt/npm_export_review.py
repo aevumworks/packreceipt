@@ -1,4 +1,4 @@
-"""Read-only explicit Node 24 npm export receipt for small trusted tarballs."""
+"""Read-only explicit Node 24 / opt-in esbuild browser export receipt."""
 import argparse
 import gzip
 import hashlib
@@ -52,7 +52,7 @@ def subpath(path):
     return path
 
 
-def validate_node(value, depth=0):
+def validate_node(value, depth=0, *, browser=False):
     if depth>12:
         raise ValueError("condition depth budget")
     if value is None:
@@ -62,20 +62,20 @@ def validate_node(value, depth=0):
             raise ValueError("local export target required")
         relative(value[2:])
         return
-    if not isinstance(value,dict) or not value or set(value)-CONDITIONS:
+    if not isinstance(value,dict) or not value or set(value)-(CONDITIONS | ({"browser"} if browser else set())):
         raise ValueError("unsupported export condition map")
     for child in value.values():
-        validate_node(child,depth+1)
+        validate_node(child,depth+1,browser=browser)
 
 
-def export_map(value):
+def export_map(value, *, browser=False):
     if isinstance(value,dict) and any(k.startswith(".") for k in value):
         if not value or len(value)>128:
             raise ValueError("export subpath budget")
         for k,v in value.items():
-            subpath(k);validate_node(v)
+            subpath(k);validate_node(v,browser=browser)
         return value
-    validate_node(value)
+    validate_node(value,browser=browser)
     return {".":value}
 
 
@@ -84,7 +84,8 @@ def choose(value, mode):
         return value[2:]
     if value is None:
         return None
-    active = {"default","node",mode}
+    active = ({"default","browser","import"} if mode=="browser-import"
+              else {"default","node",mode})
     # Condition object insertion order is part of Node resolution.
     for key, child in value.items():
         if key in active:
@@ -116,7 +117,7 @@ def inspect(archive_path, contract):
         if not isinstance(row,dict) or set(row)!={"subpath","mode","path","sha256"}:
             raise ValueError("approved target shape")
         key=(subpath(row["subpath"]),row["mode"])
-        if row["mode"] not in ("import","require") or key in seen:
+        if row["mode"] not in ("import","require","browser-import") or key in seen:
             raise ValueError("unsupported mode or duplicate target")
         seen.add(key);relative(row["path"])
         if not isinstance(row["sha256"],str) or not re.fullmatch("[0-9a-f]{64}",row["sha256"]):
@@ -162,7 +163,10 @@ def inspect(archive_path, contract):
         data=parse(read_file("package.json"))
         if not isinstance(data,dict) or "exports" not in data:
             raise ValueError("explicit exports required")
-        mapping=export_map(data["exports"])
+        browser=any(row["mode"]=="browser-import" for row in targets)
+        if browser and "browser" in data:
+            raise ValueError("legacy browser field mappings outside the browser export subset")
+        mapping=export_map(data["exports"],browser=browser)
         rows=[]
         for want in targets:
             actual=choose(mapping[want["subpath"]],want["mode"]) if want["subpath"] in mapping else ABSENT

@@ -23,7 +23,7 @@ python -m unittest discover -s tests -p test_npm_export_review.py -v
 
 The JSON contract is an object with `package` (package name) and `targets` (list of objects with `subpath`, `mode`, `path`, `sha256`). For example, for an independently approved CommonJS entry, use subpath `"."`, mode `"require"`, relative file path `"cjs.cjs"`, and its exact lowercase SHA-256 from the approved staging source. A subpath such as `"./feature"` can be separately approved. Do not derive approvals from the received archive.
 
-Exit 0 means selected explicit targets, file presence and approved SHA-256 values match; 1 means mismatch; 2 means evidence unavailable. The same command is included in locally built portable zipapps and installed wheels. The optional independent contract pin prevents a changed approval file from silently replacing the reference; both exact contract and artifact SHA-256 values are reported. 18 actual source/zipapp/installed invocations agree across approved, wrong binding, missing target, wrong target bytes, invalid archive and wrong approval pin cases. The tool reads a bounded trusted `package/` tar.gz, refuses ambiguous members, and never extracts or executes package code. No dependency is needed. Scope: ordinary exact local export targets, explicit subpaths, ordered nested `node`, `import`, `require` and `default` conditions; known `types` branches are inactive under ordinary Node 24 resolution (no custom conditions or TypeScript checks), and exact ASCII paths. Arrays, wildcards, custom and other conditions (including module-sync), percent encoding, legacy main lookup, ambiguous case-folded file names, and nonordinary TAR entries are outside the subset. Selected targets must be ordinary files, not directories.
+Exit 0 means selected explicit targets, file presence and approved SHA-256 values match; 1 means mismatch; 2 means evidence unavailable. The same command is included in locally built portable zipapps and installed wheels. The optional independent contract pin prevents a changed approval file from silently replacing the reference; both exact contract and artifact SHA-256 values are reported. 18 actual source/zipapp/installed invocations agree across approved, wrong binding, missing target, wrong target bytes, invalid archive and wrong approval pin cases. The tool reads a bounded trusted `package/` tar.gz, refuses ambiguous members, and never extracts or executes package code. No dependency is needed. Scope: ordinary exact local export targets, explicit subpaths, ordered nested `node`, `import`, `require` and `default` conditions; known `types` branches are inactive under ordinary Node 24 resolution (no custom conditions or TypeScript checks), and exact ASCII paths. Arrays, wildcards, custom and other conditions (including module-sync; browser requires the explicit opt-in below), percent encoding, legacy main lookup, ambiguous case-folded file names, and nonordinary TAR entries are outside the subset. Selected targets must be ordinary files, not directories.
 
 The receipt is not a full Node resolver, transitive dependency or runtime test, package security audit, provenance proof, or guarantee for all Node versions/flags/platforms. Use trusted small settled artifacts only. Native CI checks the four original packages on Linux Node 24, with no network dependency or execution of downloaded package code.
 
@@ -40,3 +40,21 @@ python -B -m examples.npm_public_replay path/to/downloads
 ```
 
 The replay verifies the SHA-512 pins and compares the exact observations in [npm-public-observed.json](npm-public-observed.json). This calibrates the explicit Node target receipt, not complete package acceptance or TypeScript type resolution. The tool accepts the common `types` branch as inactive in ordinary Node 24 resolution, while continuing to reject unsupported custom conditions and patterns.
+
+## Browser bundler versus Node: explicit opt-in
+
+With actual esbuild 0.25.12 (browser platform, explicit empty custom conditions, empty main fields and extension fallbacks), Node 24 and npm 11.21.3, three independently authored fictional tarballs all pack/install and resolve the intended server module in Node. Yet the browser bundle can select the wrong existing target or fail entirely.
+
+| Fixture | Node import | esbuild browser metafile | Receipt |
+|---|---|---|---|
+| Browser first | server.mjs | client.mjs | match |
+| Default before browser | server.mjs | server.mjs | wrong target |
+| Browser target excluded | server.mjs | build fails | missing target |
+
+Add a target with `"mode":"browser-import"` and the independently approved browser module path and SHA-256. Ordinary Node targets may be included in the same approval. This opt-in activates the bounded ordered conditions `browser`, `import`, `default` (no custom/module conditions); ordinary Node selection remains separate. The native test compares esbuild's actual input metafile to the receipt, not an invented resolution result. Legacy top-level browser mapping is refused, as are wildcards, fallback arrays and other condition keys. The tool does not implement generic bundler resolution, plugins, extension/index fallback, graph traversal, or prove runtime equivalence. It never bundles or executes inspected package code. A package can pass Node and fail the explicitly approved browser target.
+
+```bash
+root=$(mktemp -d)
+npm install --prefix "$root" --ignore-scripts --no-audit --no-fund --no-save esbuild@0.25.12
+PACKRECEIPT_ESBUILD_MODULE="$root/node_modules/esbuild" python -m unittest discover -s tests -p test_npm_browser_export_review.py -v
+```

@@ -197,6 +197,12 @@ jobs:
       - name: Require actual npm pack/install conditional export replay
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_npm_export_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
+      - name: Require actual browser versus Node export selection
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          root="$(mktemp -d)"
+          npm install --prefix "$root" --ignore-scripts --no-audit --no-fund --no-save esbuild@0.25.12
+          PACKRECEIPT_ESBUILD_MODULE="$root/node_modules/esbuild" python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_npm_browser_export_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
       - name: Require public npm artifact metadata-only resolution replay
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: |

@@ -172,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
     node_origin.add_argument("root",type=Path)
     node_origin.add_argument("contract",type=Path)
     node_origin.add_argument("--require-contract-sha256",required=True)
-    npm_parser = sub.add_parser("npm-export-review",help="Verify explicit Node 24 npm export bindings.")
+    npm_parser = sub.add_parser("npm-export-review",help="Verify explicit Node 24 and opt-in browser npm export bindings.")
     npm_parser.add_argument("archive",type=Path)
     npm_parser.add_argument("contract",type=Path)
     npm_parser.add_argument("--require-contract-sha256",help="independently approved exact contract bytes")
