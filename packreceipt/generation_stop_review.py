@@ -26,10 +26,15 @@ def read_config(path):
     if is_link(initial) or not stat.S_ISREG(initial.st_mode) or initial.st_size>MAX_CONFIG_BYTES:
         raise ValueError("ordinary bounded configuration required")
     with path.open("rb") as f:
-        if file_stamp(os.fstat(f.fileno()))!=file_stamp(initial):
+        opened=os.fstat(f.fileno())
+        # As in the folder scanner, Windows lstat/fstat may expose
+        # different ctime values. Check identity, size and mtime across
+        # APIs; compare all stamp fields within each API.
+        if file_stamp(opened)[:4]!=file_stamp(initial)[:4]:
             raise ValueError("configuration changed before reading")
         raw=f.read(MAX_CONFIG_BYTES+1)
-        if len(raw)>MAX_CONFIG_BYTES or file_stamp(os.fstat(f.fileno()))!=file_stamp(initial):
+        if (len(raw)>MAX_CONFIG_BYTES or len(raw)!=initial.st_size
+                or file_stamp(os.fstat(f.fileno()))!=file_stamp(opened)):
             raise ValueError("configuration changed during reading")
     if file_stamp(path.lstat())!=file_stamp(initial):
         raise ValueError("configuration replaced during reading")

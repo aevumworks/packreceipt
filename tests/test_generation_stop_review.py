@@ -5,7 +5,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from packreceipt.generation_stop_review import review,stop_index,eos_ids
+from packreceipt.generation_stop_review import review,stop_index,eos_ids,read_config
+from types import SimpleNamespace
+from unittest.mock import patch
 
 
 class GenerationStopTests(unittest.TestCase):
@@ -43,6 +45,30 @@ class GenerationStopTests(unittest.TestCase):
             b.unlink();b.mkdir()
             self.assertEqual(run(pin).returncode,2)
 
+
+    def test_cross_api_ctime_is_not_a_mutation(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"config.json"
+            raw=b'{"eos_token_id":2}';path.write_bytes(raw)
+            info=path.lstat()
+            fields={k:getattr(info,k) for k in
+                    ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns")}
+            # Windows lstat/fstat can disagree on ctime while the observed
+            # file handle and path are both stable. Only change that field.
+            opened=SimpleNamespace(**(fields|{"st_ctime_ns":fields["st_ctime_ns"]+1}))
+            with patch("packreceipt.generation_stop_review.os.fstat",side_effect=[opened,opened]):
+                config,pin=read_config(path)
+            self.assertEqual(config,{"eos_token_id":2})
+            self.assertEqual(pin,hashlib.sha256(raw).hexdigest())
+
+            changed=SimpleNamespace(**(fields|{"st_ctime_ns":fields["st_ctime_ns"]+2}))
+            with patch("packreceipt.generation_stop_review.os.fstat",side_effect=[opened,changed]):
+                with self.assertRaisesRegex(ValueError,"changed during"):
+                    read_config(path)
+            wrong_identity=SimpleNamespace(**(fields|{"st_ino":fields["st_ino"]+1}))
+            with patch("packreceipt.generation_stop_review.os.fstat",return_value=wrong_identity):
+                with self.assertRaisesRegex(ValueError,"changed before"):
+                    read_config(path)
 
     def test_portable_command_matches_source(self):
         from packreceipt import __version__
