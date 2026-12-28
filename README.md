@@ -908,3 +908,11 @@ and ordered merges, yet substituting only the older template on the same
 Qwen3 tokenizer changes 13 of 16 controlled chat cases. The
 [chat token receipt](examples/CHAT-TOKEN-REVIEW.md) verifies rendered text
 and exact token-ID digests against independently approved fixtures, offline.
+
+### Check named ONNX recurrent state routing
+
+Even identical shape, dtype and logical byte counts can conceal incorrectly
+connected recurrent state. Six actual CPU synthetic two-step runs all
+deliver 48 logical bytes, but positional order, layer swaps, K/V swaps or
+duplicated source state change the values. The [route receipt](examples/ONNX-CACHE-ROUTE.md)
+uses independently approved exact names and a pinned graph file.

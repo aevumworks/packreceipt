@@ -1,0 +1,328 @@
+{
+  "graph_sha256": "1937398340235668de682f4bc2f5d4ac23a08cc355dcbf9f4787ebeca4620131",
+  "runtime": "1.23.2",
+  "scope": "invented CPU recurrence; no real model or memory measurement",
+  "cases": [
+    {
+      "case": "by_name",
+      "output_shapes": [
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ]
+      ],
+      "output_logical_bytes": 48,
+      "wrong_slots": [],
+      "cli_exit": 0,
+      "route_receipt": {
+        "matched": true,
+        "approved_count": 4,
+        "observed_count": 4,
+        "duplicate_sources": [],
+        "issues": []
+      }
+    },
+    {
+      "case": "reverse_enumeration_by_name",
+      "output_shapes": [
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ]
+      ],
+      "output_logical_bytes": 48,
+      "wrong_slots": [],
+      "cli_exit": 0,
+      "route_receipt": {
+        "matched": true,
+        "approved_count": 4,
+        "observed_count": 4,
+        "duplicate_sources": [],
+        "issues": []
+      }
+    },
+    {
+      "case": "reverse_enumeration_by_position",
+      "output_shapes": [
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ]
+      ],
+      "output_logical_bytes": 48,
+      "wrong_slots": [
+        "present.0.key",
+        "present.0.value",
+        "present.1.key",
+        "present.1.value"
+      ],
+      "cli_exit": 1,
+      "route_receipt": {
+        "matched": false,
+        "approved_count": 4,
+        "observed_count": 4,
+        "duplicate_sources": [],
+        "issues": [
+          {
+            "input": "past_key_values.0.key",
+            "difference": "wrong_previous_output",
+            "expected": "present.0.key",
+            "observed": "present.1.value"
+          },
+          {
+            "input": "past_key_values.0.value",
+            "difference": "wrong_previous_output",
+            "expected": "present.0.value",
+            "observed": "present.1.key"
+          },
+          {
+            "input": "past_key_values.1.key",
+            "difference": "wrong_previous_output",
+            "expected": "present.1.key",
+            "observed": "present.0.value"
+          },
+          {
+            "input": "past_key_values.1.value",
+            "difference": "wrong_previous_output",
+            "expected": "present.1.value",
+            "observed": "present.0.key"
+          }
+        ]
+      }
+    },
+    {
+      "case": "swap_key_value",
+      "output_shapes": [
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ]
+      ],
+      "output_logical_bytes": 48,
+      "wrong_slots": [
+        "present.0.key",
+        "present.0.value"
+      ],
+      "cli_exit": 1,
+      "route_receipt": {
+        "matched": false,
+        "approved_count": 4,
+        "observed_count": 4,
+        "duplicate_sources": [],
+        "issues": [
+          {
+            "input": "past_key_values.0.key",
+            "difference": "wrong_previous_output",
+            "expected": "present.0.key",
+            "observed": "present.0.value"
+          },
+          {
+            "input": "past_key_values.0.value",
+            "difference": "wrong_previous_output",
+            "expected": "present.0.value",
+            "observed": "present.0.key"
+          }
+        ]
+      }
+    },
+    {
+      "case": "swap_layers",
+      "output_shapes": [
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ]
+      ],
+      "output_logical_bytes": 48,
+      "wrong_slots": [
+        "present.0.key",
+        "present.0.value",
+        "present.1.key",
+        "present.1.value"
+      ],
+      "cli_exit": 1,
+      "route_receipt": {
+        "matched": false,
+        "approved_count": 4,
+        "observed_count": 4,
+        "duplicate_sources": [],
+        "issues": [
+          {
+            "input": "past_key_values.0.key",
+            "difference": "wrong_previous_output",
+            "expected": "present.0.key",
+            "observed": "present.1.key"
+          },
+          {
+            "input": "past_key_values.0.value",
+            "difference": "wrong_previous_output",
+            "expected": "present.0.value",
+            "observed": "present.1.value"
+          },
+          {
+            "input": "past_key_values.1.key",
+            "difference": "wrong_previous_output",
+            "expected": "present.1.key",
+            "observed": "present.0.key"
+          },
+          {
+            "input": "past_key_values.1.value",
+            "difference": "wrong_previous_output",
+            "expected": "present.1.value",
+            "observed": "present.0.value"
+          }
+        ]
+      }
+    },
+    {
+      "case": "duplicate_source",
+      "output_shapes": [
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ]
+      ],
+      "output_logical_bytes": 48,
+      "wrong_slots": [
+        "present.0.value"
+      ],
+      "cli_exit": 1,
+      "route_receipt": {
+        "matched": false,
+        "approved_count": 4,
+        "observed_count": 4,
+        "duplicate_sources": [
+          "present.0.key"
+        ],
+        "issues": [
+          {
+            "input": "past_key_values.0.value",
+            "difference": "wrong_previous_output",
+            "expected": "present.0.value",
+            "observed": "present.0.key"
+          }
+        ]
+      }
+    }
+  ]
+}

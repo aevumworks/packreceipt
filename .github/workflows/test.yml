@@ -308,6 +308,11 @@ jobs:
           python -B -m examples.onnx_interface_replay > observed-onnx-interface-run.json
           python -c "import json; assert json.load(open('observed-onnx-interface-run.json')) == json.load(open('examples/onnx-interface-observed.json'))"
           python -S -B -m unittest discover -s tests -p 'test_onnx_interface_review.py' -v
+      - name: Require actual two-step ONNX cache route replay
+        run: |
+          python -B -m examples.onnx_cache_route_replay > observed-cache-route.json
+          cmp observed-cache-route.json examples/onnx-cache-route-observed.json
+          python -S -B -m unittest discover -s tests -p 'test_onnx_cache_route_review.py' -v
       - name: Require actual ONNX external data and CPU replay
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_onnx_external*.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==7 and not r.skipped"
   onnx-cache-public:
