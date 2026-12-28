@@ -900,3 +900,11 @@ native controls passed the same numerical and output dtype checks on ORT
 1.18.1 and 1.23.2, but profiling found 6 and 4 additional casts respectively
 in the older runtime's FP16 graphs. [Kernel dtype receipt and calibration](examples/ONNX-KERNEL-DTYPE-REVIEW.md)
 checks selected observed kernel inputs, provider and count, not full-model compatibility.
+
+### Check exact chat token delivery across tokenizer revisions
+
+Two pinned public Qwen tokenizers have identical base vocabulary mappings
+and ordered merges, yet substituting only the older template on the same
+Qwen3 tokenizer changes 13 of 16 controlled chat cases. The
+[chat token receipt](examples/CHAT-TOKEN-REVIEW.md) verifies rendered text
+and exact token-ID digests against independently approved fixtures, offline.

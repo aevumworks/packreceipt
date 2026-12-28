@@ -8,6 +8,7 @@ docs/preview.png
 examples/ALLOCATION-REVIEW.md
 examples/BAGIT-SCOPE-REPLAY.md
 examples/BROWSER-FOLDER-REVIEW.md
+examples/CHAT-TOKEN-REVIEW.md
 examples/CHECKPOINT-DELIVERY-REPLAY.md
 examples/CONTRACT-PIN-HANDOFF.md
 examples/DIRECTORY-REVIEW.md
@@ -65,6 +66,7 @@ examples/browser-folder-observed.json
 examples/browser-folder-scope-observed.json
 examples/browser_folder_replay.py
 examples/browser_folder_scope_replay.py
+examples/chat_token_review.py
 examples/checkpoint_delivery_replay.py
 examples/contract_pin_handoff.py
 examples/create_demo.py
@@ -157,6 +159,7 @@ examples/pip_wheelhouse_replay.py
 examples/preview_capability_replay.py
 examples/project_recovery_roster.py
 examples/public-box-resource-observed.json
+examples/public-chat-token-observed.json
 examples/public-import-wheel-observed.json
 examples/public-import-wheel-pins.json
 examples/public-onnx-cache-budget-observed.json
@@ -166,6 +169,7 @@ examples/public-opencv-wheel-set-observed.json
 examples/public-wheel-dependency-observed.json
 examples/public-wheel-observed.json
 examples/public_box_resource_replay.py
+examples/public_chat_token_replay.py
 examples/public_import_contract_replay.py
 examples/public_onnx_cache_budget.py
 examples/public_onnx_graph_replay.py
@@ -257,6 +261,7 @@ tests/test_allocation_review.py
 tests/test_ambiguity_report.py
 tests/test_archive_executable_receipt.py
 tests/test_bagit_scope_replay.py
+tests/test_chat_token_review.py
 tests/test_compact_report.py
 tests/test_directory_review.py
 tests/test_epub_mimetype_review.py
