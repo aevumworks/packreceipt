@@ -25,4 +25,4 @@ packages = ["packreceipt"]
 version = {attr = "packreceipt.__version__"}
 
 [tool.setuptools.package-data]
-packreceipt = ["report.css", "report.js"]
+packreceipt = ["report.css", "report.js", "node_import_review.mjs"]

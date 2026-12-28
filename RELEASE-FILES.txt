@@ -105,8 +105,10 @@ examples/line_ending_review.py
 examples/local-lock-source-observed.json
 examples/local_lock_source_replay.py
 examples/media_handoff_replay.py
+examples/node-import-cli-observed.json
 examples/node-import-observed.json
 examples/node-import-sdk-observed.json
+examples/node_import_cli_replay.py
 examples/node_import_replay.mjs
 examples/node_import_review.mjs
 examples/node_import_sdk_replay.mjs
@@ -208,6 +210,8 @@ packreceipt/core.py
 packreceipt/gltf_triangle_review.py
 packreceipt/import_origin_review.py
 packreceipt/local_lock_review.py
+packreceipt/node_import_review.mjs
+packreceipt/node_import_review.py
 packreceipt/npm_export_review.py
 packreceipt/pip_plan_matrix.py
 packreceipt/pip_plan_review.py

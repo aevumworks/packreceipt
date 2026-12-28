@@ -4,8 +4,14 @@ The [CueTax compaction clean-install failure](https://github.com/aevumworks/cuet
 was masked locally by an ancestor dependency. Packages can also select a
 different existing file for ESM vs CommonJS. Check the selected native
 resolver path and bytes against an independently approved binding instead of
-executing the dependency. The standalone source utility requires Node 24,
-and no npm install:
+executing the dependency. The packaged command requires Node 24, but no npm install.
+Supply an independently approved SHA-256 of the entire contract:
+
+```sh
+packreceipt node-import-review /absolute/approved-root approved.json --require-contract-sha256 <approved-contract-sha256>
+```
+
+The direct source helper remains available:
 
 ```sh
 node --experimental-import-meta-resolve examples/node_import_review.mjs /absolute/approved-root approved.json
@@ -20,8 +26,9 @@ are native default ESM import and CommonJS require, not custom loaders,
 bundler resolution, custom conditions or execution of selected modules. The
 resolver may consult ancestor package metadata but the receipt never reads
 selected source bytes outside the explicit root. Use only a settled,
-authorized layout; no race protection or sandbox guarantee. The utility
-is in the source bundle, not the Python wheel/zipapp CLI.
+authorized layout; no race protection or sandbox guarantee. The packaged command is the same native helper in source, zipapp and wheel;
+it requires exact contract bytes, rejects duplicate keys, and excludes inherited
+Node preload and search-path settings.
 
 ```sh
 node examples/node_import_replay.mjs
@@ -42,3 +49,11 @@ source; moving that same selection into an ancestor in a copied resolver
 fixture fails as outside_root, and removing it fails as unresolved.
 The original installation is not modified by this replay. This establishes
 one selected binding, not all transitive dependencies or runtime behavior.
+
+Verify all three distribution paths with six controls (18 commands), including
+Unicode/space paths, pinned contract, duplicate keys, wrong bytes, identical
+ancestor and missing target:
+
+```sh
+python -B -m examples.node_import_cli_replay
+```

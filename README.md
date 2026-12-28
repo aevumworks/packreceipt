@@ -871,7 +871,7 @@ without pip or installing anything:
 `python -S -B -m examples.try_import_origin` (nine CLI verdicts).
 
 [Installed Node module origin review](examples/NODE-IMPORT-REVIEW.md):
-a standalone source-only native resolver receipt checks the approved caller,
+`packreceipt node-import-review` checks the approved caller,
 import/require condition, selected root-relative path and hash without
 executing package modules. Eight synthetic cases plus the actual
 Agents SDK/MCP binding expose missing dependencies masked by ancestors.

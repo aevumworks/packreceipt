@@ -1,0 +1,1 @@
+{"changed_bytes":{"exit":1,"reason":"wrong_digest"},"duplicate_contract_key":{"exit":2,"reason":"invalid"},"exact":{"exit":0,"reason":"exact"},"missing_export":{"exit":1,"reason":"missing_target"},"same_bytes_ancestor":{"exit":1,"reason":"outside_root"},"wrong_pin":{"exit":2,"reason":"invalid"}}

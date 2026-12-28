@@ -199,6 +199,11 @@ jobs:
         run: |
           node examples/node_import_replay.mjs > observed-node-import.json
           cmp observed-node-import.json examples/node-import-observed.json
+      - name: Require packaged Node import origin CLI agreement
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -B -m examples.node_import_cli_replay > observed-node-import-cli.json
+          python -c 'import json; assert json.load(open("observed-node-import-cli.json"))==json.load(open("examples/node-import-cli-observed.json"))'
       - name: Require actual npm pack/install conditional export replay
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_npm_export_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
