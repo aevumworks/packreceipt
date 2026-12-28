@@ -128,6 +128,26 @@ class PackagedWheelReview(unittest.TestCase):
             self.assertEqual(original,{p:p.read_bytes() for p in original})
             print("wheel-review: 15 source/zipapp/installed commands, exact agreement, zero input modification")
 
+            # Native machine header evidence must also survive the packaged delivery path.
+            for label,machine,status in (("elf-x86",62,0),("elf-arm",183,1),("elf-truncated",None,2)):
+                directory=root/label;directory.mkdir()
+                path=directory/"fixture-1.0-cp312-cp312-manylinux_2_17_x86_64.whl"
+                header=bytearray(64);header[:7]=b"\x7fELF\x02\x01\x01"
+                struct.pack_into("<H",header,18,machine or 0)
+                struct.pack_into("<I",header,20,1);struct.pack_into("<H",header,52,64)
+                write_variant(path,{metadata:b"Wheel-Version: 1.0\nRoot-Is-Purelib: false\nTag: cp312-cp312-manylinux_2_17_x86_64\n",
+                                    record:b"","fixture/lib.so":bytes(header) if machine is not None else b"\x7fELF"},record)
+                before=path.read_bytes();outputs=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["wheel-review",str(path),"--require-elf64-machine","x86_64"],
+                                        cwd=cwd,capture_output=True,timeout=60)
+                    self.assertEqual(proc.returncode,status,proc.stderr);outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                if status==2:self.assertEqual(outputs[0],b"")
+                else:self.assertEqual(json.loads(outputs[0])["checks"]["elf64_machine"]["matched"],status==0)
+                self.assertEqual(path.read_bytes(),before)
+            print("wheel ELF64 review: 9 source/zipapp/installed commands, exact agreement")
+
             # Projected library collision must be checked by all delivery forms.
             from examples.wheel_spread_replay import wheel as spread_wheel, DIST, DATA, F
             for label,content,status in (("spread-good",{F:b"root",DATA+"purelib/other.txt":b"other"},0),
