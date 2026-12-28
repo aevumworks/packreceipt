@@ -10,7 +10,7 @@ import stat
 import zipfile
 import zlib
 
-from build_release import ROOT, VERSION, ENTRYPOINT, release_files
+from build_release import ROOT, VERSION, ENTRYPOINT, release_files, review_wheel_identity
 from wheel_record import review as review_record, MAX_BYTES, MAX_MEMBER, MAX_FILES
 from wheel_entrypoint_review import decode_contract, review_archive as review_entrypoints
 from wheel_tag_review import review_archive as review_tags
@@ -87,9 +87,10 @@ def review(app, bundle, wheel):
         wheel_tags = review_tags(archive, Path(wheel).name, require_universal=True)
         dependencies, dependency_digest = decode_dependencies(sources["scripts/release_dependency_contract.json"])
         wheel_dependencies = review_dependencies(archive, dependencies, dependency_digest, wheel_record)
+        wheel_identity = review_wheel_identity(archive, Path(wheel).name)
     results = {"zipapp": app_result, "source_bundle": bundle_result,
                "wheel_package": wheel_result, "wheel_record": wheel_record,
-               "wheel_console_scripts": wheel_entrypoints, "wheel_compatibility": wheel_tags, "wheel_dependencies": wheel_dependencies}
+               "wheel_console_scripts": wheel_entrypoints, "wheel_compatibility": wheel_tags, "wheel_dependencies": wheel_dependencies, "wheel_identity": wheel_identity}
     return {"scope": "packreceipt_release_set_against_approved_checkout",
             "source_version": VERSION, "matched": all(v["matched"] for v in results.values()),
             "artifact_sha256": {n: hashlib.sha256(data).hexdigest() for n, data in

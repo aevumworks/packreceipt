@@ -11,6 +11,47 @@ VERSION = runpy.run_path(str(ROOT / "packreceipt" / "__init__.py"))["__version__
 ENTRYPOINT = b"from packreceipt.__main__ import main\nraise SystemExit(main())\n"
 
 
+def review_wheel_identity(archive, filename):
+    """Exact PackReceipt identity, independently derived from approved source."""
+    stem = f"packreceipt-{VERSION}"
+    prefix = stem + ".dist-info/"
+    member = prefix + "METADATA"
+    names = archive.namelist()
+    roster_matches = ([n for n in names if n.endswith(".dist-info/METADATA")] == [member]
+                      and [n for n in names if n.endswith(".dist-info/RECORD")] == [prefix + "RECORD"]
+                      and all(n.startswith(prefix) for n in names if ".dist-info/" in n))
+    fields = {b"name": [], b"version": []}
+    if roster_matches:
+        if archive.getinfo(member).file_size > 128 * 1024:
+            raise ValueError("wheel identity metadata budget")
+        prior = None
+        for line in archive.read(member).split(b"\n"):
+            if line.endswith(b"\r"):
+                line = line[:-1]
+            if not line:
+                break
+            if b"\r" in line or b"\0" in line:
+                raise ValueError("invalid wheel identity metadata")
+            if line.startswith((b" ", b"\t")):
+                if prior in fields:
+                    raise ValueError("folded wheel identity field")
+                continue
+            field, sep, value = line.partition(b":")
+            if not sep:
+                raise ValueError("malformed wheel identity header")
+            prior = field.lower()
+            if prior in fields:
+                fields[prior].append(value.strip(b" \t"))
+    matches = {
+        "filename_matches": filename == stem + "-py3-none-any.whl",
+        "dist_info_roster_matches": roster_matches,
+        "metadata_name_matches": fields[b"name"] == [b"packreceipt"],
+        "metadata_version_matches": fields[b"version"] == [VERSION.encode("ascii")],
+    }
+    return {"scope": "exact_packreceipt_release_identity",
+            "approved_version": VERSION, "matched": all(matches.values()), **matches}
+
+
 def add_member(archive, name, data):
     # ZIP metadata otherwise depends on wall time, checkout mtime and host mode.
     info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))

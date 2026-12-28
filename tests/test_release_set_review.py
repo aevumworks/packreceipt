@@ -145,6 +145,44 @@ class ReleaseSetTest(unittest.TestCase):
             self.assertEqual(list(dependency_blocked.iterdir()),[])
             print(json.dumps({"dependency_variants_rejected":3,"prior_checks_matched":6,
                               "native_install_exits":[1,1,0],"staged_builder_exit":r.returncode}))
+            # Installer-visible identity can differ even with all seven prior checks green.
+            identity_cases=(
+                ("identity-name",good[2].name,parts[meta].replace(b"Name: packreceipt\n",b"Name: receipt-mistaken\n"),"metadata_name_matches"),
+                ("identity-version",good[2].name,parts[meta].replace(f"Version: {__version__}\n".encode(),b"Version: 9.9.9\n"),"metadata_version_matches"),
+                ("identity-filename",good[2].name.replace(__version__,"9.9.9"),parts[meta],"filename_matches"),
+                ("identity-duplicate",good[2].name,parts[meta].replace(b"Name: packreceipt\n",b"Name: packreceipt\nName: receipt-mistaken\n"),"metadata_name_matches"),
+            )
+            identity_outcomes=[]
+            for label,filename,metadata,failed_field in identity_cases:
+                folder=root/label;folder.mkdir()
+                altered=folder/filename
+                write_variant(altered,{**parts,meta:metadata},record)
+                r=subprocess.run([sys.executable,"scripts/release_set_review.py","--zipapp",str(good[0]),
+                                  "--bundle",str(good[1]),"--wheel",str(altered)],
+                                 cwd=root/"approved",capture_output=True,timeout=120)
+                self.assertEqual(r.returncode,1,r.stderr)
+                checks=json.loads(r.stdout)["checks"]
+                self.assertTrue(all(v["matched"] for k,v in checks.items() if k!="wheel_identity"))
+                self.assertFalse(checks["wheel_identity"]["matched"])
+                self.assertFalse(checks["wheel_identity"][failed_field])
+                install=subprocess.run([sys.executable,"-m","pip","install","--no-index",
+                                        "--disable-pip-version-check","--target",str(folder/"installed"),
+                                        str(altered)],cwd=root,capture_output=True,timeout=120)
+                # A stricter future pip may reject earlier. The receipt must refuse either way.
+                observed=None
+                if install.returncode==0:
+                    probe=subprocess.run([sys.executable,"-I","-c",
+                        "import importlib.metadata as m,json,sys; d,=m.distributions(path=[sys.argv[1]]); "
+                        "sys.path.insert(0,sys.argv[1]); import packreceipt; "
+                        "print(json.dumps([d.metadata.get_all('Name'),d.version,packreceipt.__version__]))",
+                        str(folder/"installed")],cwd=root,capture_output=True,check=True,timeout=30)
+                    observed=json.loads(probe.stdout)
+                    self.assertEqual(observed[2],__version__)
+                    if label=="identity-version":self.assertEqual(observed[1],"9.9.9")
+                    if label=="identity-duplicate":self.assertEqual(observed[0],["packreceipt","receipt-mistaken"])
+                identity_outcomes.append([label,install.returncode,observed])
+            print(json.dumps({"identity_variants_rejected":4,"prior_checks_matched":7,
+                              "native_install_outcomes":identity_outcomes}))
             # Intercept only the wheel produced by a genuine staged build, before inspection.
             # A fresh valid RECORD makes this a declaration failure rather than corruption.
             driver=root/"approved"/"tag_test_driver.py"
@@ -181,6 +219,22 @@ raise AssertionError("altered wheel escaped compatibility inspection")
             self.assertEqual(list(tag_blocked.iterdir()),[])
             print(json.dumps({"incompatible_tag_previous_checks_match":5,"compatibility_check_matches":False,
                               "staged_builder_exit":r.returncode,"emitted_wheels":0}))
+            # Reuse the native build interception for a metadata-only identity mutation.
+            identity_driver=root/"approved"/"identity_test_driver.py"
+            identity_driver.write_text(driver.read_text(encoding="utf-8")
+                .replace('member,=[n for n in parts if n.endswith(".dist-info/WHEEL")]',
+                         'member,=[n for n in parts if n.endswith(".dist-info/METADATA")]')
+                .replace('assert b"Tag: py3-none-any" in parts[member]',
+                         'assert b"Name: packreceipt" in parts[member]')
+                .replace('b"Tag: py3-none-any",b"Tag: cp39-cp39-win_amd64"',
+                         'b"Name: packreceipt",b"Name: receipt-mistaken"')
+                .replace("generated wheel compatibility declarations disagree with universal pure-wheel policy",
+                         "generated wheel identity disagrees with approved source"),encoding="utf-8")
+            identity_blocked=root/"identity-staged";identity_blocked.mkdir()
+            r=subprocess.run([sys.executable,str(identity_driver),str(identity_blocked)],
+                             cwd=root/"approved",capture_output=True,timeout=120)
+            self.assertEqual(r.returncode,2,r.stderr)
+            self.assertEqual(list(identity_blocked.iterdir()),[])
             self.assertEqual(saved, {p: p.read_bytes() for p in saved})
             invalid = root / "invalid.pyz"
             invalid.write_bytes(b"not a zipapp")

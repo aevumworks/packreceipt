@@ -674,7 +674,7 @@ archive, and the wheel's internal RECORD separately. The wheel's
 generated version-specific dist-info files are excluded from source
 byte comparison but remain covered by RECORD. It checks fixed bounded
 archive bytes without extracting or executing those artifacts.
-Exit 0 means all seven checks match (including the three declaration gates below); exit 1 identifies differences;
+Exit 0 means all eight checks match (including the four declaration gates below); exit 1 identifies differences;
 exit 2 means review unavailable. Reports include artifact hashes and
 changed path names. The approved source checkout is the reference,
 not a manifest reconstructed from the delivered archives.
@@ -781,6 +781,17 @@ The seventh gate rejects all three; a real staged build with an added
 dependency emits no wheel. The contract must be reviewed independently
 when changing the project's supported Python or dependency declarations.
 This checks exact selected metadata, not the solvability of a dependency graph.
+
+The eighth gate checks PackReceipt release identity: the exact wheel
+filename, unique expected dist-info roster and single Name/Version
+metadata fields against the approved source version. Four altered
+real development wheels passed the previous seven checks, including
+RECORD and dependency declarations. Offline pip rejected a wrong Name,
+but installed a wrong metadata Version, a renamed wheel, and duplicate
+Name headers. In the wrong Version case, installed distribution metadata
+reported 9.9.9 while the actual imported module reported 0.1.1.dev0.
+The exact identity gate rejects all four before distribution; it is not a
+general PEP 440 normalization or third-party wheel identity checker.
 
 The [same receipt's public-wheel calibration](examples/WHEEL-TAG-REVIEW.md#independent-public-artifact-calibration) verifies five checksum-pinned PyPI artifacts spanning pure Python, Linux ARM64, abi3, and macOS ARM64. Real directory entries are handled separately from file hashes. No wheel is installed or executed during review.
 

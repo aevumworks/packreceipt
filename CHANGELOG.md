@@ -14,6 +14,8 @@ README notice before using the older v0.1.0 download.
 - Add dependency-free `demo` and staged, inspected wheel builds.
 - Check independently approved Python floor, dependency and extra declarations
   before emitting or accepting a development release wheel.
+- Require exact release filename, dist-info roster, and single matching
+  Name and Version metadata fields.
 - Native cross-platform regressions and real archive/transfer examples
   qualify these features; scope is still explicit paths and file bytes,
   not sender authenticity, semantic correctness or atomic snapshots.

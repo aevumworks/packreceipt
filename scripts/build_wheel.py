@@ -11,7 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 import zipfile
 
-from build_release import ROOT, release_files
+from build_release import ROOT, release_files, review_wheel_identity
 from wheel_entrypoint_review import decode_contract, review_archive as review_entrypoints
 from wheel_tag_review import review_archive as review_tags
 from packreceipt.wheel_dependency_review import decode_contract as decode_dependencies, metadata_from_archive
@@ -70,6 +70,8 @@ def build(out_dir, source_date_epoch=None):
                 dependencies, _ = decode_dependencies(stream.read(128*1024+1))
             if metadata_from_archive(z) != dependencies:
                 raise ValueError("generated wheel dependency declarations disagree with release contract")
+            if not review_wheel_identity(z,wheel.name)["matched"]:
+                raise ValueError("generated wheel identity disagrees with approved source")
             actual={n for n in names if n.startswith("packreceipt/")}
             if actual!=expected or any(not (n in expected or n.startswith("packreceipt-") and ".dist-info/" in n) for n in names):
                 raise ValueError("wheel members differ from declared package scope")
