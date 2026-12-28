@@ -1,7 +1,7 @@
 """Install a tiny original fixture wheel offline; compare actual runtime origin."""
 import base64,csv,hashlib,io,json,os,subprocess,sys,tempfile,zipfile
 from pathlib import Path
-from packreceipt.import_origin_review import review
+from packreceipt.import_origin_review import review,compile_contract
 NAME="receipt_import_fixture"
 PAYLOAD=b"VALUE='approved'\n"
 def replay():
@@ -17,8 +17,8 @@ def replay():
             for name,data in parts.items():archive.writestr(name,data)
         env=dict(os.environ,PIP_NO_INDEX="1",PIP_DISABLE_PIP_VERSION_CHECK="1",PYTHONNOUSERSITE="1")
         subprocess.run([sys.executable,"-m","pip","install","--no-index","--no-deps","--target",str(installed),str(wheel)],check=True,timeout=40,env=env,capture_output=True)
-        c=root/"contract.json";c.write_text(json.dumps({"module":NAME,"root_index":1,"path":NAME+"/__init__.py","sha256":hashlib.sha256(PAYLOAD).hexdigest()}),encoding="utf8")
-        pin=hashlib.sha256(c.read_bytes()).hexdigest();rows=[]
+        c=root/"contract.json";built=compile_contract(wheel,hashlib.sha256(wheel.read_bytes()).hexdigest(),NAME,1,c)
+        pin=built["contract_sha256"];assert json.loads(c.read_bytes())["sha256"]==hashlib.sha256(PAYLOAD).hexdigest();rows=[]
         for kind in ("clean","identical_shadow","different_shadow","namespace_portion"):
             shadow=project/(NAME+".py")
             if kind=="identical_shadow":shadow.write_bytes(PAYLOAD)

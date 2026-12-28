@@ -36,3 +36,35 @@ It is not a sandbox or a guarantee of application behavior.
 python -B -m examples.import_origin_replay
 python -S -B -m unittest discover -s tests -p test_import_origin_review.py
 ```
+
+## Compile the contract from an independently pinned wheel
+
+No hand-computed member hash is required:
+
+```sh
+python -S -B -m packreceipt wheel-import-contract approved.whl --require-approved-sha256 APPROVED_WHEEL_SHA256 --module example --root-index 1 --out contract.json
+```
+
+The output is exclusively created (never overwrites an existing file).
+It includes the independently approved wheel SHA-256 and exact selected
+member digest; retain the printed contract SHA-256 for the subsequent
+review. The compiler verifies the whole pinned archive, RECORD coverage
+and matching declared purelib platform-independent tags. It only accepts
+one direct top-level `.py` or package `__init__.py` source member and
+refuses remapped purelib/platlib members, ambiguous choices, bad hashes,
+and unsupported wheel layouts. It does not install or run the wheel,
+and does not qualify the *actual* import until the explicit-root review.
+
+Two published PyPI wheels — [idna 3.10](https://pypi.org/project/idna/3.10/)
+and [six 1.17.0](https://pypi.org/project/six/1.17.0/) — were retrieved
+using their [pinned artifact hashes](public-import-wheel-pins.json),
+installed by offline pip into separate temporary folders without
+importing either. Both approved compiled contracts matched the installed
+source; copying identical bytes to an earlier project-level module did
+not match. Neither package is defective: the test changes explicit path
+order. [Recorded results](public-import-wheel-observed.json).
+
+Use trusted exact wheel artifacts in a local wheelhouse to repeat:
+```sh
+python -B -m examples.public_import_contract_replay ./wheelhouse
+```

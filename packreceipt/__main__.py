@@ -140,6 +140,12 @@ def main(argv: list[str] | None = None) -> int:
     pip_plan.add_argument("--wheelhouse",type=Path,help="also verify actual quiet flat wheelhouse contents")
     pip_plan.add_argument("--require-coinstalled-libs",action="store_true",help="also require exact shared library projection of approved selected wheels")
     pip_plan.add_argument("--max-member-mib",type=int,default=32,choices=range(32,129),metavar="[32-128]",help="explicit member budget for library projection")
+    import_contract=sub.add_parser("wheel-import-contract",help="Compile a source-import contract from one independently pinned purelib wheel.")
+    import_contract.add_argument("wheel",type=Path)
+    import_contract.add_argument("--require-approved-sha256",required=True)
+    import_contract.add_argument("--module",required=True)
+    import_contract.add_argument("--root-index",required=True,type=int)
+    import_contract.add_argument("--out",required=True,type=Path)
     origin=sub.add_parser("import-origin-review",help="Review explicit ordered roots for a pinned top-level source-module binding, without importing it.")
     origin.add_argument("contract",type=Path)
     origin.add_argument("--require-contract-sha256",required=True)
@@ -228,6 +234,11 @@ def main(argv: list[str] | None = None) -> int:
             try:result=review(args.contract,args.report,args.require_contract_sha256,args.wheelhouse,require_coinstalled_libs=args.require_coinstalled_libs,max_member_mib=args.max_member_mib)
             except Exception as error:raise ReceiptError("pip plan evidence unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True));return int(not result["matched"])
+        if args.command == "wheel-import-contract":
+            from .import_origin_review import compile_contract
+            try:result=compile_contract(args.wheel,args.require_approved_sha256,args.module,args.root_index,args.out)
+            except Exception as error:raise ReceiptError("approved wheel import contract unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return 0
         if args.command == "import-origin-review":
             from .import_origin_review import review
             try:result=review(args.contract,args.require_contract_sha256,args.root)

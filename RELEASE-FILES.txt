@@ -138,12 +138,15 @@ examples/pip_wheelhouse_replay.py
 examples/preview_capability_replay.py
 examples/project_recovery_roster.py
 examples/public-box-resource-observed.json
+examples/public-import-wheel-observed.json
+examples/public-import-wheel-pins.json
 examples/public-onnx-graph-observed.json
 examples/public-opencv-pip-plan-observed.json
 examples/public-opencv-wheel-set-observed.json
 examples/public-wheel-dependency-observed.json
 examples/public-wheel-observed.json
 examples/public_box_resource_replay.py
+examples/public_import_contract_replay.py
 examples/public_onnx_graph_replay.py
 examples/public_opencv_pip_plan_replay.py
 examples/public_opencv_wheel_set_replay.py
@@ -279,6 +282,7 @@ tests/test_try_wheel_ownership.py
 tests/test_wheel_dependency_review.py
 tests/test_wheel_elf_review.py
 tests/test_wheel_entrypoint_review.py
+tests/test_wheel_import_contract.py
 tests/test_wheel_record.py
 tests/test_wheel_resource_review.py
 tests/test_wheel_script_case_review.py

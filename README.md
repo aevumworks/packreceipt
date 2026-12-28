@@ -863,4 +863,7 @@ preserves each approved case's missing, different or exact result.
 installation may be shadowed by the project folder, even when the shadow
 has identical bytes and runtime output. The development CLI checks a
 pinned top-level source binding against explicitly ordered roots without
-importing the module. Four native installation/runtime controls.
+importing the module. Four native installation/runtime controls. Compile an
+approved import contract directly from a pinned wheel with
+`wheel-import-contract`; two real public wheel calibrations check the
+installed origin and identical-byte shadow without importing either library.
