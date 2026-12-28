@@ -118,6 +118,7 @@ The SHA-256 of the reviewed artifact is included in the JSON output.
 A passing receipt does not prove the code is safe or runs on a platform.
 See [the native tests and real public artifacts](examples/WHEEL-TAG-REVIEW.md).
 The optional [ELF64 machine header check](examples/WHEEL-TAG-REVIEW.md#optional-linux-elf-machine-header-verification) independently detects a Linux x86_64/AArch64 mislabelled binary even if RECORD, tags and pip dry-run all pass.
+Try it offline before inspecting your own files: `python -S -B -m examples.try_elf_machine` (16 CLI verdicts, eight non-executable artificial wheel-shaped packages).
 Use the [current development source ZIP](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip) or a current Git checkout for this new command.
 
 ## Use the tested development source

@@ -150,3 +150,19 @@ python -B -m examples.wheel_elf_native_replay path/to/x86.whl path/to/aarch64.wh
 Expected SHA-256 values are embedded in the replay. The original
 public artifacts are not bundled. No claim is made about a defect in
 MarkupSafe or pip: pip correctly uses the declared tags for its plan.
+
+### Try the machine check without downloading a wheel
+
+```sh
+python -S -B -m examples.try_elf_machine
+```
+
+The install-free trial creates eight small **non-executable** synthetic
+wheel-shaped ZIP fixtures in a temporary directory. All eight pass
+existing self RECORD and matching tag checks. The explicit ELF gate
+accepts matching x86 and ARM, rejects the relabelled ARM binary,
+wrong target architecture, mixed hidden ELF header, non-ELF shared
+object and absence of ELF, and refuses a truncated header. Sixteen actual
+CLI verdicts are compared to independent expectations, and all fixture
+bytes remain unchanged. There is no pip, network, package loading, or
+installation. The real MarkupSafe control above is separate.
