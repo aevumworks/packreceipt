@@ -293,6 +293,7 @@ scripts/build_wheel.py
 scripts/gltf_triangle_review.py
 scripts/installed_smoke.py
 scripts/release_console_contract.json
+scripts/release_dependency_contract.json
 scripts/release_set_review.py
 scripts/wheel_entrypoint_review.py
 scripts/wheel_record.py

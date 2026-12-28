@@ -674,7 +674,7 @@ archive, and the wheel's internal RECORD separately. The wheel's
 generated version-specific dist-info files are excluded from source
 byte comparison but remain covered by RECORD. It checks fixed bounded
 archive bytes without extracting or executing those artifacts.
-Exit 0 means all six checks match (including the two declaration gates below); exit 1 identifies differences;
+Exit 0 means all seven checks match (including the three declaration gates below); exit 1 identifies differences;
 exit 2 means review unavailable. Reports include artifact hashes and
 changed path names. The approved source checkout is the reference,
 not a manifest reconstructed from the delivered archives.
@@ -691,7 +691,7 @@ The following are real receipt outcomes:
 | Mixed, changed standalone | different | different | match | match | 1 |
 | Entire changed set | different | different | different | match | 1 |
 
-This does not authenticate the sender, check dependency compatibility,
+This does not authenticate the sender, resolve dependency compatibility,
 prove the generated metadata's semantics, or replace an installed
 runtime smoke test. Use trusted settled inputs; the archive byte
 limit is 128 MiB per artifact, ordinary members 32 MiB each, no more
@@ -768,6 +768,19 @@ wheel rewrites with recalculated RECORD pass the five prior release-set
 checks but fail `wheel_compatibility`. A staged build with changed tag
 metadata is rejected before writing a wheel. This is a declaration gate,
 not proof of actual cross-platform runtime behavior.
+
+The release builder and release-set checker also compare exact declared
+`Requires-Python`, `Requires-Dist` and `Provides-Extra` against the independent
+[saved dependency contract](scripts/release_dependency_contract.json).
+Three deliberately altered copies of the actual development wheel retained
+identical package bytes, command entry points, compatibility tags and a
+recomputed valid RECORD. The former six checks accepted all three.
+Actual offline pip installation under Python 3.12 rejected the changed
+Python floor and missing dependency, but accepted the unexpected extra.
+The seventh gate rejects all three; a real staged build with an added
+dependency emits no wheel. The contract must be reviewed independently
+when changing the project's supported Python or dependency declarations.
+This checks exact selected metadata, not the solvability of a dependency graph.
 
 The [same receipt's public-wheel calibration](examples/WHEEL-TAG-REVIEW.md#independent-public-artifact-calibration) verifies five checksum-pinned PyPI artifacts spanning pure Python, Linux ARM64, abi3, and macOS ARM64. Real directory entries are handled separately from file hashes. No wheel is installed or executed during review.
 

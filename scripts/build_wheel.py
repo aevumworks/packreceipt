@@ -14,6 +14,7 @@ import zipfile
 from build_release import ROOT, release_files
 from wheel_entrypoint_review import decode_contract, review_archive as review_entrypoints
 from wheel_tag_review import review_archive as review_tags
+from packreceipt.wheel_dependency_review import decode_contract as decode_dependencies, metadata_from_archive
 
 
 def wheel_timestamp(epoch):
@@ -65,6 +66,10 @@ def build(out_dir, source_date_epoch=None):
                 raise ValueError("generated console scripts disagree with release contract")
             if not review_tags(z,wheel.name,require_universal=True)["matched"]:
                 raise ValueError("generated wheel compatibility declarations disagree with universal pure-wheel policy")
+            with (source/"scripts/release_dependency_contract.json").open("rb") as stream:
+                dependencies, _ = decode_dependencies(stream.read(128*1024+1))
+            if metadata_from_archive(z) != dependencies:
+                raise ValueError("generated wheel dependency declarations disagree with release contract")
             actual={n for n in names if n.startswith("packreceipt/")}
             if actual!=expected or any(not (n in expected or n.startswith("packreceipt-") and ".dist-info/" in n) for n in names):
                 raise ValueError("wheel members differ from declared package scope")

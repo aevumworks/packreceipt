@@ -33,7 +33,7 @@ def release_files():
                 "packreceipt/pip_plan_review.py", "packreceipt/local_lock_review.py", "packreceipt/portability.py", "packreceipt/report.py", "packreceipt/sqlite_fk_review.py",
                 "packreceipt/wheel_record.py", "packreceipt/wheel_tag_review.py",
                 "packreceipt/wheel_entrypoint_review.py", "packreceipt/wheel_review.py",
-                "packreceipt/wheel_dependency_review.py",
+                "packreceipt/wheel_dependency_review.py", "scripts/release_dependency_contract.json",
                 "packreceipt/report.css", "packreceipt/report.js"}
     if not required <= set(names):
         raise ValueError("release manifest omits required paths")

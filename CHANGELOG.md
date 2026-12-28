@@ -12,6 +12,8 @@ README notice before using the older v0.1.0 download.
   HTML, Unicode control-character and multilingual path search handling.
 - Add conservative `portability` and `windows-names` manifest reviews.
 - Add dependency-free `demo` and staged, inspected wheel builds.
+- Check independently approved Python floor, dependency and extra declarations
+  before emitting or accepting a development release wheel.
 - Native cross-platform regressions and real archive/transfer examples
   qualify these features; scope is still explicit paths and file bytes,
   not sender authenticity, semantic correctness or atomic snapshots.

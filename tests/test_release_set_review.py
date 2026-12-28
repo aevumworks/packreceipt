@@ -108,6 +108,43 @@ class ReleaseSetTest(unittest.TestCase):
                 checks=json.loads(r.stdout)["checks"]
                 self.assertTrue(all(v["matched"] for k,v in checks.items() if k!="wheel_compatibility"))
                 self.assertFalse(checks["wheel_compatibility"]["matched"])
+            # Same code, entry points, tags and a freshly repaired RECORD do not
+            # imply the approved installation dependencies or Python floor.
+            meta,=[n for n in parts if n.endswith(".dist-info/METADATA")]
+            line=b"Requires-Python: >=3.10"
+            self.assertIn(line,parts[meta])
+            for label,replacement,expected_install in (
+                    ("requires-python",b"Requires-Python: >=99",1),
+                    ("requires-dist",line+b"\nRequires-Dist: receipt-fixture-missing==0.0.1",1),
+                    ("provides-extra",line+b"\nProvides-Extra: phantom",0)):
+                folder=root/label;folder.mkdir()
+                altered=folder/good[2].name
+                write_variant(altered,{**parts,meta:parts[meta].replace(line,replacement)},record)
+                r=subprocess.run([sys.executable,"scripts/release_set_review.py","--zipapp",str(good[0]),
+                                  "--bundle",str(good[1]),"--wheel",str(altered)],
+                                 cwd=root/"approved",capture_output=True,timeout=120)
+                self.assertEqual(r.returncode,1,r.stderr)
+                checks=json.loads(r.stdout)["checks"]
+                self.assertTrue(all(v["matched"] for k,v in checks.items() if k!="wheel_dependencies"))
+                self.assertFalse(checks["wheel_dependencies"]["matched"])
+                install=subprocess.run([sys.executable,"-m","pip","install","--no-index",
+                                        "--disable-pip-version-check","--target",str(folder/"installed"),
+                                        str(altered)],cwd=root,capture_output=True,timeout=120)
+                self.assertEqual(install.returncode,expected_install,install.stderr)
+            wrong_dependency_src=root/"wrong-dependency-source"
+            shutil.copytree(root/"approved",wrong_dependency_src)
+            project=wrong_dependency_src/"pyproject.toml"
+            text=project.read_text(encoding="utf-8")
+            self.assertIn('dependencies = []',text)
+            project.write_text(text.replace('dependencies = []',
+                               'dependencies = ["receipt-fixture-missing==0.0.1"]'),encoding="utf-8")
+            dependency_blocked=root/"dependency-staged";dependency_blocked.mkdir()
+            r=subprocess.run([sys.executable,"scripts/build_wheel.py","--out-dir",str(dependency_blocked)],
+                             cwd=wrong_dependency_src,capture_output=True,timeout=120)
+            self.assertEqual(r.returncode,2,r.stderr)
+            self.assertEqual(list(dependency_blocked.iterdir()),[])
+            print(json.dumps({"dependency_variants_rejected":3,"prior_checks_matched":6,
+                              "native_install_exits":[1,1,0],"staged_builder_exit":r.returncode}))
             # Intercept only the wheel produced by a genuine staged build, before inspection.
             # A fresh valid RECORD makes this a declaration failure rather than corruption.
             driver=root/"approved"/"tag_test_driver.py"
