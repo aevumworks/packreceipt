@@ -92,6 +92,7 @@ examples/folder_scale_replay.py
 examples/generation_stop_review.py
 examples/gguf_header_review.py
 examples/gguf_shards_native.py
+examples/gguf_token_binding_review.py
 examples/git_tree_zip_review.py
 examples/glb-resource-observed.json
 examples/gltf-default-scene-observed.json
@@ -172,6 +173,7 @@ examples/public-box-resource-observed.json
 examples/public-chat-token-observed.json
 examples/public-generation-stop-observed.json
 examples/public-gguf-header-observed.json
+examples/public-gguf-token-binding-observed.json
 examples/public-import-wheel-observed.json
 examples/public-import-wheel-pins.json
 examples/public-onnx-cache-budget-observed.json
@@ -184,6 +186,7 @@ examples/public_box_resource_replay.py
 examples/public_chat_token_replay.py
 examples/public_generation_stop_replay.py
 examples/public_gguf_header_replay.py
+examples/public_gguf_token_binding_replay.py
 examples/public_import_contract_replay.py
 examples/public_onnx_cache_budget.py
 examples/public_onnx_graph_replay.py
@@ -293,6 +296,7 @@ tests/test_first_use.py
 tests/test_generation_stop_review.py
 tests/test_gguf_header_review.py
 tests/test_gguf_shard_review.py
+tests/test_gguf_token_binding_review.py
 tests/test_git_tar_transport_replay.py
 tests/test_gitlink_archive_replay.py
 tests/test_glb_resource_manifest_review.py

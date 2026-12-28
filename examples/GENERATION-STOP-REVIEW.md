@@ -35,3 +35,28 @@ deployment. Exit 0 = same declared set; 1 = differs; 2 = invalid/unpinned.
 
 [Native offline replay](public_generation_stop_replay.py) |
 [Recorded proof](public-generation-stop-observed.json).
+
+## Distinguish GGUF declared IDs from runtime stopping policy
+
+The separate public [Qwen2.5-1.5B-Instruct-GGUF revision](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/tree/91cad51170dc346986eccefdc2dd33a9da36ead9)
+Q4_K_M and Q8_0 exact headers are also reviewed with actual GGUFReader
+0.17.1 against sparse, invented tensor placeholders. Both declare
+EOS 151645, BOS/pad 151643; both strings are respectively
+`<|im_end|>` and `<|endoftext|>`, and both have token type 3 (control).
+All four selected ID/text/type bindings match the independent native
+reader, despite different weight quantization declarations.
+
+This is **not** a conclusion that a GGUF inference runtime omits the
+secondary EOG marker: runtime-specific EOG classification can use
+other metadata, control-token semantics or overrides. The format
+declarations are distinct from the explicit Transformers generation
+config, and a runtime's effective stop set needs separate evidence.
+
+```sh
+python -S -B -m examples.gguf_token_binding_review exact-header.gguf --declared-file-size APPROVED_SIZE --require-header-sha256 APPROVED_HEADER_SHA --token-id 151643 --token-id 151645
+```
+
+The example returns selected token-byte digests and types, plus declared
+role IDs. It requires an exact pinned bounded header and reads no
+weight payloads. [Native replay](public_gguf_token_binding_replay.py)
+and [recorded proof](public-gguf-token-binding-observed.json).

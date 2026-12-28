@@ -402,5 +402,8 @@ jobs:
           python -B -m examples.public_gguf_header_replay gguf-headers > observed-gguf-header.json
           cmp observed-gguf-header.json examples/public-gguf-header-observed.json
           python -S -B -m unittest discover -s tests -p test_gguf_header_review.py -v
+          python -B -m examples.public_gguf_token_binding_replay gguf-headers > observed-gguf-token-binding.json
+          cmp observed-gguf-token-binding.json examples/public-gguf-token-binding-observed.json
+          python -S -B -m unittest discover -s tests -p test_gguf_token_binding_review.py -v
           python -B -m examples.gguf_shards_native
           python -S -B -m unittest discover -s tests -p test_gguf_shard_review.py -v

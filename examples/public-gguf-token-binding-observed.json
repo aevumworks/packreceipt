@@ -1,0 +1,62 @@
+{
+  "declared_marker_spellings": {
+    "151643": "<|endoftext|>",
+    "151645": "<|im_end|>"
+  },
+  "inference_executed": false,
+  "runtime_eog_set_inferred": false,
+  "variants": [
+    {
+      "native_matches": 2,
+      "receipt": {
+        "declared_role_ids": {
+          "tokenizer.ggml.bos_token_id": 151643,
+          "tokenizer.ggml.eos_token_id": 151645,
+          "tokenizer.ggml.padding_token_id": 151643
+        },
+        "header_sha256": "a963f9f316cd6835a531d7029b1877179e243be703cf9f924cdcddefe3dd4723",
+        "scope": "declarations_only_not_runtime_stop_policy",
+        "tokens": [
+          {
+            "id": 151643,
+            "token_type": 3,
+            "utf8_sha256": "3d0c1cf596181258a003e9f95c836c765d44353532e67c70d7dff48b05f64840"
+          },
+          {
+            "id": 151645,
+            "token_type": 3,
+            "utf8_sha256": "d6b60b51acc9448b15da9cb03f644d0ec8c410e37735817f39e15764aa75a37f"
+          }
+        ],
+        "vocabulary_count": 151936
+      },
+      "variant": "q4_k_m"
+    },
+    {
+      "native_matches": 2,
+      "receipt": {
+        "declared_role_ids": {
+          "tokenizer.ggml.bos_token_id": 151643,
+          "tokenizer.ggml.eos_token_id": 151645,
+          "tokenizer.ggml.padding_token_id": 151643
+        },
+        "header_sha256": "ff9c09106337ff87344c6502a079ed492b0b9be32c9dd835dfebf061b8791f96",
+        "scope": "declarations_only_not_runtime_stop_policy",
+        "tokens": [
+          {
+            "id": 151643,
+            "token_type": 3,
+            "utf8_sha256": "3d0c1cf596181258a003e9f95c836c765d44353532e67c70d7dff48b05f64840"
+          },
+          {
+            "id": 151645,
+            "token_type": 3,
+            "utf8_sha256": "d6b60b51acc9448b15da9cb03f644d0ec8c410e37735817f39e15764aa75a37f"
+          }
+        ],
+        "vocabulary_count": 151936
+      },
+      "variant": "q8_0"
+    }
+  ]
+}
