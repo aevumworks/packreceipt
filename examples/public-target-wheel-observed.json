@@ -1,0 +1,134 @@
+{
+  "pip_version": "26.3",
+  "results": [
+    {
+      "metadata_versions": [
+        "3.10"
+      ],
+      "mode": "fresh",
+      "pip": {
+        "existing_directory_warning": false,
+        "exit": 0,
+        "success_message": true
+      },
+      "receipt": {
+        "expected_roster": [
+          {
+            "directory": "idna-3.10.dist-info",
+            "name": "idna",
+            "version": "3.10"
+          }
+        ],
+        "issues": [],
+        "matched": true,
+        "metadata_members": 3,
+        "observed_roster": [
+          {
+            "directory": "idna-3.10.dist-info",
+            "name": "idna",
+            "version": "3.10"
+          }
+        ],
+        "payload_members": 9,
+        "scope": "pinned_direct_purelib_target"
+      }
+    },
+    {
+      "metadata_versions": [
+        "3.10",
+        "3.9"
+      ],
+      "mode": "plain",
+      "pip": {
+        "existing_directory_warning": true,
+        "exit": 0,
+        "success_message": true
+      },
+      "receipt": {
+        "expected_roster": [
+          {
+            "directory": "idna-3.10.dist-info",
+            "name": "idna",
+            "version": "3.10"
+          }
+        ],
+        "issues": [
+          {
+            "group": "payload",
+            "path": "idna/core.py",
+            "status": "wrong_bytes"
+          },
+          {
+            "group": "payload",
+            "path": "idna/idnadata.py",
+            "status": "wrong_bytes"
+          },
+          {
+            "group": "payload",
+            "path": "idna/package_data.py",
+            "status": "wrong_bytes"
+          },
+          {
+            "group": "payload",
+            "path": "idna/uts46data.py",
+            "status": "wrong_bytes"
+          }
+        ],
+        "matched": false,
+        "metadata_members": 3,
+        "observed_roster": [
+          {
+            "directory": "idna-3.10.dist-info",
+            "name": "idna",
+            "version": "3.10"
+          },
+          {
+            "directory": "idna-3.9.dist-info",
+            "name": "idna",
+            "version": "3.9"
+          }
+        ],
+        "payload_members": 9,
+        "scope": "pinned_direct_purelib_target"
+      }
+    },
+    {
+      "metadata_versions": [
+        "3.10",
+        "3.9"
+      ],
+      "mode": "upgrade",
+      "pip": {
+        "existing_directory_warning": false,
+        "exit": 0,
+        "success_message": true
+      },
+      "receipt": {
+        "expected_roster": [
+          {
+            "directory": "idna-3.10.dist-info",
+            "name": "idna",
+            "version": "3.10"
+          }
+        ],
+        "issues": [],
+        "matched": false,
+        "metadata_members": 3,
+        "observed_roster": [
+          {
+            "directory": "idna-3.10.dist-info",
+            "name": "idna",
+            "version": "3.10"
+          },
+          {
+            "directory": "idna-3.9.dist-info",
+            "name": "idna",
+            "version": "3.9"
+          }
+        ],
+        "payload_members": 9,
+        "scope": "pinned_direct_purelib_target"
+      }
+    }
+  ]
+}

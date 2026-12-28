@@ -227,6 +227,14 @@ jobs:
         run: |
           python -m pip install pip==26.3
           python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_spread_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
+      - name: Require actual pip target update roster replay
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          mkdir -p wheel-target-only
+          curl -fsSL --retry 2 --max-time 40 https://files.pythonhosted.org/packages/6d/15/61933d1999bc5ad8cad612d67f02fa5b16a423076ea0816e39c2e797af12/idna-3.9-py3-none-any.whl -o wheel-target-only/idna-3.9-py3-none-any.whl
+          curl -fsSL --retry 2 --max-time 40 https://files.pythonhosted.org/packages/76/c6/c88e154df9c4e1a2a66ccf0005a88dfb2650c1dffb6f5ce603dfbd452ce3/idna-3.10-py3-none-any.whl -o wheel-target-only/idna-3.10-py3-none-any.whl
+          python -B -m examples.public_target_wheel_replay wheel-target-only > observed-wheel-target.json
+          cmp observed-wheel-target.json examples/public-target-wheel-observed.json
       - name: Require native wheel set shared path replay
         if: matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_set_spread_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped"

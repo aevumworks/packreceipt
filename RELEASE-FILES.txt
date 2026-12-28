@@ -59,6 +59,7 @@ examples/WHEEL-DEPENDENCY-REVIEW.md
 examples/WHEEL-RESOURCE-REVIEW.md
 examples/WHEEL-SPREAD-REVIEW.md
 examples/WHEEL-TAG-REVIEW.md
+examples/WHEEL-TARGET-REVIEW.md
 examples/WINDOWS-NAME-REVIEW.md
 examples/XLSX-DECLARATION-HANDOFF.md
 examples/ZIP-MANIFEST-REVIEW.md
@@ -182,6 +183,8 @@ examples/public-onnx-graph-observed.json
 examples/public-opencv-pip-plan-observed.json
 examples/public-opencv-wheel-set-observed.json
 examples/public-prompt-contract-observed.json
+examples/public-target-wheel-observed.json
+examples/public-target-wheel-pins.json
 examples/public-wheel-dependency-observed.json
 examples/public-wheel-observed.json
 examples/public_box_resource_replay.py
@@ -196,6 +199,7 @@ examples/public_opencv_pip_plan_replay.py
 examples/public_opencv_wheel_set_replay.py
 examples/public_prompt_contract_replay.py
 examples/public_safetensors_header_review.py
+examples/public_target_wheel_replay.py
 examples/public_wheel_dependency_replay.py
 examples/public_wheel_replay.py
 examples/qwen_public_header_replay.py
@@ -270,6 +274,7 @@ packreceipt/wheel_script_case_review.py
 packreceipt/wheel_set_spread_review.py
 packreceipt/wheel_spread_review.py
 packreceipt/wheel_tag_review.py
+packreceipt/wheel_target_review.py
 pyproject.toml
 scripts/action_verify.py
 scripts/build_release.py
@@ -355,6 +360,7 @@ tests/test_wheel_script_case_review.py
 tests/test_wheel_set_spread_review.py
 tests/test_wheel_spread_review.py
 tests/test_wheel_tag_review.py
+tests/test_wheel_target_review.py
 tests/test_windows_name_review.py
 tests/test_zip_manifest_review.py
 tests/test_zip_unicode_policy.py

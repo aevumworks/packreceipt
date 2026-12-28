@@ -21,6 +21,10 @@ The current development report shows literal escapes for filename control charac
 > `--force`** with v0.1.0, and prefer the corrected source for verification
 > of externally generated manifests. The [legacy v0.1.0 download](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0) is unchanged.
 
+## Verify an updated pip target
+
+[Native pip target receipt](examples/WHEEL-TARGET-REVIEW.md) (`packreceipt wheel-target-review`): all three real idna installs report success; only a clean target has both matching payload and a single approved metadata version. Read-only and dependency-free.
+
 ## Check the actual prompt before model inference
 
 [Qwen3 prompt contract replay](examples/PROMPT-CONTRACT-REPLAY.md): identical tokenizer artifacts, but omitted or string-valued thinking flags change the rendered token sequence. Three approved and nine negative fictional controls use actual Transformers 4.57.1, without weights or inference. The dependency-free `packreceipt chat-token-review approved.json observed.json --require-approved-sha256 SHA256` command now also accepts the separately captured receipts in source, portable and installed forms.
