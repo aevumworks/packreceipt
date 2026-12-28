@@ -3,12 +3,15 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from examples.onnx_external_range_review import graph_bytes
+from examples.onnx_external_range_review import graph_bytes, MAX_GRAPH
 
 MAX_PORTS=4096
 def observe(path):
+    return observe_bytes(graph_bytes(Path(path)))
+
+def observe_bytes(data):
     import onnx
-    data=graph_bytes(Path(path))
+    if type(data) is not bytes or not data or len(data)>MAX_GRAPH:raise ValueError("graph byte budget")
     try:model=onnx.load_model_from_string(data)
     except Exception as exc:raise ValueError("invalid ONNX graph") from exc
     graph=model.graph

@@ -31,6 +31,7 @@ examples/MEDIA-HANDOFF-REPLAY.md
 examples/NODE-IMPORT-REVIEW.md
 examples/NPM-EXPORT-REVIEW.md
 examples/NPZ-NAMESPACE-REVIEW.md
+examples/ONNX-CACHE-BUDGET.md
 examples/ONNX-EXTERNAL-RANGE-REVIEW.md
 examples/ONNX-INTERFACE-REVIEW.md
 examples/PDF-ATTACHMENT-HANDOFF.md
@@ -135,6 +136,7 @@ examples/onnx-interface-observed.json
 examples/onnx_external_range_review.py
 examples/onnx_interface_replay.py
 examples/onnx_interface_review.py
+examples/onnx_port_budget.py
 examples/pdf_attachment_handoff.py
 examples/pip-lock-observed.json
 examples/pip-plan-library-observed.json
@@ -152,6 +154,7 @@ examples/project_recovery_roster.py
 examples/public-box-resource-observed.json
 examples/public-import-wheel-observed.json
 examples/public-import-wheel-pins.json
+examples/public-onnx-cache-budget-observed.json
 examples/public-onnx-graph-observed.json
 examples/public-opencv-pip-plan-observed.json
 examples/public-opencv-wheel-set-observed.json
@@ -159,6 +162,7 @@ examples/public-wheel-dependency-observed.json
 examples/public-wheel-observed.json
 examples/public_box_resource_replay.py
 examples/public_import_contract_replay.py
+examples/public_onnx_cache_budget.py
 examples/public_onnx_graph_replay.py
 examples/public_opencv_pip_plan_replay.py
 examples/public_opencv_wheel_set_replay.py
@@ -274,6 +278,7 @@ tests/test_npz_namespace_review.py
 tests/test_onnx_external_range_review.py
 tests/test_onnx_external_shape_length.py
 tests/test_onnx_interface_review.py
+tests/test_onnx_port_budget.py
 tests/test_packaged_wheel_review.py
 tests/test_packreceipt.py
 tests/test_pip_plan_library_replay.py

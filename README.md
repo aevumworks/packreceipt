@@ -885,3 +885,10 @@ dimensions, and overridable initializer declarations can change
 without changing a weight. The metadata-only receipt verifies the
 approved tensor interface, with optional consistent symbolic rename,
 and never runs an untrusted delivered model or loads external weights.
+
+**Quantized weights ≠ quantized cache:** [actual pinned ONNX cache budget
+comparison](examples/ONNX-CACHE-BUDGET.md) checks four public graph
+headers without external weights. The two Llama-3.2-1B variants at
+batch 1 / past 4096 declare 128 MiB (FP16) versus 256 MiB (Q4) logical
+past-input cache tensors because their declared cache dtypes differ.
+This is a metadata-only preflight, not measured VRAM.
