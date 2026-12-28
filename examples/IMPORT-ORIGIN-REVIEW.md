@@ -68,3 +68,24 @@ Use trusted exact wheel artifacts in a local wheelhouse to repeat:
 ```sh
 python -B -m examples.public_import_contract_replay ./wheelhouse
 ```
+
+## Try without pip or any package installation
+
+From this development source tree, Python 3.10+:
+
+```sh
+python -S -B -m examples.try_import_origin
+```
+
+The command builds a tiny fictional wheel and a separate simulated
+installation directory from original fixture bytes. The payload would
+raise immediately if imported; neither the wheel nor its source is
+installed or executed. It calls the actual PackReceipt development CLI
+nine times: wrong wheel pin, approved compilation, refused overwrite,
+approved binding, identical-byte shadow, different-byte shadow,
+namespace-only prefix, wrong contract pin, and missing binding.
+Expected return codes: `2,0,2,0,1,1,0,2,1`.
+[Independent expected trial output](try-import-origin-observed.json).
+All fixtures and outputs are temporary; the wheel and compiled
+contract hashes remain unchanged. This is a no-install scope demo,
+not a substitute for the separate actual pip installation research.

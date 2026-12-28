@@ -167,8 +167,10 @@ examples/supplement_receipt.py
 examples/svg_image_manifest_review.py
 examples/tar_manifest_review.py
 examples/try-elf-machine-observed.json
+examples/try-import-origin-observed.json
 examples/try-wheel-ownership-observed.json
 examples/try_elf_machine.py
+examples/try_import_origin.py
 examples/try_local_lock.py
 examples/try_receipts.py
 examples/try_wheel_ownership.py
@@ -278,6 +280,7 @@ tests/test_supplement_receipt.py
 tests/test_svg_image_manifest_review.py
 tests/test_tar_manifest_review.py
 tests/test_try_elf_machine.py
+tests/test_try_import_origin.py
 tests/test_try_wheel_ownership.py
 tests/test_wheel_dependency_review.py
 tests/test_wheel_elf_review.py

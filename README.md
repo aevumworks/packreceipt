@@ -866,4 +866,6 @@ pinned top-level source binding against explicitly ordered roots without
 importing the module. Four native installation/runtime controls. Compile an
 approved import contract directly from a pinned wheel with
 `wheel-import-contract`; two real public wheel calibrations check the
-installed origin and identical-byte shadow without importing either library.
+installed origin and identical-byte shadow without importing either library. Try
+without pip or installing anything:
+`python -S -B -m examples.try_import_origin` (nine CLI verdicts).

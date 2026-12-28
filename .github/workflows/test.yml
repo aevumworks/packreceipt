@@ -24,6 +24,10 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -m pip install safetensors==0.6.2 numpy==2.3.5
       - run: python -m unittest discover -s tests -v
+      - name: Require no-install import provenance quickstart
+        run: |
+          python -S -B -m examples.try_import_origin > observed-try-import.json
+          python -c "import json;assert json.load(open('observed-try-import.json',encoding='utf-8-sig'))==json.load(open('examples/try-import-origin-observed.json'))"
       - name: Require native offline wheel import-binding replay
         run: |
           python -B -m examples.import_origin_replay > observed-import-origin.json
