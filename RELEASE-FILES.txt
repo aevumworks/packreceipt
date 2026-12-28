@@ -167,6 +167,7 @@ examples/verify-folder-in-browser.html
 examples/wheel-dependency-observed.json
 examples/wheel-elf-native-observed.json
 examples/wheel-entrypoint-observed.json
+examples/wheel-script-case-observed.json
 examples/wheel-set-spread-observed.json
 examples/wheel-spread-observed.json
 examples/wheel-tag-observed.json
@@ -176,6 +177,7 @@ examples/wheel_entrypoint_replay.py
 examples/wheel_record_replay.py
 examples/wheel_resource_replay.py
 examples/wheel_resource_review.py
+examples/wheel_script_case_replay.py
 examples/wheel_set_spread_replay.py
 examples/wheel_spread_replay.py
 examples/wheel_tag_replay.py
@@ -200,6 +202,7 @@ packreceipt/wheel_elf_review.py
 packreceipt/wheel_entrypoint_review.py
 packreceipt/wheel_record.py
 packreceipt/wheel_review.py
+packreceipt/wheel_script_case_review.py
 packreceipt/wheel_set_spread_review.py
 packreceipt/wheel_spread_review.py
 packreceipt/wheel_tag_review.py
@@ -268,6 +271,7 @@ tests/test_wheel_elf_review.py
 tests/test_wheel_entrypoint_review.py
 tests/test_wheel_record.py
 tests/test_wheel_resource_review.py
+tests/test_wheel_script_case_review.py
 tests/test_wheel_set_spread_review.py
 tests/test_wheel_spread_review.py
 tests/test_wheel_tag_review.py

@@ -148,6 +148,20 @@ class PackagedWheelReview(unittest.TestCase):
                 self.assertEqual(path.read_bytes(),before)
             print("wheel ELF64 review: 9 source/zipapp/installed commands, exact agreement")
 
+            for label,script,status in (("script-unique","Other",0),("script-case-alias","Fixture",1)):
+                directory=root/label;directory.mkdir()
+                path=directory/approved.name
+                write_variant(path,{**source,"fixture-1.0.data/scripts/"+script:b"not executable fixture"},record)
+                before=path.read_bytes();outputs=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["wheel-review",str(path),"--require-posix-script-case-unique"],
+                                        cwd=cwd,capture_output=True,timeout=60)
+                    self.assertEqual(proc.returncode,status,proc.stderr);outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                self.assertEqual(json.loads(outputs[0])["checks"]["posix_script_case_unique"]["matched"],status==0)
+                self.assertEqual(path.read_bytes(),before)
+            print("wheel script case review: 6 source/zipapp/installed controls, exact agreement")
+
             # Projected library collision must be checked by all delivery forms.
             from examples.wheel_spread_replay import wheel as spread_wheel, DIST, DATA, F
             for label,content,status in (("spread-good",{F:b"root",DATA+"purelib/other.txt":b"other"},0),

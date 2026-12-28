@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "filename": "tsvz-5.27-py3-none-any.whl",
+      "ordinary_record_and_tags_pass": true,
+      "script_check": {
+        "collisions": [
+          {
+            "declarations": [
+              {
+                "name": "TSVZ",
+                "source": "wheel_data_script"
+              },
+              {
+                "name": "tsvz",
+                "source": "console_scripts"
+              }
+            ],
+            "destination": "tsvz"
+          }
+        ],
+        "declarations": 2,
+        "destinations": 1,
+        "matched": false,
+        "record_matches": true,
+        "scope": "declared_ascii_casefolded_posix_script_destinations"
+      },
+      "sha256": "f2f1173e02b997806dad6da234e1ffea21b92d1ff85b8bef7ebdd45d06496532"
+    },
+    {
+      "filename": "tsvz-5.33-py3-none-any.whl",
+      "ordinary_record_and_tags_pass": true,
+      "script_check": {
+        "collisions": [
+          {
+            "declarations": [
+              {
+                "name": "TSVZ",
+                "source": "wheel_data_script"
+              },
+              {
+                "name": "tsvz",
+                "source": "console_scripts"
+              }
+            ],
+            "destination": "tsvz"
+          }
+        ],
+        "declarations": 2,
+        "destinations": 1,
+        "matched": false,
+        "record_matches": true,
+        "scope": "declared_ascii_casefolded_posix_script_destinations"
+      },
+      "sha256": "2c6fc00186a6aa34ff82bd9113e575641bdf534cc84212a9a9ffcd9dee822b5e"
+    },
+    {
+      "filename": "tsvz-5.33-py3-none-macosx_10_9_universal2.whl",
+      "ordinary_record_and_tags_pass": true,
+      "script_check": {
+        "collisions": [],
+        "declarations": 1,
+        "destinations": 1,
+        "matched": true,
+        "record_matches": true,
+        "scope": "declared_ascii_casefolded_posix_script_destinations"
+      },
+      "sha256": "395b9e3923bd88fd7d8513d997a486a7329f6eddec390bb0e6368ffe50e10b2e"
+    }
+  ],
+  "installed_or_executed_wheels": 0
+}

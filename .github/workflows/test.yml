@@ -29,6 +29,8 @@ jobs:
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_npz_namespace_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped"
       - name: Require Linux ELF64 machine header review controls
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_elf_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
+      - name: Require POSIX script case-namespace review controls
+        run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_script_case_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Require no-install ELF machine quickstart
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_try_elf_machine.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Require no-install wheel ownership quickstart

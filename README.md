@@ -819,3 +819,35 @@ gate. With the real pinned OpenCV pair, native pip dry-run and exact
 download delivery both pass while 41 library collisions fail the
 combined gate. An approved raw hash is rechecked on the same snapshot
 used for projection. [Native workflow](examples/WHEEL-SPREAD-REVIEW.md#combine-exact-pip-planning-artifact-delivery-and-shared-path-checks).
+
+### Declared POSIX script destinations on case-insensitive filesystems
+
+The opt-in `--require-posix-script-case-unique` checks the combined declared
+script namespace: ordinary console/GUI entry-point names and direct
+`.data/scripts/` destinations. It reports collisions under ASCII casefold
+(including exact duplicate declarations). Ordinary RECORD and tag checks
+do not cover this namespace. For example:
+
+```sh
+python -S -B -m packreceipt wheel-review received.whl --require-posix-script-case-unique
+```
+
+An actual package reported in [pip #14550](https://github.com/pypa/pip/issues/14550)
+has a generated console script `tsvz` and a raw `TSVZ` script. Three
+checksum-pinned public wheels were independently downloaded and read,
+without installing or running them. TSVZ 5.27 and 5.33 universal wheels
+have matching ordinary RECORD/tags but both declare this collision; the
+5.33 macOS-specific wheel has only the generated script and passes.
+See [exact versioned wheel observations](examples/wheel-script-case-observed.json).
+To reproduce, download those three wheels by filename from their official
+[5.27 files](https://pypi.org/project/TSVZ/5.27/#files) and
+[5.33 files](https://pypi.org/project/TSVZ/5.33/#files), and run
+`python -S -B -m examples.wheel_script_case_replay DIRECTORY`.
+The replay checks each exact PyPI SHA-256 and leaves all bytes unchanged.
+
+This is a conservative **declared** case-insensitive POSIX namespace policy,
+not a reproduction of macOS APFS uninstall, proof of actual pip wrapper
+generation, or a Windows .exe launcher collision check. Installers may omit
+some declared scripts. Unicode filenames, nested script paths and unsupported
+entry-point syntax are refused; ordinary wheel review remains unchanged
+unless explicitly requested.
