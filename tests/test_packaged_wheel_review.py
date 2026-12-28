@@ -128,6 +128,19 @@ class PackagedWheelReview(unittest.TestCase):
             self.assertEqual(original,{p:p.read_bytes() for p in original})
             print("wheel-review: 15 source/zipapp/installed commands, exact agreement, zero input modification")
 
+            # Projected library collision must be checked by all delivery forms.
+            from examples.wheel_spread_replay import wheel as spread_wheel, DIST, DATA, F
+            for label,content,status in (("spread-good",{F:b"root",DATA+"purelib/other.txt":b"other"},0),
+                                         ("spread-bad",{F:b"root",DATA+"purelib/"+F:b"spread"},1)):
+                directory=root/label;directory.mkdir()
+                path=directory/(DIST+"-py3-none-any.whl")
+                spread_wheel(path,content)
+                outputs=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["wheel-review",str(path),"--require-coinstalled-libs"],cwd=cwd,capture_output=True,timeout=60)
+                    self.assertEqual(proc.returncode,status,proc.stderr);outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                self.assertEqual(json.loads(outputs[0])["matched"],status==0)
             from examples.wheel_dependency_replay import wheel as dependency_wheel, APPROVED as dependency_approved
             dep_folder=root/"dependency";dep_folder.mkdir()
             dep_bad_folder=root/"dependency-bad";dep_bad_folder.mkdir()

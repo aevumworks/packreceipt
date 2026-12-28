@@ -120,6 +120,7 @@ def main(argv: list[str] | None = None) -> int:
     wheel_parser = sub.add_parser("wheel-review", help="Verify a local wheel without installing or executing it.")
     wheel_parser.add_argument("wheel", type=Path)
     wheel_parser.add_argument("--require-universal", action="store_true", help="require exact py3-none-any and purelib true")
+    wheel_parser.add_argument("--require-coinstalled-libs", action="store_true", help="reject exact library destination collisions when purelib and platlib share a directory")
     wheel_parser.add_argument("--console-contract", type=Path, help="independently approved JSON console-script bindings")
     wheel_parser.add_argument("--dependency-contract", type=Path, help="independently approved exact dependency declarations")
     wheel_parser.add_argument("--require-dependency-contract-sha256", help="independently approved exact dependency contract bytes")
@@ -189,7 +190,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "wheel-review":
             from .wheel_review import inspect, ReviewUnavailable
             try:
-                result=inspect(args.wheel,args.require_universal,args.console_contract,args.dependency_contract,args.require_dependency_contract_sha256)
+                result=inspect(args.wheel,args.require_universal,args.console_contract,args.dependency_contract,args.require_dependency_contract_sha256,args.require_coinstalled_libs)
             except ReviewUnavailable as error:
                 raise ReceiptError(str(error)) from error
             print(json.dumps(result,sort_keys=True))

@@ -19,7 +19,7 @@ class ReviewUnavailable(ValueError):
     pass
 
 
-def inspect(path, require_universal=False, console_contract=None, dependency_contract=None, dependency_pin=None):
+def inspect(path, require_universal=False, console_contract=None, dependency_contract=None, dependency_pin=None, require_coinstalled_libs=False):
     try:
         path=Path(path)
         if not path.is_file():
@@ -51,6 +51,9 @@ def inspect(path, require_universal=False, console_contract=None, dependency_con
                     "compatibility":review_tags(archive,path.name,record,require_universal)}
             if expected is not None:
                 checks["console_scripts"]=review_entries(archive,expected,record)
+            if require_coinstalled_libs:
+                from .wheel_spread_review import review as review_spread
+                checks["coinstalled_library_paths"]=review_spread(archive,record)
             if dep is not None:
                 checks["dependencies"]=review_dependencies(archive,*dep,record)
         return {"scope":"wheel_review","artifact_sha256":hashlib.sha256(raw).hexdigest(),

@@ -1,0 +1,41 @@
+{
+  "candidate_code_executed": false,
+  "cases": {
+    "distinct": {
+      "archive_library_inputs": 2,
+      "archive_record_and_tags_pass": true,
+      "pip_exit": 0,
+      "projection_match": true,
+      "unique_installed_library_files": 2
+    },
+    "identical_bytes": {
+      "archive_library_inputs": 2,
+      "archive_record_and_tags_pass": true,
+      "pip_exit": 0,
+      "projection_match": false,
+      "unique_installed_library_files": 1
+    },
+    "purelib_platlib": {
+      "archive_library_inputs": 2,
+      "archive_record_and_tags_pass": true,
+      "pip_exit": 0,
+      "projection_match": false,
+      "unique_installed_library_files": 1
+    },
+    "root_platlib": {
+      "archive_library_inputs": 2,
+      "archive_record_and_tags_pass": true,
+      "pip_exit": 0,
+      "projection_match": false,
+      "unique_installed_library_files": 1
+    },
+    "root_purelib": {
+      "archive_library_inputs": 2,
+      "archive_record_and_tags_pass": true,
+      "pip_exit": 0,
+      "projection_match": false,
+      "unique_installed_library_files": 1
+    }
+  },
+  "network_index_used": false
+}

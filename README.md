@@ -772,3 +772,11 @@ dry-run report. Four real offline resolver plans all succeed; only one
 matches the independently approved roster. [Runnable example and scope](examples/PIP-PLAN-REVIEW.md).
 
 For mutable local-directory pylock entries, [independent local source review](examples/LOCAL-LOCK-SOURCE-REVIEW.md) checks exact approved file membership and bytes before a build. Actual offline pip installs produced different module bytes while the path lock stayed byte-identical. Try the three CLI outcomes without installing anything: `python -S -B -m examples.try_local_lock` (Python 3.11+).
+
+[Co-installed wheel library destinations](examples/WHEEL-SPREAD-REVIEW.md):
+`packreceipt wheel-review received.whl --require-coinstalled-libs` checks
+exact file destinations before installation. Five internally consistent
+fictional wheels all install with real offline pip exit 0, but four merge
+two input paths into one when purelib and platlib share the library
+directory. This opt-in check rejects destination and file-ancestor
+conflicts; it does not install or execute any candidate.

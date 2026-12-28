@@ -265,3 +265,9 @@ python -S -B -m packreceipt gltf-triangle-review approved.glb received.glb --def
 材质、法线、渲染或整个 GLB 的等价性。0 匹配、1 差异、2 无法验收。
 
 本地目录 pylock 需要独立的源文件审批：[原生离线实验与本地验收命令](examples/LOCAL-LOCK-SOURCE-REVIEW.md)。同一锁文件下，两次实际安装的模块内容可能不同。
+
+[wheel 安装路径碰撞预检](examples/WHEEL-SPREAD-REVIEW.md)：当 purelib 和 platlib 共用目录时，可用
+`packreceipt wheel-review received.whl --require-coinstalled-libs`。
+实际离线 pip 试验中五份 RECORD/兼容声明正确的测试包均安装成功，
+其中四份把两个归档成员合并为一个安装路径。仅检查精确库文件路径，
+不安装、不执行候选代码，不推断大小写、脚本及其他安装位置。
