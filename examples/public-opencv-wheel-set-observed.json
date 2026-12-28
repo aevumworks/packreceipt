@@ -1,0 +1,35 @@
+{
+  "byte_identical_shared_paths": 38,
+  "default_limit_exit": 2,
+  "different_shared_paths": [
+    "cv2/cv2.pyd",
+    "cv2/typing/__init__.py",
+    "cv2/version.py"
+  ],
+  "distinct_paths": 53,
+  "individual_exit": 0,
+  "inputs": [
+    {
+      "bytes": 15819422,
+      "expanded_bytes": 56265847,
+      "filename": "opencv_python-5.1.0.95-cp37-abi3-win_arm64.whl",
+      "largest_member_bytes": 55357440,
+      "members": 47,
+      "sha256": "1c6714e81ddae43726cfd438eb8ae025585f35852e71e9e474620c2eafed71be"
+    },
+    {
+      "bytes": 15631616,
+      "expanded_bytes": 55638709,
+      "filename": "opencv_python_headless-5.1.0.95-cp37-abi3-win_arm64.whl",
+      "largest_member_bytes": 54730240,
+      "members": 47,
+      "sha256": "a508c7c30815ccb5990d15427daf1397e33c850d8aab6efc3a5eaff035bebc80"
+    }
+  ],
+  "no_install_or_import": true,
+  "no_network_in_replay": true,
+  "pair_exit": 1,
+  "projected_inputs": 94,
+  "raised_limit_mib": 64,
+  "shared_paths": 41
+}

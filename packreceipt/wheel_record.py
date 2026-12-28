@@ -16,7 +16,9 @@ MAX_FILES = 10000
 SUPPORTED_HASHES = {"sha256", "sha384", "sha512"}
 
 
-def review(archive):
+def review(archive, *, max_member=MAX_MEMBER):
+    if type(max_member)!=int or not 1<=max_member<=MAX_BYTES:
+        raise ValueError("individual member budget out of bounds")
     infos = archive.infolist()
     if len(infos) > MAX_FILES or sum(i.file_size for i in infos) > MAX_BYTES:
         raise ValueError("wheel review budget exceeded")
@@ -33,7 +35,7 @@ def review(archive):
                 or name != info.orig_filename
                 or logical in paths or logical != rel.as_posix() or rel.is_absolute()
                 or ".." in rel.parts or "\\" in logical or ":" in logical
-                or info.flag_bits & 1 or info.file_size > MAX_MEMBER):
+                or info.flag_bits & 1 or info.file_size > max_member):
             raise ValueError("unsupported, oversized or ambiguous wheel member")
         paths.add(logical)
         if is_dir:

@@ -131,10 +131,12 @@ examples/preview_capability_replay.py
 examples/project_recovery_roster.py
 examples/public-box-resource-observed.json
 examples/public-onnx-graph-observed.json
+examples/public-opencv-wheel-set-observed.json
 examples/public-wheel-dependency-observed.json
 examples/public-wheel-observed.json
 examples/public_box_resource_replay.py
 examples/public_onnx_graph_replay.py
+examples/public_opencv_wheel_set_replay.py
 examples/public_safetensors_header_review.py
 examples/public_wheel_dependency_replay.py
 examples/public_wheel_replay.py

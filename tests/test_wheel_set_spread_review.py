@@ -32,3 +32,12 @@ class Review(unittest.TestCase):
                 for n in src.namelist():dst.writestr(n,b"changed" if n=="a" else src.read(n))
             result=inspect([bad,b])
             self.assertFalse(result["matched"]);self.assertFalse(result["coverage_complete"])
+
+    def test_explicit_large_member_budget(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            a=wheel(root,A,{"large":b"x"*(32*1024*1024+1)})
+            with self.assertRaises(ValueError):inspect([a])
+            self.assertTrue(inspect([a],max_member=64*1024*1024)["matched"])
+            with self.assertRaises(ValueError):inspect([a],max_member=129*1024*1024)
+            with self.assertRaises(ValueError):inspect([a],max_member=1)

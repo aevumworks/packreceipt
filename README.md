@@ -786,3 +786,10 @@ rejects shared library destinations even if every individual wheel passes.
 In five native offline pip co-installations, four pairs claim the same
 file in two installed RECORDs; three pairs have a mismatched installed
 hash, and identical-byte ownership also fails. [Details and replay](examples/WHEEL-SPREAD-REVIEW.md#cross-distribution-ownership-is-a-separate-check).
+
+An independent calibration on two public, checksum-pinned OpenCV 5.1.0.95
+Windows ARM64 wheels found 41 shared destinations, three with different
+actual bytes (including the binary module), despite individually passing
+RECORD and library-path checks. `--max-member-mib 64` is an explicit
+option for larger members, with the 128 MiB combined limit unchanged.
+[Public artifact replay](examples/WHEEL-SPREAD-REVIEW.md#real-public-wheel-calibration-opencv-on-windows-arm64).

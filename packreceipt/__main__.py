@@ -126,6 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     wheel_parser.add_argument("--require-dependency-contract-sha256", help="independently approved exact dependency contract bytes")
     wheel_set=sub.add_parser("wheel-set-review",help="Review explicitly selected wheels for exact shared library destinations; assumes coinstalled purelib and platlib.")
     wheel_set.add_argument("wheels",nargs="+",type=Path)
+    wheel_set.add_argument("--max-member-mib",type=int,default=32,choices=range(32,129),metavar="[32-128]",help="explicitly raise per-member expanded budget; combined 128 MiB limit remains")
     dependency_parser=sub.add_parser("wheel-dependency-contract",help="Compile a new literal dependency contract from a pinned approved wheel.")
     dependency_parser.add_argument("approved",type=Path)
     dependency_parser.add_argument("--require-approved-sha256",required=True)
@@ -199,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
             return int(not result["matched"])
         if args.command == "wheel-set-review":
             from .wheel_set_spread_review import inspect
-            try:result=inspect(args.wheels)
+            try:result=inspect(args.wheels,max_member=args.max_member_mib*1024*1024)
             except ValueError as error:raise ReceiptError(str(error)) from error
             print(json.dumps(result,sort_keys=True));return int(not result["matched"])
         if args.command == "wheel-dependency-contract":

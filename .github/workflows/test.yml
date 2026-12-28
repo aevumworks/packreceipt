@@ -210,7 +210,7 @@ jobs:
           python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_spread_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
       - name: Require native wheel set shared path replay
         if: matrix.python == '3.12'
-        run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_set_spread_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
+        run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_set_spread_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped"
       - name: Require source portable and installed wheel/GLB/npm receipt agreement
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_packaged_wheel_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"

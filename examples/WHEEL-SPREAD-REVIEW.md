@@ -63,3 +63,35 @@ or predict installer ownership/uninstall behavior. No installation is
 performed by the receipt itself.
 
 [Recorded native outcomes](wheel-set-spread-observed.json).
+
+## Real public wheel calibration: OpenCV on Windows ARM64
+
+The exact public [opencv-python 5.1.0.95](https://pypi.org/project/opencv-python/5.1.0.95/#files)
+and [opencv-python-headless 5.1.0.95](https://pypi.org/project/opencv-python-headless/5.1.0.95/#files)
+Windows ARM64 wheels were downloaded and verified against their
+PyPI-published SHA-256 digests. Each has 47 regular archive members and
+individually passes the RECORD, tag, and destination checks. Together
+they have 94 input files for 53 exact projected paths: 41 destinations
+are shared. An independent streamed comparison of actual member bytes
+found 38 identical and three differing shared files, including
+`cv2/cv2.pyd`. This validates the practical warning in the upstream
+documentation. The packages were not installed or imported.
+
+One large binary in each wheel exceeds the original 32 MiB member
+limit, so the default command correctly refuses evidence with exit 2.
+The new explicit `--max-member-mib 64` option allows the experiment
+without removing the combined 128 MiB archive and expanded-byte budgets.
+The larger policy is visible in the JSON receipt; the default remains
+32 MiB. Only the selected-wheel review exposes this option.
+
+Place only these two specific wheels in a local directory and run:
+
+```sh
+python -B -m examples.public_opencv_wheel_set_replay downloaded-wheels
+```
+
+The trial checks the pinned filenames, lengths and SHA-256 before
+review; it runs both individual and combined CLI checks, both input
+orders, and verifies actual member digests independently. It never
+downloads, installs, imports or executes the wheel contents.
+[Exact observed counts and pins](public-opencv-wheel-set-observed.json).

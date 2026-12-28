@@ -276,3 +276,7 @@ python -S -B -m packreceipt gltf-triangle-review approved.glb received.glb --def
 五组实际离线共同安装全部成功；四组两个包的 RECORD 声明共占一个文件，
 三组安装后其中一个声明的摘要错误。相同内容仍有归属冲突，目录共享但文件不重叠可通过。
 仅检查显式选择的 wheel 集合，不替代依赖求解或安装。
+
+真实公开包实测：固定 PyPI 摘要的两份 OpenCV 5.1.0.95 Windows ARM64 wheel 单包检查均通过，
+合并预检发现 41 个共享路径，其中 3 个实际字节不同（含 cv2.pyd）。
+显式 `--max-member-mib 64` 放宽单成员限制，总计 128 MiB 上限不变；未安装、未导入候选包。

@@ -6,13 +6,14 @@ from pathlib import Path
 import zipfile
 import zlib
 
-from .wheel_record import review as review_record, MAX_BYTES, MAX_FILES
+from .wheel_record import review as review_record, MAX_BYTES, MAX_FILES, MAX_MEMBER
 from .wheel_tag_review import review_declarations as review_tags
 from .wheel_spread_review import project, conflicts
 
 MAX_WHEELS=64
 
-def review(paths):
+def review(paths, *, max_member=MAX_MEMBER):
+    if type(max_member)!=int or not MAX_MEMBER<=max_member<=MAX_BYTES:raise ValueError("explicit member budget out of bounds")
     paths=[Path(p) for p in paths]
     if not 1<=len(paths)<=MAX_WHEELS or len({p.name for p in paths})!=len(paths):
         raise ValueError("explicit bounded wheel set with unique basenames required")
@@ -28,7 +29,7 @@ def review(paths):
             expanded+=sum(i.file_size for i in archive.infolist())
             members+=len(archive.infolist())
             if expanded>MAX_BYTES or members>MAX_FILES:raise ValueError("combined expanded member budget")
-            record=review_record(archive)
+            record=review_record(archive,max_member=max_member)
             tags=review_tags(archive,path.name,record)
             wheels.append({"wheel":path.name,"sha256":hashlib.sha256(raw).hexdigest(),
                            "record_matches":record["matched"],"tag_sets_match":tags["matched"]})
@@ -44,11 +45,11 @@ def review(paths):
         pair["file_sources"]=targets[pair["file"]]
         pair["descendant_sources"]=targets[pair["descendant"]]
     return {"scope":"selected_wheels_coinstalled_library_paths","matched":complete and not overlaps and not ancestry,
-            "coverage_complete":complete,"wheels":wheels,"library_archive_files":sum(map(len,targets.values())),
+            "coverage_complete":complete,"max_member_bytes":max_member,"wheels":wheels,"library_archive_files":sum(map(len,targets.values())),
             "distinct_projected_files":len(targets),"excluded_nonlibrary_files":excluded,
             "same_destination":overlaps,"file_ancestor_conflicts":ancestry}
 
-def inspect(paths):
-    try:return review(paths)
+def inspect(paths, *, max_member=MAX_MEMBER):
+    try:return review(paths,max_member=max_member)
     except (OSError,ValueError,RuntimeError,csv.Error,zipfile.BadZipFile,NotImplementedError,zlib.error,EOFError,KeyError,RecursionError) as exc:
         raise ValueError("wheel set projection unavailable: "+type(exc).__name__) from exc
