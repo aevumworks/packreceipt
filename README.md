@@ -975,3 +975,5 @@ Using the actual Transformers model-config fallback loses the second
 identifier. Four of ten invented stop-index traces then differ.
 The standalone no-model CLI compares a delivered declaration against
 an independently approved SHA-256 and reports missing/unexpected IDs.
+
+[Padded token and attention mask receipt](examples/PADDED-TOKEN-REVIEW.md): native Qwen3 tokenizer produces identical active sequences under left/right padding; pairing the wrong mask changes two active rows despite identical ID arrays and counts. Dependency-free `padded-token-review` checks exact row order, masks and selected token hashes; no model inference.

@@ -1,0 +1,215 @@
+{
+  "cases": {
+    "right_padding": {
+      "review": {
+        "issues": [
+          {
+            "difference": "mask_sha256",
+            "id": "1"
+          },
+          {
+            "difference": "terminal_active",
+            "id": "1"
+          },
+          {
+            "difference": "token_sha256",
+            "id": "1"
+          },
+          {
+            "difference": "mask_sha256",
+            "id": "2"
+          },
+          {
+            "difference": "terminal_active",
+            "id": "2"
+          },
+          {
+            "difference": "token_sha256",
+            "id": "2"
+          }
+        ],
+        "matched": false,
+        "scope": "exact_padded_token_and_mask_receipts"
+      },
+      "rows": [
+        {
+          "active_count": 17,
+          "active_token_sha256": "f89b3ae77d67ed5818fdc18c76880092d220345da092cb4cb74dac413a28f57f",
+          "id": "1",
+          "mask_sha256": "0c04d2d5a6c923fa9487a832154dd05ab54a4d3915df29d928460aca28b56e83",
+          "terminal_active": false,
+          "token_count": 38,
+          "token_sha256": "114ad2078deb4a2d3b61f068403d03810c35035738379df250e471d1409d8b87"
+        },
+        {
+          "active_count": 27,
+          "active_token_sha256": "6b4ef0f0d8abfc5f02a1f701474c517c339b079b92beb031f12a85e2ffbe4563",
+          "id": "2",
+          "mask_sha256": "ad97297d5031f2034c794aefbc509c6fd29685fbd7bc1d5cfe3cef8b9188916b",
+          "terminal_active": false,
+          "token_count": 38,
+          "token_sha256": "2042515930c78c396e3c4920568f6e9fa24a7495e2a74d0eacd6f2981e6b0fd2"
+        },
+        {
+          "active_count": 38,
+          "active_token_sha256": "7719f6783e9ad23f0d459ef40c25685494b2d72b694414348a5598911519e7f0",
+          "id": "3",
+          "mask_sha256": "59767b9ae80a54ced0749495db14296a015f8016f36ddc7a60b9aa9c3ad41158",
+          "terminal_active": true,
+          "token_count": 38,
+          "token_sha256": "7719f6783e9ad23f0d459ef40c25685494b2d72b694414348a5598911519e7f0"
+        }
+      ]
+    },
+    "row_reorder": {
+      "review": {
+        "issues": [
+          {
+            "difference": "row_order_or_membership"
+          }
+        ],
+        "matched": false,
+        "scope": "exact_padded_token_and_mask_receipts"
+      },
+      "rows": [
+        {
+          "active_count": 27,
+          "active_token_sha256": "6b4ef0f0d8abfc5f02a1f701474c517c339b079b92beb031f12a85e2ffbe4563",
+          "id": "2",
+          "mask_sha256": "167f0b88282d0813f066263c85195cdab60e7d36e736508af72d919911baa415",
+          "terminal_active": true,
+          "token_count": 38,
+          "token_sha256": "a0b9b30ad6a5fafb7668b2c11be692c45979325c922f0e72762fc3a84d75fb6b"
+        },
+        {
+          "active_count": 17,
+          "active_token_sha256": "f89b3ae77d67ed5818fdc18c76880092d220345da092cb4cb74dac413a28f57f",
+          "id": "1",
+          "mask_sha256": "d3d1e689ad8b98c0d2d6f5653abc735a1da4edf5b00dd5b4cfa789ac7e171ffe",
+          "terminal_active": true,
+          "token_count": 38,
+          "token_sha256": "64220766b63402ec189e67c775b7ee8c2681e768e382b4f0cc66a75fe7b04491"
+        },
+        {
+          "active_count": 38,
+          "active_token_sha256": "7719f6783e9ad23f0d459ef40c25685494b2d72b694414348a5598911519e7f0",
+          "id": "3",
+          "mask_sha256": "59767b9ae80a54ced0749495db14296a015f8016f36ddc7a60b9aa9c3ad41158",
+          "terminal_active": true,
+          "token_count": 38,
+          "token_sha256": "7719f6783e9ad23f0d459ef40c25685494b2d72b694414348a5598911519e7f0"
+        }
+      ]
+    },
+    "same": {
+      "review": {
+        "issues": [],
+        "matched": true,
+        "scope": "exact_padded_token_and_mask_receipts"
+      },
+      "rows": [
+        {
+          "active_count": 17,
+          "active_token_sha256": "f89b3ae77d67ed5818fdc18c76880092d220345da092cb4cb74dac413a28f57f",
+          "id": "1",
+          "mask_sha256": "d3d1e689ad8b98c0d2d6f5653abc735a1da4edf5b00dd5b4cfa789ac7e171ffe",
+          "terminal_active": true,
+          "token_count": 38,
+          "token_sha256": "64220766b63402ec189e67c775b7ee8c2681e768e382b4f0cc66a75fe7b04491"
+        },
+        {
+          "active_count": 27,
+          "active_token_sha256": "6b4ef0f0d8abfc5f02a1f701474c517c339b079b92beb031f12a85e2ffbe4563",
+          "id": "2",
+          "mask_sha256": "167f0b88282d0813f066263c85195cdab60e7d36e736508af72d919911baa415",
+          "terminal_active": true,
+          "token_count": 38,
+          "token_sha256": "a0b9b30ad6a5fafb7668b2c11be692c45979325c922f0e72762fc3a84d75fb6b"
+        },
+        {
+          "active_count": 38,
+          "active_token_sha256": "7719f6783e9ad23f0d459ef40c25685494b2d72b694414348a5598911519e7f0",
+          "id": "3",
+          "mask_sha256": "59767b9ae80a54ced0749495db14296a015f8016f36ddc7a60b9aa9c3ad41158",
+          "terminal_active": true,
+          "token_count": 38,
+          "token_sha256": "7719f6783e9ad23f0d459ef40c25685494b2d72b694414348a5598911519e7f0"
+        }
+      ]
+    },
+    "wrong_mask": {
+      "review": {
+        "issues": [
+          {
+            "difference": "active_token_sha256",
+            "id": "1"
+          },
+          {
+            "difference": "mask_sha256",
+            "id": "1"
+          },
+          {
+            "difference": "terminal_active",
+            "id": "1"
+          },
+          {
+            "difference": "active_token_sha256",
+            "id": "2"
+          },
+          {
+            "difference": "mask_sha256",
+            "id": "2"
+          },
+          {
+            "difference": "terminal_active",
+            "id": "2"
+          }
+        ],
+        "matched": false,
+        "scope": "exact_padded_token_and_mask_receipts"
+      },
+      "rows": [
+        {
+          "active_count": 17,
+          "active_token_sha256": "1406b4fec8be702438a10ca635bdb22fa97a3235531b2f08d089ecc21cab9fba",
+          "id": "1",
+          "mask_sha256": "0c04d2d5a6c923fa9487a832154dd05ab54a4d3915df29d928460aca28b56e83",
+          "terminal_active": false,
+          "token_count": 38,
+          "token_sha256": "64220766b63402ec189e67c775b7ee8c2681e768e382b4f0cc66a75fe7b04491"
+        },
+        {
+          "active_count": 27,
+          "active_token_sha256": "940cd5ca6cb99d8e51532fbcbc226a55910d9e707a1b44749e9ab21b76d76516",
+          "id": "2",
+          "mask_sha256": "ad97297d5031f2034c794aefbc509c6fd29685fbd7bc1d5cfe3cef8b9188916b",
+          "terminal_active": false,
+          "token_count": 38,
+          "token_sha256": "a0b9b30ad6a5fafb7668b2c11be692c45979325c922f0e72762fc3a84d75fb6b"
+        },
+        {
+          "active_count": 38,
+          "active_token_sha256": "7719f6783e9ad23f0d459ef40c25685494b2d72b694414348a5598911519e7f0",
+          "id": "3",
+          "mask_sha256": "59767b9ae80a54ced0749495db14296a015f8016f36ddc7a60b9aa9c3ad41158",
+          "terminal_active": true,
+          "token_count": 38,
+          "token_sha256": "7719f6783e9ad23f0d459ef40c25685494b2d72b694414348a5598911519e7f0"
+        }
+      ]
+    }
+  },
+  "pad_token_id": 151643,
+  "pins": {
+    "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+  },
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "standalone_lengths": [
+    17,
+    27,
+    38
+  ],
+  "transformers": "4.57.1"
+}

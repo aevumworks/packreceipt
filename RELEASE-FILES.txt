@@ -40,6 +40,7 @@ examples/ONNX-CACHE-ROUTE.md
 examples/ONNX-EXTERNAL-RANGE-REVIEW.md
 examples/ONNX-INTERFACE-REVIEW.md
 examples/ONNX-KERNEL-DTYPE-REVIEW.md
+examples/PADDED-TOKEN-REVIEW.md
 examples/PDF-ATTACHMENT-HANDOFF.md
 examples/PIP-PLAN-REVIEW.md
 examples/PREVIEW-CAPABILITIES.md
@@ -157,6 +158,8 @@ examples/onnx_interface_review.py
 examples/onnx_kernel_dtype_replay.py
 examples/onnx_kernel_dtype_review.py
 examples/onnx_port_budget.py
+examples/padded-token-approved.json
+examples/padded-token-wrong-mask.json
 examples/pdf_attachment_handoff.py
 examples/pip-lock-observed.json
 examples/pip-plan-library-observed.json
@@ -183,6 +186,7 @@ examples/public-onnx-cache-budget-observed.json
 examples/public-onnx-graph-observed.json
 examples/public-opencv-pip-plan-observed.json
 examples/public-opencv-wheel-set-observed.json
+examples/public-padded-token-observed.json
 examples/public-prompt-contract-observed.json
 examples/public-target-wheel-observed.json
 examples/public-target-wheel-pins.json
@@ -199,6 +203,7 @@ examples/public_onnx_cache_budget.py
 examples/public_onnx_graph_replay.py
 examples/public_opencv_pip_plan_replay.py
 examples/public_opencv_wheel_set_replay.py
+examples/public_padded_token_replay.py
 examples/public_prompt_contract_replay.py
 examples/public_safetensors_header_review.py
 examples/public_target_wheel_replay.py
@@ -260,6 +265,7 @@ packreceipt/local_lock_review.py
 packreceipt/node_import_review.mjs
 packreceipt/node_import_review.py
 packreceipt/npm_export_review.py
+packreceipt/padded_token_review.py
 packreceipt/pip_plan_matrix.py
 packreceipt/pip_plan_review.py
 packreceipt/pip_target_review.py
@@ -332,6 +338,7 @@ tests/test_onnx_port_budget.py
 tests/test_packaged_chat_token_review.py
 tests/test_packaged_wheel_review.py
 tests/test_packreceipt.py
+tests/test_padded_token_receipt.py
 tests/test_pip_plan_library_replay.py
 tests/test_pip_plan_matrix.py
 tests/test_pip_plan_review.py

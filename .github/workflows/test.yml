@@ -395,6 +395,9 @@ jobs:
           done
           python -B -m examples.public_prompt_contract_replay tokenizer-only/qwen3-original > observed-prompt-contract.json
           cmp observed-prompt-contract.json examples/public-prompt-contract-observed.json
+          python -B -m examples.public_padded_token_replay tokenizer-only/qwen3-original > observed-padded-token.json
+          cmp observed-padded-token.json examples/public-padded-token-observed.json
+          python -S -B -m unittest discover -s tests -p test_padded_token_receipt.py -v
           python -S -B -m unittest discover -s tests -p test_chat_token_review.py -v
           python -B -m examples.public_generation_stop_replay tokenizer-only > observed-generation-stop.json
           cmp observed-generation-stop.json examples/public-generation-stop-observed.json
