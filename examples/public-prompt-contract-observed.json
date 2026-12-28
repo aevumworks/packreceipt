@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "accepted": {
+        "approved": true,
+        "no_generation_prompt": false,
+        "omitted_thinking": false,
+        "string_false": false
+      },
+      "existing_receipt_changed_prompt_rejected": true,
+      "existing_receipt_refused": [
+        "omitted_thinking",
+        "string_false"
+      ],
+      "fixture": 1,
+      "receipts": {
+        "approved": {
+          "token_ids_sha256": "f89b3ae77d67ed5818fdc18c76880092d220345da092cb4cb74dac413a28f57f",
+          "tokens": 17,
+          "utf8_sha256": "6191743151b304a96de323e2f405d79d5ae0b7fba8c2bd78ea1089f3b35ddccf"
+        },
+        "no_generation_prompt": {
+          "token_ids_sha256": "06dd820030f1fb22577bc5beb8fd3287759a458f3d88056ad2092ad3bcc951a8",
+          "tokens": 10,
+          "utf8_sha256": "58389f889456a24e568d0903b4aa9124a4d399ddf08cc00bd9f0da40647e179f"
+        },
+        "omitted_thinking": {
+          "token_ids_sha256": "499de941f082f64a4a42d3f5af5a091076cd15f20fb897926ee5f754bdb6097f",
+          "tokens": 13,
+          "utf8_sha256": "8931f5905aa0f8e5f4d18f506f8b8d0fbf8827456e1cf2af898d55899773f5e2"
+        },
+        "string_false": {
+          "token_ids_sha256": "499de941f082f64a4a42d3f5af5a091076cd15f20fb897926ee5f754bdb6097f",
+          "tokens": 13,
+          "utf8_sha256": "8931f5905aa0f8e5f4d18f506f8b8d0fbf8827456e1cf2af898d55899773f5e2"
+        }
+      }
+    },
+    {
+      "accepted": {
+        "approved": true,
+        "no_generation_prompt": false,
+        "omitted_thinking": false,
+        "string_false": false
+      },
+      "existing_receipt_changed_prompt_rejected": true,
+      "existing_receipt_refused": [
+        "omitted_thinking",
+        "string_false"
+      ],
+      "fixture": 2,
+      "receipts": {
+        "approved": {
+          "token_ids_sha256": "6b4ef0f0d8abfc5f02a1f701474c517c339b079b92beb031f12a85e2ffbe4563",
+          "tokens": 27,
+          "utf8_sha256": "c5394a6e7118a00110287471a94a175d4c95bee0d69332d3afbb7ca4d07d8752"
+        },
+        "no_generation_prompt": {
+          "token_ids_sha256": "b876c4709cd211d8c20e404fd5403ea352886e8e461f8735678ae234eaf1b115",
+          "tokens": 20,
+          "utf8_sha256": "4b80cec0c91bd8a61bd0bc5b5d0cb3ab9f143543c60a15451628387aef1a218a"
+        },
+        "omitted_thinking": {
+          "token_ids_sha256": "24c7be2d2f2da6daf1371ebbf674557023b4086e8420e7bd761a9a4133193838",
+          "tokens": 23,
+          "utf8_sha256": "b9251d77a92bedf42fb04f38698b077900153d253a47d74f5bcc773e3c15fffb"
+        },
+        "string_false": {
+          "token_ids_sha256": "24c7be2d2f2da6daf1371ebbf674557023b4086e8420e7bd761a9a4133193838",
+          "tokens": 23,
+          "utf8_sha256": "b9251d77a92bedf42fb04f38698b077900153d253a47d74f5bcc773e3c15fffb"
+        }
+      }
+    },
+    {
+      "accepted": {
+        "approved": true,
+        "no_generation_prompt": false,
+        "omitted_thinking": false,
+        "string_false": false
+      },
+      "existing_receipt_changed_prompt_rejected": true,
+      "existing_receipt_refused": [
+        "omitted_thinking",
+        "string_false"
+      ],
+      "fixture": 3,
+      "receipts": {
+        "approved": {
+          "token_ids_sha256": "7719f6783e9ad23f0d459ef40c25685494b2d72b694414348a5598911519e7f0",
+          "tokens": 38,
+          "utf8_sha256": "5a60fb2f14d7035fcf650598031c6fabecfb6c8068b232200726b5443327692b"
+        },
+        "no_generation_prompt": {
+          "token_ids_sha256": "56ca18179cee56a785316ba6439939f78b564a677b05b527258e0fd4e710c01f",
+          "tokens": 31,
+          "utf8_sha256": "28425f48a694980d70e4cfdb97e8d1ac1737d27124db8f494b1be93336bd88a6"
+        },
+        "omitted_thinking": {
+          "token_ids_sha256": "e088a5b3b86ba1ee29c4497f18c7ba660602f79cf7d740ff7b90e49fe6801626",
+          "tokens": 34,
+          "utf8_sha256": "aa032c865c46d1f4ba0f8d070bd743220d837e2c0605d64f458d544d17117a5c"
+        },
+        "string_false": {
+          "token_ids_sha256": "e088a5b3b86ba1ee29c4497f18c7ba660602f79cf7d740ff7b90e49fe6801626",
+          "tokens": 34,
+          "utf8_sha256": "aa032c865c46d1f4ba0f8d070bd743220d837e2c0605d64f458d544d17117a5c"
+        }
+      }
+    }
+  ],
+  "files": {
+    "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+  },
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "transformers": "4.57.1"
+}

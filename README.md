@@ -21,6 +21,10 @@ The current development report shows literal escapes for filename control charac
 > `--force`** with v0.1.0, and prefer the corrected source for verification
 > of externally generated manifests. The [legacy v0.1.0 download](https://github.com/aevumworks/packreceipt/releases/tag/v0.1.0) is unchanged.
 
+## Check the actual prompt before model inference
+
+[Qwen3 prompt contract replay](examples/PROMPT-CONTRACT-REPLAY.md): identical tokenizer artifacts, but omitted or string-valued thinking flags change the rendered token sequence. Three approved and nine negative fictional controls use actual Transformers 4.57.1, without weights or inference.
+
 ## Six delivery checks in one local trial (no installation)
 
 Requires Python 3.10+. [Download the pinned, tested source ZIP](https://github.com/aevumworks/packreceipt/archive/369622d8e7e48cf8b57bb6914da1acf786f7a1de.zip), extract it and open a terminal in the extracted project root. Run:
