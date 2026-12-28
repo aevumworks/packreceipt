@@ -146,16 +146,24 @@ class ReleaseSetTest(unittest.TestCase):
             print(json.dumps({"dependency_variants_rejected":3,"prior_checks_matched":6,
                               "native_install_exits":[1,1,0],"staged_builder_exit":r.returncode}))
             # Installer-visible identity can differ even with all seven prior checks green.
+            # Native setuptools uses host-dependent line endings. Select the
+            # actual physical header delimiter rather than silently mutating nothing.
+            eol=b"\r\n" if b"\r\n" in parts[meta] else b"\n"
+            name_line=b"Name: packreceipt"+eol
+            version_line=f"Version: {__version__}".encode()+eol
+            self.assertIn(name_line,parts[meta])
+            self.assertIn(version_line,parts[meta])
             identity_cases=(
-                ("identity-name",good[2].name,parts[meta].replace(b"Name: packreceipt\n",b"Name: receipt-mistaken\n"),"metadata_name_matches"),
-                ("identity-version",good[2].name,parts[meta].replace(f"Version: {__version__}\n".encode(),b"Version: 9.9.9\n"),"metadata_version_matches"),
+                ("identity-name",good[2].name,parts[meta].replace(name_line,b"Name: receipt-mistaken"+eol),"metadata_name_matches"),
+                ("identity-version",good[2].name,parts[meta].replace(version_line,b"Version: 9.9.9"+eol),"metadata_version_matches"),
                 ("identity-filename",good[2].name.replace(__version__,"9.9.9"),parts[meta],"filename_matches"),
-                ("identity-duplicate",good[2].name,parts[meta].replace(b"Name: packreceipt\n",b"Name: packreceipt\nName: receipt-mistaken\n"),"metadata_name_matches"),
+                ("identity-duplicate",good[2].name,parts[meta].replace(name_line,name_line+b"Name: receipt-mistaken"+eol),"metadata_name_matches"),
             )
             identity_outcomes=[]
             for label,filename,metadata,failed_field in identity_cases:
                 folder=root/label;folder.mkdir()
                 altered=folder/filename
+                self.assertTrue(filename!=good[2].name or metadata!=parts[meta],label)
                 write_variant(altered,{**parts,meta:metadata},record)
                 r=subprocess.run([sys.executable,"scripts/release_set_review.py","--zipapp",str(good[0]),
                                   "--bundle",str(good[1]),"--wheel",str(altered)],
