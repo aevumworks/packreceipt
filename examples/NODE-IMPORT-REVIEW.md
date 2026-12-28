@@ -57,3 +57,7 @@ ancestor and missing target:
 ```sh
 python -B -m examples.node_import_cli_replay
 ```
+
+The native Node checks run in independent Linux and Windows CI jobs, including
+the pinned actual SDK dependency installation. They are not sequenced after
+unrelated media replays and the other package gates remain required.

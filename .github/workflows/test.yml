@@ -194,16 +194,6 @@ jobs:
       - name: Require native SQLite foreign-key declaration and row-integrity replay
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_sqlite_fk_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped"
-      - name: Require actual Node module origin resolution controls
-        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
-        run: |
-          node examples/node_import_replay.mjs > observed-node-import.json
-          cmp observed-node-import.json examples/node-import-observed.json
-      - name: Require packaged Node import origin CLI agreement
-        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
-        run: |
-          python -B -m examples.node_import_cli_replay > observed-node-import-cli.json
-          python -c 'import json; assert json.load(open("observed-node-import-cli.json"))==json.load(open("examples/node-import-cli-observed.json"))'
       - name: Require actual npm pack/install conditional export replay
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_npm_export_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
@@ -264,6 +254,47 @@ jobs:
           python -m pip install pip==26.3.1
           python -B -m examples.pip_plan_order_replay > observed-order-2631.json
           python -c "import json; assert json.load(open('observed-order-2631.json'))==json.load(open('examples/pip-plan-order-2631.json'))"
+  node-origin:
+    name: Native Node origin / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24.24.0'
+      - run: python -m pip install setuptools==84.2.1 wheel==0.48.0
+      - name: Require actual Node module origin resolution controls
+        run: |
+          node examples/node_import_replay.mjs > observed-node-import.json
+          python -c "import json; assert json.load(open('observed-node-import.json', encoding='utf-8-sig'))==json.load(open('examples/node-import-observed.json'))"
+      - name: Require packaged Node import origin CLI agreement
+        run: |
+          python -B -m examples.node_import_cli_replay > observed-node-import-cli.json
+          python -c "import json; assert json.load(open('observed-node-import-cli.json', encoding='utf-8-sig'))==json.load(open('examples/node-import-cli-observed.json'))"
+      - name: Checkout pinned public SDK fixture lock
+        uses: actions/checkout@v4
+        with:
+          repository: aevumworks/cuetax
+          ref: 8f3ff2fda412ee55f4c793d2830d2e68f33488d0
+          path: _cuetax-origin
+          persist-credentials: false
+      - name: Require real installed SDK module binding
+        run: |
+          npm ci --ignore-scripts --include=optional --prefix _cuetax-origin/pilots/session-compaction
+          node examples/node_import_sdk_replay.mjs _cuetax-origin/pilots/session-compaction > observed-node-import-sdk.json
+          python -c "import json; assert json.load(open('observed-node-import-sdk.json', encoding='utf-8-sig'))==json.load(open('examples/node-import-sdk-observed.json'))"
   onnx-native:
     runs-on: ubuntu-latest
     steps:
