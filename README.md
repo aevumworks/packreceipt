@@ -793,3 +793,10 @@ actual bytes (including the binary module), despite individually passing
 RECORD and library-path checks. `--max-member-mib 64` is an explicit
 option for larger members, with the 128 MiB combined limit unchanged.
 [Public artifact replay](examples/WHEEL-SPREAD-REVIEW.md#real-public-wheel-calibration-opencv-on-windows-arm64).
+
+The selected wheel projection also integrates into the existing
+`pip-plan-review ... --require-contract-sha256 HEX --wheelhouse downloaded --require-coinstalled-libs`
+gate. With the real pinned OpenCV pair, native pip dry-run and exact
+download delivery both pass while 41 library collisions fail the
+combined gate. An approved raw hash is rechecked on the same snapshot
+used for projection. [Native workflow](examples/WHEEL-SPREAD-REVIEW.md#combine-exact-pip-planning-artifact-delivery-and-shared-path-checks).

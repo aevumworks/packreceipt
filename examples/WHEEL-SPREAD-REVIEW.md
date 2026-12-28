@@ -95,3 +95,41 @@ review; it runs both individual and combined CLI checks, both input
 orders, and verifies actual member digests independently. It never
 downloads, installs, imports or executes the wheel contents.
 [Exact observed counts and pins](public-opencv-wheel-set-observed.json).
+
+## Combine exact pip planning, artifact delivery and shared-path checks
+
+If a selected wheel set already has an independently approved identity
+roster and a real pip dry-run report, use one read-only gate:
+
+```sh
+python -S -B -m packreceipt pip-plan-review approved.json pip-report.json --require-contract-sha256 HEX --wheelhouse downloaded --require-coinstalled-libs --max-member-mib 64
+```
+
+The existing approved plan and exact flat wheelhouse checks must both
+pass before library projection runs. The hash of the actual in-memory
+archive snapshot is compared again to its approved SHA-256; an earlier
+folder hash is not authorization to inspect altered bytes. If identity
+does not match, the optional projection is marked unqualified instead of
+making a false all-clear. The combined gate retains the coinstalled,
+exact case-sensitive regular-file limits and requires a pinned contract.
+Use a complete dependency plan for the intended install: this check
+does not infer omitted dependencies or inspect an installed environment.
+
+The [fictional replay](pip-plan-library-observed.json) uses actual dry-run
+reports: a disjoint set passes, a collided set has matching approved
+plan and delivered bytes but fails projection, same-version substitutions
+and plan omission fail admission. A controlled byte substitution between
+folder review and projection is independently refused.
+
+```sh
+python -B -m examples.pip_plan_library_replay
+python -B -m examples.public_opencv_pip_plan_replay downloaded-wheels
+```
+
+The second trial uses the same pinned real ARM64 artifacts above,
+with native pip dry-run targeted at CPython 3.12 Windows ARM64 abi3.
+Both a single-wheel plan and a two-wheel plan successfully resolve
+the explicitly supplied files (no dependency resolution was requested).
+Both exact wheelhouses pass, but the pair fails the 41-path library
+check; the single choice passes. [Recorded outcomes](public-opencv-pip-plan-observed.json).
+The CLI and trials do not install or import candidate packages.

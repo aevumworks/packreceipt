@@ -120,7 +120,11 @@ def wheelhouse_review(expected,folder,planned_filenames=None):
             "version_changed":version,"sha256_changed":digest,"plan_filename_changed":filename}
 
 
-def review(contract,report,pin=None,wheelhouse=None):
+def review(contract,report,pin=None,wheelhouse=None,*,require_coinstalled_libs=False,max_member_mib=32):
+    if require_coinstalled_libs and (wheelhouse is None or not isinstance(pin,str) or not HEX.fullmatch(pin)):
+        raise ValueError("library review requires pinned contract and wheelhouse")
+    if not require_coinstalled_libs and max_member_mib!=32:raise ValueError("member budget requires library review")
+    if type(max_member_mib)!=int or not 32<=max_member_mib<=128:raise ValueError("member budget out of bounds")
     expected,contract_sha=read(contract)
     if pin is not None and pin!=contract_sha:raise ValueError("approved contract pin mismatch")
     recorded,report_sha=read(report)
@@ -138,6 +142,18 @@ def review(contract,report,pin=None,wheelhouse=None):
                    for row in recorded["install"]}
         downloaded=wheelhouse_review(a,wheelhouse,filenames)
         result.update({"plan_matched":planned,"wheelhouse":downloaded,"matched":planned and downloaded["matched"]})
+        if require_coinstalled_libs:
+            if not result["matched"]:
+                result["library_projection"]={"matched":False,"status":"identity_gate_failed"}
+            else:
+                from .wheel_set_spread_review import inspect
+                # Recheck each approved SHA-256 on the very byte snapshot
+                # projected, rather than trusting earlier folder hashing.
+                expected={filenames[name]:a[name]["sha256"] for name in a}
+                paths=[Path(wheelhouse)/name for name in sorted(expected)]
+                projection=inspect(paths,max_member=max_member_mib*1024*1024,expected_sha256=expected)
+                result["library_projection"]=projection
+                result["matched"]=projection["matched"]
     return result
 
 

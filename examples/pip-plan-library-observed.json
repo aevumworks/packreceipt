@@ -1,0 +1,34 @@
+{
+  "candidate_code_executed": false,
+  "cases": {
+    "collision": {
+      "collisions": 1,
+      "library": false,
+      "plan": true,
+      "wheelhouse": true
+    },
+    "collision_substitution": {
+      "library": "not_qualified",
+      "plan": true,
+      "wheelhouse": false
+    },
+    "disjoint": {
+      "collisions": 0,
+      "library": true,
+      "plan": true,
+      "wheelhouse": true
+    },
+    "disjoint_substitution": {
+      "library": "not_qualified",
+      "plan": true,
+      "wheelhouse": false
+    },
+    "plan_omission": {
+      "library": "not_qualified",
+      "plan": false,
+      "wheelhouse": true
+    }
+  },
+  "native_pip_dry_run": true,
+  "network_index_used": false
+}

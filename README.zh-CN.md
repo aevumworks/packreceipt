@@ -280,3 +280,7 @@ python -S -B -m packreceipt gltf-triangle-review approved.glb received.glb --def
 真实公开包实测：固定 PyPI 摘要的两份 OpenCV 5.1.0.95 Windows ARM64 wheel 单包检查均通过，
 合并预检发现 41 个共享路径，其中 3 个实际字节不同（含 cv2.pyd）。
 显式 `--max-member-mib 64` 放宽单成员限制，总计 128 MiB 上限不变；未安装、未导入候选包。
+
+可将文件归属预检直接接入已批准的 pip 计划：`pip-plan-review ... --require-contract-sha256 HEX --wheelhouse downloaded --require-coinstalled-libs`。
+先核准计划和真实下载文件，再对投影用的同一字节快照重核 SHA-256。
+真实 OpenCV 双包计划通过、下载通过，但库路径冲突拒绝，单包对照通过。

@@ -1,0 +1,23 @@
+{
+  "cases": {
+    "pair": {
+      "collisions": 41,
+      "library": false,
+      "plan": true,
+      "selected_wheels": 2,
+      "wheelhouse": true
+    },
+    "single": {
+      "collisions": 0,
+      "library": true,
+      "plan": true,
+      "selected_wheels": 1,
+      "wheelhouse": true
+    }
+  },
+  "dependencies_resolved": false,
+  "native_pip_dry_run": true,
+  "no_install_or_import": true,
+  "no_network_index": true,
+  "target": "CPython 3.12 Windows ARM64 abi3"
+}

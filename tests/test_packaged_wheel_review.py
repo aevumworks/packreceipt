@@ -152,6 +152,19 @@ class PackagedWheelReview(unittest.TestCase):
                     self.assertEqual(proc.returncode,int(overlap),proc.stderr);outputs.append(proc.stdout)
                 self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
                 self.assertEqual(json.loads(outputs[0])["matched"],not overlap)
+            from examples.pip_plan_library_replay import report as native_report,sha as wheel_sha
+            approved=root/"selection.json";approved.write_text(json.dumps({
+                A.replace("_","-"):{"version":"1.0","sha256":wheel_sha(path_a)},
+                B.replace("_","-"):{"version":"1.0","sha256":wheel_sha(path_b)}}),encoding="utf8")
+            plan=root/"selection-report.json";native_report([path_a,path_b],plan)
+            outputs=[]
+            for prefix,cwd in prefixes:
+                proc=subprocess.run(prefix+["pip-plan-review",str(approved),str(plan),"--require-contract-sha256",wheel_sha(approved),
+                    "--wheelhouse",str(selected),"--require-coinstalled-libs"],cwd=cwd,capture_output=True,timeout=60)
+                self.assertEqual(proc.returncode,1,proc.stderr);outputs.append(proc.stdout)
+            self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+            joined=json.loads(outputs[0]);self.assertTrue(joined["plan_matched"] and joined["wheelhouse"]["matched"])
+            self.assertFalse(joined["library_projection"]["matched"])
             from examples.wheel_dependency_replay import wheel as dependency_wheel, APPROVED as dependency_approved
             dep_folder=root/"dependency";dep_folder.mkdir()
             dep_bad_folder=root/"dependency-bad";dep_bad_folder.mkdir()
