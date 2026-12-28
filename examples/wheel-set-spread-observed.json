@@ -1,0 +1,46 @@
+{
+  "candidate_code_executed": false,
+  "cases": {
+    "different_root_bytes": {
+      "hash_or_size_mismatch_claims": 1,
+      "individual_reviews_pass": true,
+      "installed_ownership_claims": 2,
+      "pip_exit": 0,
+      "set_review_matches": false,
+      "unique_claimed_paths": 1
+    },
+    "disjoint_namespace": {
+      "hash_or_size_mismatch_claims": 0,
+      "individual_reviews_pass": true,
+      "installed_ownership_claims": 2,
+      "pip_exit": 0,
+      "set_review_matches": true,
+      "unique_claimed_paths": 2
+    },
+    "identical_root_bytes": {
+      "hash_or_size_mismatch_claims": 0,
+      "individual_reviews_pass": true,
+      "installed_ownership_claims": 2,
+      "pip_exit": 0,
+      "set_review_matches": false,
+      "unique_claimed_paths": 1
+    },
+    "root_vs_spread": {
+      "hash_or_size_mismatch_claims": 1,
+      "individual_reviews_pass": true,
+      "installed_ownership_claims": 2,
+      "pip_exit": 0,
+      "set_review_matches": false,
+      "unique_claimed_paths": 1
+    },
+    "spread_vs_spread": {
+      "hash_or_size_mismatch_claims": 1,
+      "individual_reviews_pass": true,
+      "installed_ownership_claims": 2,
+      "pip_exit": 0,
+      "set_review_matches": false,
+      "unique_claimed_paths": 1
+    }
+  },
+  "network_index_used": false
+}

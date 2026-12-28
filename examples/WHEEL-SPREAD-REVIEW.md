@@ -24,3 +24,42 @@ inspect the listed sources; 2 indicates unavailable evidence.
 
 [Recorded native outcomes](wheel-spread-observed.json). The replay uses local
 generated harmless wheels, no package index, and no candidate imports.
+
+## Cross-distribution ownership is a separate check
+
+A practical motivation is the [OpenCV packaging guidance](https://github.com/opencv/opencv-python/blob/4.x/README.md#installation-and-usage),
+which says to install only one flavor because all share the same Python
+package namespace. The following experiment is deliberately smaller;
+it does not download or install OpenCV.
+
+One wheel may be internally consistent and project every member to a
+distinct destination, while a second independently valid wheel claims the
+same final file. Native pip 26.3 installed all five pairs of fictional
+wheels successfully; four pairs had two installed RECORD ownership
+claims but only one distinct library path. Three of those pairs had one
+installed RECORD hash/size claim disagreeing with the installed bytes.
+The fourth uses identical bytes: both installed digests match, but the
+ownership collision remains. The distinct namespace control has two
+claims and two files. No candidate source was executed.
+
+```sh
+python -S -B -m packreceipt wheel-set-review first.whl second.whl
+python -B -m examples.wheel_set_spread_replay
+```
+
+Supply the actual selected wheel set, not a directory of candidate
+alternatives. This review uses the same coinstalled, case-sensitive,
+regular-file projection as the single-wheel opt-in. It independently
+checks RECORD and filename/internal tags on the same bounded byte
+snapshot of each file, displays SHA-256 and identifies all colliding
+owners. A shared directory with distinct files is not a collision.
+Identical content at the same destination is still a collision. Results
+do not depend on input order. A failed member receipt makes coverage
+incomplete, not an all-clear; unavailable or ambiguous inputs return 2.
+At most 64 unique basenames, 128 MiB total archive bytes and expanded
+bytes, and 10,000 total members. This does not resolve dependencies,
+select a wheel compatible with a target, model the existing environment,
+or predict installer ownership/uninstall behavior. No installation is
+performed by the receipt itself.
+
+[Recorded native outcomes](wheel-set-spread-observed.json).

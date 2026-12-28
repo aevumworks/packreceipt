@@ -141,6 +141,17 @@ class PackagedWheelReview(unittest.TestCase):
                     self.assertEqual(proc.returncode,status,proc.stderr);outputs.append(proc.stdout)
                 self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
                 self.assertEqual(json.loads(outputs[0])["matched"],status==0)
+            from examples.wheel_set_spread_replay import wheel as set_wheel,A,B,SHARED,spread
+            selected=root/"selected wheels";selected.mkdir()
+            path_a=set_wheel(selected,A,{SHARED:b"left"})
+            for overlap in (False,True):
+                path_b=set_wheel(selected,B,{spread(B,SHARED if overlap else "other.txt"):b"right"})
+                outputs=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["wheel-set-review",str(path_a),str(path_b)],cwd=cwd,capture_output=True,timeout=60)
+                    self.assertEqual(proc.returncode,int(overlap),proc.stderr);outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                self.assertEqual(json.loads(outputs[0])["matched"],not overlap)
             from examples.wheel_dependency_replay import wheel as dependency_wheel, APPROVED as dependency_approved
             dep_folder=root/"dependency";dep_folder.mkdir()
             dep_bad_folder=root/"dependency-bad";dep_bad_folder.mkdir()

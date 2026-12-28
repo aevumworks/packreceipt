@@ -271,3 +271,8 @@ python -S -B -m packreceipt gltf-triangle-review approved.glb received.glb --def
 实际离线 pip 试验中五份 RECORD/兼容声明正确的测试包均安装成功，
 其中四份把两个归档成员合并为一个安装路径。仅检查精确库文件路径，
 不安装、不执行候选代码，不推断大小写、脚本及其他安装位置。
+
+多包共同安装预检：`packreceipt wheel-set-review first.whl second.whl`。
+五组实际离线共同安装全部成功；四组两个包的 RECORD 声明共占一个文件，
+三组安装后其中一个声明的摘要错误。相同内容仍有归属冲突，目录共享但文件不重叠可通过。
+仅检查显式选择的 wheel 集合，不替代依赖求解或安装。

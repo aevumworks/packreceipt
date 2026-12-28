@@ -124,6 +124,8 @@ def main(argv: list[str] | None = None) -> int:
     wheel_parser.add_argument("--console-contract", type=Path, help="independently approved JSON console-script bindings")
     wheel_parser.add_argument("--dependency-contract", type=Path, help="independently approved exact dependency declarations")
     wheel_parser.add_argument("--require-dependency-contract-sha256", help="independently approved exact dependency contract bytes")
+    wheel_set=sub.add_parser("wheel-set-review",help="Review explicitly selected wheels for exact shared library destinations; assumes coinstalled purelib and platlib.")
+    wheel_set.add_argument("wheels",nargs="+",type=Path)
     dependency_parser=sub.add_parser("wheel-dependency-contract",help="Compile a new literal dependency contract from a pinned approved wheel.")
     dependency_parser.add_argument("approved",type=Path)
     dependency_parser.add_argument("--require-approved-sha256",required=True)
@@ -195,6 +197,11 @@ def main(argv: list[str] | None = None) -> int:
                 raise ReceiptError(str(error)) from error
             print(json.dumps(result,sort_keys=True))
             return int(not result["matched"])
+        if args.command == "wheel-set-review":
+            from .wheel_set_spread_review import inspect
+            try:result=inspect(args.wheels)
+            except ValueError as error:raise ReceiptError(str(error)) from error
+            print(json.dumps(result,sort_keys=True));return int(not result["matched"])
         if args.command == "wheel-dependency-contract":
             from .wheel_dependency_review import compile_contract
             try:

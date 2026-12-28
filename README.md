@@ -780,3 +780,9 @@ fictional wheels all install with real offline pip exit 0, but four merge
 two input paths into one when purelib and platlib share the library
 directory. This opt-in check rejects destination and file-ancestor
 conflicts; it does not install or execute any candidate.
+
+For an explicit selected wheel set, `packreceipt wheel-set-review first.whl second.whl`
+rejects shared library destinations even if every individual wheel passes.
+In five native offline pip co-installations, four pairs claim the same
+file in two installed RECORDs; three pairs have a mismatched installed
+hash, and identical-byte ownership also fails. [Details and replay](examples/WHEEL-SPREAD-REVIEW.md#cross-distribution-ownership-is-a-separate-check).
