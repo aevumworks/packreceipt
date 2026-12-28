@@ -117,6 +117,7 @@ requested checks agree, 1 means a difference, 2 means unavailable evidence.
 The SHA-256 of the reviewed artifact is included in the JSON output.
 A passing receipt does not prove the code is safe or runs on a platform.
 See [the native tests and real public artifacts](examples/WHEEL-TAG-REVIEW.md).
+The optional [ELF64 machine header check](examples/WHEEL-TAG-REVIEW.md#optional-linux-elf-machine-header-verification) independently detects a Linux x86_64/AArch64 mislabelled binary even if RECORD, tags and pip dry-run all pass.
 Use the [current development source ZIP](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip) or a current Git checkout for this new command.
 
 ## Use the tested development source

@@ -112,3 +112,41 @@ installer or a vulnerability report. No fictional package was executed.
 ```sh
 python -m unittest discover -s tests -p test_wheel_record.py -v
 ```
+
+## Optional Linux ELF machine header verification
+
+```sh
+python -S -B -m packreceipt wheel-review package.whl --require-elf64-machine x86_64
+```
+
+Choose `x86_64` or `aarch64` explicitly. This requires matching Linux
+filename/internal tags, a passing RECORD, at least one ELF object, and
+ELF64 little-endian machine headers matching the chosen architecture.
+Non-ELF members with ordinary shared-object suffixes fail; malformed
+ELF headers are unavailable evidence. It also scans ELF members without
+a shared-object suffix. The check does not load libraries, assess ABI
+versions, dynamic dependencies, instruction-set extensions, symbol
+compatibility or trust. Not a macOS/Windows binary verifier.
+
+An independent native pip dry-run with two public MarkupSafe 3.0.3
+CPython 3.12 wheels from [PyPI](https://pypi.org/project/MarkupSafe/3.0.3/#files)
+shows why RECORD and compatible tags alone cannot establish machine
+identity. The ARM wheel has ELF machine 183; the actual x86 wheel has
+62. A temporary control relabels only the ARM package declarations
+and extension filename, reconstructs RECORD, and preserves the original
+binary bytes. Nothing is installed, imported or redistributed.
+
+| Selected wheel | Self RECORD/tags | pip x86 dry-run | ELF x86 |
+| --- | --- | --- | --- |
+| Genuine x86 | Pass | Accept | Pass |
+| Temporary relabelled ARM | Pass | Accept | Reject |
+| Genuine ARM | Pass | Reject | Reject |
+
+Reproduce using the original checksum-pinned wheels:
+```sh
+python -B -m examples.wheel_elf_native_replay path/to/x86.whl path/to/aarch64.whl
+```
+
+Expected SHA-256 values are embedded in the replay. The original
+public artifacts are not bundled. No claim is made about a defect in
+MarkupSafe or pip: pip correctly uses the declared tags for its plan.

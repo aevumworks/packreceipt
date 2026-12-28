@@ -19,7 +19,7 @@ class ReviewUnavailable(ValueError):
     pass
 
 
-def inspect(path, require_universal=False, console_contract=None, dependency_contract=None, dependency_pin=None, require_coinstalled_libs=False):
+def inspect(path, require_universal=False, console_contract=None, dependency_contract=None, dependency_pin=None, require_coinstalled_libs=False, require_elf64_machine=None):
     try:
         path=Path(path)
         if not path.is_file():
@@ -49,6 +49,9 @@ def inspect(path, require_universal=False, console_contract=None, dependency_con
             record=review_record(archive)
             checks={"record":record,
                     "compatibility":review_tags(archive,path.name,record,require_universal)}
+            if require_elf64_machine is not None:
+                from .wheel_elf_review import review as review_elf
+                checks["elf64_machine"]=review_elf(archive,record,checks["compatibility"],require_elf64_machine)
             if expected is not None:
                 checks["console_scripts"]=review_entries(archive,expected,record)
             if require_coinstalled_libs:

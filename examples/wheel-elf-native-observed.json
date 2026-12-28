@@ -1,0 +1,1 @@
+[{"pip_dry_run_exit": 0, "self_receipt": true, "variant": "genuine_x86", "x86_machine_review": true}, {"pip_dry_run_exit": 0, "self_receipt": true, "variant": "relabelled_arm", "x86_machine_review": false}, {"pip_dry_run_exit": 1, "self_receipt": true, "variant": "genuine_arm", "x86_machine_review": false}]
