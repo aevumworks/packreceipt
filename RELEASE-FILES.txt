@@ -178,6 +178,7 @@ examples/public-gguf-header-observed.json
 examples/public-gguf-token-binding-observed.json
 examples/public-import-wheel-observed.json
 examples/public-import-wheel-pins.json
+examples/public-namespace-target-observed.json
 examples/public-onnx-cache-budget-observed.json
 examples/public-onnx-graph-observed.json
 examples/public-opencv-pip-plan-observed.json
@@ -193,6 +194,7 @@ examples/public_generation_stop_replay.py
 examples/public_gguf_header_replay.py
 examples/public_gguf_token_binding_replay.py
 examples/public_import_contract_replay.py
+examples/public_namespace_target_replay.py
 examples/public_onnx_cache_budget.py
 examples/public_onnx_graph_replay.py
 examples/public_opencv_pip_plan_replay.py

@@ -40,3 +40,30 @@ Native replay (pip 26.3 and two exact local wheel files):
 python -B -m examples.public_target_wheel_replay ./wheelhouse
 ```
 [Observed three-case receipt](public-target-wheel-observed.json).
+
+## A more severe shared namespace case: Google GenAI disappears
+
+An independently observed failure during isolated SDK setup led to a
+controlled experiment with the actual public google-auth 2.63.7 and
+google-genai 3.12.0 universal wheels. Both publish files under the
+`google/` directory but have distinct payloads. No provider API or
+package import was involved in the replay.
+
+With pinned pip 26.3, installing both wheels into one new target passes
+both receipts (80 auth payload members and 731 GenAI payload members).
+Reinstalling **only** the same google-auth wheel with `--target --upgrade`
+returns 0; every one of the 731 approved GenAI payload members is now absent.
+Both installed metadata names and versions remain unchanged. Rebuilding
+both in a separate new target passes both receipts again.
+
+This is not a Google SDK bug or evidence about normal virtualenv updates.
+A target update can replace a shared top-level directory, so verify the
+approved full package set, not just the updated wheel.
+
+```sh
+python -m pip download --no-deps --only-binary=:all: --dest wheelhouse google-auth==2.63.7 google-genai==3.12.0
+python -B -m examples.public_namespace_target_replay wheelhouse
+```
+The replay independently pins both wheel digests and uses only temporary
+directories, without importing installed payload. See
+[observed results](public-namespace-target-observed.json).

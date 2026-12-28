@@ -1,0 +1,95 @@
+{
+  "pip_version": "26.3",
+  "stages": [
+    {
+      "installed_metadata": [
+        [
+          "google-auth",
+          "2.63.7"
+        ],
+        [
+          "google-genai",
+          "3.12.0"
+        ]
+      ],
+      "pip_exit": 0,
+      "receipts": {
+        "google_auth-2.63.7-py3-none-any.whl": {
+          "matched": true,
+          "metadata_members": 4,
+          "metadata_roster_matches": true,
+          "missing_payload": 0,
+          "payload_members": 80
+        },
+        "google_genai-3.12.0-py3-none-any.whl": {
+          "matched": true,
+          "metadata_members": 4,
+          "metadata_roster_matches": true,
+          "missing_payload": 0,
+          "payload_members": 731
+        }
+      },
+      "stage": "both_initial"
+    },
+    {
+      "installed_metadata": [
+        [
+          "google-auth",
+          "2.63.7"
+        ],
+        [
+          "google-genai",
+          "3.12.0"
+        ]
+      ],
+      "pip_exit": 0,
+      "receipts": {
+        "google_auth-2.63.7-py3-none-any.whl": {
+          "matched": true,
+          "metadata_members": 4,
+          "metadata_roster_matches": true,
+          "missing_payload": 0,
+          "payload_members": 80
+        },
+        "google_genai-3.12.0-py3-none-any.whl": {
+          "matched": false,
+          "metadata_members": 4,
+          "metadata_roster_matches": true,
+          "missing_payload": 731,
+          "payload_members": 731
+        }
+      },
+      "stage": "auth_only_upgrade"
+    },
+    {
+      "installed_metadata": [
+        [
+          "google-auth",
+          "2.63.7"
+        ],
+        [
+          "google-genai",
+          "3.12.0"
+        ]
+      ],
+      "pip_exit": 0,
+      "receipts": {
+        "google_auth-2.63.7-py3-none-any.whl": {
+          "matched": true,
+          "metadata_members": 4,
+          "metadata_roster_matches": true,
+          "missing_payload": 0,
+          "payload_members": 80
+        },
+        "google_genai-3.12.0-py3-none-any.whl": {
+          "matched": true,
+          "metadata_members": 4,
+          "metadata_roster_matches": true,
+          "missing_payload": 0,
+          "payload_members": 731
+        }
+      },
+      "stage": "both_rebuilt"
+    }
+  ]
+}
