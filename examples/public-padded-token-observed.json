@@ -199,6 +199,212 @@
       ]
     }
   },
+  "literal_pad_token_cases": [
+    {
+      "approved": {
+        "rows": [
+          {
+            "active_count": 4,
+            "active_token_sha256": "9ad3d8e818adefada78a0b2b65cba5470a90f53f5625def1e0aff923fa56de96",
+            "id": "1",
+            "mask_sha256": "eddaded6d8f14c1515788c2430d7e9a73b517828cbc7d5e192863afd63fcbf2b",
+            "terminal_active": true,
+            "token_count": 6,
+            "token_sha256": "7346d27d85b3897b6954cd2582e3e9e1e4d5091a330c9ad7822482d5976aebd2"
+          },
+          {
+            "active_count": 5,
+            "active_token_sha256": "6dd2cc23664d6367052c74871dc2dd62b226985ce44fa28a19aa19715fa27216",
+            "id": "2",
+            "mask_sha256": "8941964a55b9fdc2cc3863a04eda3c4360a3a71a4c3c1e8337f17ef0e4194f52",
+            "terminal_active": true,
+            "token_count": 6,
+            "token_sha256": "d85ecf4911ed327c7e58def2b161738c98f09182fe3ef6319036df5980550c4f"
+          },
+          {
+            "active_count": 6,
+            "active_token_sha256": "d6c9fca656b0363a75efdb029e2825786d1891e328d1f93ab53323630f689d35",
+            "id": "3",
+            "mask_sha256": "5df95ea1d422bf97f61d1c604a8217a59dfeae3bf639a6c9125e8859d7412243",
+            "terminal_active": true,
+            "token_count": 6,
+            "token_sha256": "d6c9fca656b0363a75efdb029e2825786d1891e328d1f93ab53323630f689d35"
+          }
+        ],
+        "schema": "packreceipt.padded-token.v1"
+      },
+      "id_derived_mask": {
+        "rows": [
+          {
+            "active_count": 3,
+            "active_token_sha256": "c6b6969e705f0e5c68e2c215729cc864b6954661bc9360113343499ff62c70c3",
+            "id": "1",
+            "mask_sha256": "5379b794d118d07f390e4b7ac37e79ab8d0a99e8270d9f25d4daa43fde7d97aa",
+            "terminal_active": true,
+            "token_count": 6,
+            "token_sha256": "7346d27d85b3897b6954cd2582e3e9e1e4d5091a330c9ad7822482d5976aebd2"
+          },
+          {
+            "active_count": 5,
+            "active_token_sha256": "6dd2cc23664d6367052c74871dc2dd62b226985ce44fa28a19aa19715fa27216",
+            "id": "2",
+            "mask_sha256": "8941964a55b9fdc2cc3863a04eda3c4360a3a71a4c3c1e8337f17ef0e4194f52",
+            "terminal_active": true,
+            "token_count": 6,
+            "token_sha256": "d85ecf4911ed327c7e58def2b161738c98f09182fe3ef6319036df5980550c4f"
+          },
+          {
+            "active_count": 4,
+            "active_token_sha256": "5cf9af93057ea5a3cc5a3f9d6f72e570a27a2cab8abecc1f8a20f56ee8d581be",
+            "id": "3",
+            "mask_sha256": "40d03d36d3469a30209aced3c5f5ecb70986818a2e903a0671c3948bf9d5ca6d",
+            "terminal_active": true,
+            "token_count": 6,
+            "token_sha256": "d6c9fca656b0363a75efdb029e2825786d1891e328d1f93ab53323630f689d35"
+          }
+        ],
+        "schema": "packreceipt.padded-token.v1"
+      },
+      "lost_active_counts": [
+        1,
+        0,
+        2
+      ],
+      "padding_side": "left",
+      "review": {
+        "issues": [
+          {
+            "difference": "active_count",
+            "id": "1"
+          },
+          {
+            "difference": "active_token_sha256",
+            "id": "1"
+          },
+          {
+            "difference": "mask_sha256",
+            "id": "1"
+          },
+          {
+            "difference": "active_count",
+            "id": "3"
+          },
+          {
+            "difference": "active_token_sha256",
+            "id": "3"
+          },
+          {
+            "difference": "mask_sha256",
+            "id": "3"
+          }
+        ],
+        "matched": false,
+        "scope": "exact_padded_token_and_mask_receipts"
+      }
+    },
+    {
+      "approved": {
+        "rows": [
+          {
+            "active_count": 4,
+            "active_token_sha256": "9ad3d8e818adefada78a0b2b65cba5470a90f53f5625def1e0aff923fa56de96",
+            "id": "1",
+            "mask_sha256": "18cb686e2936939423005791d0b068d1074f9822246b50b5279f5e8a9bdb1ce7",
+            "terminal_active": false,
+            "token_count": 6,
+            "token_sha256": "d4e09fb8ca31f874c389b3dd70470a2ab7233a1cffc2275347573d6e3cb67a02"
+          },
+          {
+            "active_count": 5,
+            "active_token_sha256": "6dd2cc23664d6367052c74871dc2dd62b226985ce44fa28a19aa19715fa27216",
+            "id": "2",
+            "mask_sha256": "3713d9e8305b1c9bf96c959b496d88b8d35f4f1362910df0e620f1c74b409e53",
+            "terminal_active": false,
+            "token_count": 6,
+            "token_sha256": "4c1b903c1bffb48cec79f344e38e3147a90ec108e39d7f92e60d564ed29b107b"
+          },
+          {
+            "active_count": 6,
+            "active_token_sha256": "d6c9fca656b0363a75efdb029e2825786d1891e328d1f93ab53323630f689d35",
+            "id": "3",
+            "mask_sha256": "5df95ea1d422bf97f61d1c604a8217a59dfeae3bf639a6c9125e8859d7412243",
+            "terminal_active": true,
+            "token_count": 6,
+            "token_sha256": "d6c9fca656b0363a75efdb029e2825786d1891e328d1f93ab53323630f689d35"
+          }
+        ],
+        "schema": "packreceipt.padded-token.v1"
+      },
+      "id_derived_mask": {
+        "rows": [
+          {
+            "active_count": 3,
+            "active_token_sha256": "c6b6969e705f0e5c68e2c215729cc864b6954661bc9360113343499ff62c70c3",
+            "id": "1",
+            "mask_sha256": "ab51ac49c6a4345d349dce63acb8bdd67d0cca2a059d59d9e14ff16d78cc8568",
+            "terminal_active": false,
+            "token_count": 6,
+            "token_sha256": "d4e09fb8ca31f874c389b3dd70470a2ab7233a1cffc2275347573d6e3cb67a02"
+          },
+          {
+            "active_count": 5,
+            "active_token_sha256": "6dd2cc23664d6367052c74871dc2dd62b226985ce44fa28a19aa19715fa27216",
+            "id": "2",
+            "mask_sha256": "3713d9e8305b1c9bf96c959b496d88b8d35f4f1362910df0e620f1c74b409e53",
+            "terminal_active": false,
+            "token_count": 6,
+            "token_sha256": "4c1b903c1bffb48cec79f344e38e3147a90ec108e39d7f92e60d564ed29b107b"
+          },
+          {
+            "active_count": 4,
+            "active_token_sha256": "5cf9af93057ea5a3cc5a3f9d6f72e570a27a2cab8abecc1f8a20f56ee8d581be",
+            "id": "3",
+            "mask_sha256": "40d03d36d3469a30209aced3c5f5ecb70986818a2e903a0671c3948bf9d5ca6d",
+            "terminal_active": true,
+            "token_count": 6,
+            "token_sha256": "d6c9fca656b0363a75efdb029e2825786d1891e328d1f93ab53323630f689d35"
+          }
+        ],
+        "schema": "packreceipt.padded-token.v1"
+      },
+      "lost_active_counts": [
+        1,
+        0,
+        2
+      ],
+      "padding_side": "right",
+      "review": {
+        "issues": [
+          {
+            "difference": "active_count",
+            "id": "1"
+          },
+          {
+            "difference": "active_token_sha256",
+            "id": "1"
+          },
+          {
+            "difference": "mask_sha256",
+            "id": "1"
+          },
+          {
+            "difference": "active_count",
+            "id": "3"
+          },
+          {
+            "difference": "active_token_sha256",
+            "id": "3"
+          },
+          {
+            "difference": "mask_sha256",
+            "id": "3"
+          }
+        ],
+        "matched": false,
+        "scope": "exact_padded_token_and_mask_receipts"
+      }
+    }
+  ],
   "pad_token_id": 151643,
   "pins": {
     "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",

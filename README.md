@@ -977,3 +977,5 @@ The standalone no-model CLI compares a delivered declaration against
 an independently approved SHA-256 and reports missing/unexpected IDs.
 
 [Padded token and attention mask receipt](examples/PADDED-TOKEN-REVIEW.md): native Qwen3 tokenizer produces identical active sequences under left/right padding; pairing the wrong mask changes two active rows despite identical ID arrays and counts. Dependency-free `padded-token-review` checks exact row order, masks and selected token hashes; no model inference.
+
+Native Qwen3 special-token control: reconstructing mask from ID equality drops legitimate active instances of the pad token. [Evidence and CLI parity](examples/PADDED-TOKEN-REVIEW.md#token-id-equality-is-not-an-attention-mask-rule).

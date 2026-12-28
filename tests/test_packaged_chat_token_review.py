@@ -65,3 +65,23 @@ class PackagedChatTokenReview(unittest.TestCase):
                 self.assertEqual(approved.read_bytes(),raw)
                 self.assertEqual(observed.read_bytes(),body)
             print("chat-token-review: 18 exact source/zipapp/installed controls")
+
+            # Reuse the exact same built artifacts for padded-token receipts.
+            from packreceipt.padded_token_review import observe
+            fixture=observe([{"id":"a","input_ids":[0,0,2],"attention_mask":[0,1,1]},
+                             {"id":"b","input_ids":[1,2,3],"attention_mask":[1,1,1]}])
+            raw=json.dumps(fixture).encode()
+            approved.write_bytes(raw);pin=hashlib.sha256(raw).hexdigest()
+            wrong=json.dumps(observe([{"id":"a","input_ids":[0,0,2],"attention_mask":[0,0,1]},
+                                     {"id":"b","input_ids":[1,2,3],"attention_mask":[1,1,1]}])).encode()
+            reorder=json.dumps(dict(fixture,rows=list(reversed(fixture["rows"])))).encode()
+            for body,h,expected in [(raw,pin,0),(wrong,pin,1),(reorder,pin,1),(raw,"0"*64,2),
+                                    (b'{"schema":"x","schema":"y"}',pin,2),(b"{}",pin,2)]:
+                observed.write_bytes(body);results=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["padded-token-review",str(approved),str(observed),"--require-approved-sha256",h],
+                                        cwd=cwd,capture_output=True,timeout=30)
+                    self.assertEqual(proc.returncode,expected,proc.stderr);results.append((proc.stdout,proc.stderr))
+                self.assertEqual(results[0],results[1]);self.assertEqual(results[0],results[2])
+                self.assertEqual(approved.read_bytes(),raw);self.assertEqual(observed.read_bytes(),body)
+            print("padded-token-review: 18 exact source/zipapp/installed controls")

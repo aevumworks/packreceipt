@@ -36,6 +36,21 @@ def replay(path):
     if [v["review"]["matched"] for v in cases.values()]!=[True,False,False,False]:raise ValueError("unexpected receipt")
     if all(r["terminal_active"] for r in cases["right_padding"]["rows"]):raise ValueError("expected padded terminal control")
     if not all(a["active_token_sha256"]==b["active_token_sha256"] for a,b in zip(approved["rows"],cases["right_padding"]["rows"])):raise ValueError("active sequence differs")
+    # Token identity alone does not distinguish an inserted pad from a literal
+    # special token occurring inside the input. Both use the same numeric ID.
+    literal_texts=["A "+t.pad_token+" B","Ordinary fictional longer text",
+                   "A "+t.pad_token+" "+t.pad_token+" B"]
+    literal=[]
+    for side in ("left","right"):
+        t.padding_side=side
+        b=t(literal_texts,padding=True,add_special_tokens=False,return_attention_mask=True)
+        rows=[{"id":str(i+1),"input_ids":ids,"attention_mask":mask} for i,(ids,mask) in enumerate(zip(b["input_ids"],b["attention_mask"]))]
+        wrong=[dict(row,attention_mask=[int(x!=t.pad_token_id) for x in row["input_ids"]]) for row in rows]
+        a,o=observe(rows),observe(wrong)
+        changes=[r["active_count"]-q["active_count"] for r,q in zip(a["rows"],o["rows"])]
+        if changes!=[1,0,2] or any(x["token_sha256"]!=y["token_sha256"] for x,y in zip(a["rows"],o["rows"])) or review(a,o)["matched"]:
+            raise ValueError("unexpected literal special token control")
+        literal.append({"padding_side":side,"lost_active_counts":changes,"approved":a,"id_derived_mask":o,"review":review(a,o)})
     return {"revision":"c1899de289a04d12100db370d81485cdf75e47ca","pins":PINS,"transformers":transformers.__version__,
-            "pad_token_id":t.pad_token_id,"standalone_lengths":[len(x) for x in standalone],"cases":cases}
+            "pad_token_id":t.pad_token_id,"standalone_lengths":[len(x) for x in standalone],"cases":cases,"literal_pad_token_cases":literal}
 if __name__=="__main__":print(json.dumps(replay(sys.argv[1]),sort_keys=True,indent=2))
