@@ -112,3 +112,48 @@ wheelhouse of invented packages and does not install code or make API calls.
 ```sh
 python -B -m examples.pip_lock_replay
 ```
+
+## Qualify a declared matrix of resolver invocations
+
+The fictional native order replay runs the same three unpinned root
+requirements in all six permutations, on pip 26.3 and 26.3.1. All
+resolutions succeed, but choose **two distinct compatible rosters**.
+Three permutations match the independently approved exact wheel roster;
+three select the other roster. Explicitly pinning the shared dependency
+to the approved version makes all six match on both versions.
+This is a demonstration of unconstrained choice, not a claim that either
+compatible roster is an invalid pip resolution. It is motivated by
+[pip #14547](https://github.com/pypa/pip/issues/14547), which reports a
+different real-world resolution failure. No candidates are installed,
+executed or fetched from an index.
+
+```sh
+python -B -m examples.pip_plan_order_replay
+```
+
+Use `pip-plan-matrix-review` on your own already collected reports.
+Independently approve a single exact roster and the required case labels
+(e.g. different request ordering, or a declared CI environment).
+The format is `{"roster":{"example":{"version":"1.0","sha256":"APPROVED_DIGEST"}},"cases":["case-a","case-b"]}`.
+Pin the entire contract JSON, then identify each distinct local report:
+
+```sh
+python -S -B -m packreceipt pip-plan-matrix-review approved-matrix.json --require-contract-sha256 APPROVED_PIN --report case-a first.json --report case-b second.json
+```
+
+The matrix preserves a distinct verdict per approved case, including
+missing or invalid reports. Known differences return 1 even when some
+reports are unavailable; all matched returns 0; otherwise 2. Duplicate
+case labels, repeated resolved report paths or unapproved labels are refused.
+The checker never runs pip or proves that the reported order/environment
+was independently captured; provenance remains a caller responsibility.
+It is not a cross-platform lockfile guarantee.
+
+The two [26.3](pip-plan-order-263.json) and [26.3.1](pip-plan-order-2631.json)
+reports record the actual 24 total offline dry-run invocations and both
+exact contract outcomes.
+
+One synthetic exact matrix was also checked using the source command,
+fresh local portable zipapp and freshly built wheel installed into a
+temporary target. All three emitted identical JSON. No new release tag
+or package publication is implied.

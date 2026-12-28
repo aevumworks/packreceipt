@@ -236,6 +236,16 @@ jobs:
         run: |
           python -m pip install pip==26.3
           python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_local_lock_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==4 and not r.skipped"
+      - name: Require actual pip plan permutation matrix
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -S -B -m unittest discover -s tests -p test_pip_plan_matrix.py -v
+          python -m pip install pip==26.3
+          python -B -m examples.pip_plan_order_replay > observed-order-263.json
+          python -c "import json; assert json.load(open('observed-order-263.json'))==json.load(open('examples/pip-plan-order-263.json'))"
+          python -m pip install pip==26.3.1
+          python -B -m examples.pip_plan_order_replay > observed-order-2631.json
+          python -c "import json; assert json.load(open('observed-order-2631.json'))==json.load(open('examples/pip-plan-order-2631.json'))"
   onnx-native:
     runs-on: ubuntu-latest
     steps:

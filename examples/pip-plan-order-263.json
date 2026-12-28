@@ -1,0 +1,125 @@
+{
+  "candidate_code_executed": false,
+  "cases": {
+    "constrained": {
+      "counts": {
+        "different": 0,
+        "matched": 6,
+        "unavailable": 0
+      },
+      "distinct_rosters": 1,
+      "exit": 0,
+      "selected": [
+        {
+          "case": "fixtureleft-fixtureright-fixturecore",
+          "versions": {
+            "fixturecore": "2.0",
+            "fixtureleft": "2.0",
+            "fixtureright": "1.0"
+          }
+        },
+        {
+          "case": "fixtureleft-fixturecore-fixtureright",
+          "versions": {
+            "fixturecore": "2.0",
+            "fixtureleft": "2.0",
+            "fixtureright": "1.0"
+          }
+        },
+        {
+          "case": "fixtureright-fixtureleft-fixturecore",
+          "versions": {
+            "fixturecore": "2.0",
+            "fixtureleft": "2.0",
+            "fixtureright": "1.0"
+          }
+        },
+        {
+          "case": "fixtureright-fixturecore-fixtureleft",
+          "versions": {
+            "fixturecore": "2.0",
+            "fixtureleft": "2.0",
+            "fixtureright": "1.0"
+          }
+        },
+        {
+          "case": "fixturecore-fixtureleft-fixtureright",
+          "versions": {
+            "fixturecore": "2.0",
+            "fixtureleft": "2.0",
+            "fixtureright": "1.0"
+          }
+        },
+        {
+          "case": "fixturecore-fixtureright-fixtureleft",
+          "versions": {
+            "fixturecore": "2.0",
+            "fixtureleft": "2.0",
+            "fixtureright": "1.0"
+          }
+        }
+      ]
+    },
+    "unconstrained": {
+      "counts": {
+        "different": 3,
+        "matched": 3,
+        "unavailable": 0
+      },
+      "distinct_rosters": 2,
+      "exit": 1,
+      "selected": [
+        {
+          "case": "fixtureleft-fixtureright-fixturecore",
+          "versions": {
+            "fixturecore": "2.0",
+            "fixtureleft": "2.0",
+            "fixtureright": "1.0"
+          }
+        },
+        {
+          "case": "fixtureleft-fixturecore-fixtureright",
+          "versions": {
+            "fixturecore": "2.0",
+            "fixtureleft": "2.0",
+            "fixtureright": "1.0"
+          }
+        },
+        {
+          "case": "fixtureright-fixtureleft-fixturecore",
+          "versions": {
+            "fixturecore": "1.0",
+            "fixtureleft": "1.0",
+            "fixtureright": "2.0"
+          }
+        },
+        {
+          "case": "fixtureright-fixturecore-fixtureleft",
+          "versions": {
+            "fixturecore": "1.0",
+            "fixtureleft": "1.0",
+            "fixtureright": "2.0"
+          }
+        },
+        {
+          "case": "fixturecore-fixtureleft-fixtureright",
+          "versions": {
+            "fixturecore": "2.0",
+            "fixtureleft": "2.0",
+            "fixtureright": "1.0"
+          }
+        },
+        {
+          "case": "fixturecore-fixtureright-fixtureleft",
+          "versions": {
+            "fixturecore": "1.0",
+            "fixtureleft": "1.0",
+            "fixtureright": "2.0"
+          }
+        }
+      ]
+    }
+  },
+  "network_index_used": false,
+  "pip": "26.3"
+}

@@ -851,3 +851,8 @@ generation, or a Windows .exe launcher collision check. Installers may omit
 some declared scripts. Unicode filenames, nested script paths and unsupported
 entry-point syntax are refused; ordinary wheel review remains unchanged
 unless explicitly requested.
+
+[Multi-run pip plan matrix](examples/PIP-PLAN-REVIEW.md#qualify-a-declared-matrix-of-resolver-invocations):
+the same unpinned requirement roster can select two compatible exact
+wheel sets simply by changing request order. The opt-in matrix command
+preserves each approved case's missing, different or exact result.

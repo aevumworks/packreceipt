@@ -124,9 +124,12 @@ examples/pdf_attachment_handoff.py
 examples/pip-lock-observed.json
 examples/pip-plan-library-observed.json
 examples/pip-plan-observed.json
+examples/pip-plan-order-263.json
+examples/pip-plan-order-2631.json
 examples/pip-wheelhouse-observed.json
 examples/pip_lock_replay.py
 examples/pip_plan_library_replay.py
+examples/pip_plan_order_replay.py
 examples/pip_plan_replay.py
 examples/pip_wheelhouse_replay.py
 examples/preview_capability_replay.py
@@ -191,6 +194,7 @@ packreceipt/core.py
 packreceipt/gltf_triangle_review.py
 packreceipt/local_lock_review.py
 packreceipt/npm_export_review.py
+packreceipt/pip_plan_matrix.py
 packreceipt/pip_plan_review.py
 packreceipt/portability.py
 packreceipt/report.css
@@ -248,6 +252,7 @@ tests/test_onnx_external_shape_length.py
 tests/test_packaged_wheel_review.py
 tests/test_packreceipt.py
 tests/test_pip_plan_library_replay.py
+tests/test_pip_plan_matrix.py
 tests/test_pip_plan_review.py
 tests/test_portability.py
 tests/test_public_box_resource_replay.py
