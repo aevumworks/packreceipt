@@ -1,0 +1,193 @@
+{
+  "runtime": "1.23.2",
+  "rows": [
+    {
+      "model": "gqa-FLOAT",
+      "mode": "ORT_DISABLE_ALL",
+      "declared_dtype": "float",
+      "direct_registered": true,
+      "output_dtype_correct": true,
+      "output_shape_correct": true,
+      "numeric_oracle_pass": true,
+      "cast_count": 0,
+      "kernel_receipt": {
+        "operator": "GroupQueryAttention",
+        "required_dtype": "float",
+        "required_count": 1,
+        "required_provider": "CPUExecutionProvider",
+        "observed": [
+          {
+            "dtype": "float",
+            "provider": "CPUExecutionProvider"
+          }
+        ],
+        "matched": true
+      }
+    },
+    {
+      "model": "gqa-FLOAT",
+      "mode": "ORT_ENABLE_ALL",
+      "declared_dtype": "float",
+      "direct_registered": true,
+      "output_dtype_correct": true,
+      "output_shape_correct": true,
+      "numeric_oracle_pass": true,
+      "cast_count": 0,
+      "kernel_receipt": {
+        "operator": "GroupQueryAttention",
+        "required_dtype": "float",
+        "required_count": 1,
+        "required_provider": "CPUExecutionProvider",
+        "observed": [
+          {
+            "dtype": "float",
+            "provider": "CPUExecutionProvider"
+          }
+        ],
+        "matched": true
+      }
+    },
+    {
+      "model": "gqa-FLOAT16",
+      "mode": "ORT_DISABLE_ALL",
+      "declared_dtype": "float16",
+      "direct_registered": true,
+      "output_dtype_correct": true,
+      "output_shape_correct": true,
+      "numeric_oracle_pass": true,
+      "cast_count": 0,
+      "kernel_receipt": {
+        "operator": "GroupQueryAttention",
+        "required_dtype": "float16",
+        "required_count": 1,
+        "required_provider": "CPUExecutionProvider",
+        "observed": [
+          {
+            "dtype": "float16",
+            "provider": "CPUExecutionProvider"
+          }
+        ],
+        "matched": true
+      }
+    },
+    {
+      "model": "gqa-FLOAT16",
+      "mode": "ORT_ENABLE_ALL",
+      "declared_dtype": "float16",
+      "direct_registered": true,
+      "output_dtype_correct": true,
+      "output_shape_correct": true,
+      "numeric_oracle_pass": true,
+      "cast_count": 0,
+      "kernel_receipt": {
+        "operator": "GroupQueryAttention",
+        "required_dtype": "float16",
+        "required_count": 1,
+        "required_provider": "CPUExecutionProvider",
+        "observed": [
+          {
+            "dtype": "float16",
+            "provider": "CPUExecutionProvider"
+          }
+        ],
+        "matched": true
+      }
+    },
+    {
+      "model": "skipnorm-FLOAT",
+      "mode": "ORT_DISABLE_ALL",
+      "declared_dtype": "float",
+      "direct_registered": true,
+      "output_dtype_correct": true,
+      "output_shape_correct": true,
+      "numeric_oracle_pass": true,
+      "cast_count": 0,
+      "kernel_receipt": {
+        "operator": "SkipSimplifiedLayerNormalization",
+        "required_dtype": "float",
+        "required_count": 1,
+        "required_provider": "CPUExecutionProvider",
+        "observed": [
+          {
+            "dtype": "float",
+            "provider": "CPUExecutionProvider"
+          }
+        ],
+        "matched": true
+      }
+    },
+    {
+      "model": "skipnorm-FLOAT",
+      "mode": "ORT_ENABLE_ALL",
+      "declared_dtype": "float",
+      "direct_registered": true,
+      "output_dtype_correct": true,
+      "output_shape_correct": true,
+      "numeric_oracle_pass": true,
+      "cast_count": 0,
+      "kernel_receipt": {
+        "operator": "SkipSimplifiedLayerNormalization",
+        "required_dtype": "float",
+        "required_count": 1,
+        "required_provider": "CPUExecutionProvider",
+        "observed": [
+          {
+            "dtype": "float",
+            "provider": "CPUExecutionProvider"
+          }
+        ],
+        "matched": true
+      }
+    },
+    {
+      "model": "skipnorm-FLOAT16",
+      "mode": "ORT_DISABLE_ALL",
+      "declared_dtype": "float16",
+      "direct_registered": true,
+      "output_dtype_correct": true,
+      "output_shape_correct": true,
+      "numeric_oracle_pass": true,
+      "cast_count": 0,
+      "kernel_receipt": {
+        "operator": "SkipSimplifiedLayerNormalization",
+        "required_dtype": "float16",
+        "required_count": 1,
+        "required_provider": "CPUExecutionProvider",
+        "observed": [
+          {
+            "dtype": "float16",
+            "provider": "CPUExecutionProvider"
+          }
+        ],
+        "matched": true
+      }
+    },
+    {
+      "model": "skipnorm-FLOAT16",
+      "mode": "ORT_ENABLE_ALL",
+      "declared_dtype": "float16",
+      "direct_registered": true,
+      "output_dtype_correct": true,
+      "output_shape_correct": true,
+      "numeric_oracle_pass": true,
+      "cast_count": 0,
+      "kernel_receipt": {
+        "operator": "SkipSimplifiedLayerNormalization",
+        "required_dtype": "float16",
+        "required_count": 1,
+        "required_provider": "CPUExecutionProvider",
+        "observed": [
+          {
+            "dtype": "float16",
+            "provider": "CPUExecutionProvider"
+          }
+        ],
+        "matched": true
+      }
+    }
+  ],
+  "constant_control": {
+    "direct_registered": false,
+    "executed_correctly": true
+  }
+}

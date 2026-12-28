@@ -892,3 +892,11 @@ headers without external weights. The two Llama-3.2-1B variants at
 batch 1 / past 4096 declare 128 MiB (FP16) versus 256 MiB (Q4) logical
 past-input cache tensors because their declared cache dtypes differ.
 This is a metadata-only preflight, not measured VRAM.
+
+### Observe ONNX Runtime kernel input precision
+
+A successful FP16 CPU graph run can still invoke FP32 kernels. Two small
+native controls passed the same numerical and output dtype checks on ORT
+1.18.1 and 1.23.2, but profiling found 6 and 4 additional casts respectively
+in the older runtime's FP16 graphs. [Kernel dtype receipt and calibration](examples/ONNX-KERNEL-DTYPE-REVIEW.md)
+checks selected observed kernel inputs, provider and count, not full-model compatibility.
