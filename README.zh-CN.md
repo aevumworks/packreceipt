@@ -284,3 +284,13 @@ python -S -B -m packreceipt gltf-triangle-review approved.glb received.glb --def
 可将文件归属预检直接接入已批准的 pip 计划：`pip-plan-review ... --require-contract-sha256 HEX --wheelhouse downloaded --require-coinstalled-libs`。
 先核准计划和真实下载文件，再对投影用的同一字节快照重核 SHA-256。
 真实 OpenCV 双包计划通过、下载通过，但库路径冲突拒绝，单包对照通过。
+
+### 一键试用安装路径归属验收
+
+从当前开发源码 ZIP 解压进入目录，用 Python 3.10+ 运行：
+
+```sh
+python -S -B -m examples.try_wheel_ownership
+```
+
+应有 `"trial_ok": true` 和 18 项验收。试验只使用虚构 wheel / 计划，不调用 pip、联网或安装。与[真实 pip 及 OpenCV 复现](examples/WHEEL-SPREAD-REVIEW.md)分开。

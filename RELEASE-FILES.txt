@@ -157,8 +157,10 @@ examples/subtitle_delivery_handoff.py
 examples/supplement_receipt.py
 examples/svg_image_manifest_review.py
 examples/tar_manifest_review.py
+examples/try-wheel-ownership-observed.json
 examples/try_local_lock.py
 examples/try_receipts.py
+examples/try_wheel_ownership.py
 examples/verify-folder-in-browser.html
 examples/wheel-dependency-observed.json
 examples/wheel-entrypoint-observed.json
@@ -254,6 +256,7 @@ tests/test_sqlite_wal_replay.py
 tests/test_supplement_receipt.py
 tests/test_svg_image_manifest_review.py
 tests/test_tar_manifest_review.py
+tests/test_try_wheel_ownership.py
 tests/test_wheel_dependency_review.py
 tests/test_wheel_entrypoint_review.py
 tests/test_wheel_record.py

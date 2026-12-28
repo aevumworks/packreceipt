@@ -1,0 +1,33 @@
+{
+  "cases": {
+    "different": {
+      "collisions": 1,
+      "individual": true,
+      "library": false,
+      "plan": true,
+      "wheelhouse": true
+    },
+    "distinct": {
+      "collisions": 0,
+      "individual": true,
+      "library": true,
+      "plan": true,
+      "wheelhouse": true
+    },
+    "identical": {
+      "collisions": 1,
+      "individual": true,
+      "library": false,
+      "plan": true,
+      "wheelhouse": true
+    }
+  },
+  "fictional_plan_evidence": true,
+  "missing_approval_pin_exit": 2,
+  "network_used": false,
+  "pip_install_or_resolver_invoked": false,
+  "substituted_wheel_exit": 1,
+  "trial_ok": true,
+  "verdict_count": 18,
+  "wrong_approval_pin_exit": 2
+}

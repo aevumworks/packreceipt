@@ -48,6 +48,23 @@ exit 1 inside the trial; the trial itself exits 0 when all executed outcomes agr
 
 The trial is a source-only introduction; it creates and deletes its own temporary fixtures and does not install or execute package contents. These specific receipt commands are included in *current development* source and locally built zipapps/wheels, not the published v0.1.0. See the individual guides for exact scopes and real native calibration.
 
+## Check install-time library ownership in one command
+
+A separate source-only trial is available in the [current development ZIP](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip).
+It needs Python 3.10+, no pip, dependencies, or network.
+
+```sh
+python -S -B -m examples.try_wheel_ownership
+```
+
+Look for `"trial_ok": true` and `"verdict_count": 18`. The fictional
+wheels demonstrate good distinct paths, different-byte and same-byte
+ownership collisions, and substituted or unapproved inputs. Two individually
+valid wheels and a matching plan can still fail the final library
+projection. This quick trial uses invented plan evidence, not a live pip
+resolver; the [native pip and actual OpenCV artifact replays](examples/WHEEL-SPREAD-REVIEW.md)
+are separate. Use current development source, not the legacy release.
+
 ![Real report from the original synthetic exhibition-design demo](docs/preview.png)
 
 ## Try it without your own files (development source)
