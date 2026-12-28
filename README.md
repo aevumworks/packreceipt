@@ -856,3 +856,11 @@ unless explicitly requested.
 the same unpinned requirement roster can select two compatible exact
 wheel sets simply by changing request order. The opt-in matrix command
 preserves each approved case's missing, different or exact result.
+
+### Check the selected source-module binding after installation
+
+[Import-origin review](examples/IMPORT-ORIGIN-REVIEW.md): a valid pip
+installation may be shadowed by the project folder, even when the shadow
+has identical bytes and runtime output. The development CLI checks a
+pinned top-level source binding against explicitly ordered roots without
+importing the module. Four native installation/runtime controls.

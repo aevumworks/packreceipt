@@ -23,6 +23,7 @@ examples/GLTF-RESOURCE-MANIFEST-REVIEW.md
 examples/GLTF-TRIANGLE-REVIEW.md
 examples/GLTF-VARIANT-REPLAY.md
 examples/IMAGEMAGICK-RECOVERY.md
+examples/IMPORT-ORIGIN-REVIEW.md
 examples/LFS-PAYLOAD-REVIEW.md
 examples/LINE-ENDING-REVIEW.md
 examples/LOCAL-LOCK-SOURCE-REVIEW.md
@@ -95,6 +96,8 @@ examples/gltf_triangle_replay.mjs
 examples/gltf_variant_replay.py
 examples/imagemagick-recovery-observed.json
 examples/imagemagick_recovery_replay.py
+examples/import-origin-observed.json
+examples/import_origin_replay.py
 examples/lfs_batch_handoff.py
 examples/lfs_payload_review.py
 examples/line_ending_review.py
@@ -192,6 +195,7 @@ packreceipt/__init__.py
 packreceipt/__main__.py
 packreceipt/core.py
 packreceipt/gltf_triangle_review.py
+packreceipt/import_origin_review.py
 packreceipt/local_lock_review.py
 packreceipt/npm_export_review.py
 packreceipt/pip_plan_matrix.py
@@ -241,6 +245,7 @@ tests/test_gltf_default_scene_observation.py
 tests/test_gltf_resource_manifest_review.py
 tests/test_gltf_triangle_review.py
 tests/test_gltf_variant_replay.py
+tests/test_import_origin_review.py
 tests/test_lfs_payload_review.py
 tests/test_line_ending_review.py
 tests/test_local_lock_review.py

@@ -1,0 +1,30 @@
+[
+  {
+    "case": "clean",
+    "install_exit": 0,
+    "matched": true,
+    "runtime_root": 1,
+    "runtime_value": "approved"
+  },
+  {
+    "case": "identical_shadow",
+    "install_exit": 0,
+    "matched": false,
+    "runtime_root": 0,
+    "runtime_value": "approved"
+  },
+  {
+    "case": "different_shadow",
+    "install_exit": 0,
+    "matched": false,
+    "runtime_root": 0,
+    "runtime_value": "changed"
+  },
+  {
+    "case": "namespace_portion",
+    "install_exit": 0,
+    "matched": true,
+    "runtime_root": 1,
+    "runtime_value": "approved"
+  }
+]

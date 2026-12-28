@@ -140,6 +140,10 @@ def main(argv: list[str] | None = None) -> int:
     pip_plan.add_argument("--wheelhouse",type=Path,help="also verify actual quiet flat wheelhouse contents")
     pip_plan.add_argument("--require-coinstalled-libs",action="store_true",help="also require exact shared library projection of approved selected wheels")
     pip_plan.add_argument("--max-member-mib",type=int,default=32,choices=range(32,129),metavar="[32-128]",help="explicit member budget for library projection")
+    origin=sub.add_parser("import-origin-review",help="Review explicit ordered roots for a pinned top-level source-module binding, without importing it.")
+    origin.add_argument("contract",type=Path)
+    origin.add_argument("--require-contract-sha256",required=True)
+    origin.add_argument("--root",type=Path,action="append",required=True)
     matrix=sub.add_parser("pip-plan-matrix-review",help="Check every approved plan case against one exact wheel roster.")
     matrix.add_argument("contract",type=Path)
     matrix.add_argument("--require-contract-sha256",required=True)
@@ -223,6 +227,11 @@ def main(argv: list[str] | None = None) -> int:
             from .pip_plan_review import review
             try:result=review(args.contract,args.report,args.require_contract_sha256,args.wheelhouse,require_coinstalled_libs=args.require_coinstalled_libs,max_member_mib=args.max_member_mib)
             except Exception as error:raise ReceiptError("pip plan evidence unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return int(not result["matched"])
+        if args.command == "import-origin-review":
+            from .import_origin_review import review
+            try:result=review(args.contract,args.require_contract_sha256,args.root)
+            except Exception as error:raise ReceiptError("import origin evidence unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True));return int(not result["matched"])
         if args.command == "pip-plan-matrix-review":
             from .pip_plan_matrix import review,exit_code
