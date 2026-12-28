@@ -916,3 +916,11 @@ connected recurrent state. Six actual CPU synthetic two-step runs all
 deliver 48 logical bytes, but positional order, layer swaps, K/V swaps or
 duplicated source state change the values. The [route receipt](examples/ONNX-CACHE-ROUTE.md)
 uses independently approved exact names and a pinned graph file.
+
+### Inspect GGUF quantization and tensor ranges
+
+Two pinned public Qwen GGUF headers show Q4_K_M contains Q4_K, Q6_K and
+F32 tensors (~5.0031 actual declared payload bits/element), while Q8_0
+has ~8.5019. The [bounded GGUF header review](examples/GGUF-HEADER-REVIEW.md)
+checks tensor extents without loading weights; both complete inventories
+match native gguf 0.17.1, and invented overlap/unaligned layouts are refused.

@@ -1,0 +1,142 @@
+{
+  "header_only_bytes_each": 5950496,
+  "invented_extent_controls": [
+    {
+      "case": "complete",
+      "cli_exit": 0,
+      "native_readable": true,
+      "structural_pass": true
+    },
+    {
+      "case": "overlap",
+      "cli_exit": 2,
+      "native_readable": true,
+      "structural_pass": false
+    },
+    {
+      "case": "unaligned",
+      "cli_exit": 2,
+      "native_readable": true,
+      "structural_pass": false
+    },
+    {
+      "case": "outside",
+      "cli_exit": 2,
+      "native_readable": false,
+      "structural_pass": false
+    }
+  ],
+  "models": [
+    {
+      "result": {
+        "declared_payload_bits_per_element": {
+          "denominator": 1777088000,
+          "numerator": 8890961920
+        },
+        "declared_tensor_elements": 1777088000,
+        "declared_tensor_payload_bytes": 1111370240,
+        "file_size": 1117320736,
+        "header_bytes": 5950496,
+        "header_sha256": "a963f9f316cd6835a531d7029b1877179e243be703cf9f924cdcddefe3dd4723",
+        "last_tensor_end": 1117320736,
+        "metadata": {
+          "general.architecture": "qwen2",
+          "general.file_type": 15,
+          "general.quantization_version": 2,
+          "qwen2.attention.head_count": 12,
+          "qwen2.attention.head_count_kv": 2,
+          "qwen2.block_count": 28,
+          "qwen2.context_length": 32768,
+          "qwen2.embedding_length": 1536,
+          "tokenizer.ggml.merges": {
+            "array_count": 151387,
+            "element_type": 8
+          },
+          "tokenizer.ggml.tokens": {
+            "array_count": 151936,
+            "element_type": 8
+          }
+        },
+        "metadata_entries": 26,
+        "native_tensor_declaration_matches": 339,
+        "scope": "header_only_declared_extent",
+        "tail_bytes": 0,
+        "tensor_declarations_sha256": "cb7477b9245c391ebf879551db44a1b50d90b24dbc9f30e198d63e437241f1a7",
+        "tensors": 339,
+        "types": {
+          "F32": {
+            "count": 141,
+            "elements": 144896,
+            "payload_bytes": 579584
+          },
+          "Q4_K": {
+            "count": 169,
+            "elements": 1345388544,
+            "payload_bytes": 756781056
+          },
+          "Q6_K": {
+            "count": 29,
+            "elements": 431554560,
+            "payload_bytes": 354009600
+          }
+        }
+      },
+      "variant": "q4_k_m"
+    },
+    {
+      "result": {
+        "declared_payload_bits_per_element": {
+          "denominator": 1777088000,
+          "numerator": 15108653056
+        },
+        "declared_tensor_elements": 1777088000,
+        "declared_tensor_payload_bytes": 1888581632,
+        "file_size": 1894532128,
+        "header_bytes": 5950496,
+        "header_sha256": "ff9c09106337ff87344c6502a079ed492b0b9be32c9dd835dfebf061b8791f96",
+        "last_tensor_end": 1894532128,
+        "metadata": {
+          "general.architecture": "qwen2",
+          "general.file_type": 7,
+          "general.quantization_version": 2,
+          "qwen2.attention.head_count": 12,
+          "qwen2.attention.head_count_kv": 2,
+          "qwen2.block_count": 28,
+          "qwen2.context_length": 32768,
+          "qwen2.embedding_length": 1536,
+          "tokenizer.ggml.merges": {
+            "array_count": 151387,
+            "element_type": 8
+          },
+          "tokenizer.ggml.tokens": {
+            "array_count": 151936,
+            "element_type": 8
+          }
+        },
+        "metadata_entries": 26,
+        "native_tensor_declaration_matches": 339,
+        "scope": "header_only_declared_extent",
+        "tail_bytes": 0,
+        "tensor_declarations_sha256": "00b248468845dbc2c1091b43097d8db4c34049fecec13401f6d7c523a567c0b9",
+        "tensors": 339,
+        "types": {
+          "F32": {
+            "count": 141,
+            "elements": 144896,
+            "payload_bytes": 579584
+          },
+          "Q8_0": {
+            "count": 198,
+            "elements": 1776943104,
+            "payload_bytes": 1888002048
+          }
+        }
+      },
+      "variant": "q8_0"
+    }
+  ],
+  "official_native_package": "gguf==0.17.1",
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "scope": "exact headers and sparse placeholder metadata; no genuine tensor payload validation or inference"
+}
