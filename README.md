@@ -979,3 +979,5 @@ an independently approved SHA-256 and reports missing/unexpected IDs.
 [Padded token and attention mask receipt](examples/PADDED-TOKEN-REVIEW.md): native Qwen3 tokenizer produces identical active sequences under left/right padding; pairing the wrong mask changes two active rows despite identical ID arrays and counts. Dependency-free `padded-token-review` checks exact row order, masks and selected token hashes; no model inference.
 
 Native Qwen3 special-token control: reconstructing mask from ID equality drops legitimate active instances of the pad token. [Evidence and CLI parity](examples/PADDED-TOKEN-REVIEW.md#token-id-equality-is-not-an-attention-mask-rule).
+
+Create a hash-only receipt from explicit local batch arrays using `packreceipt padded-token-capture`; compare independently pinned receipts with `padded-token-review`. [Two-command capture example](examples/PADDED-TOKEN-REVIEW.md#capture-and-review-your-own-explicit-arrays-from-the-command-line).

@@ -1,6 +1,7 @@
 import hashlib,json,tempfile,unittest
 from pathlib import Path
-from packreceipt.padded_token_review import observe,review,main
+from packreceipt.padded_token_review import observe,review,main,run_capture
+from argparse import Namespace
 
 def row(id,ids,mask):return {"id":id,"input_ids":ids,"attention_mask":mask}
 class PadReceiptTests(unittest.TestCase):
@@ -31,3 +32,29 @@ class PadReceiptTests(unittest.TestCase):
                 b.write_text(json.dumps(observe([row("a",[0,2],[1,0])])))
                 self.assertEqual(main(args),1)
                 self.assertEqual(main(args[:-1]+["0"*64]),2)
+
+    def test_capture_pin_no_raw_tokens_and_invalid_shape(self):
+        import io,contextlib
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"capture.json"
+            rows=[row("a",[151643,77,151643],[0,1,1])]
+            raw=json.dumps({"schema":"packreceipt.padded-token-capture.v1","rows":rows}).encode()
+            p.write_bytes(raw);pin=hashlib.sha256(raw).hexdigest()
+            args=Namespace(capture=p,require_input_sha256=pin)
+            out=io.StringIO()
+            with contextlib.redirect_stdout(out),contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(run_capture(args),0)
+            self.assertEqual(json.loads(out.getvalue()),observe(rows))
+            self.assertNotIn("input_ids",out.getvalue())
+            self.assertNotIn("attention_mask",out.getvalue())
+            self.assertEqual(p.read_bytes(),raw)
+            with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(run_capture(Namespace(capture=p,require_input_sha256="0"*64)),2)
+                p.write_bytes(b'{"schema":"x","schema":"y"}')
+                self.assertEqual(run_capture(Namespace(capture=p,require_input_sha256=None)),2)
+
+    def test_reject_contradictory_fully_active_summary(self):
+        a=observe([row("a",[1,2],[1,1])])
+        for change in ({"terminal_active":False},{"active_token_sha256":"0"*64}):
+            bad={"schema":a["schema"],"rows":[dict(a["rows"][0],**change)]}
+            with self.assertRaises(ValueError):review(a,bad)

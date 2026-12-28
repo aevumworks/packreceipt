@@ -192,6 +192,8 @@ def main(argv: list[str] | None = None) -> int:
     add_shards_arguments(sub.add_parser("gguf-shard-review",help="Review numbered GGUF shards and optional approved hashes."))
     from .generation_stop_review import add_arguments as add_stop_arguments
     add_stop_arguments(sub.add_parser("generation-stop-review",help="Compare explicitly pinned EOS token declarations."))
+    from .padded_token_review import add_capture_arguments as add_capture_pad_arguments
+    add_capture_pad_arguments(sub.add_parser("padded-token-capture",help="Summarize an explicit local batch of token IDs and masks."))
     from .padded_token_review import add_review_arguments as add_pad_arguments
     add_pad_arguments(sub.add_parser("padded-token-review",help="Compare pinned padded token and attention-mask receipts."))
     from .chat_token_review import add_review_arguments as add_chat_arguments
@@ -306,6 +308,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "generation-stop-review":
             from .generation_stop_review import run_args
             return run_args(args)
+        if args.command == "padded-token-capture":
+            from .padded_token_review import run_capture
+            return run_capture(args)
         if args.command == "padded-token-review":
             from .padded_token_review import run_review
             return run_review(args)

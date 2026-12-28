@@ -21,3 +21,17 @@ A second native Qwen3 control adds literal occurrences of the tokenizer's pad sp
 A downstream reconstruction using `int(token_id != pad_token_id)` leaves every ID unchanged but loses one/two active tokens in the affected rows, in both left and right padding. The unchanged ordinary row loses none. Six row/padding controls establish this specific tokenizer behavior; no model runs and no claim about a particular generation backend.
 
 The native replay now records independent approved vs ID-derived mask receipts for both sides. The same source, generated zipapp, and installed wheel also execute six synthetic receipt controls each (18 CLI calls with identical output and exit codes). Those tests reuse the already-built artifacts used by the existing chat-token delivery regression. Inputs stay unchanged. The package checks an observed mask rather than inferring it from a special-token ID.
+
+## Capture and review your own explicit arrays from the command line
+
+The capture command reads a bounded JSON file with schema `packreceipt.padded-token-capture.v1` and an explicit ordered `rows` array; each row contains `id`, `input_ids`, and `attention_mask`. It prints the existing hash-only receipt schema, without emitting token or mask arrays, editing inputs, downloading data or constructing masks from token IDs. If supplied, `--require-input-sha256` must match the exact captured input file bytes. A read-only capture is not approval; an independent reviewer retains the approved receipt hash before inspecting a candidate.
+
+```sh
+python -S -B -m packreceipt padded-token-capture examples/padded-token-capture-example.json > approved.json
+python -S -B -m packreceipt padded-token-capture examples/padded-token-capture-wrong-mask.json > received.json
+python -S -B -m packreceipt padded-token-review approved.json received.json --require-approved-sha256 APPROVED_SHA256
+```
+
+Replace `APPROVED_SHA256` with the independently retained exact byte hash (the demonstration's LF output hash is `8c8c40ea5a967c90972aaf6681feb0f92881cd0207950e27dc6557c0e0bdbdd4`; different terminal newline rendering may produce a different byte hash). The fixture's identical ID arrays have different first-row active count/mask/active hash/terminal-active verdicts. Captures return 0 for valid explicit rows, 2 for invalid or mismatched pin. The reviewer also refuses an internally contradictory fully-active summary (all positions active requires terminal-active and equal full/active token hashes). It does not establish that the capture came from an actual model.
+
+Four capture controls × source, zipapp and installed wheel = twelve identical CLI output/exit verdicts, in addition to the eighteen review controls. Neither runtime installation nor model use is required by the capture/review commands themselves.

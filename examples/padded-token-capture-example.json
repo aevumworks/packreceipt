@@ -1,0 +1,1 @@
+{"schema":"packreceipt.padded-token-capture.v1","rows":[{"id":"fixture-a","input_ids":[151643,77,151643],"attention_mask":[0,1,1]},{"id":"fixture-b","input_ids":[12,13,14],"attention_mask":[1,1,1]}]}

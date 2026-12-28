@@ -39,6 +39,8 @@ def validate(report):
             or not 1<=row["active_count"]<=row["token_count"]<=100000 or type(row["terminal_active"]) is not bool
             or any(not isinstance(row[k],str) or not re.fullmatch("[0-9a-f]{64}",row[k]) for k in ("token_sha256","mask_sha256","active_token_sha256"))):
             raise ValueError("invalid row claims")
+        if row["active_count"]==row["token_count"] and (not row["terminal_active"] or row["active_token_sha256"]!=row["token_sha256"]):
+            raise ValueError("contradictory fully active row")
         if width is None:width=row["token_count"]
         if row["token_count"]!=width:raise ValueError("not rectangular")
         seen.add(row["id"])
@@ -52,6 +54,23 @@ def review(approved,observed):
         for k in sorted(FIELDS-{"id"}):
             if am[n][k]!=bm[n][k]:issues.append({"id":n,"difference":k})
     return {"scope":"exact_padded_token_and_mask_receipts","matched":not issues,"issues":issues}
+
+def add_capture_arguments(p):
+    p.add_argument("capture",type=Path)
+    p.add_argument("--require-input-sha256",help="optional independently retained raw capture hash")
+
+def run_capture(a):
+    try:
+        data,pin=read_json(a.capture)
+        if a.require_input_sha256 is not None and pin!=a.require_input_sha256:
+            raise ValueError("raw capture pin mismatch")
+        if not isinstance(data,dict) or set(data)!={"schema","rows"} or data["schema"]!="packreceipt.padded-token-capture.v1":
+            raise ValueError("explicit raw capture required")
+        result=observe(data["rows"])
+    except (OSError,ValueError,TypeError,RecursionError):
+        print("Padded token capture unavailable or invalid.",file=sys.stderr);return 2
+    print(json.dumps(result,sort_keys=True))
+    return 0
 
 def add_review_arguments(p):
     p.add_argument("approved",type=Path);p.add_argument("observed",type=Path)

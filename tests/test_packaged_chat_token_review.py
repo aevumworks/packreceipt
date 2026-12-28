@@ -85,3 +85,25 @@ class PackagedChatTokenReview(unittest.TestCase):
                 self.assertEqual(results[0],results[1]);self.assertEqual(results[0],results[2])
                 self.assertEqual(approved.read_bytes(),raw);self.assertEqual(observed.read_bytes(),body)
             print("padded-token-review: 18 exact source/zipapp/installed controls")
+
+            capture=base/"capture.json"
+            approved_rows=[{"id":"a","input_ids":[151643,0,151643],"attention_mask":[0,1,1]},
+                           {"id":"b","input_ids":[1,2,3],"attention_mask":[1,1,1]}]
+            wrong_rows=[dict(approved_rows[0],attention_mask=[0,1,0]),approved_rows[1]]
+            raw=json.dumps({"schema":"packreceipt.padded-token-capture.v1","rows":approved_rows}).encode()
+            wrong=json.dumps({"schema":"packreceipt.padded-token-capture.v1","rows":wrong_rows}).encode()
+            for body,h,expected,rows in [(raw,hashlib.sha256(raw).hexdigest(),0,approved_rows),
+                                         (wrong,hashlib.sha256(wrong).hexdigest(),0,wrong_rows),
+                                         (raw,"0"*64,2,None),(b'{"schema":"x","schema":"y"}',None,2,None)]:
+                capture.write_bytes(body)
+                results=[]
+                for prefix,cwd in prefixes:
+                    cmd=prefix+["padded-token-capture",str(capture)]
+                    if h is not None:cmd+=["--require-input-sha256",h]
+                    proc=subprocess.run(cmd,cwd=cwd,capture_output=True,timeout=30)
+                    self.assertEqual(proc.returncode,expected,proc.stderr)
+                    if rows is not None:self.assertEqual(json.loads(proc.stdout),observe(rows))
+                    results.append((proc.stdout,proc.stderr))
+                self.assertEqual(results[0],results[1]);self.assertEqual(results[0],results[2])
+                self.assertEqual(capture.read_bytes(),body)
+            print("padded-token-capture: 12 exact source/zipapp/installed controls")

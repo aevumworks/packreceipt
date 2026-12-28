@@ -159,6 +159,8 @@ examples/onnx_kernel_dtype_replay.py
 examples/onnx_kernel_dtype_review.py
 examples/onnx_port_budget.py
 examples/padded-token-approved.json
+examples/padded-token-capture-example.json
+examples/padded-token-capture-wrong-mask.json
 examples/padded-token-wrong-mask.json
 examples/pdf_attachment_handoff.py
 examples/pip-lock-observed.json
