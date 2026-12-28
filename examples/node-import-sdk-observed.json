@@ -1,0 +1,16 @@
+{
+  "complete": {
+    "matched": true,
+    "reason": "exact",
+    "actual": "node_modules/@modelcontextprotocol/client/dist/index.mjs",
+    "sha256": "7a4841c6d1a8295d82a12b26442e41fa1e03dcfc5a4d5e35ef9358865f4505f7"
+  },
+  "ancestor": {
+    "matched": false,
+    "reason": "outside_root"
+  },
+  "missing": {
+    "matched": false,
+    "reason": "unresolved"
+  }
+}

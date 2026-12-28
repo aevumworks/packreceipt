@@ -1,0 +1,41 @@
+{
+  "inside_import": {
+    "matched": true,
+    "reason": "exact",
+    "actual": "node_modules/fixture-dep/esm.mjs",
+    "sha256": "667a08c46b57a3adf8a792edaa696fbc29ec7544c33dd3cc1662e64c70c25a88"
+  },
+  "inside_require": {
+    "matched": true,
+    "reason": "exact",
+    "actual": "node_modules/fixture-dep/cjs.cjs",
+    "sha256": "667a08c46b57a3adf8a792edaa696fbc29ec7544c33dd3cc1662e64c70c25a88"
+  },
+  "wrong_condition": {
+    "matched": false,
+    "reason": "wrong_target",
+    "actual": "node_modules/fixture-dep/cjs.cjs"
+  },
+  "changed": {
+    "matched": false,
+    "reason": "wrong_digest",
+    "actual": "node_modules/fixture-dep/esm.mjs",
+    "sha256": "8685b69aed6b061d8e13e28044485e6d218ea6fd684f824a29fd7514f06a89d1"
+  },
+  "ancestor_same_bytes": {
+    "matched": false,
+    "reason": "outside_root"
+  },
+  "ancestor_changed": {
+    "matched": false,
+    "reason": "outside_root"
+  },
+  "unresolved": {
+    "matched": false,
+    "reason": "unresolved"
+  },
+  "missing_export_target": {
+    "matched": false,
+    "reason": "missing_target"
+  }
+}
