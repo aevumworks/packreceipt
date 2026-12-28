@@ -190,6 +190,8 @@ def main(argv: list[str] | None = None) -> int:
     add_gguf_arguments(gguf_parser)
     from .gguf_shard_review import add_arguments as add_shards_arguments
     add_shards_arguments(sub.add_parser("gguf-shard-review",help="Review numbered GGUF shards and optional approved hashes."))
+    from .generation_stop_review import add_arguments as add_stop_arguments
+    add_stop_arguments(sub.add_parser("generation-stop-review",help="Compare explicitly pinned EOS token declarations."))
     scan_parser = sub.add_parser("scan", help="Hash a folder into a SHA-256 manifest.")
     scan_parser.add_argument("folder", type=Path)
     scan_parser.add_argument("--out", required=True, type=Path)
@@ -292,6 +294,9 @@ def main(argv: list[str] | None = None) -> int:
             return run_args(args)
         if args.command == "gguf-header-review":
             from .gguf_header_review import run_args
+            return run_args(args)
+        if args.command == "generation-stop-review":
+            from .generation_stop_review import run_args
             return run_args(args)
         if args.command == "scan":
             if args.label is not None and not args.label.strip():

@@ -24,9 +24,10 @@ wall-clock latency, or an inference engine's stopping implementation.
 To verify a candidate config against independently approved bytes:
 
 ```sh
-python -S -B -m examples.generation_stop_review approved-generation.json candidate.json --require-approved-sha256 APPROVED_SHA256
+python -S -B -m packreceipt generation-stop-review approved-generation.json candidate.json --require-approved-sha256 APPROVED_SHA256
 ```
 
+The same command is available in the portable zipapp and installed console; the earlier example module remains a compatibility entry point.
 The tool reports missing and unexpected EOS IDs, rejects absent,
 invalid or duplicate declarations, and ignores list ordering. It does
 not infer stops from padding, edit configs, load weights, or authorize

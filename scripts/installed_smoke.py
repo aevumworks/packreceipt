@@ -1,4 +1,5 @@
 """Exercise an installed wheel from outside its source checkout."""
+import hashlib
 import json
 from importlib.resources import files
 import os
@@ -37,6 +38,19 @@ def main():
                 or set(p.iterdir()) != original_members):
             raise RuntimeError("installed demo does not match isolated module evidence")
         print("installed demo: exact output agreement, no user files")
+        approved=p/"approved config.json"
+        candidate=p/"candidate config.json"
+        approved.write_bytes(b'{"eos_token_id":[2,4]}')
+        candidate.write_bytes(b'{"eos_token_id":2}')
+        pin=hashlib.sha256(approved.read_bytes()).hexdigest()
+        args=["generation-stop-review",str(approved),str(candidate),"--require-approved-sha256",pin]
+        assert json.loads(run(args,expected=1))["missing_ids"]==[4]
+        candidate.write_bytes(b'{"eos_token_id":[4,2]}')
+        assert json.loads(run(args))["matched"]
+        run(args[:-1]+["0"*64],expected=2)
+        assert hashlib.sha256(approved.read_bytes()).hexdigest()==pin
+        print("installed generation-stop-review: exit 0/1/2, approval unchanged")
+
         run(["scan",str(source),"--out",str(receipt)])
         original = receipt.read_bytes()
         if json.loads(run(["windows-names", str(receipt)]))["review_count"] != 0:
