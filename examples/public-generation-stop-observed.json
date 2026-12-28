@@ -1,0 +1,109 @@
+{
+  "models": [
+    {
+      "artifact": "qwen25",
+      "generation_config_sha256": "f7e7ce458658b2d40d9eb213b91b77a8bf698845ab89360976722d7ac46928a3",
+      "tokenizer_eos_id": 151645,
+      "tokenizer_eos_token": "<|im_end|>",
+      "generation_eos_tokens": [
+        "<|im_end|>",
+        "<|endoftext|>"
+      ],
+      "generation_pad_id": 151643,
+      "review": {
+        "matched": false,
+        "approved_ids": [
+          151643,
+          151645
+        ],
+        "candidate_ids": [
+          151645
+        ],
+        "missing_ids": [
+          151643
+        ],
+        "unexpected_ids": []
+      },
+      "invented_traces": [
+        {
+          "case": "primary",
+          "approved_stop_index": 1,
+          "fallback_stop_index": 1
+        },
+        {
+          "case": "secondary",
+          "approved_stop_index": 1,
+          "fallback_stop_index": 3
+        },
+        {
+          "case": "no_eos",
+          "approved_stop_index": null,
+          "fallback_stop_index": null
+        },
+        {
+          "case": "secondary_final",
+          "approved_stop_index": 1,
+          "fallback_stop_index": null
+        },
+        {
+          "case": "primary_first",
+          "approved_stop_index": 0,
+          "fallback_stop_index": 0
+        }
+      ]
+    },
+    {
+      "artifact": "qwen3",
+      "generation_config_sha256": "9e9e031ae8bca36eefcdcdd0b35d83c61baa01e31d68d5f5a961c9ca1a4b95bf",
+      "tokenizer_eos_id": 151645,
+      "tokenizer_eos_token": "<|im_end|>",
+      "generation_eos_tokens": [
+        "<|im_end|>",
+        "<|endoftext|>"
+      ],
+      "generation_pad_id": 151643,
+      "review": {
+        "matched": false,
+        "approved_ids": [
+          151643,
+          151645
+        ],
+        "candidate_ids": [
+          151645
+        ],
+        "missing_ids": [
+          151643
+        ],
+        "unexpected_ids": []
+      },
+      "invented_traces": [
+        {
+          "case": "primary",
+          "approved_stop_index": 1,
+          "fallback_stop_index": 1
+        },
+        {
+          "case": "secondary",
+          "approved_stop_index": 1,
+          "fallback_stop_index": 3
+        },
+        {
+          "case": "no_eos",
+          "approved_stop_index": null,
+          "fallback_stop_index": null
+        },
+        {
+          "case": "secondary_final",
+          "approved_stop_index": 1,
+          "fallback_stop_index": null
+        },
+        {
+          "case": "primary_first",
+          "approved_stop_index": 0,
+          "fallback_stop_index": 0
+        }
+      ]
+    }
+  ],
+  "inference_executed": false
+}

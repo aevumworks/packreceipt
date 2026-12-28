@@ -957,3 +957,13 @@ handling in an actual release gate. A diagnostic job may explicitly use
 See [GitHub composite action documentation](https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action)
 for pinned uses and output syntax. Development checkout only; no Marketplace
 listing or published release tag. Verify trusted quiet local files.
+
+### Model delivery: the generation stop-token set is independent
+
+[Generation-stop declaration review](examples/GENERATION-STOP-REVIEW.md):
+two actual pinned Qwen releases have a scalar EOS in model/tokenizer
+configuration but two EOS IDs in the explicit generation configuration.
+Using the actual Transformers model-config fallback loses the second
+identifier. Four of ten invented stop-index traces then differ.
+The standalone no-model CLI compares a delivered declaration against
+an independently approved SHA-256 and reports missing/unexpected IDs.

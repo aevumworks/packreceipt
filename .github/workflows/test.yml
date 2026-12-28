@@ -368,7 +368,7 @@ jobs:
       - run: python -m pip install transformers==4.57.1 tokenizers==0.22.2 jinja2==3.1.6
       - run: |
           mkdir -p tokenizer-only/{qwen25,qwen3}
-          for f in config.json tokenizer_config.json tokenizer.json special_tokens_map.json; do
+          for f in config.json tokenizer_config.json tokenizer.json special_tokens_map.json generation_config.json; do
             curl -fsSL --retry 2 --max-time 40 --max-filesize 20000000 "https://huggingface.co/onnx-community/Qwen2.5-1.5B-Instruct/resolve/d54957e3af1be04546436e874a60fe386041b244/$f" -o "tokenizer-only/qwen25/$f"
             curl -fsSL --retry 2 --max-time 40 --max-filesize 20000000 "https://huggingface.co/onnx-community/Qwen3-1.7B-ONNX/resolve/3231b522c6e703b2f9b3cd8ea27426a1289a02f2/$f" -o "tokenizer-only/qwen3/$f"
           done
@@ -376,6 +376,9 @@ jobs:
           python -B -m examples.public_chat_token_replay tokenizer-only > observed-chat-token.json
           cmp observed-chat-token.json examples/public-chat-token-observed.json
           python -S -B -m unittest discover -s tests -p test_chat_token_review.py -v
+          python -B -m examples.public_generation_stop_replay tokenizer-only > observed-generation-stop.json
+          cmp observed-generation-stop.json examples/public-generation-stop-observed.json
+          python -S -B -m unittest discover -s tests -p test_generation_stop_review.py -v
   gguf-header-native:
     name: Pinned GGUF headers and native extents
     runs-on: ubuntu-latest
