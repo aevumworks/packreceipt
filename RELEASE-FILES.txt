@@ -262,6 +262,7 @@ packreceipt/node_import_review.py
 packreceipt/npm_export_review.py
 packreceipt/pip_plan_matrix.py
 packreceipt/pip_plan_review.py
+packreceipt/pip_target_review.py
 packreceipt/portability.py
 packreceipt/report.css
 packreceipt/report.js
@@ -334,6 +335,7 @@ tests/test_packreceipt.py
 tests/test_pip_plan_library_replay.py
 tests/test_pip_plan_matrix.py
 tests/test_pip_plan_review.py
+tests/test_pip_target_review.py
 tests/test_portability.py
 tests/test_public_box_resource_replay.py
 tests/test_public_safetensors_header_review.py

@@ -196,6 +196,8 @@ def main(argv: list[str] | None = None) -> int:
     add_chat_arguments(sub.add_parser("chat-token-review",help="Compare pinned chat prompt token receipts without a tokenizer."))
     from .wheel_target_review import add_arguments as add_target_arguments
     add_target_arguments(sub.add_parser("wheel-target-review",help="Verify pinned direct wheel bytes and installed distribution metadata roster."))
+    from .pip_target_review import add_arguments as add_pip_target_arguments
+    add_pip_target_arguments(sub.add_parser("pip-target-review",help="Review complete pinned wheel set and installed direct payload/metadata."))
     scan_parser = sub.add_parser("scan", help="Hash a folder into a SHA-256 manifest.")
     scan_parser.add_argument("folder", type=Path)
     scan_parser.add_argument("--out", required=True, type=Path)
@@ -307,6 +309,9 @@ def main(argv: list[str] | None = None) -> int:
             return run_review(args)
         if args.command == "wheel-target-review":
             from .wheel_target_review import run_args
+            return run_args(args)
+        if args.command == "pip-target-review":
+            from .pip_target_review import run_args
             return run_args(args)
         if args.command == "scan":
             if args.label is not None and not args.label.strip():

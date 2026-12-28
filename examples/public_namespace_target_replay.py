@@ -8,6 +8,7 @@ import sys
 import tempfile
 
 from packreceipt.wheel_target_review import review
+from packreceipt.pip_target_review import review as set_review
 
 PINS = {
     "google_auth-2.63.7-py3-none-any.whl":
@@ -23,7 +24,13 @@ def replay(wheels):
         assert hashlib.sha256(p.read_bytes()).hexdigest()==PINS[p.name]
     result=[]
     with tempfile.TemporaryDirectory() as tmp:
-        root=Path(tmp).resolve()/"target"
+        container=Path(tmp).resolve()
+        contract=container/"approved.json"
+        approval={"google-auth":{"version":"2.63.7","sha256":PINS[wheels[0].name]},
+                  "google-genai":{"version":"3.12.0","sha256":PINS[wheels[1].name]}}
+        contract.write_text(json.dumps(approval,sort_keys=True),encoding="utf-8")
+        pin=hashlib.sha256(contract.read_bytes()).hexdigest()
+        root=container/"target"
         def install(items,upgrade=False):
             p=subprocess.run([sys.executable,"-m","pip","--isolated","--disable-pip-version-check",
                               "install","--no-index","--no-deps","--no-compile","--target",str(root),
@@ -38,7 +45,10 @@ def replay(wheels):
                                  "metadata_members":r["metadata_members"],
                                  "missing_payload":sum(x["group"]=="payload" and x["status"]=="missing" for x in r["issues"]),
                                  "metadata_roster_matches":r["expected_roster"]==r["observed_roster"]}
-            result.append({"stage":label,"pip_exit":code,
+            whole=set_review(contract,pin,wheels[0].parent,root)
+            assert whole["wheelhouse"]["matched"] and whole["metadata_roster_matches"]
+            assert whole["matched"]==all(x["matched"] for x in reports.values())
+            result.append({"stage":label,"pip_exit":code,"full_target_set_matched":whole["matched"],
                            "installed_metadata":sorted((d.metadata["Name"],d.version) for d in importlib.metadata.distributions(path=[str(root)])),
                            "receipts":reports})
         observe("both_initial",install(wheels))

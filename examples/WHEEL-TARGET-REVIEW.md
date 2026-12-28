@@ -67,3 +67,37 @@ python -B -m examples.public_namespace_target_replay wheelhouse
 The replay independently pins both wheel digests and uses only temporary
 directories, without importing installed payload. See
 [observed results](public-namespace-target-observed.json).
+
+### Verify the entire approved wheel set in one command
+
+Use the existing [pip plan contract format](PIP-PLAN-REVIEW.md) with
+canonical distribution names and exact literal version and wheel SHA-256.
+Keep its digest independent of the target update.
+
+```json
+{
+  "google-auth": {"version":"2.63.7","sha256":"f16b9bebc3ce358cbc1196d2ce052c8aad0742a0ab869ec07f85de586abb6058"},
+  "google-genai": {"version":"3.12.0","sha256":"5e4568139b26829212b5925462a3d3d17d76f68958289b44575a9c80fb01103c"}
+}
+```
+
+```sh
+python -S -B -m packreceipt pip-target-review approved.json wheelhouse target --require-contract-sha256 APPROVED_CONTRACT_SHA256
+```
+
+The command first requires a matching complete flat wheelhouse. It then
+checks every approved direct-purelib universal wheel's payload against
+the target, binds internal metadata to the approved identity and checks
+the entire target's .dist-info roster. The namespace example now tests
+this gate as well: the wheelhouse and metadata roster match even after
+the auth-only reinstall, but the complete target receipt rejects it.
+An unexpected .dist-info directory also fails. Legacy egg metadata is
+unsupported. If the wheelhouse fails the gate, target inspection is
+not performed.
+
+This is a read-only finite receipt, not an installer: it does not
+establish dependency compatibility, detect arbitrary unapproved extra
+payload, or prove what runtime imports. It requires an ordinary settled
+target, at most 128 approved wheels, and the existing bounded wheel
+reader. Source, dependency-free portable zipapp and installed wheel
+use the same command.

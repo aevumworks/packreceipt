@@ -76,7 +76,10 @@ python -B -m examples.pip_wheelhouse_replay
 For real deployment, retain the independently approved plan contract,
 then freeze only an accepted local wheelhouse and use the existing
 folder manifest for transport verification. The checker cannot establish
-what a later install actually loads.
+what a later install actually loads. Use the same approved contract with
+[`pip-target-review`](WHEEL-TARGET-REVIEW.md) after installing a
+settled direct-purelib target to verify the entire wheel set and
+metadata roster. This still does not execute package code.
 
 ## Enforce the independently approved identities using conventional pip hashes
 

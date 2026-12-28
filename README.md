@@ -23,7 +23,7 @@ The current development report shows literal escapes for filename control charac
 
 ## Verify an updated pip target
 
-[Native pip target receipt](examples/WHEEL-TARGET-REVIEW.md) (`packreceipt wheel-target-review`): all three real idna installs report success; only a clean target has both matching payload and a single approved metadata version. Read-only and dependency-free.
+[Native pip target receipt](examples/WHEEL-TARGET-REVIEW.md) (`packreceipt wheel-target-review`): all three real idna installs report success; only a clean target has both matching payload and a single approved metadata version. Read-only and dependency-free. An actual Google shared-namespace update also loses 731 GenAI files while metadata survives; `packreceipt pip-target-review` verifies the entire pinned wheel set in one gate.
 
 ## Check the actual prompt before model inference
 
