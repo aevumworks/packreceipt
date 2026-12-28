@@ -259,6 +259,7 @@ packreceipt/wheel_set_spread_review.py
 packreceipt/wheel_spread_review.py
 packreceipt/wheel_tag_review.py
 pyproject.toml
+scripts/action_verify.py
 scripts/build_release.py
 scripts/build_wheel.py
 scripts/gltf_triangle_review.py
@@ -268,6 +269,7 @@ scripts/release_set_review.py
 scripts/wheel_entrypoint_review.py
 scripts/wheel_record.py
 scripts/wheel_tag_review.py
+tests/test_action_verify.py
 tests/test_actions_merge_handoff.py
 tests/test_allocation_review.py
 tests/test_ambiguity_report.py

@@ -928,3 +928,32 @@ match native gguf 0.17.1, and invented overlap/unaligned layouts are refused.
 ### GGUF numbered shard delivery
 
 Check the complete adjacent numbered family and optional independently approved per-file SHA-256, not just each header. See [GGUF shard review](examples/GGUF-SHARD-REVIEW.md).
+
+### Use a single composite action to verify a CI delivery (development source)
+
+The repository root includes a composite action that wraps the existing
+read-only `verify` CLI. Use a reviewed full commit SHA, with Python 3.10+
+already available on the runner and an independently approved manifest:
+
+```yaml
+- uses: aevumworks/packreceipt@REVIEWED_FULL_COMMIT_SHA
+  id: verify
+  with:
+    manifest: approval/manifest.json
+    manifest-sha256: INDEPENDENTLY_APPROVED_SHA256
+    folder: received/payload
+    html: reports/verify.html
+    json: reports/verify.json
+```
+
+Paths are relative to the caller workspace; reports must be new files in
+existing directories outside the candidate. Neither files nor manifest
+are overwritten. There is no implicit approval generation, install,
+network transfer or shell interpolation of input path values.
+Exit 0 matches; exit 1 differs; exit 2 is unavailable. The action emits
+`verdict` and `exit-code` and fails nonzero, so do not turn off failure
+handling in an actual release gate. A diagnostic job may explicitly use
+`continue-on-error` to inspect a known negative control.
+See [GitHub composite action documentation](https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action)
+for pinned uses and output syntax. Development checkout only; no Marketplace
+listing or published release tag. Verify trusted quiet local files.

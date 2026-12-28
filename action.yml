@@ -1,0 +1,39 @@
+name: PackReceipt verify delivery
+description: Verify an existing delivery against an independently approved SHA-256 manifest
+inputs:
+  manifest:
+    description: Independently approved manifest path, relative to GITHUB_WORKSPACE
+    required: true
+  manifest-sha256:
+    description: Independently approved manifest SHA-256, 64 lowercase hex characters
+    required: true
+  folder:
+    description: Candidate delivery folder, relative to GITHUB_WORKSPACE
+    required: true
+  html:
+    description: New report HTML path outside the candidate folder
+    required: true
+  json:
+    description: New report JSON path outside the candidate folder
+    required: true
+outputs:
+  exit-code:
+    description: 0 match, 1 difference, 2 unavailable
+    value: ${{ steps.verify.outputs.exit-code }}
+  verdict:
+    description: matched, differs, or unavailable
+    value: ${{ steps.verify.outputs.verdict }}
+runs:
+  using: composite
+  steps:
+    - id: verify
+      name: Verify exact approved delivery
+      shell: bash
+      env:
+        PACK_ACTION_ROOT: ${{ github.action_path }}
+        PACK_MANIFEST: ${{ inputs.manifest }}
+        PACK_MANIFEST_PIN: ${{ inputs.manifest-sha256 }}
+        PACK_FOLDER: ${{ inputs.folder }}
+        PACK_HTML: ${{ inputs.html }}
+        PACK_JSON: ${{ inputs.json }}
+      run: python -I -S -B "$PACK_ACTION_ROOT/scripts/action_verify.py"
