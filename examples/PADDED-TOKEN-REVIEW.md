@@ -35,3 +35,37 @@ python -S -B -m packreceipt padded-token-review approved.json received.json --re
 Replace `APPROVED_SHA256` with the independently retained exact byte hash (the demonstration's LF output hash is `8c8c40ea5a967c90972aaf6681feb0f92881cd0207950e27dc6557c0e0bdbdd4`; different terminal newline rendering may produce a different byte hash). The fixture's identical ID arrays have different first-row active count/mask/active hash/terminal-active verdicts. Captures return 0 for valid explicit rows, 2 for invalid or mismatched pin. The reviewer also refuses an internally contradictory fully-active summary (all positions active requires terminal-active and equal full/active token hashes). It does not establish that the capture came from an actual model.
 
 Four capture controls × source, zipapp and installed wheel = twelve identical CLI output/exit verdicts, in addition to the eighteen review controls. Neither runtime installation nor model use is required by the capture/review commands themselves.
+
+## Overflow windows must retain the original source identity
+
+An embedding/RAG batch may split one source into multiple overlapping token
+windows. The batch's ordered token and offset arrays alone do not identify
+which source owns those windows: two separate records may contain identical
+text. Actual Qwen3-0.6B tokenizer, Transformers 4.57.1 and Tokenizers 0.22.2;
+the same three pinned tokenizer/config files as above. No model weights,
+provider calls or inference. Three invented documents, first two with
+identical text, max length 12, stride 4, produce 4 + 4 + 2 windows.
+
+The native batched `overflow_to_sample_mapping` matches the independently
+tokenized per-document baseline exactly. A deliberately swapped source mapping
+for the two identical documents changes eight owners while retaining every
+ordered token ID and offset. Dropping stride and changing offsets are
+separate detected controls; these are constructed downstream changes, not
+a claim the tokenizer itself reordered the data.
+
+```sh
+python -B -m examples.public_overflow_window_replay tokenizer-only/qwen3-original
+python -S -B -m examples.overflow_window_receipt approved.json delivered.json --require-approved-sha256 APPROVED_SHA256
+```
+
+The local review input is an ordered JSON array of explicit rows, for example
+`{"source_id":"doc-a","window":0,"input_ids":[1,2],"offset_mapping":[[0,1],[2,3]]}`.
+Window ordinals start at zero for each source. Compare an independently
+approved capture against the observed candidate and retain its exact byte
+digest. The tool compares source identity, window ordinal, token counts,
+token and offset digests, not raw contents. Unknown/duplicate JSON members,
+invalid arrays or noncontiguous window ordinals fail closed. It does not
+assume a universal stride, validate original text from offsets, infer
+a source ID from equal text, or establish the quality of retrieval.
+Exit 0 matches, 1 differs, 2 unavailable. This is a source example,
+not yet a packaged PackReceipt CLI. Native replay is required in tokenizer CI.

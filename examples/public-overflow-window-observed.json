@@ -1,0 +1,160 @@
+{
+  "cases": {
+    "batched": {
+      "approved_rows": 10,
+      "changed_rows": [],
+      "delivered_rows": 10,
+      "matched": true,
+      "same_ordered_offsets": true,
+      "same_ordered_token_payloads": true
+    },
+    "changed_offsets": {
+      "approved_rows": 10,
+      "changed_rows": [
+        {
+          "changed": [
+            "offset_mapping"
+          ],
+          "ordinal": 0
+        }
+      ],
+      "delivered_rows": 10,
+      "matched": false,
+      "same_ordered_offsets": false,
+      "same_ordered_token_payloads": true
+    },
+    "no_stride": {
+      "approved_rows": 10,
+      "changed_rows": [
+        {
+          "changed": [
+            "offset_mapping"
+          ],
+          "ordinal": 1
+        },
+        {
+          "changed": [
+            "token_count",
+            "token_ids",
+            "offset_mapping"
+          ],
+          "ordinal": 2
+        },
+        {
+          "changed": [
+            "source_id",
+            "window",
+            "token_count",
+            "token_ids",
+            "offset_mapping"
+          ],
+          "ordinal": 3
+        },
+        {
+          "changed": [
+            "window",
+            "token_ids",
+            "offset_mapping"
+          ],
+          "ordinal": 4
+        },
+        {
+          "changed": [
+            "window",
+            "token_count",
+            "token_ids",
+            "offset_mapping"
+          ],
+          "ordinal": 5
+        },
+        {
+          "changed": [
+            "source_id",
+            "window",
+            "token_ids",
+            "offset_mapping"
+          ],
+          "ordinal": 6
+        },
+        {
+          "changed": [
+            "source_id",
+            "window",
+            "token_count",
+            "token_ids",
+            "offset_mapping"
+          ],
+          "ordinal": 7
+        }
+      ],
+      "delivered_rows": 8,
+      "matched": false,
+      "same_ordered_offsets": false,
+      "same_ordered_token_payloads": false
+    },
+    "swapped_source_ids": {
+      "approved_rows": 10,
+      "changed_rows": [
+        {
+          "changed": [
+            "source_id"
+          ],
+          "ordinal": 0
+        },
+        {
+          "changed": [
+            "source_id"
+          ],
+          "ordinal": 1
+        },
+        {
+          "changed": [
+            "source_id"
+          ],
+          "ordinal": 2
+        },
+        {
+          "changed": [
+            "source_id"
+          ],
+          "ordinal": 3
+        },
+        {
+          "changed": [
+            "source_id"
+          ],
+          "ordinal": 4
+        },
+        {
+          "changed": [
+            "source_id"
+          ],
+          "ordinal": 5
+        },
+        {
+          "changed": [
+            "source_id"
+          ],
+          "ordinal": 6
+        },
+        {
+          "changed": [
+            "source_id"
+          ],
+          "ordinal": 7
+        }
+      ],
+      "delivered_rows": 10,
+      "matched": false,
+      "same_ordered_offsets": true,
+      "same_ordered_token_payloads": true
+    }
+  },
+  "source_count": 3,
+  "transformers": "4.57.1",
+  "windows_by_source": [
+    4,
+    4,
+    2
+  ]
+}

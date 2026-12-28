@@ -397,6 +397,9 @@ jobs:
           cmp observed-prompt-contract.json examples/public-prompt-contract-observed.json
           python -B -m examples.public_padded_token_replay tokenizer-only/qwen3-original > observed-padded-token.json
           cmp observed-padded-token.json examples/public-padded-token-observed.json
+          python -B -m examples.public_overflow_window_replay tokenizer-only/qwen3-original > observed-overflow-window.json
+          cmp observed-overflow-window.json examples/public-overflow-window-observed.json
+          python -S -B -m unittest discover -s tests -p test_overflow_window_receipt.py -v
           python -S -B -m unittest discover -s tests -p test_padded_token_receipt.py -v
           python -S -B -m unittest discover -s tests -p test_chat_token_review.py -v
           python -B -m examples.public_generation_stop_replay tokenizer-only > observed-generation-stop.json
