@@ -105,7 +105,7 @@ a specific development source, not a new published package.
 
 ## Inspect macOS microphone release declarations
 
-[Exact Linger 0.2.9 update archive replay](examples/MACOS-MIC-ENTITLEMENT-REVIEW.md): main app and four helper executables all declare XML audio input under Hardened Runtime. The read-only metadata tool distinguishes installed release evidence from source entitlements; it does not validate code signatures or Mac permissions.
+[Exact Linger 0.2.9 DMG and update archive replay](examples/MACOS-MIC-ENTITLEMENT-REVIEW.md): main app and four helper executables all declare XML audio input under Hardened Runtime; 10/10 selected executable and plist bytes match across release containers. The read-only metadata tool distinguishes installed release evidence from source entitlements; it does not validate code signatures or Mac permissions.
 
 ## Check explicit npm export bindings before releasing a package
 

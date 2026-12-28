@@ -1,0 +1,89 @@
+{
+  "dmg_sha256": "86a0a0e655bab3bc8021e4c34ec30b8d75ef7a3e69ea2f8565604a2cb0621c25",
+  "matched": true,
+  "members": [
+    {
+      "dmg_sha256": "b14b349ce729d173a4ea66648fb50d9f70a6b71cd545843911d20926a9f5acfa",
+      "dmg_size": 3023,
+      "matched": true,
+      "member": "Linger.app/Contents/Info.plist",
+      "tar_sha256": "b14b349ce729d173a4ea66648fb50d9f70a6b71cd545843911d20926a9f5acfa",
+      "tar_size": 3023
+    },
+    {
+      "dmg_sha256": "ed3c418d111fb0f34b139ab2645f81186573ebe111414c2ea0a58ba480b034f5",
+      "dmg_size": 50960,
+      "matched": true,
+      "member": "Linger.app/Contents/MacOS/Linger",
+      "tar_sha256": "ed3c418d111fb0f34b139ab2645f81186573ebe111414c2ea0a58ba480b034f5",
+      "tar_size": 50960
+    },
+    {
+      "dmg_sha256": "624cd85a1db729db853f25c07a175e5d273e9d91af8b3556a56468d9e67aa198",
+      "dmg_size": 968,
+      "matched": true,
+      "member": "Linger.app/Contents/Frameworks/Linger Helper.app/Contents/Info.plist",
+      "tar_sha256": "624cd85a1db729db853f25c07a175e5d273e9d91af8b3556a56468d9e67aa198",
+      "tar_size": 968
+    },
+    {
+      "dmg_sha256": "37dc5a51a2ff39757cfdf6f0ff4a3d8f53985e3649b3adccabf858a13796f1dc",
+      "dmg_size": 220288,
+      "matched": true,
+      "member": "Linger.app/Contents/Frameworks/Linger Helper.app/Contents/MacOS/Linger Helper",
+      "tar_sha256": "37dc5a51a2ff39757cfdf6f0ff4a3d8f53985e3649b3adccabf858a13796f1dc",
+      "tar_size": 220288
+    },
+    {
+      "dmg_sha256": "af5fe55e3351f8ce181967eb442640f801ad94b9c0352798e0d0c08a15b1082b",
+      "dmg_size": 1010,
+      "matched": true,
+      "member": "Linger.app/Contents/Frameworks/Linger Helper (Renderer).app/Contents/Info.plist",
+      "tar_sha256": "af5fe55e3351f8ce181967eb442640f801ad94b9c0352798e0d0c08a15b1082b",
+      "tar_size": 1010
+    },
+    {
+      "dmg_sha256": "cc6d964bf39ed4dcf1e65bb42a92cc7e7f87441cb68d09a6570ad3ab57c0ca0b",
+      "dmg_size": 220288,
+      "matched": true,
+      "member": "Linger.app/Contents/Frameworks/Linger Helper (Renderer).app/Contents/MacOS/Linger Helper (Renderer)",
+      "tar_sha256": "cc6d964bf39ed4dcf1e65bb42a92cc7e7f87441cb68d09a6570ad3ab57c0ca0b",
+      "tar_size": 220288
+    },
+    {
+      "dmg_sha256": "336242a009380e2eff50230b6f0e06c31312cf6bf100fd71b149c91f181db9e5",
+      "dmg_size": 990,
+      "matched": true,
+      "member": "Linger.app/Contents/Frameworks/Linger Helper (GPU).app/Contents/Info.plist",
+      "tar_sha256": "336242a009380e2eff50230b6f0e06c31312cf6bf100fd71b149c91f181db9e5",
+      "tar_size": 990
+    },
+    {
+      "dmg_sha256": "3ebd163494548fa18e2ec23aeb82c1a52691210156e179ddb3da5a3c3b90102f",
+      "dmg_size": 220288,
+      "matched": true,
+      "member": "Linger.app/Contents/Frameworks/Linger Helper (GPU).app/Contents/MacOS/Linger Helper (GPU)",
+      "tar_sha256": "3ebd163494548fa18e2ec23aeb82c1a52691210156e179ddb3da5a3c3b90102f",
+      "tar_size": 220288
+    },
+    {
+      "dmg_sha256": "45b21d04b51571803f935c602e1f2f825dc60704ce71fb0132a586ff0e2b4e78",
+      "dmg_size": 1002,
+      "matched": true,
+      "member": "Linger.app/Contents/Frameworks/Linger Helper (Plugin).app/Contents/Info.plist",
+      "tar_sha256": "45b21d04b51571803f935c602e1f2f825dc60704ce71fb0132a586ff0e2b4e78",
+      "tar_size": 1002
+    },
+    {
+      "dmg_sha256": "73d440e8d721431b48c9bee1226902ee8c16889987b0bbf38d22b324b44d6f38",
+      "dmg_size": 220288,
+      "matched": true,
+      "member": "Linger.app/Contents/Frameworks/Linger Helper (Plugin).app/Contents/MacOS/Linger Helper (Plugin)",
+      "tar_sha256": "73d440e8d721431b48c9bee1226902ee8c16889987b0bbf38d22b324b44d6f38",
+      "tar_size": 220288
+    }
+  ],
+  "sevenzip_binary_sha256": "a1860fdf0d6ec395e0e277e5222e9aa488747db4aa5c87d1ec879a0916ba0b2f",
+  "signature_verified": false,
+  "tar_sha256": "26d957561b544ad501a0921f63d1f02c0458419f663227080da8c98b45e827aa"
+}
