@@ -22,7 +22,7 @@ def digest(data):
     return "sha256:"+hashlib.sha256(data).hexdigest()
 
 
-def build(root):
+def build(root,wrong_diffid=False):
     root=Path(root)
     blobs=root/"blobs"/"sha256"
     blobs.mkdir(parents=True)
@@ -39,7 +39,7 @@ def build(root):
             tar.addfile(info,io.BytesIO(data))
         raw=out.getvalue()
         l=blob(gzip.compress(raw,mtime=0),"application/vnd.oci.image.layer.v1.tar+gzip")
-        cfg=blob(encode({"architecture":arch,"os":"linux","rootfs":{"type":"layers","diff_ids":[digest(raw)]},"config":{}}),"application/vnd.oci.image.config.v1+json")
+        cfg=blob(encode({"architecture":arch,"os":"linux","rootfs":{"type":"layers","diff_ids":["sha256:"+"0"*64 if wrong_diffid and arch=="arm64" else digest(raw)]},"config":{}}),"application/vnd.oci.image.config.v1+json")
         m=blob(encode({"schemaVersion":2,"mediaType":"application/vnd.oci.image.manifest.v1+json","config":cfg,"layers":[l]}),"application/vnd.oci.image.manifest.v1+json")
         m["platform"]={"os":"linux","architecture":arch}
         return m
@@ -72,7 +72,22 @@ def run_native(binary):
             results[name]={"copy_exit":completed.returncode,"all_contract":full,"single_contract":single}
         if [results[n][s]["matched"] for n in ("system","all") for s in ("all_contract","single_contract")]!=[False,True,True,False]:
             raise SystemExit("native copy outcomes differ from expected scope")
-        print(json.dumps({"version":subprocess.check_output([binary,"--version"],text=True).strip(),"results":results},sort_keys=True))
+        wrong=p/"wrong-source"
+        wrong_idx,_=build(wrong,wrong_diffid=True)
+        wrong_policy=p/"wrong-policy.json"
+        wrong_policy.write_bytes(encode({"default":[{"type":"reject"}],"transports":{"oci":{str(wrong):[{"type":"insecureAcceptAnything"}]}}}))
+        dst=p/"wrong-all"
+        command=[binary,"--policy",str(wrong_policy),"--override-os","linux","--override-arch","amd64","copy","--all","--preserve-digests",f"oci:{wrong}:fixture",f"oci:{dst}:fixture"]
+        completed=subprocess.run(command,capture_output=True,timeout=20)
+        if completed.returncode:
+            raise SystemExit("synthetic DiffID local copy was refused")
+        transport=review(wrong,dst,"fixture",wrong_idx["digest"])
+        strict=review(wrong,dst,"fixture",wrong_idx["digest"],verify_diffids=True)
+        good=review(source,p/"all","fixture",idx["digest"],verify_diffids=True)
+        if not transport["matched"] or strict["matched"] or not good["matched"]:
+            raise SystemExit("unexpected DiffID layer evidence")
+        print(json.dumps({"version":subprocess.check_output([binary,"--version"],text=True).strip(),"results":results,
+                          "diffid_control":{"copy_exit":completed.returncode,"transport":transport,"strict":strict,"correct":good}},sort_keys=True))
 
 
 if __name__=="__main__":

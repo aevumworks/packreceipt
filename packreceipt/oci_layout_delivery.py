@@ -4,13 +4,13 @@ from pathlib import Path
 
 from .core import is_link
 from .oci_platform_review import read_json, descriptor, platform, INDEX, MANIFEST, CONFIG, MAX_ENTRIES, DIGEST
-from .oci_layer_review import entry, read_layer
+from .oci_layer_review import entry, read_layer, diffid
 
 MAX_TOTAL = 128 * 1024 * 1024
 
 
 class Layout:
-    def __init__(self,path,ref):
+    def __init__(self,path,ref,verify_diffids=False):
         self.path=Path(path)
         self.blobs=self.path/"blobs"/"sha256"
         for folder in (self.path,self.path/"blobs",self.blobs):
@@ -34,6 +34,8 @@ class Layout:
         self.selected=selected[0]
         self.digest,_=descriptor(self.selected,INDEX|MANIFEST)
         self.total=0
+        self.expanded=0
+        self.verify_diffids=verify_diffids
 
     def metadata(self,item,allowed):
         digest,size=descriptor(item,allowed)
@@ -56,7 +58,16 @@ class Layout:
         layers=obj.get("layers")
         if obj.get("schemaVersion")!=2 or not isinstance(layers,list) or not 1<=len(layers)<=64:
             raise ValueError("unsupported direct image manifest")
-        for layer in layers:
+        diff_ids=None
+        if self.verify_diffids:
+            root=cfg.get("rootfs")
+            if not isinstance(root,dict) or root.get("type")!="layers" or not isinstance(root.get("diff_ids"),list):
+                raise ValueError("unsupported layer DiffID roster")
+            diff_ids=root["diff_ids"]
+            if len(diff_ids)!=len(layers) or any(not isinstance(x,str) or not DIGEST.fullmatch(x) for x in diff_ids):
+                raise ValueError("invalid DiffID roster")
+        checks=[]
+        for i,layer in enumerate(layers):
             d,size=entry(layer)
             self.total+=size
             if self.total>MAX_TOTAL:
@@ -64,7 +75,14 @@ class Layout:
             raw=read_layer(self.blobs/d[7:],size)
             if "sha256:"+hashlib.sha256(raw).hexdigest()!=d:
                 raise ValueError("reachable transport blob identity mismatch")
-        return {"manifest":digest,"platform":declared,"config":obj["config"]["digest"],"layer_count":len(layers)}
+            if diff_ids is not None:
+                observed,n=diffid(raw,layer["mediaType"],MAX_TOTAL-self.expanded)
+                self.expanded+=n
+                checks.append({"index":i,"declared":diff_ids[i],"observed":observed,"matched":diff_ids[i]==observed})
+        row={"manifest":digest,"platform":declared,"config":obj["config"]["digest"],"layer_count":len(layers)}
+        if diff_ids is not None:
+            row["diffids"]=checks
+        return row
 
     def roster(self):
         if self.selected["mediaType"] in MANIFEST:
@@ -83,10 +101,10 @@ class Layout:
         return result
 
 
-def review(source,destination,ref,pin,only_manifest=None):
+def review(source,destination,ref,pin,only_manifest=None,verify_diffids=False):
     if not DIGEST.fullmatch(pin) or (only_manifest is not None and not DIGEST.fullmatch(only_manifest)):
         raise ValueError("digest pin required")
-    approved=Layout(source,ref)
+    approved=Layout(source,ref,verify_diffids)
     if approved.digest!=pin:
         raise ValueError("approved reference digest mismatch")
     expected=approved.roster()
@@ -94,16 +112,18 @@ def review(source,destination,ref,pin,only_manifest=None):
         expected=[r for r in expected if r["manifest"]==only_manifest]
         if len(expected)!=1:
             raise ValueError("selected child not in approved roster")
-    delivered=Layout(destination,ref)
+    delivered=Layout(destination,ref,verify_diffids)
     actual=delivered.roster()
     expected_digest=only_manifest if only_manifest is not None else pin
-    return {"matched":expected==actual and delivered.digest==expected_digest,
+    checked=verify_diffids
+    diffids_ok=checked and all(c["matched"] for r in expected+actual for c in r["diffids"])
+    return {"matched":expected==actual and delivered.digest==expected_digest and (not checked or diffids_ok),
             "scope":"single_explicit_manifest" if only_manifest is not None else "entire_selected_reference",
             "approved_reference_digest":pin,"expected_reference_digest":expected_digest,
             "delivered_reference_digest":delivered.digest,"expected":expected,"delivered":actual,
             "missing_manifest_digests":sorted({x["manifest"] for x in expected}-{x["manifest"] for x in actual}),
             "extra_manifest_digests":sorted({x["manifest"] for x in actual}-{x["manifest"] for x in expected}),
-            "reachable_transport_digests_verified":True,"diffids_verified":False,"images_executed":False}
+            "reachable_transport_digests_verified":True,"diffids_checked":checked,"diffids_verified":diffids_ok,"images_executed":False}
 
 
 def add_arguments(parser):
@@ -114,14 +134,16 @@ def add_arguments(parser):
     scope=parser.add_mutually_exclusive_group(required=True)
     scope.add_argument("--all",action="store_true")
     scope.add_argument("--only-manifest")
+    parser.add_argument("--verify-diffids",action="store_true")
 
 
 def run_args(args):
     import json
     import sys
+    import zlib
     try:
-        result=review(args.source,args.destination,args.ref,args.require_source_digest,args.only_manifest)
-    except (OSError,ValueError,TypeError,RecursionError):
+        result=review(args.source,args.destination,args.ref,args.require_source_digest,args.only_manifest,args.verify_diffids)
+    except (OSError,ValueError,TypeError,RecursionError,EOFError,zlib.error):
         print("Invalid, missing, unsupported or unpinned OCI layout evidence.",file=sys.stderr)
         return 2
     print(json.dumps(result,sort_keys=True))

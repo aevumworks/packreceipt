@@ -59,3 +59,18 @@ class LayoutDeliveryTests(unittest.TestCase):
         self.assertEqual(run(self.full,["--all"]),0)
         self.assertEqual(run(self.single,["--only-manifest",self.rows[0]["digest"]]),0)
         self.assertEqual(run(self.full,[]),2)
+
+    def test_exact_copy_can_preserve_wrong_diffid(self):
+        src=self.p/"wrong-source"
+        dst=self.p/"wrong-all"
+        idx,rows=fixture["build"](src,wrong_diffid=True)
+        shutil.copytree(src,dst)
+        self.assertTrue(review(src,dst,"fixture",idx["digest"])["matched"])
+        strict=review(src,dst,"fixture",idx["digest"],verify_diffids=True)
+        self.assertTrue(strict["diffids_checked"])
+        self.assertFalse(strict["matched"])
+        self.assertFalse(strict["diffids_verified"])
+        self.assertEqual([r["diffids"][0]["matched"] for r in strict["delivered"]],[True,False])
+        self.assertTrue(review(self.src,self.full,"fixture",self.idx["digest"],verify_diffids=True)["matched"])
+        # Explicit single-manifest contract does not claim the other child.
+        self.assertTrue(review(src,self.single,"fixture",idx["digest"],rows[0]["digest"],verify_diffids=True)["matched"])

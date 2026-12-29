@@ -151,3 +151,18 @@ or unsupported evidence. The experiment creates and uses only fictional
 temporary local images with a test policy restricted to those images, not
 a change to global trust settings. Bound: 256 direct metadata entries,
 64 layers per manifest, 128 MiB total compressed bytes per layout.
+
+### An exact complete copy can preserve a bad DiffID declaration
+
+Opt in with `--verify-diffids` to additionally hash each selected
+decompressed layer stream against its ordered config DiffID. An
+independently constructed synthetic two-platform source had the correct
+compressed ARM64 blob and all content-addressed metadata, but a deliberately
+incorrect uncompressed digest in its config. Actual Skopeo 1.18.0 copied
+the complete source with `--all --preserve-digests` and exit 0.
+The transport-only receipt correctly accepted exact delivery; the
+strict receipt rejected the copied incorrect DiffID and accepted the
+separate correct control. This is not a Skopeo defect claim.
+The optional native replay above now covers all three copies.
+An explicit single-manifest check still makes no claim about its peers.
+The additional decompression budget is 128 MiB per layout.
