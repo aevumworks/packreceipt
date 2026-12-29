@@ -117,6 +117,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--version", action="version", version=f"PackReceipt {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("demo", help="Run a self-contained delivery experiment without user files.")
+    from .wheel_command_review import add_arguments as add_command_arguments
+    add_command_arguments(sub.add_parser("wheel-command-review",help="Check one explicit launcher declaration in a pinned wheel."))
     wheel_parser = sub.add_parser("wheel-review", help="Verify a local wheel without installing or executing it.")
     wheel_parser.add_argument("wheel", type=Path)
     wheel_parser.add_argument("--require-universal", action="store_true", help="require exact py3-none-any and purelib true")
@@ -314,6 +316,9 @@ def main(argv: list[str] | None = None) -> int:
             return run_args(args)
         if args.command == "gguf-header-review":
             from .gguf_header_review import run_args
+            return run_args(args)
+        if args.command == "wheel-command-review":
+            from .wheel_command_review import run_args
             return run_args(args)
         if args.command == "generation-stop-review":
             from .generation_stop_review import run_args

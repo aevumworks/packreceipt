@@ -65,6 +65,19 @@ class PackagedWheelReview(unittest.TestCase):
                       ([sys.executable,"-I","-B","-c",
                         "import sys; sys.path.insert(0,sys.argv.pop(1)); from packreceipt.__main__ import main; raise SystemExit(main())",
                         str(installed)],root)]
+            # Explicit wheel launcher declarations must survive all delivery forms.
+            for path,kind,expected,pin in ((approved,"console",0,hashlib.sha256(approved.read_bytes()).hexdigest()),
+                                           (approved,"python-module",1,hashlib.sha256(approved.read_bytes()).hexdigest()),
+                                           (corrupt,"console",1,hashlib.sha256(corrupt.read_bytes()).hexdigest()),
+                                           (approved,"console",2,"0"*64)):
+                outputs=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["wheel-command-review",str(path),"--kind",kind,"--name","fixture",
+                                               "--require-wheel-sha256",pin],cwd=cwd,capture_output=True,timeout=60)
+                    self.assertEqual(proc.returncode,expected,proc.stderr)
+                    outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+            print("wheel-command-review: 12 source/zipapp/installed commands agree")
             # The local-directory lock command requires stdlib tomllib (3.11+).
             # The same independent contract must be usable after relocation.
             if sys.version_info >= (3,11):

@@ -1,0 +1,30 @@
+[
+  {
+    "version": "1.0.0",
+    "filename": "openai-1.0.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/fb/86/4d4ac5ddc0bdd8257aedb1383841af8c688114ab22a902976f520362eb35/openai-1.0.0-py3-none-any.whl",
+    "sha256": "e9220abf3f0332ddfcbcef3e13f70e71459618637d2e7e87b82241aaca1147f4",
+    "bytes": 154081
+  },
+  {
+    "version": "2.0.0",
+    "filename": "openai-2.0.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/69/41/86ddc9cdd885acc02ee50ec24ea1c5e324eea0c7a471ee841a7088653558/openai-2.0.0-py3-none-any.whl",
+    "sha256": "a79f493651f9843a6c54789a83f3b2db56df0e1770f7dcbe98bcf0e967ee2148",
+    "bytes": 955538
+  },
+  {
+    "version": "3.0.0",
+    "filename": "openai-3.0.0-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/7b/0d/9850e7eddb5e66da4439ed503e78e09ad1fd0195e6df51e4236c75763581/openai-3.0.0-py3-none-any.whl",
+    "sha256": "8d32ac3a6647a66910d6cb8a64f0fa5a6c823604b6e82db83d9d055c6709bd51",
+    "bytes": 1665775
+  },
+  {
+    "version": "3.76.1",
+    "filename": "openai-3.76.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/f3/61/ece77de9ae7836ad65189d32c01ad19cb646e65fb3255d77ba7e7c919796/openai-3.76.1-py3-none-any.whl",
+    "sha256": "7f19d5b371e35f9b95d78b1c2102ce50081dae78ff322d920bdc5b1a9de25eb8",
+    "bytes": 2812457
+  }
+]

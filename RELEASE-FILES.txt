@@ -58,6 +58,7 @@ examples/SUBTITLE-DELIVERY-HANDOFF.md
 examples/SUPPLEMENT-RECEIPT.md
 examples/SVG-IMAGE-MANIFEST-REVIEW.md
 examples/TAR-TRANSPORT-REPLAY.md
+examples/WHEEL-COMMAND-REVIEW.md
 examples/WHEEL-DEPENDENCY-REVIEW.md
 examples/WHEEL-RESOURCE-REVIEW.md
 examples/WHEEL-SPREAD-REVIEW.md
@@ -206,6 +207,8 @@ examples/public-padded-token-observed.json
 examples/public-prompt-contract-observed.json
 examples/public-target-wheel-observed.json
 examples/public-target-wheel-pins.json
+examples/public-wheel-command-observed.json
+examples/public-wheel-command-pins.json
 examples/public-wheel-dependency-observed.json
 examples/public-wheel-observed.json
 examples/public_box_resource_replay.py
@@ -224,6 +227,7 @@ examples/public_padded_token_replay.py
 examples/public_prompt_contract_replay.py
 examples/public_safetensors_header_review.py
 examples/public_target_wheel_replay.py
+examples/public_wheel_command_replay.py
 examples/public_wheel_dependency_replay.py
 examples/public_wheel_replay.py
 examples/qwen_public_header_replay.py
@@ -296,6 +300,7 @@ packreceipt/report.css
 packreceipt/report.js
 packreceipt/report.py
 packreceipt/sqlite_fk_review.py
+packreceipt/wheel_command_review.py
 packreceipt/wheel_dependency_review.py
 packreceipt/wheel_elf_review.py
 packreceipt/wheel_entrypoint_review.py
@@ -392,6 +397,7 @@ tests/test_tar_manifest_review.py
 tests/test_try_elf_machine.py
 tests/test_try_import_origin.py
 tests/test_try_wheel_ownership.py
+tests/test_wheel_command_review.py
 tests/test_wheel_dependency_review.py
 tests/test_wheel_elf_review.py
 tests/test_wheel_entrypoint_review.py

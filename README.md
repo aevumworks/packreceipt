@@ -710,6 +710,10 @@ For a combined document-delivery example, see [PDF attachment acceptance and ZIP
 
 [Workbook declaration acceptance and ZIP transport](examples/XLSX-DECLARATION-HANDOFF.md) also distinguishes a reviewed package-only rewrite from an unapproved byte substitution, even when the underlying workbook members and data agree.
 
+#### Review whether a recommended wheel launcher is declared
+
+[Actual OpenAI SDK wheel calibration](examples/WHEEL-COMMAND-REVIEW.md): four public wheels have valid RECORD yet the two 3.x wheels omit the recommended command launcher. The portable `wheel-command-review` checks an independently pinned wheel for explicit console or source-module declarations, not runtime subcommands.
+
 #### Verify the intended installed console-script target
 
 An archive can contain the expected package bytes and a valid RECORD

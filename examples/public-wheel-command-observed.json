@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "console": "declared",
+      "console_metadata_targets": [
+        "openai.cli:main"
+      ],
+      "old_api_migrate_advice_literal": false,
+      "python_module": "declared",
+      "record_valid": true,
+      "sha256": "e9220abf3f0332ddfcbcef3e13f70e71459618637d2e7e87b82241aaca1147f4",
+      "version": "1.0.0"
+    },
+    {
+      "console": "declared",
+      "console_metadata_targets": [
+        "openai.cli:main"
+      ],
+      "old_api_migrate_advice_literal": true,
+      "python_module": "declared",
+      "record_valid": true,
+      "sha256": "a79f493651f9843a6c54789a83f3b2db56df0e1770f7dcbe98bcf0e967ee2148",
+      "version": "2.0.0"
+    },
+    {
+      "console": "not_declared",
+      "console_metadata_targets": [],
+      "old_api_migrate_advice_literal": true,
+      "python_module": "not_declared",
+      "record_valid": true,
+      "sha256": "8d32ac3a6647a66910d6cb8a64f0fa5a6c823604b6e82db83d9d055c6709bd51",
+      "version": "3.0.0"
+    },
+    {
+      "console": "not_declared",
+      "console_metadata_targets": [],
+      "old_api_migrate_advice_literal": true,
+      "python_module": "not_declared",
+      "record_valid": true,
+      "sha256": "7f19d5b371e35f9b95d78b1c2102ce50081dae78ff322d920bdc5b1a9de25eb8",
+      "version": "3.76.1"
+    }
+  ],
+  "scope": "wheel declarations only; no subcommand or installed PATH assertion"
+}
