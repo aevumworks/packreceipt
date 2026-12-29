@@ -1009,3 +1009,9 @@ an independently approved SHA-256 and reports missing/unexpected IDs.
 Native Qwen3 special-token control: reconstructing mask from ID equality drops legitimate active instances of the pad token. [Evidence and CLI parity](examples/PADDED-TOKEN-REVIEW.md#token-id-equality-is-not-an-attention-mask-rule).
 
 Create a hash-only receipt from explicit local batch arrays using `packreceipt padded-token-capture`; compare independently pinned receipts with `padded-token-review`. [Two-command capture example](examples/PADDED-TOKEN-REVIEW.md#capture-and-review-your-own-explicit-arrays-from-the-command-line).
+
+[OCI image platform metadata review](examples/OCI-PLATFORM-REVIEW.md): compare
+an independently pinned index's advertised platforms against verified
+manifest/config bytes. Eight real Alpine platforms matched, eight attestation
+records excluded; synthetic internally hash-consistent mismatches were
+rejected. No image layers or execution.

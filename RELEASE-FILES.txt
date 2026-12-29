@@ -36,6 +36,7 @@ examples/MEDIA-HANDOFF-REPLAY.md
 examples/NODE-IMPORT-REVIEW.md
 examples/NPM-EXPORT-REVIEW.md
 examples/NPZ-NAMESPACE-REVIEW.md
+examples/OCI-PLATFORM-REVIEW.md
 examples/ONNX-CACHE-BUDGET.md
 examples/ONNX-CACHE-ROUTE.md
 examples/ONNX-EXTERNAL-RANGE-REVIEW.md
@@ -151,6 +152,8 @@ examples/observed-zip-unicode-cpython310.json
 examples/observed-zip-unicode-cpython312.json
 examples/observed-zip-unicode-policy312.json
 examples/observed-zip-unicode-windows312.json
+examples/oci-platform/alpine-observed.json
+examples/oci-platform/fetch_alpine_metadata.py
 examples/onnx-cache-route-observed.json
 examples/onnx-interface-observed.json
 examples/onnx-kernel-118-observed.json
@@ -275,6 +278,7 @@ packreceipt/local_lock_review.py
 packreceipt/node_import_review.mjs
 packreceipt/node_import_review.py
 packreceipt/npm_export_review.py
+packreceipt/oci_platform_review.py
 packreceipt/overflow_window_review.py
 packreceipt/padded_token_review.py
 packreceipt/pip_plan_matrix.py
@@ -344,6 +348,7 @@ tests/test_manifest_pin.py
 tests/test_npm_browser_export_review.py
 tests/test_npm_export_review.py
 tests/test_npz_namespace_review.py
+tests/test_oci_platform_review.py
 tests/test_onnx_cache_route_review.py
 tests/test_onnx_external_range_review.py
 tests/test_onnx_external_shape_length.py

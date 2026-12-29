@@ -411,6 +411,8 @@ jobs:
           python -B -m examples.public_generation_stop_replay tokenizer-only > observed-generation-stop.json
           cmp observed-generation-stop.json examples/public-generation-stop-observed.json
           python -S -B -m unittest discover -s tests -p test_generation_stop_review.py -v
+          python -S -B -m unittest discover -s tests -p test_oci_platform_review.py -v
+          python -O -S -B -m unittest discover -s tests -p test_oci_platform_review.py -v
   gguf-header-native:
     name: Pinned GGUF headers and native extents
     runs-on: ubuntu-latest
