@@ -1,0 +1,54 @@
+[
+  {
+    "case": "clean",
+    "installed_target_matches": true,
+    "native": {
+      "declared_owner": "receiptplugin",
+      "declared_target": "receiptplugin:lookup",
+      "metadata_count": 1,
+      "module_root_index": 1,
+      "result": "APPROVED"
+    },
+    "source_binding_matches": true,
+    "wheel_plugin_roster_matches": true
+  },
+  {
+    "case": "identical_shadow",
+    "installed_target_matches": true,
+    "native": {
+      "declared_owner": "receiptplugin",
+      "declared_target": "receiptplugin:lookup",
+      "metadata_count": 1,
+      "module_root_index": 0,
+      "result": "APPROVED"
+    },
+    "source_binding_matches": false,
+    "wheel_plugin_roster_matches": true
+  },
+  {
+    "case": "different_shadow",
+    "installed_target_matches": true,
+    "native": {
+      "declared_owner": "receiptplugin",
+      "declared_target": "receiptplugin:lookup",
+      "metadata_count": 1,
+      "module_root_index": 0,
+      "result": "OTHER"
+    },
+    "source_binding_matches": false,
+    "wheel_plugin_roster_matches": true
+  },
+  {
+    "case": "namespace_only",
+    "installed_target_matches": true,
+    "native": {
+      "declared_owner": "receiptplugin",
+      "declared_target": "receiptplugin:lookup",
+      "metadata_count": 1,
+      "module_root_index": 1,
+      "result": "APPROVED"
+    },
+    "source_binding_matches": true,
+    "wheel_plugin_roster_matches": true
+  }
+]

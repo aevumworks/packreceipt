@@ -221,6 +221,11 @@ jobs:
         run: |
           python -B -m examples.wheel_plugin_group_replay > observed-plugin-roster.json
           python -c "import json; assert json.load(open('observed-plugin-roster.json')) == json.load(open('examples/wheel-plugin-group-observed.json'))"
+      - name: Require native plugin declaration to source binding replay
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -B -m examples.wheel_plugin_import_replay > observed-plugin-import.json
+          python -c "import json; assert json.load(open('observed-plugin-import.json')) == json.load(open('examples/wheel-plugin-import-observed.json'))"
       - name: Require wheel plugin roster review controls
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_plugin_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
       - name: Require actual offline wheel dependency resolution

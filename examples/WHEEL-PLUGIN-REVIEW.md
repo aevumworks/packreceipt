@@ -69,3 +69,40 @@ python -S -B -m unittest discover -s tests -p test_wheel_plugin_review.py -v
 
 The first requires local pip/setuptools/wheel, no package index; second
 is dependency-free. [Observed native fixture](wheel-plugin-group-observed.json).
+
+## An exact plugin declaration can still load the wrong source
+
+The selected group has only one entry point, its owning wheel is valid,
+and the installed target is byte-correct. Yet a separately supplied
+project root earlier in Python's search path can shadow the module
+named by that entry point. Actual `EntryPoint.load()` resolves the
+callable using ordinary import resolution; its metadata owner is not
+a proof of the module's source location.
+
+An authored wheel is built and installed offline. The only executed
+fixture function returns a fixed string. All four scenarios retain the
+same wheel, installed payload, distribution metadata and unique entry
+point declaration. The independent source contract is compiled from
+the same approved wheel with expected root index 1.
+
+| Earlier root | Wheel roster | Installed target | Runtime output | Source root | Source binding |
+| --- | --- | --- | --- | --- | --- |
+| Empty | match | match | APPROVED | 1 | match |
+| Identical source bytes | match | match | APPROVED | 0 | different |
+| Different source bytes | match | match | OTHER | 0 | different |
+| Namespace-only directory | match | match | APPROVED | 1 | match |
+
+In the identical-shadow case, even a successful fixture output cannot
+distinguish the wrong source. Combine the existing wheel-plugin-review,
+wheel-target-review and [import-origin review](IMPORT-ORIGIN-REVIEW.md)
+for this explicit ordinary-root, top-level pure-Python scope. None of
+these checks executes installed code. They do not cover arbitrary
+`sys.meta_path` hooks, already imported modules, remote plugins,
+submodules or hostile code; the replay uses fresh isolated processes
+with only authored fixture code.
+
+```sh
+python -B -m examples.wheel_plugin_import_replay
+```
+
+[Observed native controls](wheel-plugin-import-observed.json).
