@@ -60,3 +60,6 @@ and a changed SHA-256 without changed version. Each uv version produces
 (12 pass, 15 differ, 6 invalid); no candidate dependency is installed or
 executed. Only the project's own locally built wheel is installed into
 a disposable directory. No release has been published by this trial.
+
+For separately checking whether a canonical version suffix falls outside
+the observed uv parser limit, see [version suffix compatibility](UV-VERSION-SUFFIX.md).
