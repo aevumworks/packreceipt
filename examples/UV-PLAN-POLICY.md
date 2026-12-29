@@ -44,3 +44,19 @@ python -B -m examples.uv_plan_policy_replay --uv uv
 Exit 0 exact, 1 differs, 2 invalid/unavailable. The native replay also
 independently hashes each local wheel. See the two pinned observations
 `uv-plan-01315-observed.json` and `uv-plan-0140-observed.json`.
+
+## First-class packaged command
+
+```sh
+python -S -B -m packreceipt uv-lock-review approved.json requirements.txt --require-contract-sha256 APPROVED_SHA256
+```
+
+The same command is available in a built portable zipapp and installed
+wheel. `python -B -m examples.uv_lock_cli_replay --uv uv` builds both
+locally and compares the exact receipts from each entrypoint for eight
+actual uv compile captures plus stale approval, duplicate lock rows,
+and a changed SHA-256 without changed version. Each uv version produces
+33 identical exit decisions/receipts across the three entrypoints
+(12 pass, 15 differ, 6 invalid); no candidate dependency is installed or
+executed. Only the project's own locally built wheel is installed into
+a disposable directory. No release has been published by this trial.

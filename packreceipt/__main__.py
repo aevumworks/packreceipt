@@ -159,6 +159,10 @@ def main(argv: list[str] | None = None) -> int:
     matrix.add_argument("contract",type=Path)
     matrix.add_argument("--require-contract-sha256",required=True)
     matrix.add_argument("--report",nargs=2,action="append",default=[],metavar=("CASE","PATH"))
+    uv_lock=sub.add_parser("uv-lock-review",help="Compare a restricted exact uv compile lock with independently approved wheel identities.")
+    uv_lock.add_argument("contract",type=Path)
+    uv_lock.add_argument("lock",type=Path)
+    uv_lock.add_argument("--require-contract-sha256",required=True)
     lock_parser=sub.add_parser("pip-lock",help="Create a new conventional hash-pinned pip requirements file from an approved contract.")
     lock_parser.add_argument("contract",type=Path)
     lock_parser.add_argument("--require-contract-sha256",required=True)
@@ -298,6 +302,11 @@ def main(argv: list[str] | None = None) -> int:
             try:result=review(args.contract,args.require_contract_sha256,args.report)
             except Exception as error:raise ReceiptError("pip plan matrix unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True));return exit_code(result)
+        if args.command == "uv-lock-review":
+            from .uv_lock_review import review_path
+            try:result=review_path(args.contract,args.lock,args.require_contract_sha256)
+            except Exception as error:raise ReceiptError("exact uv lock evidence unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return int(not result["matched"])
         if args.command == "pip-lock":
             from .pip_plan_review import compile_requirements
             try:result=compile_requirements(args.contract,args.out,args.require_contract_sha256)

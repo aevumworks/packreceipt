@@ -1,9 +1,9 @@
 name: Native offline uv stable-plan policy
 on:
   push:
-    paths: ['.github/workflows/uv-plan-policy.yml','packreceipt/uv_lock_review.py','tests/test_uv_lock_review.py','examples/uv_plan_policy_replay.py','examples/uv-plan-*-observed.json','examples/UV-PLAN-POLICY.md']
+    paths: ['.github/workflows/uv-plan-policy.yml','packreceipt/uv_lock_review.py','tests/test_uv_lock_review.py','examples/uv_plan_policy_replay.py','examples/uv-plan-*-observed.json','examples/UV-PLAN-POLICY.md','packreceipt/__main__.py','examples/uv_lock_cli_replay.py','examples/uv-lock-cli-*-observed.json','RELEASE-FILES.txt']
   pull_request:
-    paths: ['.github/workflows/uv-plan-policy.yml','packreceipt/uv_lock_review.py','tests/test_uv_lock_review.py','examples/uv_plan_policy_replay.py','examples/uv-plan-*-observed.json','examples/UV-PLAN-POLICY.md']
+    paths: ['.github/workflows/uv-plan-policy.yml','packreceipt/uv_lock_review.py','tests/test_uv_lock_review.py','examples/uv_plan_policy_replay.py','examples/uv-plan-*-observed.json','examples/UV-PLAN-POLICY.md','packreceipt/__main__.py','examples/uv_lock_cli_replay.py','examples/uv-lock-cli-*-observed.json','RELEASE-FILES.txt']
 permissions:
   contents: read
 jobs:
@@ -25,7 +25,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -S -B -m unittest tests.test_uv_lock_review
-      - run: python -m pip install uv==${{ matrix.uv }}
+      - run: python -m pip install uv==${{ matrix.uv }} setuptools==84.2.1 wheel==0.48.0
       - run: |
           python -B -m examples.uv_plan_policy_replay > actual.json
           python -c "import json;assert json.load(open('actual.json'))==json.load(open('examples/uv-plan-${{ matrix.report }}-observed.json'))"
+      - run: |
+          python -B -m examples.uv_lock_cli_replay > cli.json
+          python -c "import json;assert json.load(open('cli.json'))==json.load(open('examples/uv-lock-cli-${{ matrix.report }}-observed.json'))"

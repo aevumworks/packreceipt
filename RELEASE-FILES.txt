@@ -271,8 +271,11 @@ examples/try_import_origin.py
 examples/try_local_lock.py
 examples/try_receipts.py
 examples/try_wheel_ownership.py
+examples/uv-lock-cli-01315-observed.json
+examples/uv-lock-cli-0140-observed.json
 examples/uv-plan-01315-observed.json
 examples/uv-plan-0140-observed.json
+examples/uv_lock_cli_replay.py
 examples/uv_plan_policy_replay.py
 examples/verify-folder-in-browser.html
 examples/wheel-dependency-observed.json

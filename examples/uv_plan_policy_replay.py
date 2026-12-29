@@ -5,7 +5,7 @@ from examples.wheel_dependency_replay import wheel
 from packreceipt.uv_lock_review import observed_lock,review
 ROOT=Path(__file__).resolve().parents[1]
 
-def replay(binary):
+def replay(binary,capture=None):
     version=subprocess.check_output([binary,'--version'],text=True).split()[1];results={}
     with tempfile.TemporaryDirectory() as td:
         root=Path(td);pool=root/'pool';pool.mkdir();cache=root/'cache';cache.mkdir()
@@ -31,6 +31,7 @@ def replay(binary):
                 lock=observed_lock(proc.stdout);assert all(row['sha256']==wheels[n,row['version']] for n,row in lock.items())
                 receipt=review(plan,proc.stdout,pin);selected={n:row['version'] for n,row in lock.items()}
                 assert receipt['matched']==(name in ('floor_stable','exact'))
+                if capture is not None:capture(name,order,plan.read_bytes(),proc.stdout,receipt['matched'])
                 rows.append({'order':order.splitlines(),'versions':selected,'hashes_match_local_wheels':True,'approved_roster_matches':receipt['matched']})
             results[name]=rows
         return {'uv':version,'target_python':'3.14','offline':True,'only_binary':True,'candidate_code_executed':False,'cases':results}

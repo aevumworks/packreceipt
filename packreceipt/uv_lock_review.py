@@ -28,6 +28,10 @@ def review(contract,lock,pin):
     return {'matched':wanted==observed,'approved_sha256':digest,'observed_sha256':hashlib.sha256(lock).hexdigest(),'missing':sorted(wanted.keys()-observed.keys()),'unexpected':sorted(observed.keys()-wanted.keys()),'version_changed':sorted(n for n in common if wanted[n]['version']!=observed[n]['version']),'sha256_changed':sorted(n for n in common if wanted[n]['sha256']!=observed[n]['sha256'])}
 
 
+def review_path(contract,lock,pin):
+    with Path(lock).open("rb") as f:return review(contract,f.read(LIMIT+1),pin)
+
+
 def main():
     import argparse,json
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('approved',type=Path);p.add_argument('lock',type=Path);p.add_argument('--require-contract-sha256',required=True);a=p.parse_args()
