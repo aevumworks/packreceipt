@@ -1,0 +1,121 @@
+{
+  "candidate_code_executed": false,
+  "cases": {
+    "exact": [
+      {
+        "approved_roster_matches": true,
+        "hashes_match_local_wheels": true,
+        "order": [
+          "fixturearray",
+          "fixturesparse"
+        ],
+        "versions": {
+          "fixturearray": "2.5.5",
+          "fixturejit": "0.68.1",
+          "fixturesparse": "1.0"
+        }
+      },
+      {
+        "approved_roster_matches": true,
+        "hashes_match_local_wheels": true,
+        "order": [
+          "fixturesparse",
+          "fixturearray"
+        ],
+        "versions": {
+          "fixturearray": "2.5.5",
+          "fixturejit": "0.68.1",
+          "fixturesparse": "1.0"
+        }
+      }
+    ],
+    "floor": [
+      {
+        "approved_roster_matches": false,
+        "hashes_match_local_wheels": true,
+        "order": [
+          "fixturearray",
+          "fixturesparse"
+        ],
+        "versions": {
+          "fixturearray": "2.6.0",
+          "fixturejit": "0.63.0b1",
+          "fixturesparse": "1.0"
+        }
+      },
+      {
+        "approved_roster_matches": false,
+        "hashes_match_local_wheels": true,
+        "order": [
+          "fixturesparse",
+          "fixturearray"
+        ],
+        "versions": {
+          "fixturearray": "2.6.0",
+          "fixturejit": "0.63.0b1",
+          "fixturesparse": "1.0"
+        }
+      }
+    ],
+    "floor_stable": [
+      {
+        "approved_roster_matches": true,
+        "hashes_match_local_wheels": true,
+        "order": [
+          "fixturearray",
+          "fixturesparse"
+        ],
+        "versions": {
+          "fixturearray": "2.5.5",
+          "fixturejit": "0.68.1",
+          "fixturesparse": "1.0"
+        }
+      },
+      {
+        "approved_roster_matches": true,
+        "hashes_match_local_wheels": true,
+        "order": [
+          "fixturesparse",
+          "fixturearray"
+        ],
+        "versions": {
+          "fixturearray": "2.5.5",
+          "fixturejit": "0.68.1",
+          "fixturesparse": "1.0"
+        }
+      }
+    ],
+    "unconstrained": [
+      {
+        "approved_roster_matches": false,
+        "hashes_match_local_wheels": true,
+        "order": [
+          "fixturearray",
+          "fixturesparse"
+        ],
+        "versions": {
+          "fixturearray": "2.6.0",
+          "fixturejit": "0.53.1",
+          "fixturesparse": "1.0"
+        }
+      },
+      {
+        "approved_roster_matches": false,
+        "hashes_match_local_wheels": true,
+        "order": [
+          "fixturesparse",
+          "fixturearray"
+        ],
+        "versions": {
+          "fixturearray": "2.6.0",
+          "fixturejit": "0.53.1",
+          "fixturesparse": "1.0"
+        }
+      }
+    ]
+  },
+  "offline": true,
+  "only_binary": true,
+  "target_python": "3.14",
+  "uv": "0.14.0"
+}

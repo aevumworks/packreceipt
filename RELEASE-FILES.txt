@@ -60,6 +60,7 @@ examples/SUBTITLE-DELIVERY-HANDOFF.md
 examples/SUPPLEMENT-RECEIPT.md
 examples/SVG-IMAGE-MANIFEST-REVIEW.md
 examples/TAR-TRANSPORT-REPLAY.md
+examples/UV-PLAN-POLICY.md
 examples/WHEEL-COMMAND-REVIEW.md
 examples/WHEEL-DEPENDENCY-REVIEW.md
 examples/WHEEL-PLUGIN-REVIEW.md
@@ -270,6 +271,9 @@ examples/try_import_origin.py
 examples/try_local_lock.py
 examples/try_receipts.py
 examples/try_wheel_ownership.py
+examples/uv-plan-01315-observed.json
+examples/uv-plan-0140-observed.json
+examples/uv_plan_policy_replay.py
 examples/verify-folder-in-browser.html
 examples/wheel-dependency-observed.json
 examples/wheel-elf-native-observed.json
@@ -326,6 +330,7 @@ packreceipt/report.css
 packreceipt/report.js
 packreceipt/report.py
 packreceipt/sqlite_fk_review.py
+packreceipt/uv_lock_review.py
 packreceipt/wheel_command_review.py
 packreceipt/wheel_dependency_review.py
 packreceipt/wheel_elf_review.py
@@ -429,6 +434,7 @@ tests/test_tar_manifest_review.py
 tests/test_try_elf_machine.py
 tests/test_try_import_origin.py
 tests/test_try_wheel_ownership.py
+tests/test_uv_lock_review.py
 tests/test_wheel_command_review.py
 tests/test_wheel_dependency_review.py
 tests/test_wheel_elf_review.py
