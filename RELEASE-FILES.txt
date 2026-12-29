@@ -132,7 +132,9 @@ examples/line_ending_review.py
 examples/linger-macos-dmg-observed.json
 examples/linger-macos-mic-observed.json
 examples/linger_macos_dmg_replay.py
+examples/local-lock-rebase-observed.json
 examples/local-lock-source-observed.json
+examples/local_lock_rebase_replay.py
 examples/local_lock_source_replay.py
 examples/macos_mic_entitlement_review.py
 examples/media_handoff_replay.py
@@ -303,6 +305,7 @@ packreceipt/gguf_header_review.py
 packreceipt/gguf_shard_review.py
 packreceipt/gltf_triangle_review.py
 packreceipt/import_origin_review.py
+packreceipt/local_lock_rebase.py
 packreceipt/local_lock_review.py
 packreceipt/node_import_review.mjs
 packreceipt/node_import_review.py
@@ -380,6 +383,7 @@ tests/test_import_origin_review.py
 tests/test_lfs_payload_review.py
 tests/test_line_ending_review.py
 tests/test_linger_macos_dmg_replay.py
+tests/test_local_lock_rebase.py
 tests/test_local_lock_review.py
 tests/test_macos_mic_entitlement_review.py
 tests/test_manifest_pin.py

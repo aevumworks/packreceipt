@@ -6,6 +6,10 @@ from pathlib import Path
 from .local_lock_review import local_root,ordinary,read,roster,sha,MAX_LOCK
 
 def rebase(root,source,destination,pin):
+    try:
+        import tomllib
+    except ImportError as error:
+        raise ValueError("local lock rebase requires Python 3.11+") from error
     root,source=local_root(root,source)
     data=read(source,MAX_LOCK)
     if sha(data)!=pin:raise ValueError("approved source lock pin")

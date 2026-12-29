@@ -120,6 +120,7 @@ outside project.
 python -m packreceipt.local_lock_rebase workspace workspace/pylock.toml workspace/app/locks/pylock.toml --require-lock-sha256 APPROVED_HEX
 ```
 
+This command requires Python 3.11+ for the standard-library TOML parser.
 The candidate must be a newly named pylock.toml inside the approved
 workspace and outside all declared source trees. Only the existing
 unconditional local-directory subset is accepted. Both the original
