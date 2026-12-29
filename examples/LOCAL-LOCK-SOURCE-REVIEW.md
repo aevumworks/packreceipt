@@ -102,3 +102,36 @@ accept an unchanged relocated tree, reject its modified payload and
 refuse the wrong contract pin (12 commands). The packaged trial does
 not publish or install third-party code; it builds and installs the
 local PackReceipt wheel into a disposable directory.
+
+## Rebase a local-only lock after creating it at a common workspace root
+
+[pip #14529](https://github.com/pypa/pip/issues/14529) describes parent or
+sibling local paths that the native `pip lock` creator refuses.
+Actual pip 26.3.1 in our fictional tree rejected locking a sibling
+from the app folder (exit 2). Locking the same project from the common
+workspace root succeeded (exit 0). A separately created local candidate
+under app/locks preserved the source directory roster, passed the
+source-payload receipt, and installed the expected module bytes
+into a disposable target using offline pip. The original lock stayed
+byte-identical. This does not require changing pip or installing any
+outside project.
+
+```sh
+python -m packreceipt.local_lock_rebase workspace workspace/pylock.toml workspace/app/locks/pylock.toml --require-lock-sha256 APPROVED_HEX
+```
+
+The candidate must be a newly named pylock.toml inside the approved
+workspace and outside all declared source trees. Only the existing
+unconditional local-directory subset is accepted. Both the original
+and candidate location rosters are resolved inside the same explicit
+workspace with link checks. The candidate uses deterministic relative
+POSIX directory paths, preserves normalized package names and effective
+editable flags, and records its new generating tool as PackReceipt.
+It is not a byte-for-byte relocation of arbitrary TOML with comments,
+mixed sources or conditionals. An existing target is refused. No build
+or installation is executed by this command; the result does not
+authorize one or verify source payload bytes. Establish an independent
+source receipt for the candidate before building.
+
+Native replay: `python -B -m examples.local_lock_rebase_replay` in an
+isolated environment with pip 26.3.1.
