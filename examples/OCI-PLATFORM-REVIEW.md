@@ -75,3 +75,43 @@ ordered DiffIDs swapped across valid transport layers are rejected; different
 valid gzip headers encoding the same TAR bytes produce unequal transport
 digests but equivalent DiffIDs. The distinction follows the OCI image-spec
 [DiffID definition](https://github.com/opencontainers/image-spec/blob/v1.1.1/config.md#layer-diffid).
+
+## Verify one ordinary final path across ordered layer removals
+
+A chain of correct compressed digests and DiffIDs does not say whether
+a selected file survives a higher layer. The separate `oci-path-review`
+checks a pinned manifest/config and the exact layer bytes before
+projecting one ordinary path. It applies regular empty whiteouts and
+opaque-directory declarations to lower layers, then accepts a selected
+ordinary replacement in the same layer regardless of TAR member order.
+A nonordinary selected member or ancestor, duplicate relevant entries,
+ambiguous paths or an unsupported declaration are refused. It deliberately
+does not resolve symlinks, hardlinks, general TAR conformance, ownership,
+xattrs, directory contents, image security, or all final filesystem semantics.
+It does not extract or run an image.
+
+For the pinned public Alpine amd64 layer above, `etc/alpine-release`
+is seven bytes with SHA-256
+`e758029138089636b1bf6186a6a3af9496489bb1509f9a125a5d29ac759f5898`
+(also confirmed by a separate TAR member read). The actual `etc/os-release`
+symlink is refused. Six local projections combine that unchanged actual
+base with synthetic upper TAR layers: original and unrelated removal
+retain the file, explicit whiteout and ancestor opacity remove it, and
+two alternative member orders replace it with the same nine bytes.
+These are controlled upper layers, not published Alpine images.
+
+```sh
+python -S -B -m packreceipt oci-path-review metadata/9db2934886712d877c932e07249c75a59e6ca27adfbccc05261987a17bef2d63.json metadata layers --require-manifest-digest sha256:9db2934886712d877c932e07249c75a59e6ca27adfbccc05261987a17bef2d63 --path etc/alpine-release --expect-sha256 e758029138089636b1bf6186a6a3af9496489bb1509f9a125a5d29ac759f5898
+```
+
+Use `--expect-absent` instead for an explicitly approved absence.
+Exit 0 selected expectation matched, 1 mismatch, 2 incomplete or refused.
+Trusted local settled layers only; at most 32 MiB uncompressed per layer,
+128 MiB across layers, 20,000 TAR members per layer and 4 MiB selected file.
+
+Reproduce the six independent upper-layer controls with the already
+fetched fixed base bytes:
+
+```sh
+python -S -B examples/oci-platform/project_alpine_path.py layers/710f3da1112f360bed5d2908205aeee86b9d04ecd471354cf7049a2f0bdb5c72.blob
+```

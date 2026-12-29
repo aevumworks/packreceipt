@@ -1020,3 +1020,7 @@ The [OCI layer receipt](examples/OCI-PLATFORM-REVIEW.md#verify-a-selected-manife
 checks compressed layer digests and the ordered uncompressed DiffIDs separately.
 One real Alpine amd64 layer (3,794,375 bytes) expands to 8,587,264 verified bytes;
 no TAR extraction, layer execution, or full image validity claim.
+
+[Selected OCI path acceptance](examples/OCI-PLATFORM-REVIEW.md#verify-one-ordinary-final-path-across-ordered-layer-removals)
+distinguishes removed, replaced and retained file evidence even when every
+layer transport digest and DiffID is correct; no extraction or image execution.
