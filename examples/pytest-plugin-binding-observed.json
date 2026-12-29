@@ -1,0 +1,96 @@
+[
+  {
+    "case": "normal",
+    "installed_target_matches": true,
+    "missing_required": false,
+    "pytest_exit": 0,
+    "registered": [
+      {
+        "name": "receiptpytestplugin",
+        "version": "0.0.1"
+      }
+    ],
+    "source_binding_matches": true,
+    "trace": [
+      {
+        "event": "import",
+        "marker": "APPROVED",
+        "root_index": 1
+      },
+      {
+        "event": "configure",
+        "marker": "APPROVED",
+        "root_index": 1
+      }
+    ],
+    "wheel_roster_matches": true
+  },
+  {
+    "case": "shadow",
+    "installed_target_matches": true,
+    "missing_required": false,
+    "pytest_exit": 0,
+    "registered": [
+      {
+        "name": "receiptpytestplugin",
+        "version": "0.0.1"
+      }
+    ],
+    "source_binding_matches": false,
+    "trace": [
+      {
+        "event": "import",
+        "marker": "OTHER",
+        "root_index": 0
+      },
+      {
+        "event": "configure",
+        "marker": "OTHER",
+        "root_index": 0
+      }
+    ],
+    "wheel_roster_matches": true
+  },
+  {
+    "case": "alias",
+    "installed_target_matches": true,
+    "missing_required": false,
+    "pytest_exit": 0,
+    "registered": [
+      {
+        "name": "receiptpytestplugin",
+        "version": "0.0.1"
+      }
+    ],
+    "source_binding_matches": true,
+    "trace": [
+      {
+        "event": "import",
+        "marker": "APPROVED",
+        "root_index": 1
+      },
+      {
+        "event": "configure",
+        "marker": "APPROVED",
+        "root_index": 1
+      }
+    ],
+    "wheel_roster_matches": true
+  },
+  {
+    "case": "module",
+    "installed_target_matches": true,
+    "missing_required": true,
+    "pytest_exit": 4,
+    "registered": null,
+    "source_binding_matches": true,
+    "trace": [
+      {
+        "event": "import",
+        "marker": "APPROVED",
+        "root_index": 1
+      }
+    ],
+    "wheel_roster_matches": true
+  }
+]

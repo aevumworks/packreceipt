@@ -231,6 +231,8 @@ examples/public_target_wheel_replay.py
 examples/public_wheel_command_replay.py
 examples/public_wheel_dependency_replay.py
 examples/public_wheel_replay.py
+examples/pytest-plugin-binding-observed.json
+examples/pytest_plugin_binding_replay.py
 examples/qwen_public_header_replay.py
 examples/recovery-handoff-observed.json
 examples/recovery_handoff_replay.py
@@ -257,6 +259,7 @@ examples/wheel-dependency-observed.json
 examples/wheel-elf-native-observed.json
 examples/wheel-entrypoint-observed.json
 examples/wheel-plugin-group-observed.json
+examples/wheel-plugin-import-observed.json
 examples/wheel-script-case-observed.json
 examples/wheel-set-spread-observed.json
 examples/wheel-spread-observed.json
@@ -265,6 +268,7 @@ examples/wheel_dependency_replay.py
 examples/wheel_elf_native_replay.py
 examples/wheel_entrypoint_replay.py
 examples/wheel_plugin_group_replay.py
+examples/wheel_plugin_import_replay.py
 examples/wheel_record_replay.py
 examples/wheel_resource_replay.py
 examples/wheel_resource_review.py

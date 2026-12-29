@@ -12,7 +12,10 @@ import zipfile
 import zlib
 
 from .wheel_record import review as record_review, MAX_BYTES, MAX_FILES
-from .wheel_entrypoint_review import NAME, IDENTIFIER, TARGET, unique
+from .wheel_entrypoint_review import NAME, IDENTIFIER, unique
+
+# Plugin groups can name a module object itself, unlike script launchers.
+TARGET=re.compile(IDENTIFIER+r"(?::"+IDENTIFIER+r")?\Z")
 
 HEX=re.compile(r"[a-f0-9]{64}\Z")
 WHEEL=re.compile(r"[A-Za-z0-9][A-Za-z0-9_.+-]{0,255}\.whl\Z")

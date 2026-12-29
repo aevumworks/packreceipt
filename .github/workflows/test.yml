@@ -226,6 +226,13 @@ jobs:
         run: |
           python -B -m examples.wheel_plugin_import_replay > observed-plugin-import.json
           python -c "import json; assert json.load(open('observed-plugin-import.json')) == json.load(open('examples/wheel-plugin-import-observed.json'))"
+      - name: Require real pytest declaring-distribution and source-binding replay
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          root="$(mktemp -d)"
+          python -m pip install --target "$root" pytest==9.0.2 pluggy==1.6.0 packaging==26.4 iniconfig==2.3.1 pygments==2.21.1
+          python -B -m examples.pytest_plugin_binding_replay "$root" > observed-pytest-plugin-binding.json
+          python -c "import json; assert json.load(open('observed-pytest-plugin-binding.json')) == json.load(open('examples/pytest-plugin-binding-observed.json'))"
       - name: Require wheel plugin roster review controls
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_plugin_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
       - name: Require actual offline wheel dependency resolution

@@ -24,6 +24,7 @@ class WheelPluginReviewTests(unittest.TestCase):
                 return path
             a=wheel("alpha",b"[fixture.plugins]\nlookup=alpha:run\n")
             b=wheel("beta",b"[fixture.plugins]\nlookup=beta:run\n")
+            module=wheel("module",b"[fixture.plugins]\nlookup=module.plugin\n")
             other=wheel("other",b"[other.plugins]\nlookup=other:run\n")
             def approved(paths,name="lookup",target="alpha:run"):
                 plan={"group":"fixture.plugins","wheels":{p.name:digest(p) for p in paths},
@@ -37,6 +38,16 @@ class WheelPluginReviewTests(unittest.TestCase):
                 ([a],"lookup","alpha:other","binding_changed"),
                 ([a],"Lookup","alpha:run","missing"),
             ]
+            raw_module=json.dumps({"group":"fixture.plugins","wheels":{module.name:digest(module)},
+                "entries":{"lookup":{"wheel":module.name,"target":"module.plugin"}}}).encode()
+            module_pin=hashlib.sha256(raw_module).hexdigest()
+            self.assertTrue(review([module],raw_module,module_pin)["matched"])
+            module_contract=root/"module-contract.json";module_contract.write_bytes(raw_module)
+            module_cli=subprocess.run([sys.executable,"-S","-B","-m","packreceipt",
+                "wheel-plugin-review",str(module_contract),str(module),"--require-contract-sha256",module_pin],
+                capture_output=True,text=True,timeout=20)
+            self.assertEqual(module_cli.returncode,0,module_cli.stderr)
+            self.assertTrue(json.loads(module_cli.stdout)["matched"])
             p=root/"contract.json"
             for selected,name,target,status in cases:
                 with self.subTest(status=status,selected=selected):
@@ -67,3 +78,8 @@ class WheelPluginReviewTests(unittest.TestCase):
             self.assertTrue(check(b"[other.plugins]\nlookup=fixture:run\n",{})["matched"])
             with self.assertRaises(ValueError):check(b"[fixture.plugins]\nlookup=fixture:run\nlookup=fixture:other\n",{})
             with self.assertRaises(ValueError):check(b"[fixture.plugins]\nlookup=fixture:run [extra]\n",{})
+
+            for target in ("fixture:",":run","fixture..plugin","fixture:run:other",
+                           "fixture.plugin [extra]","fixture-name","fixture.plugin()"):
+                with self.subTest(target=target),self.assertRaises(ValueError):
+                    check(("[fixture.plugins]\nlookup="+target+"\n").encode(),{})

@@ -54,7 +54,9 @@ not the published v0.1.0. Exit 0 match, 1 differing/ambiguous
 declarations (or mismatching RECORD), 2 unavailable (including wrong
 wheel/contract pin or unsupported metadata). The receipt reads the
 same exact pinned wheel bytes used for RECORD and group inspection.
-Group and names are exact case-sensitive strings; it requires a unique
+Group and names are exact case-sensitive strings. Plugin targets may be a
+module or a module:object declaration; script launchers retain their own
+stricter callable-only check. It requires a unique
 approved name per selected group, even if two wheels use the same
 callable spelling. Empty approved entries explicitly require no
 declarations in that group. It does not inspect other groups, extras,
@@ -106,3 +108,40 @@ python -B -m examples.wheel_plugin_import_replay
 ```
 
 [Observed native controls](wheel-plugin-import-observed.json).
+
+## Calibration against real Pytest required_plugins
+
+Actual Pytest 9.0.2 and Pluggy 1.6.0 exercise module-only entry points
+in the `pytest11` group. The wheel roster now accepts an explicit
+module-only target for plugin groups (not for script launchers).
+Each isolated process runs one fictional test with
+`required_plugins = receiptpytestplugin==0.0.1`. The selected plugin
+writes its source-root and hook marker to a temporary trace, and the
+successful test records the actual registered distribution.
+
+| Invocation / explicit roots | Pytest exit | Required distribution accepted | Imported code / hook | Source binding |
+| --- | --- | --- | --- | --- |
+| Normal discovery | 0 | yes | APPROVED / APPROVED | match |
+| Earlier differing module | 0 | yes | OTHER / OTHER | different |
+| Disable autoload, `-p receipt-demo` | 0 | yes | APPROVED / APPROVED | match |
+| Disable autoload, `-p receiptpytestplugin` | 4 | missing required plugin | APPROVED import, no configure hook | match |
+
+The same pinned wheel roster and installed target pass in every case.
+This is not a Pytest defect: the requirement checks the registered
+declaring distribution and version, not executable source origin.
+Conversely an explicitly imported module may be the intended source
+without providing the required distribution registration. See
+[Pytest's required-plugin check](https://github.com/pytest-dev/pytest/blob/9.0.2/src/_pytest/config/__init__.py#L1430-L1460)
+and [Pluggy's entry-point loader](https://github.com/pytest-dev/pluggy/blob/1.6.0/src/pluggy/_manager.py#L392-L421).
+The independent source contract does not replace the required-plugin
+check, and the test does not recommend enabling arbitrary plugins.
+
+```sh
+python -m pip install --target /tmp/receipt-pytest-deps pytest==9.0.2 pluggy==1.6.0
+python -B -m examples.pytest_plugin_binding_replay /tmp/receipt-pytest-deps
+```
+
+[Observed native run](pytest-plugin-binding-observed.json). No external
+plugin is executed; the wheel is built and installed offline from
+authored fixture source. The isolated process receives only the
+explicit roots and pinned Pytest/Pluggy dependency target.
