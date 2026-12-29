@@ -117,7 +117,7 @@ byte-identical. This does not require changing pip or installing any
 outside project.
 
 ```sh
-python -m packreceipt.local_lock_rebase workspace workspace/pylock.toml workspace/app/locks/pylock.toml --require-lock-sha256 APPROVED_HEX
+python -m packreceipt pip-local-lock-rebase workspace workspace/pylock.toml workspace/app/locks/pylock.toml --require-lock-sha256 APPROVED_HEX
 ```
 
 This command requires Python 3.11+ for the standard-library TOML parser.

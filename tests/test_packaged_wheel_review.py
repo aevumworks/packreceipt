@@ -117,6 +117,38 @@ class PackagedWheelReview(unittest.TestCase):
                 self.assertEqual((origin/"pkg"/"payload.py").read_bytes(),b"approved content")
                 print("local pylock source: 12 source/zipapp/installed commands, relocation and drift agree")
 
+                rebased=[]
+                for j,(prefix,cwd) in enumerate(prefixes):
+                    dest=origin/f"new lock {j}"/"deep"/"pylock.toml"
+                    dest.parent.mkdir(parents=True)
+                    def candidate(path,pin):
+                        return subprocess.run(prefix+["pip-local-lock-rebase",str(origin),str(lock),
+                            str(path),"--require-lock-sha256",pin],cwd=cwd,capture_output=True,timeout=60)
+                    proc=candidate(dest,lock_pin)
+                    self.assertEqual(proc.returncode,0,proc.stderr)
+                    saved=dest.read_bytes()
+                    rebased.append((proc.stdout,saved))
+                    self.assertIn(b'path = "../../pkg"',saved)
+                    incorrect=dest.parent/"other"/"pylock.toml";incorrect.parent.mkdir()
+                    outside=root/f"outside-{j}"/"pylock.toml";outside.parent.mkdir()
+                    for path,pin in [(dest,lock_pin),(incorrect,"0"*64),
+                                     (origin/"pkg"/"pylock.toml",lock_pin),(outside,lock_pin)]:
+                        rejected=candidate(path,pin)
+                        self.assertEqual(rejected.returncode,2,rejected.stderr)
+                        self.assertEqual(rejected.stdout,b"")
+                        if path!=dest:self.assertFalse(path.exists())
+                    self.assertEqual(dest.read_bytes(),saved)
+                    self.assertEqual(hashlib.sha256(lock.read_bytes()).hexdigest(),lock_pin)
+                    self.assertEqual((origin/"pkg"/"payload.py").read_bytes(),b"approved content")
+                self.assertEqual(rebased[0],rebased[1]);self.assertEqual(rebased[0],rebased[2])
+                print("pip-local-lock-rebase: 15 source/zipapp/installed commands; candidates and refusals agree")
+            else:
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["pip-local-lock-rebase","missing","missing","missing",
+                        "--require-lock-sha256","0"*64],cwd=cwd,capture_output=True,timeout=60)
+                    self.assertEqual(proc.returncode,2,proc.stderr)
+                    self.assertNotIn(b"Traceback",proc.stderr)
+
             cases=[(approved,contract,0),(wrong,contract,1),(approved,wrong_contract,1),
                    (corrupt,contract,1),(invalid,contract,2)]
             original={p:p.read_bytes() for p in (approved,wrong,contract,wrong_contract,corrupt,invalid)}

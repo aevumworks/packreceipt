@@ -173,6 +173,11 @@ def main(argv: list[str] | None = None) -> int:
     local_review.add_argument("lock",type=Path)
     local_review.add_argument("contract",type=Path)
     local_review.add_argument("--require-contract-sha256",required=True)
+    local_rebase=sub.add_parser("pip-local-lock-rebase",help="Create a new local-only pylock at an approved workspace location (Python 3.11+).")
+    local_rebase.add_argument("root",type=Path)
+    local_rebase.add_argument("source",type=Path)
+    local_rebase.add_argument("destination",type=Path)
+    local_rebase.add_argument("--require-lock-sha256",required=True)
     node_origin=sub.add_parser("node-import-review",help="Verify pinned installed Node module origin without executing it (Node 24).")
     node_origin.add_argument("root",type=Path)
     node_origin.add_argument("contract",type=Path)
@@ -308,6 +313,11 @@ def main(argv: list[str] | None = None) -> int:
             try:result=review(args.root,args.lock,args.contract,args.require_contract_sha256)
             except Exception as error:raise ReceiptError("local lock evidence unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True));return int(not result["matched"])
+        if args.command == "pip-local-lock-rebase":
+            from .local_lock_rebase import rebase
+            try:result=rebase(args.root,args.source,args.destination,args.require_lock_sha256)
+            except Exception as error:raise ReceiptError("local lock rebase unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return 0
         if args.command == "node-import-review":
             from .node_import_review import review
             try:result=review(args.root,args.contract,args.require_contract_sha256)
