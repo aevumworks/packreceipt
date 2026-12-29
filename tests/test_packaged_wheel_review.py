@@ -176,6 +176,22 @@ class PackagedWheelReview(unittest.TestCase):
                 self.assertEqual(path.read_bytes(),before)
             print("wheel script case review: 6 source/zipapp/installed controls, exact agreement")
 
+            for label,entry,status in (
+                    ("win-launcher-good",b"[console_scripts]\nfixture=fixture:approved\nother=fixture:other\n",0),
+                    ("win-launcher-alias",b"[console_scripts]\nfixture=fixture:approved\nfixture.py=fixture:other\n",1)):
+                directory=root/label;directory.mkdir()
+                path=directory/approved.name
+                write_variant(path,{**source,"fixture-1.0.dist-info/entry_points.txt":entry},record)
+                before=path.read_bytes();outputs=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["wheel-review",str(path),"--require-windows-launcher-unique"],
+                                        cwd=cwd,capture_output=True,timeout=60)
+                    self.assertEqual(proc.returncode,status,proc.stderr);outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                self.assertEqual(json.loads(outputs[0])["checks"]["windows_launcher_unique"]["matched"],status==0)
+                self.assertEqual(path.read_bytes(),before)
+            print("wheel Windows launcher review: 6 source/zipapp/installed controls, exact agreement")
+
             # Projected library collision must be checked by all delivery forms.
             from examples.wheel_spread_replay import wheel as spread_wheel, DIST, DATA, F
             for label,content,status in (("spread-good",{F:b"root",DATA+"purelib/other.txt":b"other"},0),

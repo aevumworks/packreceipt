@@ -864,6 +864,29 @@ download delivery both pass while 41 library collisions fail the
 combined gate. An approved raw hash is rechecked on the same snapshot
 used for projection. [Native workflow](examples/WHEEL-SPREAD-REVIEW.md#combine-exact-pip-planning-artifact-delivery-and-shared-path-checks).
 
+### Generated Windows launcher destinations
+
+A wheel declaring both `demo` and `demo.py` can have distinct names and valid
+RECORD/tags, yet pip 26.3's vendored distlib generates `demo.exe` for both.
+The actual generator was exercised against seven benign declarations using
+its Windows launcher generation branch on Linux (native Windows CI also
+runs the calibration). Two generated files in one temporary directory
+occupied the same path and the second payload replaced the first. No
+launcher was executed.
+
+```sh
+python -S -B -m packreceipt wheel-review received.whl --require-windows-launcher-unique
+```
+
+The opt-in checks the declared console/GUI launcher destinations with ASCII
+casefold for pip 26.3's default single variant. It distinguishes `demo.py`
+and `demo.PY` according to the actual suffix logic, and rejects unsupported
+raw scripts and special pip/setuptools versioned entry points rather than
+claiming full Windows installation compatibility. It does not install
+the wheel, execute code, infer an arbitrary installer's behavior, or validate
+the entire Windows filesystem namespace. Exit 1 indicates a destination
+collision or other recognized wheel mismatch; exit 2 means unsupported evidence.
+
 ### Declared POSIX script destinations on case-insensitive filesystems
 
 The opt-in `--require-posix-script-case-unique` checks the combined declared

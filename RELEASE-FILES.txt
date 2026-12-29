@@ -438,6 +438,7 @@ tests/test_wheel_set_spread_review.py
 tests/test_wheel_spread_review.py
 tests/test_wheel_tag_review.py
 tests/test_wheel_target_review.py
+tests/test_wheel_windows_launcher_review.py
 tests/test_windows_name_review.py
 tests/test_zip_manifest_review.py
 tests/test_zip_unicode_policy.py
