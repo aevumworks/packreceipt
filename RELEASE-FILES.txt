@@ -95,6 +95,7 @@ examples/epub_spine_review.py
 examples/epub_w3c_navigation_scope.py
 examples/executable_review.py
 examples/file_identity_review.py
+examples/file_link_group_review.py
 examples/folder_scale_replay.py
 examples/generation_stop_review.py
 examples/gguf_header_review.py
@@ -346,6 +347,7 @@ tests/test_epub_spine_review.py
 tests/test_epub_w3c_navigation_scope.py
 tests/test_executable_review.py
 tests/test_file_identity_review.py
+tests/test_file_link_group_review.py
 tests/test_first_use.py
 tests/test_generation_stop_review.py
 tests/test_gguf_header_review.py
