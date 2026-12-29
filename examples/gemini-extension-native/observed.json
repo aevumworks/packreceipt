@@ -1,0 +1,270 @@
+{
+  "native": {
+    "node": "v24.24.0",
+    "rows": [
+      {
+        "name": "my-ext",
+        "template": null,
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "my-ext",
+        "accepted": true
+      },
+      {
+        "name": "my-ext",
+        "template": "custom-commands",
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "custom-commands",
+        "accepted": true
+      },
+      {
+        "name": "MYext3",
+        "template": null,
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "MYext3",
+        "accepted": true
+      },
+      {
+        "name": "MYext3",
+        "template": "custom-commands",
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "custom-commands",
+        "accepted": true
+      },
+      {
+        "name": "letters9",
+        "template": null,
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "letters9",
+        "accepted": true
+      },
+      {
+        "name": "letters9",
+        "template": "custom-commands",
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "custom-commands",
+        "accepted": true
+      },
+      {
+        "name": "a",
+        "template": null,
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "a",
+        "accepted": true
+      },
+      {
+        "name": "a",
+        "template": "custom-commands",
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "custom-commands",
+        "accepted": true
+      },
+      {
+        "name": "my_ext",
+        "template": null,
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "my_ext",
+        "accepted": false
+      },
+      {
+        "name": "my_ext",
+        "template": "custom-commands",
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "custom-commands",
+        "accepted": true
+      },
+      {
+        "name": "my.ext",
+        "template": null,
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "my.ext",
+        "accepted": false
+      },
+      {
+        "name": "my.ext",
+        "template": "custom-commands",
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "custom-commands",
+        "accepted": true
+      },
+      {
+        "name": "my ext",
+        "template": null,
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "my ext",
+        "accepted": false
+      },
+      {
+        "name": "my ext",
+        "template": "custom-commands",
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "custom-commands",
+        "accepted": true
+      },
+      {
+        "name": "\u793a\u4f8b",
+        "template": null,
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "\u793a\u4f8b",
+        "accepted": false
+      },
+      {
+        "name": "\u793a\u4f8b",
+        "template": "custom-commands",
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "custom-commands",
+        "accepted": true
+      },
+      {
+        "name": "my+ext",
+        "template": null,
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "my+ext",
+        "accepted": false
+      },
+      {
+        "name": "my+ext",
+        "template": "custom-commands",
+        "created": true,
+        "scaffoldExit": true,
+        "manifestName": "custom-commands",
+        "accepted": true
+      }
+    ]
+  },
+  "receipt": {
+    "duplicate_identity_groups": [
+      [
+        "0/template/my-ext",
+        "1/template/MYext3",
+        "2/template/letters9",
+        "3/template/a",
+        "4/template/my_ext",
+        "5/template/my.ext",
+        "6/template/my ext",
+        "7/template/\u793a\u4f8b",
+        "8/template/my+ext"
+      ]
+    ],
+    "matches": false,
+    "results": [
+      {
+        "differences": [],
+        "directory": "0/plain/my-ext"
+      },
+      {
+        "differences": [
+          "name_mismatch"
+        ],
+        "directory": "0/template/my-ext"
+      },
+      {
+        "differences": [],
+        "directory": "1/plain/MYext3"
+      },
+      {
+        "differences": [
+          "name_mismatch"
+        ],
+        "directory": "1/template/MYext3"
+      },
+      {
+        "differences": [],
+        "directory": "2/plain/letters9"
+      },
+      {
+        "differences": [
+          "name_mismatch"
+        ],
+        "directory": "2/template/letters9"
+      },
+      {
+        "differences": [],
+        "directory": "3/plain/a"
+      },
+      {
+        "differences": [
+          "name_mismatch"
+        ],
+        "directory": "3/template/a"
+      },
+      {
+        "differences": [
+          "invalid_name"
+        ],
+        "directory": "4/plain/my_ext"
+      },
+      {
+        "differences": [
+          "name_mismatch"
+        ],
+        "directory": "4/template/my_ext"
+      },
+      {
+        "differences": [
+          "invalid_name"
+        ],
+        "directory": "5/plain/my.ext"
+      },
+      {
+        "differences": [
+          "name_mismatch"
+        ],
+        "directory": "5/template/my.ext"
+      },
+      {
+        "differences": [
+          "invalid_name"
+        ],
+        "directory": "6/plain/my ext"
+      },
+      {
+        "differences": [
+          "name_mismatch"
+        ],
+        "directory": "6/template/my ext"
+      },
+      {
+        "differences": [
+          "invalid_name"
+        ],
+        "directory": "7/plain/\u793a\u4f8b"
+      },
+      {
+        "differences": [
+          "name_mismatch"
+        ],
+        "directory": "7/template/\u793a\u4f8b"
+      },
+      {
+        "differences": [
+          "invalid_name"
+        ],
+        "directory": "8/plain/my+ext"
+      },
+      {
+        "differences": [
+          "name_mismatch"
+        ],
+        "directory": "8/template/my+ext"
+      }
+    ],
+    "scope": "declared_literal_extension_name_version_roster"
+  }
+}
