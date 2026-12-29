@@ -43,3 +43,35 @@ python -S -B -m unittest discover -s tests -p test_oci_platform_review.py -v
 Synthetic independently hashed mismatches show the digest chain can be exact
 but the config architecture or variant wrong. The command distinguishes that
 from missing variant evidence and excludes attestation objects explicitly.
+
+## Verify a selected manifest's actual layer transport and uncompressed identity
+
+The `oci-layer-review` command is an independent, bounded follow-up. It pins
+one image manifest, validates its config bytes, then independently hashes each
+layer's exact transport bytes and its decompressed stream against the ordered
+`rootfs.diff_ids`. It supports ordinary gzip and raw OCI TAR streams (no
+zstd or nondistributable layers), at most 64 layers, 64 MiB compressed and
+256 MiB expanded per layer, 512 MiB total in each domain. It does not parse
+or extract TAR, execute an image, verify signatures, or establish platform
+compatibility/security. Exit 1 means valid transport but wrong DiffID; 2
+means incomplete, malformed, unsupported or unpinned bytes.
+
+The same public Alpine index's linux/amd64 manifest was pinned to
+`sha256:9db2934886712d877c932e07249c75a59e6ca27adfbccc05261987a17bef2d63`.
+One actual public layer (3,794,375 compressed bytes) expanded to 8,587,264
+bytes and matched its config DiffID; independent system `gzip -dc | sha256sum`
+returned the identical digest. No TAR extraction or image execution.
+
+```sh
+python -S -B examples/oci-platform/fetch_alpine_metadata.py metadata
+python -S -B examples/oci-platform/fetch_alpine_layer.py layers
+python -S -B -m packreceipt oci-layer-review metadata/9db2934886712d877c932e07249c75a59e6ca27adfbccc05261987a17bef2d63.json metadata layers --require-manifest-digest sha256:9db2934886712d877c932e07249c75a59e6ca27adfbccc05261987a17bef2d63
+python -S -B -m unittest discover -s tests -p test_oci_layer_review.py -v
+```
+
+The optional anonymous fetcher retrieves only this one fixed public layer;
+[recorded receipt](oci-platform/alpine-amd64-layer-observed.json). Synthetic
+ordered DiffIDs swapped across valid transport layers are rejected; different
+valid gzip headers encoding the same TAR bytes produce unequal transport
+digests but equivalent DiffIDs. The distinction follows the OCI image-spec
+[DiffID definition](https://github.com/opencontainers/image-spec/blob/v1.1.1/config.md#layer-diffid).

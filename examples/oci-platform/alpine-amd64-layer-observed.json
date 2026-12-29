@@ -1,0 +1,18 @@
+{
+  "image_executed": false,
+  "layer_count": 1,
+  "layers": [
+    {
+      "compressed_bytes": 3794375,
+      "declared_diff_id": "sha256:fdc5834cb53a4bde074c41b5baf85f9d5cece29df379fecafea8c396ba8c29d9",
+      "descriptor_digest": "sha256:710f3da1112f360bed5d2908205aeee86b9d04ecd471354cf7049a2f0bdb5c72",
+      "index": 0,
+      "matched": true,
+      "observed_diff_id": "sha256:fdc5834cb53a4bde074c41b5baf85f9d5cece29df379fecafea8c396ba8c29d9",
+      "uncompressed_bytes": 8587264
+    }
+  ],
+  "manifest_digest": "sha256:9db2934886712d877c932e07249c75a59e6ca27adfbccc05261987a17bef2d63",
+  "matched": true,
+  "tar_extracted": false
+}

@@ -1015,3 +1015,8 @@ an independently pinned index's advertised platforms against verified
 manifest/config bytes. Eight real Alpine platforms matched, eight attestation
 records excluded; synthetic internally hash-consistent mismatches were
 rejected. No image layers or execution.
+
+The [OCI layer receipt](examples/OCI-PLATFORM-REVIEW.md#verify-a-selected-manifests-actual-layer-transport-and-uncompressed-identity)
+checks compressed layer digests and the ordered uncompressed DiffIDs separately.
+One real Alpine amd64 layer (3,794,375 bytes) expands to 8,587,264 verified bytes;
+no TAR extraction, layer execution, or full image validity claim.
