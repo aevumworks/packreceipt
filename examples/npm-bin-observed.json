@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "actual": "DIRECT",
+      "direct": "a-direct",
+      "explicit_direct": "DIRECT",
+      "installed": true,
+      "receipt": {
+        "approved_file_sha256_matches": true,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": true,
+        "selected_link_matches": true
+      }
+    },
+    {
+      "actual": "TRANSITIVE",
+      "direct": "z-direct",
+      "explicit_direct": "DIRECT",
+      "installed": true,
+      "receipt": {
+        "approved_file_sha256_matches": true,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": false,
+        "selected_link_matches": false
+      }
+    }
+  ],
+  "npm": "11.21.3"
+}

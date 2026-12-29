@@ -47,6 +47,7 @@ exit 1 inside the trial; the trial itself exits 0 when all executed outcomes agr
 | --- | --- | --- |
 | Did the delivered folder change? | `scan` / `verify` | same-size changed file, missing file |
 | Does a wheel match compatibility, RECORD and independently approved dependencies? | `wheel-review` / `wheel-dependency-contract` | RECORD passes but platform tag differs or required dependency disappears |
+| Does an installed npm bin link select the approved direct dependency? | `npm-bin-review` | successful install, wrong executable |
 | Does an npm package select the approved export file? | `npm-export-review` | existing but wrong module target |
 | Does a settled SQLite file retain approved foreign keys and valid references? | `sqlite-fk-review` | integrity OK but orphan or missing constraint |
 | Did a repacked GLB preserve ordered local triangle positions? | `gltf-triangle-review` | same bounds but reversed winding |
@@ -1033,3 +1034,5 @@ layer transport digest and DiffID is correct; no extraction or image execution.
 
 [OCI layout copy scope acceptance](examples/OCI-PLATFORM-REVIEW.md#a-successful-digest-preserving-copy-can-still-omit-platforms)
 distinguishes a correct single-platform copy from incomplete all-platform delivery.
+
+[Native npm bin-link acceptance](examples/NPM-BIN-REVIEW.md): actual local npm installs can select a transitive executable even when the direct package and its contents are present. On POSIX, check the approved link, declared target and SHA before running a CLI.

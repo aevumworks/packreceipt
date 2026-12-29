@@ -35,6 +35,7 @@ examples/LOCAL-LOCK-SOURCE-REVIEW.md
 examples/MACOS-MIC-ENTITLEMENT-REVIEW.md
 examples/MEDIA-HANDOFF-REPLAY.md
 examples/NODE-IMPORT-REVIEW.md
+examples/NPM-BIN-REVIEW.md
 examples/NPM-EXPORT-REVIEW.md
 examples/NPZ-NAMESPACE-REVIEW.md
 examples/OCI-PLATFORM-REVIEW.md
@@ -142,8 +143,10 @@ examples/node_import_cli_replay.py
 examples/node_import_replay.mjs
 examples/node_import_review.mjs
 examples/node_import_sdk_replay.mjs
+examples/npm-bin-observed.json
 examples/npm-public-contracts.json
 examples/npm-public-observed.json
+examples/npm_bin_replay.py
 examples/npm_export_review.py
 examples/npm_public_replay.py
 examples/npz_namespace_review.py
@@ -298,6 +301,7 @@ packreceipt/import_origin_review.py
 packreceipt/local_lock_review.py
 packreceipt/node_import_review.mjs
 packreceipt/node_import_review.py
+packreceipt/npm_bin_review.py
 packreceipt/npm_export_review.py
 packreceipt/oci_layer_review.py
 packreceipt/oci_layout_delivery.py
@@ -373,6 +377,7 @@ tests/test_linger_macos_dmg_replay.py
 tests/test_local_lock_review.py
 tests/test_macos_mic_entitlement_review.py
 tests/test_manifest_pin.py
+tests/test_npm_bin_review.py
 tests/test_npm_browser_export_review.py
 tests/test_npm_export_review.py
 tests/test_npz_namespace_review.py

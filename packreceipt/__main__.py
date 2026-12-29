@@ -180,6 +180,10 @@ def main(argv: list[str] | None = None) -> int:
     npm_parser.add_argument("archive",type=Path)
     npm_parser.add_argument("contract",type=Path)
     npm_parser.add_argument("--require-contract-sha256",help="independently approved exact contract bytes")
+    bin_parser = sub.add_parser("npm-bin-review",help="Verify an approved POSIX installed npm bin link without executing it.")
+    bin_parser.add_argument("root",type=Path)
+    bin_parser.add_argument("contract",type=Path)
+    bin_parser.add_argument("--require-contract-sha256",required=True)
     fk_parser = sub.add_parser("sqlite-fk-review",help="Check a settled SQLite database against an approved FK inventory.")
     fk_parser.add_argument("database",type=Path)
     fk_parser.add_argument("contract",type=Path)
@@ -307,6 +311,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "npm-export-review":
             from .npm_export_review import run
             return run(args.archive,args.contract,args.require_contract_sha256)
+        if args.command == "npm-bin-review":
+            from .npm_bin_review import run
+            return run(args.root,args.contract,args.require_contract_sha256)
         if args.command == "sqlite-fk-review":
             from .sqlite_fk_review import run
             return run(args.database,args.contract,args.require_contract_sha256)
