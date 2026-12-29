@@ -1,0 +1,15 @@
+{
+  "decisions": {
+    "exit0": 36,
+    "exit1": 39,
+    "exit2": 12
+  },
+  "entrypoints": [
+    "source",
+    "zipapp",
+    "installed_wheel"
+  ],
+  "native_cases": 24,
+  "total": 87,
+  "uv": "0.14.0"
+}

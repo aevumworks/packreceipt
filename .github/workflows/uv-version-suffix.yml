@@ -1,9 +1,9 @@
 name: Native uv version suffix compatibility
 on:
   push:
-    paths: ['.github/workflows/uv-version-suffix.yml','packreceipt/uv_version_profile.py','tests/test_uv_version_profile.py','examples/uv_version_suffix_replay.py','examples/uv-version-suffix-*.json','examples/UV-VERSION-SUFFIX.md','RELEASE-FILES.txt']
+    paths: ['.github/workflows/uv-version-suffix.yml','packreceipt/uv_version_profile.py','packreceipt/__main__.py','examples/uv_version_suffix_cli_replay.py','.gitattributes','tests/test_uv_version_profile.py','examples/uv_version_suffix_replay.py','examples/uv-version-suffix-*.json','examples/UV-VERSION-SUFFIX.md','RELEASE-FILES.txt']
   pull_request:
-    paths: ['.github/workflows/uv-version-suffix.yml','packreceipt/uv_version_profile.py','tests/test_uv_version_profile.py','examples/uv_version_suffix_replay.py','examples/uv-version-suffix-*.json','examples/UV-VERSION-SUFFIX.md','RELEASE-FILES.txt']
+    paths: ['.github/workflows/uv-version-suffix.yml','packreceipt/uv_version_profile.py','packreceipt/__main__.py','examples/uv_version_suffix_cli_replay.py','.gitattributes','tests/test_uv_version_profile.py','examples/uv_version_suffix_replay.py','examples/uv-version-suffix-*.json','examples/UV-VERSION-SUFFIX.md','RELEASE-FILES.txt']
 permissions:
   contents: read
 jobs:
@@ -25,7 +25,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -S -B -m unittest tests.test_uv_version_profile
-      - run: python -m pip install pip==26.3 packaging==26.4 uv==${{ matrix.uv }}
+      - run: python -m pip install pip==26.3 packaging==26.4 setuptools==84.2.1 wheel==0.48.0 uv==${{ matrix.uv }}
       - run: |
           python -B -m examples.uv_version_suffix_replay > actual.json
           diff -u "examples/uv-version-suffix-${{ matrix.report }}.json" actual.json
+      - run: |
+          python -B -m examples.uv_version_suffix_cli_replay "examples/uv-version-suffix-${{ matrix.report }}.json" > cli.json
+          diff -u "examples/uv-version-suffix-cli-${{ matrix.report }}.json" cli.json

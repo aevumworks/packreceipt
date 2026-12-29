@@ -53,3 +53,36 @@ actual results: [0.13.15](uv-version-suffix-01315.json),
 The profile reports an incompatibility of the observed uv versions,
 not approval to bypass the intended dependency pin, modify an
 existing environment, or download from an untrusted source.
+
+## First-class read-only command
+
+Use the bundled fixture to try it in the source checkout (no uv,
+packaging, or pip needed for review):
+
+```sh
+python -S -B -m packreceipt uv-version-suffix-review examples/uv-version-suffix-approved.json --require-contract-sha256 0a0cb2aa5311779eb1f6f5746182394fd7b87705d6e0b52bd9a981c4aa61d705
+```
+
+The two selected distributions use the observed exact boundary and its
+next integer. The first is within the observed limit; the second is
+outside it, so the command exits 1. Exit 0 means the selected roster is
+within that limit. Exit 2 means an unsupported or unapproved input
+(including stable versions without a selected numeric suffix, because
+this is deliberately a suffix-only profile). It is not a full resolver
+or PEP 440 validator.
+
+For your own review, create an independently approved JSON mapping of
+canonical distribution names to exact selected canonical versions using
+the schema in `uv-version-suffix-approved.json`. Preserve its SHA-256.
+The command never resolves, installs, changes, or chooses a package.
+It accepts at most 4096 selected versions under the existing JSON byte
+budget and reports each observed compatibility decision.
+
+The [packaged CLI replay](uv_version_suffix_cli_replay.py) applies all
+24 recorded native decisions individually, the combined named roster,
+and four unsupported/stale controls. Each is executed through the
+source checkout, built portable zipapp, and independently installed
+development wheel. Both uv version datasets yield 87 invocations each:
+36 exit 0, 39 exit 1, 12 exit 2. All entrypoints have identical verdict
+objects and preserve the approval file bytes. These are local development
+builds, not a new release.

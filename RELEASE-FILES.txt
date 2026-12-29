@@ -278,8 +278,12 @@ examples/uv-plan-01315-observed.json
 examples/uv-plan-0140-observed.json
 examples/uv-version-suffix-01315.json
 examples/uv-version-suffix-0140.json
+examples/uv-version-suffix-approved.json
+examples/uv-version-suffix-cli-01315.json
+examples/uv-version-suffix-cli-0140.json
 examples/uv_lock_cli_replay.py
 examples/uv_plan_policy_replay.py
+examples/uv_version_suffix_cli_replay.py
 examples/uv_version_suffix_replay.py
 examples/verify-folder-in-browser.html
 examples/wheel-dependency-observed.json
