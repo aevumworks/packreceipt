@@ -115,3 +115,39 @@ fetched fixed base bytes:
 ```sh
 python -S -B examples/oci-platform/project_alpine_path.py layers/710f3da1112f360bed5d2908205aeee86b9d04ecd471354cf7049a2f0bdb5c72.blob
 ```
+
+## A successful digest-preserving copy can still omit platforms
+
+`oci-layout-delivery-review` checks local OCI image-layout references
+with an independently pinned source selected-reference digest. Choose
+`--all` for the exact selected source descriptor and ordered reachable
+manifest roster, or `--only-manifest sha256:HEX` for one explicitly approved
+child. A file present in the blob store but unreachable from the selected
+reference is not evidence of delivery. Each reachable manifest, config and
+compressed layer is checked by exact digest and size. The scope is direct
+ordinary OCI image manifests with explicit platform declarations, not nested
+indexes/attestations, uncompressed DiffIDs, signatures, runtime behavior or
+unrelated blob garbage. No image runs or registry writes.
+
+Actual Debian Skopeo 1.18.0, using two tiny fictional local OCI layouts,
+returned exit 0 both with system-platform copy (explicit linux/amd64) and
+with `--all`, each using `--preserve-digests`. The system copy retained the
+exact amd64 manifest digest but omitted arm64. The all-platform copy kept
+the exact original image index and both manifests. The former passes the
+declared single-manifest contract and fails the complete one; the latter
+passes the complete contract and fails exact single-manifest scope. This
+is intended Skopeo behavior, not an upstream defect; see
+[the maintainer clarification](https://github.com/podman-container-tools/skopeo/issues/1720).
+
+```sh
+python -S -B -m packreceipt oci-layout-delivery-review approved-layout delivered-layout --ref fixture --require-source-digest sha256:HEX --all
+python -S -B -m packreceipt oci-layout-delivery-review approved-layout delivered-layout --ref fixture --require-source-digest sha256:HEX --only-manifest sha256:APPROVED_CHILD_HEX
+# Optional native local experiment, requires an installed Skopeo executable:
+python -S -B examples/oci-platform/oci_layout_copy_replay.py --skopeo /path/to/skopeo
+```
+
+Exit 0 scoped match, 1 missing/extra/different selected delivery, 2 unavailable
+or unsupported evidence. The experiment creates and uses only fictional
+temporary local images with a test policy restricted to those images, not
+a change to global trust settings. Bound: 256 direct metadata entries,
+64 layers per manifest, 128 MiB total compressed bytes per layout.

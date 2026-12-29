@@ -1024,3 +1024,6 @@ no TAR extraction, layer execution, or full image validity claim.
 [Selected OCI path acceptance](examples/OCI-PLATFORM-REVIEW.md#verify-one-ordinary-final-path-across-ordered-layer-removals)
 distinguishes removed, replaced and retained file evidence even when every
 layer transport digest and DiffID is correct; no extraction or image execution.
+
+[OCI layout copy scope acceptance](examples/OCI-PLATFORM-REVIEW.md#a-successful-digest-preserving-copy-can-still-omit-platforms)
+distinguishes a correct single-platform copy from incomplete all-platform delivery.

@@ -156,6 +156,7 @@ examples/oci-platform/alpine-amd64-layer-observed.json
 examples/oci-platform/alpine-observed.json
 examples/oci-platform/fetch_alpine_layer.py
 examples/oci-platform/fetch_alpine_metadata.py
+examples/oci-platform/oci_layout_copy_replay.py
 examples/oci-platform/project_alpine_path.py
 examples/onnx-cache-route-observed.json
 examples/onnx-interface-observed.json
@@ -282,6 +283,7 @@ packreceipt/node_import_review.mjs
 packreceipt/node_import_review.py
 packreceipt/npm_export_review.py
 packreceipt/oci_layer_review.py
+packreceipt/oci_layout_delivery.py
 packreceipt/oci_path_projection.py
 packreceipt/oci_platform_review.py
 packreceipt/overflow_window_review.py
@@ -354,6 +356,7 @@ tests/test_npm_browser_export_review.py
 tests/test_npm_export_review.py
 tests/test_npz_namespace_review.py
 tests/test_oci_layer_review.py
+tests/test_oci_layout_delivery.py
 tests/test_oci_path_projection.py
 tests/test_oci_platform_review.py
 tests/test_onnx_cache_route_review.py

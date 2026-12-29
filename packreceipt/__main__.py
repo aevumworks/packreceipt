@@ -198,6 +198,8 @@ def main(argv: list[str] | None = None) -> int:
     add_oci_layer_arguments(sub.add_parser("oci-layer-review",help="Verify pinned transport-layer digests and ordered DiffIDs."))
     from .oci_path_projection import add_arguments as add_oci_path_arguments
     add_oci_path_arguments(sub.add_parser("oci-path-review",help="Verify a selected ordinary path through ordered TAR layers."))
+    from .oci_layout_delivery import add_arguments as add_oci_delivery_arguments
+    add_oci_delivery_arguments(sub.add_parser("oci-layout-delivery-review",help="Review explicitly scoped OCI layout copy completeness."))
     from .padded_token_review import add_capture_arguments as add_capture_pad_arguments
     add_capture_pad_arguments(sub.add_parser("padded-token-capture",help="Summarize an explicit local batch of token IDs and masks."))
     from .padded_token_review import add_review_arguments as add_pad_arguments
@@ -324,6 +326,9 @@ def main(argv: list[str] | None = None) -> int:
             return run_args(args)
         if args.command == "oci-path-review":
             from .oci_path_projection import run_args
+            return run_args(args)
+        if args.command == "oci-layout-delivery-review":
+            from .oci_layout_delivery import run_args
             return run_args(args)
         if args.command == "padded-token-capture":
             from .padded_token_review import run_capture
