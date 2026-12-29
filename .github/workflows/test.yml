@@ -52,6 +52,7 @@ jobs:
         run: |
           python -B -m examples.npm_bin_replay --windows-cmd > observed-win-npm-cmd.json
           Get-Content observed-win-npm-cmd.json
+          python -c "import json; assert json.load(open('observed-win-npm-cmd.json',encoding='utf-8-sig')) == json.load(open('examples/npm-win-bin-observed.json',encoding='utf-8'))"
       - name: Require Linux ELF64 machine header review controls
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_elf_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Require POSIX script case-namespace review controls

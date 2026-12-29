@@ -1,5 +1,6 @@
 """Confirm source, portable and actually installed commands use the same receipt."""
 import hashlib
+import base64
 import importlib.metadata
 import io
 import tarfile
@@ -446,6 +447,41 @@ class PackagedWheelReview(unittest.TestCase):
                     if archive==wrong_bytes:self.assertTrue(row["path_matches"]);self.assertFalse(row["sha256_matches"])
             self.assertEqual(archives,{p:p.read_bytes() for p in archives})
             print("npm-export-review: 18 source/zipapp/installed commands, exact agreement, zero input modification")
+
+            # The actual cmd-shim 8.0.0 generated fixture is data only.
+            # No batch file is invoked by any of the three receipt forms.
+            app=root/"bin-application";app.mkdir()
+            p=app/"node_modules/a-direct";p.mkdir(parents=True)
+            b=app/"node_modules/.bin";b.mkdir()
+            (app/"package.json").write_text('{"dependencies":{"a-direct":"1"}}',encoding="utf8")
+            (p/"package.json").write_text('{"bin":{"check-bin":"cli.js"}}',encoding="utf8")
+            payload=b'#!/usr/bin/env node\nconsole.log("DIRECT")\n'
+            (p/"cli.js").write_bytes(payload)
+            cmd_contract=root/"bin-contract.json"
+            raw=json.dumps(dict(package="a-direct",bin="check-bin",path="cli.js",
+                                sha256=hashlib.sha256(payload).hexdigest())).encode()
+            cmd_contract.write_bytes(raw);bin_pin=hashlib.sha256(raw).hexdigest()
+            original=base64.b64decode((ROOT/"examples/npm-cmd-shim-fixture.b64").read_bytes().strip(),validate=True)
+            shim=b/"check-bin.cmd"
+            for content,pin,expected in (
+                    (original,bin_pin,0),
+                    (original.replace(b"a-direct",b"b-old"),bin_pin,1),
+                    (original+b"REM additional line\r\n",bin_pin,2),
+                    (original,"0"*64,2)):
+                shim.write_bytes(content);outputs=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["npm-bin-review",str(app),str(cmd_contract),
+                        "--require-contract-sha256",pin,"--windows-cmd-shim"],
+                        cwd=cwd,timeout=60,capture_output=True)
+                    self.assertEqual(proc.returncode,expected,proc.stderr)
+                    outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+                if expected==2:self.assertEqual(outputs[0],b"")
+                else:self.assertEqual(json.loads(outputs[0])["matched"],expected==0)
+                self.assertEqual(shim.read_bytes(),content)
+                self.assertEqual(cmd_contract.read_bytes(),raw)
+                self.assertEqual((p/"cli.js").read_bytes(),payload)
+            print("npm-bin-review CMD: 12 source/zipapp/installed commands, exact agreement, no execution")
 
             # Opt-in browser mode must also be identical in the packaged CLI.
             browser_contract=root/"browser-contract.json"

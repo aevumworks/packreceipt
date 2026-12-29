@@ -144,9 +144,11 @@ examples/node_import_replay.mjs
 examples/node_import_review.mjs
 examples/node_import_sdk_replay.mjs
 examples/npm-bin-observed.json
+examples/npm-cmd-shim-fixture.b64
 examples/npm-cmd-template-observed.json
 examples/npm-public-contracts.json
 examples/npm-public-observed.json
+examples/npm-win-bin-observed.json
 examples/npm_bin_replay.py
 examples/npm_cmd_template_replay.py
 examples/npm_export_review.py
