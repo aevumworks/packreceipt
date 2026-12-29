@@ -1,0 +1,27 @@
+{
+  "cmd_shim": "8.0.0",
+  "native_generated": [
+    {
+      "receipt": {
+        "approved_file_sha256_matches": true,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": true,
+        "selected_link_matches": true
+      },
+      "target": "own"
+    },
+    {
+      "receipt": {
+        "approved_file_sha256_matches": true,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": false,
+        "selected_link_matches": false
+      },
+      "target": "other"
+    }
+  ],
+  "tampered_templates_refused": 3,
+  "windows_cmd_executed": false
+}

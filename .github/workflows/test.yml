@@ -36,7 +36,7 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_npz_namespace_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped"
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
-        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        if: matrix.python == '3.12'
         with:
           node-version: "24.24.0"
       - name: Native local npm bin-link collision replay
@@ -45,6 +45,13 @@ jobs:
           python -B -m examples.npm_bin_replay > observed-npm-bin.json
           python -c "import json; r=json.load(open('observed-npm-bin.json')); e=json.load(open('examples/npm-bin-observed.json')); print(r); assert r['cases']==e['cases']"
           python -B -m unittest discover -s tests -p test_npm_bin_review.py
+          python -B -m examples.npm_cmd_template_replay > observed-npm-cmd.json
+          python -c "import json; assert json.load(open('observed-npm-cmd.json'))==json.load(open('examples/npm-cmd-template-observed.json'))"
+      - name: Native Windows npm CMD shim collision replay
+        if: matrix.os == 'windows-latest'
+        run: |
+          python -B -m examples.npm_bin_replay --windows-cmd > observed-win-npm-cmd.json
+          Get-Content observed-win-npm-cmd.json
       - name: Require Linux ELF64 machine header review controls
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_elf_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped"
       - name: Require POSIX script case-namespace review controls

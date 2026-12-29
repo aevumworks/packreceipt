@@ -180,10 +180,11 @@ def main(argv: list[str] | None = None) -> int:
     npm_parser.add_argument("archive",type=Path)
     npm_parser.add_argument("contract",type=Path)
     npm_parser.add_argument("--require-contract-sha256",help="independently approved exact contract bytes")
-    bin_parser = sub.add_parser("npm-bin-review",help="Verify an approved POSIX installed npm bin link without executing it.")
+    bin_parser = sub.add_parser("npm-bin-review",help="Verify an approved installed npm POSIX bin link or explicit Windows CMD shim without executing it.")
     bin_parser.add_argument("root",type=Path)
     bin_parser.add_argument("contract",type=Path)
     bin_parser.add_argument("--require-contract-sha256",required=True)
+    bin_parser.add_argument("--windows-cmd-shim",action="store_true",help="Verify only pinned plain Node cmd-shim 8.0.0 .cmd template.")
     fk_parser = sub.add_parser("sqlite-fk-review",help="Check a settled SQLite database against an approved FK inventory.")
     fk_parser.add_argument("database",type=Path)
     fk_parser.add_argument("contract",type=Path)
@@ -313,7 +314,7 @@ def main(argv: list[str] | None = None) -> int:
             return run(args.archive,args.contract,args.require_contract_sha256)
         if args.command == "npm-bin-review":
             from .npm_bin_review import run
-            return run(args.root,args.contract,args.require_contract_sha256)
+            return run(args.root,args.contract,args.require_contract_sha256,args.windows_cmd_shim)
         if args.command == "sqlite-fk-review":
             from .sqlite_fk_review import run
             return run(args.database,args.contract,args.require_contract_sha256)

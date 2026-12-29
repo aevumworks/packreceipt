@@ -1,4 +1,4 @@
-"""Read-only POSIX npm bin-link acceptance against an independent approval."""
+"""Read-only POSIX link or explicit npm cmd-shim 8.0.0 template acceptance."""
 import hashlib
 import json
 import os
@@ -12,10 +12,25 @@ MAX_JSON=1024*1024
 MAX_FILE=32*1024*1024
 NAME=re.compile(r"(?:@[a-z0-9_.-]+/)?[a-z0-9][a-z0-9_.-]{0,213}")
 BIN=re.compile(r"[A-Za-z0-9_.-]{1,128}")
+# SHA-256 of an actual cmd-shim 8.0.0 generated node.cmd after replacing
+# only its single script target with a constant placeholder.
+CMD_TEMPLATE="f4a318ac7b3e904f97dfcfa8b71e4a5c264c7c8cd5d4f5e8101d2bec17e59220"
+CMD_TARGET=re.compile(rb'"%dp0%\\\.\.\\([A-Za-z0-9_.@-]+(?:\\[A-Za-z0-9_.@-]+)+)"')
+
+def cmd_target(data):
+    candidates=list(CMD_TARGET.finditer(data))
+    if len(candidates)!=1:raise ValueError("unsupported or ambiguous cmd-shim target")
+    m=candidates[0]
+    if hashlib.sha256(data[:m.start()]+b'"<TARGET>"'+data[m.end():]).hexdigest()!=CMD_TEMPLATE:
+        raise ValueError("unknown cmd-shim template")
+    parts=m.group(1).decode("ascii").split("\\")
+    if any(p in (".","..") for p in parts):raise ValueError("unsupported cmd-shim path")
+    return "/".join(parts)
 
 def ordinary(path, directory=False):
     info=path.lstat()
-    if not (stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode)):
+    if (not (stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode))
+            or getattr(info,"st_file_attributes",0)&getattr(stat,"FILE_ATTRIBUTE_REPARSE_POINT",0)):
         raise ValueError("ordinary local file/directory required")
     return info
 
@@ -35,8 +50,8 @@ def nested(root,parts,directory=False):
         ordinary(root,directory or i<len(parts)-1)
     return root
 
-def inspect(root,contract):
-    if os.name!="posix":raise ValueError("POSIX npm symlink layout required")
+def inspect(root,contract,*,windows_cmd=False):
+    if not windows_cmd and os.name!="posix":raise ValueError("POSIX npm symlink layout required")
     if not isinstance(contract,dict) or set(contract)!={"package","bin","path","sha256"}:
         raise ValueError("approved contract shape")
     name,bin_name,target,pin=(contract[k] for k in ("package","bin","path","sha256"))
@@ -58,25 +73,30 @@ def inspect(root,contract):
     expected=package.joinpath(*target.split("/"))
     try:actual_file=nested(package,target.split("/"));data=read(actual_file,MAX_FILE);sha_matches=hashlib.sha256(data).hexdigest()==pin
     except FileNotFoundError:sha_matches=False
-    bindir=nested(modules,[".bin"],True);link=bindir/bin_name
-    try:info=link.lstat()
-    except FileNotFoundError:link_matches=False
+    bindir=nested(modules,[".bin"],True)
+    if windows_cmd:
+        link=bindir/(bin_name+".cmd")
+        try:actual=cmd_target(read(link,64*1024))
+        except FileNotFoundError:link_matches=False
+        else:link_matches=actual==name+"/"+target
     else:
-        if not stat.S_ISLNK(info.st_mode):raise ValueError("unsupported non-symlink bin")
-        literal=os.readlink(link)
-        # Do not follow an unexpected target. Verify the approved ordinary
-        # path itself and compare the exact npm relative symlink target.
-        if os.path.isabs(literal):raise ValueError("expected relative npm symlink")
-        link_matches=literal==os.path.relpath(expected,bindir)
+        link=bindir/bin_name
+        try:info=link.lstat()
+        except FileNotFoundError:link_matches=False
+        else:
+            if not stat.S_ISLNK(info.st_mode):raise ValueError("unsupported non-symlink bin")
+            literal=os.readlink(link)
+            if os.path.isabs(literal):raise ValueError("expected relative npm symlink")
+            link_matches=literal==os.path.relpath(expected,bindir)
     return {"matched":direct and manifest_matches and sha_matches and link_matches,
             "direct_dependency":direct,"manifest_bin_matches":manifest_matches,
             "approved_file_sha256_matches":sha_matches,"selected_link_matches":link_matches}
 
-def run(root,contract,pin):
+def run(root,contract,pin,windows_cmd=False):
     try:
         raw=read(contract,128*1024)
         if not isinstance(pin,str) or hashlib.sha256(raw).hexdigest()!=pin:raise ValueError("contract pin")
-        result=inspect(root,parse(raw));result["contract_sha256"]=pin
+        result=inspect(root,parse(raw),windows_cmd=windows_cmd);result["contract_sha256"]=pin
     except (OSError,ValueError,TypeError,KeyError,AttributeError,RuntimeError,RecursionError):
         print("npm bin link evidence unavailable",file=sys.stderr);return 2
     print(json.dumps(result,sort_keys=True));return int(not result["matched"])
