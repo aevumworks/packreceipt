@@ -712,6 +712,8 @@ For a combined document-delivery example, see [PDF attachment acceptance and ZIP
 
 #### Review whether a recommended wheel launcher is declared
 
+[Native wheel plugin roster](examples/WHEEL-PLUGIN-REVIEW.md): two valid wheels with disjoint installed files can declare the same plugin group/name; actual first-match discovery changes with search order. `wheel-plugin-review` independently checks exact approved wheel, group and target declarations without installing or importing code.
+
 [Actual OpenAI SDK wheel calibration](examples/WHEEL-COMMAND-REVIEW.md): four public wheels have valid RECORD yet the two 3.x wheels omit the recommended command launcher. The portable `wheel-command-review` checks an independently pinned wheel for explicit console or source-module declarations, not runtime subcommands.
 
 #### Verify the intended installed console-script target

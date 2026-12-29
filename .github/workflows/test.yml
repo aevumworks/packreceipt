@@ -216,6 +216,13 @@ jobs:
           python -B -m examples.wheel_entrypoint_replay > observed-wheel-entrypoint.json
           cat observed-wheel-entrypoint.json
           python -c 'import json; assert json.load(open("observed-wheel-entrypoint.json")) == json.load(open("examples/wheel-entrypoint-observed.json"))'
+      - name: Require native wheel plugin declaration and first-match replay
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -B -m examples.wheel_plugin_group_replay > observed-plugin-roster.json
+          python -c "import json; assert json.load(open('observed-plugin-roster.json')) == json.load(open('examples/wheel-plugin-group-observed.json'))"
+      - name: Require wheel plugin roster review controls
+        run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_plugin_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped"
       - name: Require actual offline wheel dependency resolution
         if: matrix.os == 'ubuntu-latest'
         run: python -c "import unittest; s=unittest.defaultTestLoader.discover('tests', pattern='test_wheel_dependency_review.py'); r=unittest.TextTestRunner(verbosity=2).run(s); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped"

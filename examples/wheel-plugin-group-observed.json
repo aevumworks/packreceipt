@@ -1,0 +1,52 @@
+[
+  {
+    "case": "different_group",
+    "cli_exit": 0,
+    "inputs_unchanged": true,
+    "library_ownership_matches": true,
+    "native": {
+      "count": 1,
+      "first": "ALPHA",
+      "targets": [
+        "receiptalpha:lookup"
+      ]
+    },
+    "plugin_roster_matches": true,
+    "plugin_status": "matched",
+    "record_matches": true
+  },
+  {
+    "case": "collision_alpha_first",
+    "cli_exit": 1,
+    "inputs_unchanged": true,
+    "library_ownership_matches": true,
+    "native": {
+      "count": 2,
+      "first": "ALPHA",
+      "targets": [
+        "receiptalpha:lookup",
+        "receiptbeta:lookup"
+      ]
+    },
+    "plugin_roster_matches": false,
+    "plugin_status": "ambiguous",
+    "record_matches": true
+  },
+  {
+    "case": "collision_beta_first",
+    "cli_exit": 1,
+    "inputs_unchanged": true,
+    "library_ownership_matches": true,
+    "native": {
+      "count": 2,
+      "first": "BETA",
+      "targets": [
+        "receiptbeta:lookup",
+        "receiptalpha:lookup"
+      ]
+    },
+    "plugin_roster_matches": false,
+    "plugin_status": "ambiguous",
+    "record_matches": true
+  }
+]
