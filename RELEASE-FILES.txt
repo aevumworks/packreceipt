@@ -143,6 +143,7 @@ examples/node_import_cli_replay.py
 examples/node_import_replay.mjs
 examples/node_import_review.mjs
 examples/node_import_sdk_replay.mjs
+examples/npm-bin-lock-observed.json
 examples/npm-bin-observed.json
 examples/npm-cmd-shim-fixture.b64
 examples/npm-cmd-template-observed.json
@@ -305,6 +306,7 @@ packreceipt/import_origin_review.py
 packreceipt/local_lock_review.py
 packreceipt/node_import_review.mjs
 packreceipt/node_import_review.py
+packreceipt/npm_bin_lock_review.py
 packreceipt/npm_bin_review.py
 packreceipt/npm_export_review.py
 packreceipt/oci_layer_review.py
@@ -381,6 +383,7 @@ tests/test_linger_macos_dmg_replay.py
 tests/test_local_lock_review.py
 tests/test_macos_mic_entitlement_review.py
 tests/test_manifest_pin.py
+tests/test_npm_bin_lock_review.py
 tests/test_npm_bin_review.py
 tests/test_npm_browser_export_review.py
 tests/test_npm_export_review.py

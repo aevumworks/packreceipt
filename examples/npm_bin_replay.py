@@ -8,10 +8,11 @@ import subprocess
 import sys
 import tempfile
 from packreceipt.npm_bin_review import inspect
+from packreceipt.npm_bin_lock_review import inspect as inspect_lock
 
 def digest(data):return hashlib.sha256(data).hexdigest()
 
-def replay(windows_cmd=False):
+def replay(windows_cmd=False,lock_roster=False):
     if windows_cmd!=(os.name=="nt"):raise ValueError("selected native layout does not fit OS")
     with tempfile.TemporaryDirectory(prefix="npm-bin-fixture-") as d:
         root=Path(d).resolve()
@@ -41,6 +42,17 @@ def replay(windows_cmd=False):
             tar=package(direct,"DIRECT");app=root/("app-"+direct);app.mkdir()
             (app/"package.json").write_text(json.dumps(dict(name="app",version="1.0.0",private=True,
                 dependencies={direct:"file:"+tar.as_posix(),"wrapper":"file:"+wrapper.as_posix()})),encoding="utf-8")
+            if lock_roster:
+                run(["npm","install","--package-lock-only","--offline","--ignore-scripts","--no-audit","--no-fund"],app)
+                if (app/"node_modules").exists():raise ValueError("lock-only unexpectedly installed files")
+                plan=(app/"package-lock.json").read_bytes()
+                roster=inspect_lock(plan)
+                if roster["collision_count"]!=1:raise ValueError("preinstall collision missing")
+                expected=[("b-old",[]),(direct,["dependencies"])]
+                candidates=[(r["slot"],r["root_dependency_kinds"]) for r in roster["collisions"][0]["candidates"]]
+                if sorted(candidates)!=sorted(expected):raise ValueError("preinstall candidate identities")
+                control=inspect_lock(plan)
+                if control!=roster or (app/"package-lock.json").read_bytes()!=plan:raise ValueError("lock receipt modified")
             run(["npm","install","--offline","--ignore-scripts","--no-audit","--no-fund"],app)
             approved=(root/direct/"cli.js").read_bytes()
             contract=dict(package=direct,bin="check-bin",path="cli.js",sha256=digest(approved))
@@ -51,9 +63,11 @@ def replay(windows_cmd=False):
             direct_output=run(["node",str(app/"node_modules"/direct/"cli.js")],app)
             if result["matched"]!=(observed=="DIRECT") or direct_output!="DIRECT" or (link.read_bytes() if windows_cmd else os.readlink(link))!=before:
                 raise ValueError("receipt/physical invocation mismatch")
-            rows.append({"direct":direct,"installed":True,"actual":observed,"explicit_direct":direct_output,"receipt":result})
+            row={"direct":direct,"installed":True,"actual":observed,"explicit_direct":direct_output,"receipt":result}
+            if lock_roster:row["preinstall_roster"]=roster
+            rows.append(row)
         return {"npm":run(["npm","--version"],root),"cases":rows}
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--windows-cmd",action="store_true");a=p.parse_args()
-    print(json.dumps(replay(a.windows_cmd),sort_keys=True,indent=2))
+    p=argparse.ArgumentParser();p.add_argument("--windows-cmd",action="store_true");p.add_argument("--lock-roster",action="store_true");a=p.parse_args()
+    print(json.dumps(replay(a.windows_cmd,a.lock_roster),sort_keys=True,indent=2))

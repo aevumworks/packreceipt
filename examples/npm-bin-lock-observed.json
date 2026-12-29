@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "actual": "DIRECT",
+      "direct": "a-direct",
+      "explicit_direct": "DIRECT",
+      "installed": true,
+      "preinstall_roster": {
+        "collision_count": 1,
+        "collisions": [
+          {
+            "candidates": [
+              {
+                "bin": "check-bin",
+                "root_dependency_kinds": [
+                  "dependencies"
+                ],
+                "slot": "a-direct",
+                "target": "cli.js"
+              },
+              {
+                "bin": "check-bin",
+                "root_dependency_kinds": [],
+                "slot": "b-old",
+                "target": "cli.js"
+              }
+            ],
+            "exact_name_collision": true,
+            "folded_bin": "check-bin"
+          }
+        ],
+        "declared_bin_entries": 2,
+        "installation_verified": false,
+        "nested_slots_ignored": 0,
+        "scope": "declared_root_bin_collision_risk",
+        "top_level_slots": 3,
+        "winner_predicted": false
+      },
+      "receipt": {
+        "approved_file_sha256_matches": true,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": true,
+        "selected_link_matches": true
+      }
+    },
+    {
+      "actual": "TRANSITIVE",
+      "direct": "z-direct",
+      "explicit_direct": "DIRECT",
+      "installed": true,
+      "preinstall_roster": {
+        "collision_count": 1,
+        "collisions": [
+          {
+            "candidates": [
+              {
+                "bin": "check-bin",
+                "root_dependency_kinds": [],
+                "slot": "b-old",
+                "target": "cli.js"
+              },
+              {
+                "bin": "check-bin",
+                "root_dependency_kinds": [
+                  "dependencies"
+                ],
+                "slot": "z-direct",
+                "target": "cli.js"
+              }
+            ],
+            "exact_name_collision": true,
+            "folded_bin": "check-bin"
+          }
+        ],
+        "declared_bin_entries": 2,
+        "installation_verified": false,
+        "nested_slots_ignored": 0,
+        "scope": "declared_root_bin_collision_risk",
+        "top_level_slots": 3,
+        "winner_predicted": false
+      },
+      "receipt": {
+        "approved_file_sha256_matches": true,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": false,
+        "selected_link_matches": false
+      }
+    }
+  ],
+  "npm": "11.21.3"
+}

@@ -45,6 +45,9 @@ jobs:
           python -B -m examples.npm_bin_replay > observed-npm-bin.json
           python -c "import json; r=json.load(open('observed-npm-bin.json')); e=json.load(open('examples/npm-bin-observed.json')); print(r); assert r['cases']==e['cases']"
           python -B -m unittest discover -s tests -p test_npm_bin_review.py
+          python -B -m examples.npm_bin_replay --lock-roster > observed-npm-bin-lock.json
+          python -c "import json; assert json.load(open('observed-npm-bin-lock.json')) == json.load(open('examples/npm-bin-lock-observed.json'))"
+          python -B -m unittest discover -s tests -p test_npm_bin_lock_review.py
           python -B -m examples.npm_cmd_template_replay > observed-npm-cmd.json
           python -c "import json; assert json.load(open('observed-npm-cmd.json'))==json.load(open('examples/npm-cmd-template-observed.json'))"
       - name: Native Windows npm CMD shim collision replay

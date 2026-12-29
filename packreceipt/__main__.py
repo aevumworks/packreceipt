@@ -185,6 +185,9 @@ def main(argv: list[str] | None = None) -> int:
     bin_parser.add_argument("contract",type=Path)
     bin_parser.add_argument("--require-contract-sha256",required=True)
     bin_parser.add_argument("--windows-cmd-shim",action="store_true",help="Verify only pinned plain Node cmd-shim 8.0.0 .cmd template.")
+    bin_lock_parser = sub.add_parser("npm-bin-lock-review",help="Find potential root bin collisions from a pinned npm v3 lockfile.")
+    bin_lock_parser.add_argument("lock",type=Path)
+    bin_lock_parser.add_argument("--require-lock-sha256",required=True)
     fk_parser = sub.add_parser("sqlite-fk-review",help="Check a settled SQLite database against an approved FK inventory.")
     fk_parser.add_argument("database",type=Path)
     fk_parser.add_argument("contract",type=Path)
@@ -315,6 +318,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "npm-bin-review":
             from .npm_bin_review import run
             return run(args.root,args.contract,args.require_contract_sha256,args.windows_cmd_shim)
+        if args.command == "npm-bin-lock-review":
+            from .npm_bin_lock_review import run
+            return run(args.lock,args.require_lock_sha256)
         if args.command == "sqlite-fk-review":
             from .sqlite_fk_review import run
             return run(args.database,args.contract,args.require_contract_sha256)
