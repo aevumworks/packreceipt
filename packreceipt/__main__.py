@@ -138,6 +138,10 @@ def main(argv: list[str] | None = None) -> int:
     dependency_parser.add_argument("approved",type=Path)
     dependency_parser.add_argument("--require-approved-sha256",required=True)
     dependency_parser.add_argument("--out",type=Path,required=True)
+    pip_origin=sub.add_parser("pip-origin-review",help="Compare a selected installed distribution's local direct-origin declaration.")
+    pip_origin.add_argument("contract",type=Path)
+    pip_origin.add_argument("dist_info",type=Path)
+    pip_origin.add_argument("--require-contract-sha256",required=True)
     pip_plan=sub.add_parser("pip-plan-review",help="Compare admitted pip dry-run report wheel identities with an independent contract.")
     pip_plan.add_argument("contract",type=Path)
     pip_plan.add_argument("report",type=Path)
@@ -293,6 +297,11 @@ def main(argv: list[str] | None = None) -> int:
                 raise ReceiptError("dependency contract unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True))
             return 0
+        if args.command == "pip-origin-review":
+            from .pip_origin_review import review
+            try:result=review(args.contract,args.dist_info,args.require_contract_sha256)
+            except (OSError,ValueError,TypeError,RecursionError) as error:raise ReceiptError("pip origin declaration unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return int(not result["matched"])
         if args.command == "pip-plan-review":
             from .pip_plan_review import review
             try:result=review(args.contract,args.report,args.require_contract_sha256,args.wheelhouse,require_coinstalled_libs=args.require_coinstalled_libs,max_member_mib=args.max_member_mib)

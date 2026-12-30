@@ -28,6 +28,12 @@ jobs:
         run: |
           python -S -B -m examples.try_import_origin > observed-try-import.json
           python -c "import json;assert json.load(open('observed-try-import.json',encoding='utf-8-sig'))==json.load(open('examples/try-import-origin-observed.json'))"
+      - name: Native local pip origin declaration replay
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: |
+          python -m pip install pip==26.3
+          python -B -m examples.pip_origin_replay > observed-pip-origin.json
+          python -c "import json; assert json.load(open('observed-pip-origin.json'))==json.load(open('examples/pip-origin-observed.json'))"
       - name: Require native offline wheel import-binding replay
         run: |
           python -B -m examples.import_origin_replay > observed-import-origin.json

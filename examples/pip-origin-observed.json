@@ -1,0 +1,147 @@
+{
+  "archive_hash_and_git_commit_matched": true,
+  "cases": [
+    {
+      "expected": "wheel-path",
+      "matched": true,
+      "observed": "wheel-path"
+    },
+    {
+      "expected": "wheel-path",
+      "matched": false,
+      "observed": "wheel-name"
+    },
+    {
+      "expected": "wheel-path",
+      "matched": false,
+      "observed": "directory"
+    },
+    {
+      "expected": "wheel-path",
+      "matched": false,
+      "observed": "editable"
+    },
+    {
+      "expected": "wheel-path",
+      "matched": false,
+      "observed": "git"
+    },
+    {
+      "expected": "wheel-name",
+      "matched": false,
+      "observed": "wheel-path"
+    },
+    {
+      "expected": "wheel-name",
+      "matched": true,
+      "observed": "wheel-name"
+    },
+    {
+      "expected": "wheel-name",
+      "matched": false,
+      "observed": "directory"
+    },
+    {
+      "expected": "wheel-name",
+      "matched": false,
+      "observed": "editable"
+    },
+    {
+      "expected": "wheel-name",
+      "matched": false,
+      "observed": "git"
+    },
+    {
+      "expected": "directory",
+      "matched": false,
+      "observed": "wheel-path"
+    },
+    {
+      "expected": "directory",
+      "matched": false,
+      "observed": "wheel-name"
+    },
+    {
+      "expected": "directory",
+      "matched": true,
+      "observed": "directory"
+    },
+    {
+      "expected": "directory",
+      "matched": false,
+      "observed": "editable"
+    },
+    {
+      "expected": "directory",
+      "matched": false,
+      "observed": "git"
+    },
+    {
+      "expected": "editable",
+      "matched": false,
+      "observed": "wheel-path"
+    },
+    {
+      "expected": "editable",
+      "matched": false,
+      "observed": "wheel-name"
+    },
+    {
+      "expected": "editable",
+      "matched": false,
+      "observed": "directory"
+    },
+    {
+      "expected": "editable",
+      "matched": true,
+      "observed": "editable"
+    },
+    {
+      "expected": "editable",
+      "matched": false,
+      "observed": "git"
+    },
+    {
+      "expected": "git",
+      "matched": false,
+      "observed": "wheel-path"
+    },
+    {
+      "expected": "git",
+      "matched": false,
+      "observed": "wheel-name"
+    },
+    {
+      "expected": "git",
+      "matched": false,
+      "observed": "directory"
+    },
+    {
+      "expected": "git",
+      "matched": false,
+      "observed": "editable"
+    },
+    {
+      "expected": "git",
+      "matched": true,
+      "observed": "git"
+    }
+  ],
+  "checks": 25,
+  "declared_kinds": [
+    "local-archive",
+    "unrecorded",
+    "local-directory",
+    "local-editable",
+    "local-git"
+  ],
+  "metadata_name_version_all_same": true,
+  "modes": [
+    "wheel-path",
+    "wheel-name",
+    "directory",
+    "editable",
+    "git"
+  ],
+  "network_install": false
+}
