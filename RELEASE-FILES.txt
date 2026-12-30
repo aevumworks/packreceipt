@@ -25,6 +25,7 @@ examples/GENERATION-STOP-REVIEW.md
 examples/GGUF-HEADER-REVIEW.md
 examples/GGUF-SHARD-REVIEW.md
 examples/GITLINK-ARCHIVE-REPLAY.md
+examples/GLTF-CUBIC-TRANSLATION-REVIEW.md
 examples/GLTF-DEFAULT-SCENE-REPLAY.md
 examples/GLTF-RESOURCE-MANIFEST-REVIEW.md
 examples/GLTF-TRIANGLE-REVIEW.md
@@ -119,12 +120,16 @@ examples/gguf_shards_native.py
 examples/gguf_token_binding_review.py
 examples/git_tree_zip_review.py
 examples/glb-resource-observed.json
+examples/gltf-cubic-0.182.0-observed.json
+examples/gltf-cubic-0.187.0-observed.json
 examples/gltf-default-scene-observed.json
 examples/gltf-morph-pose-observed.json
 examples/gltf-public-default-scene-observed.json
 examples/gltf-resource-observed.json
 examples/gltf-triangle-observed.json
 examples/gltf-variant-observed.json
+examples/gltf_cubic_translation_replay.mjs
+examples/gltf_cubic_translation_review.py
 examples/gltf_default_scene_replay.mjs
 examples/gltf_morph_pose_replay.mjs
 examples/gltf_public_default_scene_replay.mjs
@@ -454,6 +459,7 @@ tests/test_gguf_token_binding_review.py
 tests/test_git_tar_transport_replay.py
 tests/test_gitlink_archive_replay.py
 tests/test_glb_resource_manifest_review.py
+tests/test_gltf_cubic_translation_review.py
 tests/test_gltf_default_scene_observation.py
 tests/test_gltf_resource_manifest_review.py
 tests/test_gltf_triangle_review.py
