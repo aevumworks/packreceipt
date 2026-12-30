@@ -58,3 +58,22 @@ class PadReceiptTests(unittest.TestCase):
         for change in ({"terminal_active":False},{"active_token_sha256":"0"*64}):
             bad={"schema":a["schema"],"rows":[dict(a["rows"][0],**change)]}
             with self.assertRaises(ValueError):review(a,bad)
+
+    def test_chunk_boundaries_match_independent_canonical_json(self):
+        import random
+        rng=random.Random(42)
+        for n in (1,4095,4096,4097,8192,8193,100000):
+            ids=[rng.randrange(2**32) for _ in range(n)]
+            for mask in ([1]*n, [0]*(n-1)+[1],
+                         [int(i==0 or i%8192==0) for i in range(n)],
+                         [int(i==0 or rng.randrange(3)==0) for i in range(n)]):
+                with self.subTest(n=n,active=sum(mask)):
+                    out=observe([row("x",ids,mask)])["rows"][0]
+                    independent=lambda x:hashlib.sha256(
+                        json.dumps(x,separators=(",",":"),sort_keys=True,ensure_ascii=False).encode()
+                    ).hexdigest()
+                    self.assertEqual(out["token_sha256"],independent(ids))
+                    self.assertEqual(out["mask_sha256"],independent(mask))
+                    self.assertEqual(out["active_token_sha256"],independent([x for x,m in zip(ids,mask) if m]))
+                    self.assertEqual(out["active_count"],sum(mask))
+                    self.assertEqual(out["terminal_active"],bool(mask[-1]))

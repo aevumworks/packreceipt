@@ -5,9 +5,28 @@ import json
 from pathlib import Path
 import re
 import sys
-from .chat_token_review import digest,read_json
+from .chat_token_review import read_json
 
 FIELDS={"id","token_count","active_count","token_sha256","mask_sha256","active_token_sha256","terminal_active"}
+
+def _array_digests(ids, mask):
+    # Preserve the canonical JSON array preimage, using bounded pieces.
+    # Empty active chunks must not introduce separators or phantom tokens.
+    hashes=[hashlib.sha256(b"[") for _ in range(3)]
+    started=[False]*3
+    active_count=0
+    for p in range(0,len(ids),4096):
+        token_chunk=ids[p:p+4096];mask_chunk=mask[p:p+4096]
+        active=[x for x,m in zip(token_chunk,mask_chunk) if m]
+        active_count+=len(active)
+        for i,chunk in enumerate((token_chunk,mask_chunk,active)):
+            if not chunk:continue
+            if started[i]:hashes[i].update(b",")
+            hashes[i].update(json.dumps(chunk,separators=(",",":")).encode()[1:-1])
+            started[i]=True
+    for h in hashes:h.update(b"]")
+    return active_count,*(h.hexdigest() for h in hashes)
+
 
 def observe(rows):
     if not isinstance(rows,list) or not 1<=len(rows)<=100:raise ValueError("bounded batch required")
@@ -22,9 +41,9 @@ def observe(rows):
         if width is None:width=len(ids)
         if len(ids)!=width or not any(mask):raise ValueError("rectangular batch with nonempty active rows required")
         seen.add(name)
-        active=[x for x,m in zip(ids,mask) if m]
-        result.append(dict(id=name,token_count=len(ids),active_count=len(active),
-                           token_sha256=digest(ids),mask_sha256=digest(mask),active_token_sha256=digest(active),
+        count,token_hash,mask_hash,active_hash=_array_digests(ids,mask)
+        result.append(dict(id=name,token_count=len(ids),active_count=count,
+                           token_sha256=token_hash,mask_sha256=mask_hash,active_token_sha256=active_hash,
                            terminal_active=bool(mask[-1])))
     return {"schema":"packreceipt.padded-token.v1","rows":result}
 

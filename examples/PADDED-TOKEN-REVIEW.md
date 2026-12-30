@@ -22,6 +22,20 @@ A downstream reconstruction using `int(token_id != pad_token_id)` leaves every I
 
 The native replay now records independent approved vs ID-derived mask receipts for both sides. The same source, generated zipapp, and installed wheel also execute six synthetic receipt controls each (18 CLI calls with identical output and exit codes). Those tests reuse the already-built artifacts used by the existing chat-token delivery regression. Inputs stay unchanged. The package checks an observed mask rather than inferring it from a special-token ID.
 
+## Bounded capture allocation for long rows
+
+For validated integer arrays the capture now updates the canonical JSON
+SHA-256 preimages in chunks of at most 4,096 positions. Empty active-token
+chunks introduce no commas; the complete token, mask and active-token hashes
+are unchanged. A synthetic 100,000-position row (`ids[i]=13*i`,
+`mask[i]=int(i%3!=0)`) produced the same complete report before and after
+the change. Python 3.12 tracemalloc additional peak allocation declined
+from 1,992,022 to 154,984 bytes (92.2%). The input arrays and parsed
+capture still occupy memory; this does not claim streaming JSON ingestion,
+inference savings or a speedup. Twenty-eight independent canonical JSON
+digest comparisons cover exact chunk boundaries, all-active rows and
+long empty active chunks.
+
 ## Capture and review your own explicit arrays from the command line
 
 The capture command reads a bounded JSON file with schema `packreceipt.padded-token-capture.v1` and an explicit ordered `rows` array; each row contains `id`, `input_ids`, and `attention_mask`. It prints the existing hash-only receipt schema, without emitting token or mask arrays, editing inputs, downloading data or constructing masks from token IDs. If supplied, `--require-input-sha256` must match the exact captured input file bytes. A read-only capture is not approval; an independent reviewer retains the approved receipt hash before inspecting a candidate.
