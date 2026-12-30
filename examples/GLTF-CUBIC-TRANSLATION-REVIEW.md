@@ -1,0 +1,13 @@
+# A cubic animation can keep key poses and duration but change its path
+
+The [glTF spline definition](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#appendix-c-spline-interpolation) scales incoming and outgoing derivatives by each adjacent interval. A nonuniform key retime requires corresponding adjustment on **both sides** of an interior key if the approved spatial curve at equal segment progress is to remain unchanged.
+
+This original synthetic three-key GLB moves key times `[0,1,3]` to `[0,2,3]`. All four variants share key poses and three-second duration, and Khronos glTF Validator 2.0.0-dev.3.10 reports zero errors on every variant. Actual GLTFLoader in Three.js 0.182.0 and 0.187.0 evaluates 34 samples per variant and version (272 samples). An independent de Casteljau Bézier reference supplies the approved path. Editing timestamps only changes 30/34 samples (maximum distance 1.060660 asset units), adjusting outgoing tangents only also changes 30/34 (1.085406); compensating both sides matches 34/34 in both native consumers. This is ordinary asset-delivery QA, not an upstream defect claim, viewer rendering claim or general animation equivalence. See [0.182.0 observations](gltf-cubic-0.182.0-observed.json) and [0.187.0 observations](gltf-cubic-0.187.0-observed.json).
+
+```sh
+python -B -m examples.gltf_cubic_translation_review approved.glb retimed.glb --require-approved-sha256 HEX --expected-times '[0,2,3]' --tolerance 0.000001
+```
+
+The independent receipt compares all four equivalent Bézier control points for each corresponding segment, not merely sampled positions. The target key times must be explicitly supplied by the caller, with the approved original GLB digest and componentwise absolute control-point tolerance, in asset units. Inputs are read-only, and no external resources are loaded. Exit 0 means matched under this contract, 1 means different, 2 means unsupported or invalid evidence. Scope: trusted small GLB2 files with one node named `animated`, no geometry or external resources, one packed FLOAT cubic VEC3 translation track, increasing times and complete key triplets. The key times in the argument must equal the decoded float32 times. No quaternion/scale/morph interpolation, nonlinear warp, speed/velocity continuity, other animation layers, or general glTF validity is implied. This source-tree receipt is a first narrow example, not yet the installed PackReceipt CLI.
+
+For reproducibility, the hosted native workflow pins and checksums both Three.js packages and the validator, then runs the test script against each. It also rejects a wrong expected schedule and an unapproved source digest.

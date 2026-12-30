@@ -1074,3 +1074,5 @@ distinguishes a correct single-platform copy from incomplete all-platform delive
 [Real Go SDK source verification](examples/GO-MODULE-ENTRY-REPLAY.md):
 16/16 examples discovered from their own module, 0/16 from the root
 command's module. Package lookup only; no example execution.
+
+[Opt-in cubic translation retiming receipt](examples/GLTF-CUBIC-TRANSLATION-REVIEW.md) checks corresponding Bézier controls for a minimal animated GLB; two pinned native Three.js versions show changes despite identical key poses and duration.

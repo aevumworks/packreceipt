@@ -1,0 +1,33 @@
+{
+  "three": "0.187.0",
+  "cases": {
+    "source": {
+      "validator_errors": 0,
+      "duration": 3,
+      "changed_samples": 0,
+      "max_distance": 0,
+      "receipt": true
+    },
+    "timestamps_only": {
+      "validator_errors": 0,
+      "duration": 3,
+      "changed_samples": 30,
+      "max_distance": 1.06066,
+      "receipt": false
+    },
+    "compensated": {
+      "validator_errors": 0,
+      "duration": 3,
+      "changed_samples": 0,
+      "max_distance": 0,
+      "receipt": true
+    },
+    "outgoing_only": {
+      "validator_errors": 0,
+      "duration": 3,
+      "changed_samples": 30,
+      "max_distance": 1.085406,
+      "receipt": false
+    }
+  }
+}

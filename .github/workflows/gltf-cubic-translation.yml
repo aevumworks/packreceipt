@@ -1,0 +1,30 @@
+name: Native GLB cubic translation retime
+on:
+  push:
+    paths: ['.github/workflows/gltf-cubic-translation.yml','examples/gltf_cubic_translation*.py','examples/gltf_cubic_translation*.mjs','examples/gltf-cubic-*-observed.json','examples/GLTF-CUBIC-TRANSLATION-REVIEW.md','tests/test_gltf_cubic_translation_review.py']
+  pull_request:
+    paths: ['.github/workflows/gltf-cubic-translation.yml','examples/gltf_cubic_translation*.py','examples/gltf_cubic_translation*.mjs','examples/gltf-cubic-*-observed.json','examples/GLTF-CUBIC-TRANSLATION-REVIEW.md','tests/test_gltf_cubic_translation_review.py']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -S -B -m unittest discover -s tests -p test_gltf_cubic_translation_review.py
+      - run: |
+          root="$(mktemp -d)"
+          mkdir "$root/validator" "$root/0.182.0" "$root/0.187.0"
+          (cd "$root/validator"; npm pack gltf-validator@2.0.0-dev.3.10 --ignore-scripts --silent; echo '4e03dbdc3bc0d1342afd5d2d7ae341a7e3474502ccb872b02dbbaddaee0fdec6  gltf-validator-2.0.0-dev.3.10.tgz' | sha256sum -c -; tar -xzf gltf-validator-2.0.0-dev.3.10.tgz)
+          (cd "$root/0.182.0"; npm pack three@0.182.0 --ignore-scripts --silent; echo 'c3647e658e5a98b9aba0b16807e04bb5b8b163a4cc9b65e1e8e04cd6f211c650  three-0.182.0.tgz' | sha256sum -c -; tar -xzf three-0.182.0.tgz)
+          (cd "$root/0.187.0"; npm pack three@0.187.0 --ignore-scripts --silent; echo 'ff540832ded0cfe919764d24a3d88f3e2a05f23303f876423e4f893841e90728  three-0.187.0.tgz' | sha256sum -c -; tar -xzf three-0.187.0.tgz)
+          for v in 0.182.0 0.187.0; do node examples/gltf_cubic_translation_replay.mjs "$root/$v/package" "$root/validator/package" > "actual-$v.json"; cmp "actual-$v.json" "examples/gltf-cubic-$v-observed.json"; done
