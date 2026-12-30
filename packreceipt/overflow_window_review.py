@@ -18,6 +18,17 @@ def unique(items):
 def encode(value):
     return json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")
 
+def _array_digest(values):
+    # Items are already strictly validated integer or two-integer arrays.
+    # Preserve the exact canonical JSON byte sequence while avoiding a
+    # full row-sized intermediate string and byte copy.
+    digest=hashlib.sha256(b"[")
+    for start in range(0,len(values),256):
+        if start:digest.update(b",")
+        digest.update(encode(values[start:start+256])[1:-1])
+    digest.update(b"]")
+    return digest.hexdigest()
+
 def observe(rows):
     if type(rows) is not list or not 1<=len(rows)<=1024:raise ValueError("row budget")
     counts={};result=[];total=0
@@ -36,7 +47,7 @@ def observe(rows):
         for pair in offsets:
             if type(pair) is not list or len(pair)!=2 or any(type(x) is not int for x in pair) or not 0<=pair[0]<=pair[1]<=2**32-1:
                 raise ValueError("invalid offset")
-        result.append((source,window,len(ids),hashlib.sha256(encode(ids)).hexdigest(),hashlib.sha256(encode(offsets)).hexdigest()))
+        result.append((source,window,len(ids),_array_digest(ids),_array_digest(offsets)))
     return result
 
 def compare(x,y):

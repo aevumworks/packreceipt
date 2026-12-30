@@ -18,3 +18,15 @@ class OverflowTests(unittest.TestCase):
             cli=[sys.executable,"-S","-B","-m","examples.overflow_window_receipt",str(p)]
             for path,sha,status in ((p,pin,0),(q,pin,1),(p,"0"*64,2)):
                 self.assertEqual(subprocess.run(cli+[str(path),"--require-approved-sha256",sha],capture_output=True).returncode,status)
+
+    def test_bounded_array_digest_preserves_exact_json_preimage(self):
+        for n in (1,255,256,257,4095,4096):
+            ids=[(i*10000019)%(2**32) for i in range(n)]
+            offsets=[[i%128,2**32-1] for i in range(n)]
+            row=dict(source_id="long",window=0,input_ids=ids,offset_mapping=offsets)
+            wanted=lambda v:hashlib.sha256(json.dumps(v,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+            self.assertEqual(observe([row]),[("long",0,n,wanted(ids),wanted(offsets))])
+            changed={**row,"offset_mapping":[*offsets[:-1],[1,2]]}
+            self.assertFalse(compare(observe([row]),observe([changed]))["same_ordered_offsets"])
+            invalid={**row,"offset_mapping":[*offsets[:-1],[2,1]]}
+            with self.assertRaises(ValueError):observe([invalid])
