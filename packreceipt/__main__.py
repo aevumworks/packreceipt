@@ -170,6 +170,10 @@ def main(argv: list[str] | None = None) -> int:
     tokenizer_roundtrip.add_argument("approved",type=Path)
     tokenizer_roundtrip.add_argument("candidate",type=Path)
     tokenizer_roundtrip.add_argument("--require-approved-sha256",required=True)
+    tokenizer_capability=sub.add_parser("tokenizer-capability-review",help="Check required source spans and complete unique-ID token windows against a pinned plan.")
+    tokenizer_capability.add_argument("approved",type=Path)
+    tokenizer_capability.add_argument("candidate",type=Path)
+    tokenizer_capability.add_argument("--require-approved-sha256",required=True)
     lock_parser=sub.add_parser("pip-lock",help="Create a new conventional hash-pinned pip requirements file from an approved contract.")
     lock_parser.add_argument("contract",type=Path)
     lock_parser.add_argument("--require-contract-sha256",required=True)
@@ -323,6 +327,11 @@ def main(argv: list[str] | None = None) -> int:
             from .tokenizer_roundtrip import review_path
             try:result=review_path(args.approved,args.candidate,args.require_approved_sha256)
             except (OSError,ValueError,TypeError,RecursionError,OverflowError) as error:raise ReceiptError("tokenizer roundtrip evidence unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return int(not result["matched"])
+        if args.command == "tokenizer-capability-review":
+            from .tokenizer_capability import review_path
+            try:result=review_path(args.approved,args.candidate,args.require_approved_sha256)
+            except (OSError,ValueError,TypeError,RecursionError,OverflowError) as error:raise ReceiptError("tokenizer capability evidence unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True));return int(not result["matched"])
         if args.command == "pip-lock":
             from .pip_plan_review import compile_requirements

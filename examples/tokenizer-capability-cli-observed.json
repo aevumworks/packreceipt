@@ -1,0 +1,13 @@
+{
+  "decisions": {
+    "exit0": 3,
+    "exit1": 15,
+    "exit2": 12
+  },
+  "entrypoints": [
+    "source",
+    "zipapp",
+    "installed_wheel"
+  ],
+  "total": 30
+}

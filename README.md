@@ -27,6 +27,8 @@ The current development report shows literal escapes for filename control charac
 
 ## Check the actual prompt before model inference
 
+[Tokenizer output capability review](examples/TOKENIZER-CAPABILITY-REVIEW.md): exact IDs can coexist with unavailable source spans or incomplete document windows; compare a separately pinned capability contract.
+
 [Qwen3 prompt contract replay](examples/PROMPT-CONTRACT-REPLAY.md): identical tokenizer artifacts, but omitted or string-valued thinking flags change the rendered token sequence. Three approved and nine negative fictional controls use actual Transformers 4.57.1, without weights or inference. The dependency-free `packreceipt chat-token-review approved.json observed.json --require-approved-sha256 SHA256` command now also accepts the separately captured receipts in source, portable and installed forms.
 
 ## Six delivery checks in one local trial (no installation)
