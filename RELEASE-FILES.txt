@@ -166,12 +166,14 @@ examples/npm-bin-lock-observed.json
 examples/npm-bin-observed.json
 examples/npm-cmd-shim-fixture.b64
 examples/npm-cmd-template-observed.json
+examples/npm-launcher-bytes-observed.json
 examples/npm-public-contracts.json
 examples/npm-public-observed.json
 examples/npm-win-bin-observed.json
 examples/npm_bin_replay.py
 examples/npm_cmd_template_replay.py
 examples/npm_export_review.py
+examples/npm_launcher_bytes_replay.py
 examples/npm_public_replay.py
 examples/npz_namespace_review.py
 examples/observed-checkpoint-delivery.json

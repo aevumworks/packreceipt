@@ -108,3 +108,40 @@ are not inferred. Exit 1 indicates at least one declared potential
 collision, 0 means no collision among supported declarations, 2 means
 unavailable/unsupported or wrong source pin. An installed receipt is
 still required after installation.
+
+## Source, packed, and installed launcher bytes are separate checkpoints
+
+The actual npm 11.21.3 Linux pack/install replay on four authored local
+packages established a distinct delivery issue. All four packed script
+entries matched the independently authored inputs. npm's ordinary
+installation normalized only the first-line CRLF in the **no-BOM** CRLF
+case; the rest of the script bytes remained identical to the independently
+specified expected content. The BOM and BOM+CRLF cases remained intact.
+
+| Authored launcher | Source equals tarball | Source equals installed | First-line LF candidate equals installed |
+|---|---|---|---|
+| LF | yes | yes | yes |
+| CRLF | yes | no | yes |
+| BOM+LF | yes | yes | yes |
+| BOM+CRLF | yes | yes | no |
+
+All four install operations succeeded and had the expected bin mapping.
+The unchanged PackReceipt exact SHA-256 comparison refused the CRLF
+source hash against the modified installed target, but accepted the
+independently computed first-line LF variant. This is intentional
+stage-specific identity checking, not an npm bug or a reason to silently
+accept any byte change. Choose and retain the approved installed-target
+hash independently of the received installation. Do not derive approval
+from the result under review.
+
+For the distinct simple Node launcher text contract, see
+[ByteBoundary's native launcher byte preflight](https://github.com/aevumworks/byteboundary/blob/fb87a7f613d2d66c6601b13f4a7c7b8210d78b5e/LAUNCHER-TEXT-RECEIPT.md).
+Matching file identity is not proof of successful direct launch.
+This package experiment never ran any installed code; all packages were
+fictional, with installation offline and lifecycle scripts disabled.
+
+```sh
+python -B -m examples.npm_launcher_bytes_replay
+```
+
+[Recorded actual results](npm-launcher-bytes-observed.json).

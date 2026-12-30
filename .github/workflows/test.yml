@@ -52,6 +52,8 @@ jobs:
       - name: Native local npm bin-link collision replay
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: |
+          python -B -m examples.npm_launcher_bytes_replay > observed-npm-launcher-bytes.json
+          python -c "import json; r=json.load(open('observed-npm-launcher-bytes.json')); e=json.load(open('examples/npm-launcher-bytes-observed.json')); assert r['cases']==e['cases'] and not r['installed_code_executed']"
           python -B -m examples.npm_bin_replay > observed-npm-bin.json
           python -c "import json; r=json.load(open('observed-npm-bin.json')); e=json.load(open('examples/npm-bin-observed.json')); print(r); assert r['cases']==e['cases']"
           python -B -m unittest discover -s tests -p test_npm_bin_review.py

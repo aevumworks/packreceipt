@@ -1,0 +1,90 @@
+{
+  "cases": [
+    {
+      "case": "lf",
+      "normalized_equals_installed": true,
+      "normalized_receipt": {
+        "approved_file_sha256_matches": true,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": true,
+        "selected_link_matches": true
+      },
+      "original_receipt": {
+        "approved_file_sha256_matches": true,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": true,
+        "selected_link_matches": true
+      },
+      "source_equals_installed": true,
+      "source_equals_tarball": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crlf",
+      "normalized_equals_installed": true,
+      "normalized_receipt": {
+        "approved_file_sha256_matches": true,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": true,
+        "selected_link_matches": true
+      },
+      "original_receipt": {
+        "approved_file_sha256_matches": false,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": false,
+        "selected_link_matches": true
+      },
+      "source_equals_installed": false,
+      "source_equals_tarball": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "bom",
+      "normalized_equals_installed": true,
+      "normalized_receipt": {
+        "approved_file_sha256_matches": true,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": true,
+        "selected_link_matches": true
+      },
+      "original_receipt": {
+        "approved_file_sha256_matches": true,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": true,
+        "selected_link_matches": true
+      },
+      "source_equals_installed": true,
+      "source_equals_tarball": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "bom-crlf",
+      "normalized_equals_installed": false,
+      "normalized_receipt": {
+        "approved_file_sha256_matches": false,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": false,
+        "selected_link_matches": true
+      },
+      "original_receipt": {
+        "approved_file_sha256_matches": true,
+        "direct_dependency": true,
+        "manifest_bin_matches": true,
+        "matched": true,
+        "selected_link_matches": true
+      },
+      "source_equals_installed": true,
+      "source_equals_tarball": true,
+      "source_unchanged": true
+    }
+  ],
+  "installed_code_executed": false,
+  "npm": "11.21.3"
+}
