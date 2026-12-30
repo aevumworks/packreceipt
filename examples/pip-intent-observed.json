@@ -1,0 +1,59 @@
+{
+  "candidate_code_executed": false,
+  "cases": [
+    {
+      "case": "approved",
+      "matched": true,
+      "pip_exit": 0,
+      "requested_extras_changed": [],
+      "requested_root_changed": [],
+      "same_wheel_roster": true,
+      "undeclared_requested_extras": []
+    },
+    {
+      "case": "without_extra",
+      "matched": false,
+      "pip_exit": 0,
+      "requested_extras_changed": [
+        "receipt-extra-app"
+      ],
+      "requested_root_changed": [],
+      "same_wheel_roster": true,
+      "undeclared_requested_extras": []
+    },
+    {
+      "case": "dependency_only",
+      "matched": false,
+      "pip_exit": 0,
+      "requested_extras_changed": [],
+      "requested_root_changed": [
+        "receipt-extra-dep"
+      ],
+      "same_wheel_roster": true,
+      "undeclared_requested_extras": []
+    },
+    {
+      "case": "unknown_extra",
+      "matched": false,
+      "pip_exit": 0,
+      "requested_extras_changed": [
+        "receipt-extra-app"
+      ],
+      "requested_root_changed": [],
+      "same_wheel_roster": true,
+      "undeclared_requested_extras": [
+        "receipt-extra-app"
+      ]
+    },
+    {
+      "case": "normalized_reordered",
+      "matched": true,
+      "pip_exit": 0,
+      "requested_extras_changed": [],
+      "requested_root_changed": [],
+      "same_wheel_roster": true,
+      "undeclared_requested_extras": []
+    }
+  ],
+  "network_index_used": false
+}

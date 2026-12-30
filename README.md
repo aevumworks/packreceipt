@@ -115,6 +115,8 @@ a specific development source, not a new published package.
 
 [Declared local pip origin receipt](examples/PIP-ORIGIN-REVIEW.md) distinguishes five same-name/version installation declarations without importing packages.
 
+[Explicit pip root/extra intent receipt](examples/PIP-INTENT-REVIEW.md) distinguishes five actual offline plans with identical wheel identities but different requested features.
+
 [Native npm pack/install export receipt](examples/NPM-EXPORT-REVIEW.md) (`packreceipt npm-export-review package.tgz approved-exports.json` in source, portable or installed CLI): four original tarballs all install successfully, but one omits a required CommonJS target, one changes require resolution through condition order, and one points a feature at the wrong existing module. Read-only check against independently approved target paths and hashes; no package execution for the review itself. Four real checksum-pinned npm packages calibrate eight source-matched selected targets without executing third-party code. An explicit browser-import approval also catches wrong/missing esbuild browser bindings while Node import succeeds.
 
 ## Review a Python wheel before installing it (current development source)

@@ -142,6 +142,10 @@ def main(argv: list[str] | None = None) -> int:
     pip_origin.add_argument("contract",type=Path)
     pip_origin.add_argument("dist_info",type=Path)
     pip_origin.add_argument("--require-contract-sha256",required=True)
+    pip_intent=sub.add_parser("pip-intent-review",help="Compare a pip report wheel roster and explicit requested roots/extras.")
+    pip_intent.add_argument("contract",type=Path)
+    pip_intent.add_argument("report",type=Path)
+    pip_intent.add_argument("--require-contract-sha256",required=True)
     pip_plan=sub.add_parser("pip-plan-review",help="Compare admitted pip dry-run report wheel identities with an independent contract.")
     pip_plan.add_argument("contract",type=Path)
     pip_plan.add_argument("report",type=Path)
@@ -301,6 +305,11 @@ def main(argv: list[str] | None = None) -> int:
             from .pip_origin_review import review
             try:result=review(args.contract,args.dist_info,args.require_contract_sha256)
             except (OSError,ValueError,TypeError,RecursionError) as error:raise ReceiptError("pip origin declaration unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return int(not result["matched"])
+        if args.command == "pip-intent-review":
+            from .pip_intent_review import review
+            try:result=review(args.contract,args.report,args.require_contract_sha256)
+            except Exception as error:raise ReceiptError("pip intent evidence unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True));return int(not result["matched"])
         if args.command == "pip-plan-review":
             from .pip_plan_review import review
