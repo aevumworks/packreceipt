@@ -26,6 +26,37 @@ def keys(obj,allowed,required=()):
         raise ValueError("unsupported object structure")
 
 
+class _Accessor:
+    """Bounded accessor for an already validated embedded buffer."""
+    def __init__(self,data,start,stride,fmt,count):
+        self.data,self.start,self.stride,self.fmt,self.count=data,start,stride,fmt,count
+        self.layout=struct.Struct(fmt)
+
+    def __len__(self):return self.count
+
+    def __getitem__(self,i):
+        if not 0<=i<self.count:raise IndexError(i)
+        return self.layout.unpack_from(self.data,self.start+i*self.stride)
+
+    def __iter__(self):
+        if self.stride==self.layout.size:
+            return self.layout.iter_unpack(memoryview(self.data)[self.start:self.start+self.count*self.stride])
+        return (self[i] for i in range(self.count))
+
+
+def _bounds(values,finite=False):
+    first=None
+    for value in values:
+        if finite and any(not math.isfinite(x) for x in value):raise ValueError("nonfinite position")
+        if first is None:
+            first=value;lo=list(value);hi=list(value)
+        else:
+            for k,x in enumerate(value):
+                if x<lo[k]:lo[k]=x
+                if x>hi[k]:hi[k]=x
+    return [lo,hi]
+
+
 def inspect(path, expected_sha256=None, *, default_morph_pose=False):
     with Path(path).open("rb") as f:raw=f.read(LIMIT+1)
     if not 28<=len(raw)<=LIMIT:raise ValueError("GLB byte budget")
@@ -40,7 +71,7 @@ def inspect(path, expected_sha256=None, *, default_morph_pose=False):
     size,kind=struct.unpack_from("<II",raw,20+n)
     if kind!=0x004e4942 or size%4 or 28+n+size!=len(raw):raise ValueError("BIN chunk")
     doc=json.loads(raw[20:20+n].decode("utf-8"),object_pairs_hook=unique,parse_constant=reject_constant)
-    data=raw[28+n:]
+    data=memoryview(raw)[28+n:]
     keys(doc,("asset","buffers","bufferViews","accessors","meshes","nodes","scenes","scene"),
          ("asset","buffers","bufferViews","accessors","meshes","nodes","scenes","scene"))
     keys(doc["asset"],("version","generator"),("version",))
@@ -96,9 +127,8 @@ def inspect(path, expected_sha256=None, *, default_morph_pose=False):
             raise ValueError("stride incompatible with accessor")
         if start%alignment or relative%alignment or relative+(count-1)*stride+width>v["byteLength"]:
             raise ValueError("accessor alignment or extent")
-        values=[struct.unpack_from(fmt,data,start+i*stride) for i in range(count)]
-        if position and any(not math.isfinite(x) for p in values for x in p):raise ValueError("nonfinite position")
-        bounds=[list(f(x) for x in zip(*values)) for f in (min,max)]
+        values=_Accessor(data,start,stride,fmt,count)
+        bounds=_bounds(values,finite=position) if position or "min" in a or "max" in a else [None,None]
         for label,want in zip(("min","max"),bounds):
             if position or label in a:
                 got=a.get(label)
@@ -126,18 +156,19 @@ def inspect(path, expected_sha256=None, *, default_morph_pose=False):
             if len(values)!=len(pos):raise ValueError("morph vertex count mismatch")
             deltas.append(values)
         if targets:
-            posed=[]
+            posed=bytearray(12*len(pos))
             for i,p in enumerate(pos):
                 accum=[0.0]*3
                 for delta,w in zip(deltas,nw):
                     if w==0:continue
-                    for k in range(3):accum[k]+=delta[i][k]*w
+                    value=delta[i]
+                    for k in range(3):accum[k]+=value[k]*w
                 # Round the evaluated local position to IEEE float32, just as
                 # the native CPU comparison does. Not a shader precision claim.
                 point=struct.unpack("<3f",struct.pack("<3f",*(p[k]+accum[k] for k in range(3))))
                 if any(not math.isfinite(x) for x in point):raise ValueError("nonfinite morphed position")
-                posed.append(point)
-            pos=posed;bounds=[list(f(x) for x in zip(*pos)) for f in (min,max)]
+                struct.pack_into("<3f",posed,i*12,*point)
+            pos=_Accessor(posed,0,12,"<3f",len(pos));bounds=_bounds(pos)
     h=hashlib.sha256()
     for (idx,) in ids:
         if idx>=len(pos):raise ValueError("index outside position inventory")

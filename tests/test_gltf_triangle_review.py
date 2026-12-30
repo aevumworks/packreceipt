@@ -81,3 +81,30 @@ class TriangleTests(unittest.TestCase):
             bad=copy.deepcopy(doc);bad["accessors"][1]["count"]=2
             b.write_bytes(make(bad,data))
             with self.assertRaises(ValueError):inspect(b,default_morph_pose=True)
+
+    def test_large_morph_receipt_matches_independent_packed_positions(self):
+        import hashlib
+        count=3000
+        base=[(float(i%11),float(i%7),-0.0) for i in range(count)]
+        deltas=[[(0.0,0.0,float(i%3)) for i in range(count)],
+                [(float(i%5),0.0,0.0) for i in range(count)]]
+        arrays=[base,*deltas]
+        data=b"".join(struct.pack("<3f",*p) for arr in arrays for p in arr)
+        ids=list(reversed(range(count)))
+        data+=struct.pack("<"+"I"*count,*ids)
+        views=[dict(buffer=0,byteOffset=i*count*12,byteLength=count*12) for i in range(3)]
+        views.append(dict(buffer=0,byteOffset=3*count*12,byteLength=count*4))
+        acc=[dict(bufferView=i,componentType=5126,count=count,type="VEC3",
+                  min=list(map(min,zip(*arr))),max=list(map(max,zip(*arr)))) for i,arr in enumerate(arrays)]
+        acc.append(dict(bufferView=3,componentType=5125,count=count,type="SCALAR",min=[0],max=[count-1]))
+        doc=dict(asset={"version":"2.0"},buffers=[dict(byteLength=len(data))],bufferViews=views,
+                 accessors=acc,meshes=[{"weights":[.5,-.25],"primitives":[{"attributes":{"POSITION":0},"indices":3,"targets":[{"POSITION":1},{"POSITION":2}]}]}],
+                 nodes=[{"mesh":0}],scenes=[{"nodes":[0]}],scene=0)
+        want=[(x-.25*deltas[1][i][0],y,.5*deltas[0][i][2]) for i,(x,y,z) in enumerate(base)]
+        expected=hashlib.sha256(b"".join(struct.pack("<3f",*want[i]) for i in ids)).hexdigest()
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/"fixture.glb";p.write_bytes(make(doc,data))
+            got=inspect(p,default_morph_pose=True)
+            self.assertEqual(got["ordered_position_sha256"],expected)
+            self.assertEqual(got["triangles"],count//3)
+            self.assertEqual(got["bounds"],[list(map(min,zip(*want))),list(map(max,zip(*want)))])
