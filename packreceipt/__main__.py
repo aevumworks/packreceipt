@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import textwrap
 
 from . import __version__
 from .core import ReceiptError, compare, load_manifest, scan
@@ -112,16 +113,59 @@ def demo() -> int:
         return 0 if demo_ok else 1
 
 
+def command_guide(entries: dict[str, str]) -> str:
+    """Group the actual registered commands without duplicating their names."""
+    groups = {
+        "Folder deliveries": [],
+        "Python packages and environments": [],
+        "Node and npm": [],
+        "Model files and tokenizers": [],
+        "Container images": [],
+        "Other artifact checks": [],
+    }
+    for name, description in entries.items():
+        if name in {"demo", "scan", "verify", "compare", "portability", "windows-names"}:
+            group = "Folder deliveries"
+        elif name.startswith(("wheel-", "pip-", "uv-", "import-")) or name == "pip-lock":
+            group = "Python packages and environments"
+        elif name.startswith(("node-", "npm-")):
+            group = "Node and npm"
+        elif name.startswith(("gguf-", "tokenizer-", "padded-", "overflow-", "chat-", "generation-")):
+            group = "Model files and tokenizers"
+        elif name.startswith("oci-"):
+            group = "Container images"
+        else:
+            group = "Other artifact checks"
+        groups[group].append((name, description))
+    lines = ["First run (invented files, no installation): python -m packreceipt demo",
+             "For a command's arguments: python -m packreceipt COMMAND --help"]
+    for group, choices in groups.items():
+        if not choices:
+            continue
+        lines.extend(("", group + ":"))
+        for name, description in choices:
+            lines.extend(textwrap.wrap(name + "  " + description, width=88,
+                                      initial_indent="  ", subsequent_indent="    ",
+                                      break_long_words=False, break_on_hyphens=False))
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Local delivery-folder receipts and readable comparison reports.")
+    parser = argparse.ArgumentParser(description="Local delivery-folder receipts and readable comparison reports.",
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--version", action="version", version=f"PackReceipt {__version__}")
-    sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("demo", help="Run a self-contained delivery experiment without user files.")
+    sub = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
+    entries: dict[str, str] = {}
+    def add_command(name: str, *, help: str):
+        entries[name] = help
+        return sub.add_parser(name, description=help)
+
+    add_command("demo", help="Run a self-contained delivery experiment without user files.")
     from .wheel_plugin_review import add_arguments as add_plugin_arguments
-    add_plugin_arguments(sub.add_parser("wheel-plugin-review",help="Check exact entry-point group ownership across pinned wheels."))
+    add_plugin_arguments(add_command("wheel-plugin-review",help="Check exact entry-point group ownership across pinned wheels."))
     from .wheel_command_review import add_arguments as add_command_arguments
-    add_command_arguments(sub.add_parser("wheel-command-review",help="Check one explicit launcher declaration in a pinned wheel."))
-    wheel_parser = sub.add_parser("wheel-review", help="Verify a local wheel without installing or executing it.")
+    add_command_arguments(add_command("wheel-command-review",help="Check one explicit launcher declaration in a pinned wheel."))
+    wheel_parser = add_command("wheel-review", help="Verify a local wheel without installing or executing it.")
     wheel_parser.add_argument("wheel", type=Path)
     wheel_parser.add_argument("--require-universal", action="store_true", help="require exact py3-none-any and purelib true")
     wheel_parser.add_argument("--require-coinstalled-libs", action="store_true", help="reject exact library destination collisions when purelib and platlib share a directory")
@@ -131,145 +175,145 @@ def main(argv: list[str] | None = None) -> int:
     wheel_parser.add_argument("--console-contract", type=Path, help="independently approved JSON console-script bindings")
     wheel_parser.add_argument("--dependency-contract", type=Path, help="independently approved exact dependency declarations")
     wheel_parser.add_argument("--require-dependency-contract-sha256", help="independently approved exact dependency contract bytes")
-    wheel_set=sub.add_parser("wheel-set-review",help="Review explicitly selected wheels for exact shared library destinations; assumes coinstalled purelib and platlib.")
+    wheel_set=add_command("wheel-set-review",help="Review explicitly selected wheels for exact shared library destinations; assumes coinstalled purelib and platlib.")
     wheel_set.add_argument("wheels",nargs="+",type=Path)
     wheel_set.add_argument("--max-member-mib",type=int,default=32,choices=range(32,129),metavar="[32-128]",help="explicitly raise per-member expanded budget; combined 128 MiB limit remains")
-    dependency_parser=sub.add_parser("wheel-dependency-contract",help="Compile a new literal dependency contract from a pinned approved wheel.")
+    dependency_parser=add_command("wheel-dependency-contract",help="Compile a new literal dependency contract from a pinned approved wheel.")
     dependency_parser.add_argument("approved",type=Path)
     dependency_parser.add_argument("--require-approved-sha256",required=True)
     dependency_parser.add_argument("--out",type=Path,required=True)
-    pip_origin=sub.add_parser("pip-origin-review",help="Compare a selected installed distribution's local direct-origin declaration.")
+    pip_origin=add_command("pip-origin-review",help="Compare a selected installed distribution's local direct-origin declaration.")
     pip_origin.add_argument("contract",type=Path)
     pip_origin.add_argument("dist_info",type=Path)
     pip_origin.add_argument("--require-contract-sha256",required=True)
-    pip_intent=sub.add_parser("pip-intent-review",help="Compare a pip report wheel roster and explicit requested roots/extras.")
+    pip_intent=add_command("pip-intent-review",help="Compare a pip report wheel roster and explicit requested roots/extras.")
     pip_intent.add_argument("contract",type=Path)
     pip_intent.add_argument("report",type=Path)
     pip_intent.add_argument("--require-contract-sha256",required=True)
-    pip_intent_lock=sub.add_parser("pip-intent-lock",help="Compile independently approved roots and transitive hash constraints.")
+    pip_intent_lock=add_command("pip-intent-lock",help="Compile independently approved roots and transitive hash constraints.")
     pip_intent_lock.add_argument("contract",type=Path)
     pip_intent_lock.add_argument("--out-dir",type=Path,required=True)
     pip_intent_lock.add_argument("--require-contract-sha256",required=True)
-    pip_plan=sub.add_parser("pip-plan-review",help="Compare admitted pip dry-run report wheel identities with an independent contract.")
+    pip_plan=add_command("pip-plan-review",help="Compare admitted pip dry-run report wheel identities with an independent contract.")
     pip_plan.add_argument("contract",type=Path)
     pip_plan.add_argument("report",type=Path)
     pip_plan.add_argument("--require-contract-sha256")
     pip_plan.add_argument("--wheelhouse",type=Path,help="also verify actual quiet flat wheelhouse contents")
     pip_plan.add_argument("--require-coinstalled-libs",action="store_true",help="also require exact shared library projection of approved selected wheels")
     pip_plan.add_argument("--max-member-mib",type=int,default=32,choices=range(32,129),metavar="[32-128]",help="explicit member budget for library projection")
-    import_contract=sub.add_parser("wheel-import-contract",help="Compile a source-import contract from one independently pinned purelib wheel.")
+    import_contract=add_command("wheel-import-contract",help="Compile a source-import contract from one independently pinned purelib wheel.")
     import_contract.add_argument("wheel",type=Path)
     import_contract.add_argument("--require-approved-sha256",required=True)
     import_contract.add_argument("--module",required=True)
     import_contract.add_argument("--root-index",required=True,type=int)
     import_contract.add_argument("--out",required=True,type=Path)
-    origin=sub.add_parser("import-origin-review",help="Review explicit ordered roots for a pinned top-level source-module binding, without importing it.")
+    origin=add_command("import-origin-review",help="Review explicit ordered roots for a pinned top-level source-module binding, without importing it.")
     origin.add_argument("contract",type=Path)
     origin.add_argument("--require-contract-sha256",required=True)
     origin.add_argument("--root",type=Path,action="append",required=True)
-    matrix=sub.add_parser("pip-plan-matrix-review",help="Check every approved plan case against one exact wheel roster.")
+    matrix=add_command("pip-plan-matrix-review",help="Check every approved plan case against one exact wheel roster.")
     matrix.add_argument("contract",type=Path)
     matrix.add_argument("--require-contract-sha256",required=True)
     matrix.add_argument("--report",nargs=2,action="append",default=[],metavar=("CASE","PATH"))
-    uv_lock=sub.add_parser("uv-lock-review",help="Compare a restricted exact uv compile lock with independently approved wheel identities.")
+    uv_lock=add_command("uv-lock-review",help="Compare a restricted exact uv compile lock with independently approved wheel identities.")
     uv_lock.add_argument("contract",type=Path)
     uv_lock.add_argument("lock",type=Path)
     uv_lock.add_argument("--require-contract-sha256",required=True)
-    uv_suffix=sub.add_parser("uv-version-suffix-review",help="Preflight a pinned roster of supported numeric-suffix versions against the observed uv limit.")
+    uv_suffix=add_command("uv-version-suffix-review",help="Preflight a pinned roster of supported numeric-suffix versions against the observed uv limit.")
     uv_suffix.add_argument("contract",type=Path)
     uv_suffix.add_argument("--require-contract-sha256",required=True)
-    tokenizer_roundtrip=sub.add_parser("tokenizer-roundtrip-review",help="Compare pinned ordered tokenizer probe IDs without loading a tokenizer.")
+    tokenizer_roundtrip=add_command("tokenizer-roundtrip-review",help="Compare pinned ordered tokenizer probe IDs without loading a tokenizer.")
     tokenizer_roundtrip.add_argument("approved",type=Path)
     tokenizer_roundtrip.add_argument("candidate",type=Path)
     tokenizer_roundtrip.add_argument("--require-approved-sha256",required=True)
-    tokenizer_capability=sub.add_parser("tokenizer-capability-review",help="Check required source spans and complete unique-ID token windows against a pinned plan.")
+    tokenizer_capability=add_command("tokenizer-capability-review",help="Check required source spans and complete unique-ID token windows against a pinned plan.")
     tokenizer_capability.add_argument("approved",type=Path)
     tokenizer_capability.add_argument("candidate",type=Path)
     tokenizer_capability.add_argument("--require-approved-sha256",required=True)
-    lock_parser=sub.add_parser("pip-lock",help="Create a new conventional hash-pinned pip requirements file from an approved contract.")
+    lock_parser=add_command("pip-lock",help="Create a new conventional hash-pinned pip requirements file from an approved contract.")
     lock_parser.add_argument("contract",type=Path)
     lock_parser.add_argument("--require-contract-sha256",required=True)
     lock_parser.add_argument("--out",type=Path,required=True)
-    local_capture=sub.add_parser("pip-local-source-contract",help="Pin source trees for an unconditional local pylock (Python 3.11+).")
+    local_capture=add_command("pip-local-source-contract",help="Pin source trees for an unconditional local pylock (Python 3.11+).")
     local_capture.add_argument("root",type=Path)
     local_capture.add_argument("lock",type=Path)
     local_capture.add_argument("--require-lock-sha256",required=True)
     local_capture.add_argument("--out",type=Path,required=True)
-    local_review=sub.add_parser("pip-local-source-review",help="Compare local pylock source files to a pinned approval (Python 3.11+).")
+    local_review=add_command("pip-local-source-review",help="Compare local pylock source files to a pinned approval (Python 3.11+).")
     local_review.add_argument("root",type=Path)
     local_review.add_argument("lock",type=Path)
     local_review.add_argument("contract",type=Path)
     local_review.add_argument("--require-contract-sha256",required=True)
-    local_rebase=sub.add_parser("pip-local-lock-rebase",help="Create a new local-only pylock at an approved workspace location (Python 3.11+).")
+    local_rebase=add_command("pip-local-lock-rebase",help="Create a new local-only pylock at an approved workspace location (Python 3.11+).")
     local_rebase.add_argument("root",type=Path)
     local_rebase.add_argument("source",type=Path)
     local_rebase.add_argument("destination",type=Path)
     local_rebase.add_argument("--require-lock-sha256",required=True)
-    node_origin=sub.add_parser("node-import-review",help="Verify pinned installed Node module origin without executing it (Node 24).")
+    node_origin=add_command("node-import-review",help="Verify pinned installed Node module origin without executing it (Node 24).")
     node_origin.add_argument("root",type=Path)
     node_origin.add_argument("contract",type=Path)
     node_origin.add_argument("--require-contract-sha256",required=True)
-    npm_parser = sub.add_parser("npm-export-review",help="Verify explicit Node 24 and opt-in browser npm export bindings.")
+    npm_parser = add_command("npm-export-review",help="Verify explicit Node 24 and opt-in browser npm export bindings.")
     npm_parser.add_argument("archive",type=Path)
     npm_parser.add_argument("contract",type=Path)
     npm_parser.add_argument("--require-contract-sha256",help="independently approved exact contract bytes")
-    bin_parser = sub.add_parser("npm-bin-review",help="Verify an approved installed npm POSIX bin link or explicit Windows CMD shim without executing it.")
+    bin_parser = add_command("npm-bin-review",help="Verify an approved installed npm POSIX bin link or explicit Windows CMD shim without executing it.")
     bin_parser.add_argument("root",type=Path)
     bin_parser.add_argument("contract",type=Path)
     bin_parser.add_argument("--require-contract-sha256",required=True)
     bin_parser.add_argument("--windows-cmd-shim",action="store_true",help="Verify only pinned plain Node cmd-shim 8.0.0 .cmd template.")
-    bin_lock_parser = sub.add_parser("npm-bin-lock-review",help="Find potential root bin collisions from a pinned npm v3 lockfile.")
+    bin_lock_parser = add_command("npm-bin-lock-review",help="Find potential root bin collisions from a pinned npm v3 lockfile.")
     bin_lock_parser.add_argument("lock",type=Path)
     bin_lock_parser.add_argument("--require-lock-sha256",required=True)
-    fk_parser = sub.add_parser("sqlite-fk-review",help="Check a settled SQLite database against an approved FK inventory.")
+    fk_parser = add_command("sqlite-fk-review",help="Check a settled SQLite database against an approved FK inventory.")
     fk_parser.add_argument("database",type=Path)
     fk_parser.add_argument("contract",type=Path)
     fk_parser.add_argument("--require-contract-sha256",help="independently approved exact contract bytes")
-    triangle_parser = sub.add_parser("gltf-triangle-review", help="Verify exact ordered GLB local triangle positions.")
+    triangle_parser = add_command("gltf-triangle-review", help="Verify exact ordered GLB local triangle positions.")
     triangle_parser.add_argument("approved",type=Path)
     triangle_parser.add_argument("received",type=Path)
     triangle_parser.add_argument("--require-approved-sha256",help="independently approved GLB byte hash")
     triangle_parser.add_argument("--default-morph-pose",action="store_true",help="opt in to bounded default local morph-position receipt")
-    gguf_parser = sub.add_parser("gguf-header-review",help="Review a local GGUF v3 header and declared tensor extents.")
+    gguf_parser = add_command("gguf-header-review",help="Review a local GGUF v3 header and declared tensor extents.")
     from .gguf_header_review import add_arguments as add_gguf_arguments
     add_gguf_arguments(gguf_parser)
     from .gguf_shard_review import add_arguments as add_shards_arguments
-    add_shards_arguments(sub.add_parser("gguf-shard-review",help="Review numbered GGUF shards and optional approved hashes."))
+    add_shards_arguments(add_command("gguf-shard-review",help="Review numbered GGUF shards and optional approved hashes."))
     from .generation_stop_review import add_arguments as add_stop_arguments
-    add_stop_arguments(sub.add_parser("generation-stop-review",help="Compare explicitly pinned EOS token declarations."))
+    add_stop_arguments(add_command("generation-stop-review",help="Compare explicitly pinned EOS token declarations."))
     from .oci_platform_review import add_arguments as add_oci_arguments
-    add_oci_arguments(sub.add_parser("oci-platform-review",help="Review pinned OCI index and config platform metadata."))
+    add_oci_arguments(add_command("oci-platform-review",help="Review pinned OCI index and config platform metadata."))
     from .oci_layer_review import add_arguments as add_oci_layer_arguments
-    add_oci_layer_arguments(sub.add_parser("oci-layer-review",help="Verify pinned transport-layer digests and ordered DiffIDs."))
+    add_oci_layer_arguments(add_command("oci-layer-review",help="Verify pinned transport-layer digests and ordered DiffIDs."))
     from .oci_path_projection import add_arguments as add_oci_path_arguments
-    add_oci_path_arguments(sub.add_parser("oci-path-review",help="Verify a selected ordinary path through ordered TAR layers."))
+    add_oci_path_arguments(add_command("oci-path-review",help="Verify a selected ordinary path through ordered TAR layers."))
     from .oci_layout_delivery import add_arguments as add_oci_delivery_arguments
-    add_oci_delivery_arguments(sub.add_parser("oci-layout-delivery-review",help="Review explicitly scoped OCI layout copy completeness."))
+    add_oci_delivery_arguments(add_command("oci-layout-delivery-review",help="Review explicitly scoped OCI layout copy completeness."))
     from .padded_token_review import add_capture_arguments as add_capture_pad_arguments
-    add_capture_pad_arguments(sub.add_parser("padded-token-capture",help="Summarize an explicit local batch of token IDs and masks."))
+    add_capture_pad_arguments(add_command("padded-token-capture",help="Summarize an explicit local batch of token IDs and masks."))
     from .padded_token_review import add_review_arguments as add_pad_arguments
-    add_pad_arguments(sub.add_parser("padded-token-review",help="Compare pinned padded token and attention-mask receipts."))
+    add_pad_arguments(add_command("padded-token-review",help="Compare pinned padded token and attention-mask receipts."))
     from .overflow_window_review import add_arguments as add_overflow_arguments
-    add_overflow_arguments(sub.add_parser("overflow-window-review",help="Compare pinned overflow token row ownership and offsets."))
+    add_overflow_arguments(add_command("overflow-window-review",help="Compare pinned overflow token row ownership and offsets."))
     from .chat_token_review import add_review_arguments as add_chat_arguments
-    add_chat_arguments(sub.add_parser("chat-token-review",help="Compare pinned chat prompt token receipts without a tokenizer."))
+    add_chat_arguments(add_command("chat-token-review",help="Compare pinned chat prompt token receipts without a tokenizer."))
     from .wheel_target_review import add_arguments as add_target_arguments
-    add_target_arguments(sub.add_parser("wheel-target-review",help="Verify pinned direct wheel bytes and installed distribution metadata roster."))
+    add_target_arguments(add_command("wheel-target-review",help="Verify pinned direct wheel bytes and installed distribution metadata roster."))
     from .pip_target_review import add_arguments as add_pip_target_arguments
-    add_pip_target_arguments(sub.add_parser("pip-target-review",help="Review complete pinned wheel set and installed direct payload/metadata."))
-    scan_parser = sub.add_parser("scan", help="Hash a folder into a SHA-256 manifest.")
+    add_pip_target_arguments(add_command("pip-target-review",help="Review complete pinned wheel set and installed direct payload/metadata."))
+    scan_parser = add_command("scan", help="Hash a folder into a SHA-256 manifest.")
     scan_parser.add_argument("folder", type=Path)
     scan_parser.add_argument("--out", required=True, type=Path)
     scan_parser.add_argument("--label", help="Public folder label (defaults to folder name).")
     scan_parser.add_argument("--force", action="store_true")
-    portability_parser = sub.add_parser("portability", help="Review conservative Unicode case and normalization collisions in a manifest.")
+    portability_parser = add_command("portability", help="Review conservative Unicode case and normalization collisions in a manifest.")
     portability_parser.add_argument("manifest", type=Path)
-    names_parser = sub.add_parser("windows-names", help="Review common Windows filename restrictions in a manifest.")
+    names_parser = add_command("windows-names", help="Review common Windows filename restrictions in a manifest.")
     names_parser.add_argument("manifest", type=Path)
-    compare_parser = sub.add_parser("compare", help="Compare two saved manifests.")
+    compare_parser = add_command("compare", help="Compare two saved manifests.")
     compare_parser.add_argument("before", type=Path)
     compare_parser.add_argument("after", type=Path)
-    verify_parser = sub.add_parser("verify", help="Hash a received folder and compare with a saved receipt.")
+    verify_parser = add_command("verify", help="Hash a received folder and compare with a saved receipt.")
     verify_parser.add_argument("manifest", type=Path)
     verify_parser.add_argument("folder", type=Path)
     verify_parser.add_argument("--require-manifest-sha256",
@@ -280,6 +324,7 @@ def main(argv: list[str] | None = None) -> int:
         command.add_argument("--lang", choices=("en", "zh"), default="en")
         command.add_argument("--force", action="store_true")
         command.add_argument("--changes-only", action="store_true", help="omit unchanged file rows from HTML only")
+    parser.epilog = command_guide(entries)
     args = parser.parse_args(argv)
     try:
         if args.command == "demo":

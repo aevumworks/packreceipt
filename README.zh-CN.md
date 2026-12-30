@@ -23,6 +23,8 @@
 python -S -B -m examples.try_receipts
 ```
 
+当前开发版的 `python -S -B -m packreceipt --help` 按任务分类展示所有命令，优先列出文件夹交付；各子命令选项保持不变。
+
 看到 `"trial_ok": true`、`"all_receipts_exercised": true` 与 `"verdict_count": 17`，
 表示六组真实命令结果均符合预期。样例覆盖文件夹同大小错版／缺件、wheel 内部标签与批准依赖声明、
 npm 错入口、GLB 三角顶点顺序和默认变形姿态，以及 SQLite 外键。

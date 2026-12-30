@@ -39,6 +39,8 @@ Requires Python 3.10+. [Download the pinned, tested source ZIP](https://github.c
 python -S -B -m examples.try_receipts
 ```
 
+For the current development CLI, `python -S -B -m packreceipt --help` groups all commands by task, starting with folder deliveries. Command-specific help is unchanged in option coverage.
+
 Look for `"trial_ok": true`, `"all_receipts_exercised": true` and `"verdict_count": 17`.
 Six receipt groups use invented files only, with no network or third-party dependencies.
 SQLite 3.37+ is required for the foreign-key group; older bundled SQLite versions explicitly

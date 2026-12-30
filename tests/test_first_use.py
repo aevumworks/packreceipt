@@ -1,4 +1,7 @@
 """Check the documented installation-free trial against real CLI subprocesses."""
+import ast
+import contextlib
+import io
 import json
 import re
 import sqlite3
@@ -25,6 +28,29 @@ class FirstUse(unittest.TestCase):
             self.assertIn("v0.1.0",introductory)
             pins.append(match.group(1))
         self.assertEqual(pins[0],pins[1])
+
+    def test_grouped_help_preserves_every_registered_command(self):
+        from packreceipt.__main__ import command_guide, main
+        tree=ast.parse((ROOT/"packreceipt"/"__main__.py").read_text(encoding="utf-8"))
+        names={node.args[0].value for node in ast.walk(tree)
+               if isinstance(node,ast.Call) and isinstance(node.func,ast.Name)
+               and node.func.id=="add_command" and node.args and isinstance(node.args[0],ast.Constant)}
+        def help_text(args):
+            with contextlib.redirect_stdout(io.StringIO()) as stdout:
+                with self.assertRaises(SystemExit) as error:main(args)
+            self.assertEqual(error.exception.code,0)
+            return stdout.getvalue()
+        root=help_text(["--help"])
+        rows=re.findall(r"(?m)^  ([a-z][a-z0-9-]+)  [A-Z]",root)
+        self.assertGreaterEqual(len(names),6)
+        self.assertEqual(set(rows),names)
+        self.assertEqual(len(rows),len(names))
+        self.assertIn("Folder deliveries:",root)
+        self.assertIn("python -m packreceipt demo",root)
+        self.assertLess(root.index("Folder deliveries:"),root.index("Python packages and environments:"))
+        self.assertIn("future-check",command_guide({"future-check":"New registered command."}))
+        for name in names:
+            self.assertIn("--help",help_text([name,"--help"]))
 
     def test_all_supported_receipts_without_site_packages(self):
         result=subprocess.run([sys.executable,"-S","-B","-m","examples.try_receipts"],
