@@ -36,6 +36,8 @@ jobs:
           python -c "import json; assert json.load(open('observed-pip-origin.json'))==json.load(open('examples/pip-origin-observed.json'))"
           python -B -m examples.pip_intent_replay > observed-pip-intent.json
           python -c "import json; assert json.load(open('observed-pip-intent.json'))==json.load(open('examples/pip-intent-observed.json'))"
+          python -B -m examples.pip_intent_lock_replay > observed-pip-intent-lock.json
+          python -c "import json; assert json.load(open('observed-pip-intent-lock.json'))==json.load(open('examples/pip-intent-lock-observed.json'))"
       - name: Require native offline wheel import-binding replay
         run: |
           python -B -m examples.import_origin_replay > observed-import-origin.json

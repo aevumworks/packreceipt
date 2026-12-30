@@ -59,3 +59,39 @@ resolver might choose archives. Use the separate wheelhouse/target receipts
 for actual delivered wheel identities. The reported extras are root
 intent, not a complete dependency graph. This is development source, not
 an update to the existing published release.
+
+
+## Preserve the distinction while compiling a hash lock
+
+A flat hash requirements file promotes every transitive distribution to a
+direct request. Compile independent roots and hash constraints instead:
+
+```sh
+python -S -B -m packreceipt pip-intent-lock approved.json --require-contract-sha256 APPROVED_SHA256 --out-dir approved-lock
+```
+
+The command creates a new directory, writes exact root requirements
+(including selected extras) to `roots.txt` and remaining planned wheel
+hash constraints to `constraints.txt`. An existing output directory is
+refused. The result includes SHA-256 for both files, and no pip command runs.
+
+Use an independently approved closed wheelhouse and explicit dry-run:
+
+```sh
+python -m pip install --dry-run --ignore-installed --no-index --only-binary=:all: --find-links approved-wheels --require-hashes -r approved-lock/roots.txt -c approved-lock/constraints.txt --report candidate-report.json
+python -S -B -m packreceipt pip-intent-review approved.json candidate-report.json --require-contract-sha256 APPROVED_SHA256
+```
+
+The [native replay](pip-intent-lock-observed.json) uses pip 26.3 and three
+synthetic transitive requirement spellings (unbounded, minimum version,
+exact version). Across nine plans, all three compiled root/constraint
+pairs preserve the wheel identities and root/extra intent. Three flattened
+hash locks resolve exactly the same wheels but mark the dependency as an
+explicit root; three root-only hashes fail. No installation or external
+index is used. This is calibrated on the stated pip version and cases,
+not a guarantee for all resolvers, extras, platforms, or constraint
+semantics. Always recheck the actual report before accepting a plan.
+
+```sh
+python -B -m examples.pip_intent_lock_replay
+```

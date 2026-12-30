@@ -1,6 +1,6 @@
 import copy,json,hashlib,subprocess,sys,tempfile,unittest
 from pathlib import Path
-from packreceipt.pip_intent_review import compare,review
+from packreceipt.pip_intent_review import compare,review,compile_intent
 
 SHA='a'*64
 APP={'demo-app':{'version':'1.0','sha256':SHA,'requested':True,'extras':['fast']}}
@@ -31,4 +31,20 @@ class IntentReceipt(unittest.TestCase):
             data=copy.deepcopy(REPORT);data['install'][0].pop('requested_extras');b.write_text(json.dumps(data))
             self.assertEqual(subprocess.run(args,capture_output=True).returncode,1)
             self.assertEqual(subprocess.run(args[:-1]+['0'*64],capture_output=True).returncode,2)
+    def test_compile_separate_roots_and_constraints(self):
+        data=copy.deepcopy(APP)
+        data['demo-dep']={'version':'2.1','sha256':'b'*64,'requested':False,'extras':[]}
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td);c=p/'contract.json';c.write_text(json.dumps(data));pin=hashlib.sha256(c.read_bytes()).hexdigest()
+            out=p/'compiled';result=compile_intent(c,out,pin)
+            self.assertEqual((out/'roots.txt').read_text(),f'demo-app[fast]==1.0 --hash=sha256:{SHA}\n')
+            self.assertEqual((out/'constraints.txt').read_text(),'demo-dep==2.1 --hash=sha256:'+'b'*64+'\n')
+            self.assertEqual(result['root_count'],1);self.assertEqual(result['constraint_count'],1)
+            with self.assertRaises(FileExistsError):compile_intent(c,out,pin)
+            with self.assertRaises(ValueError):compile_intent(c,p/'bad','0'*64)
+            self.assertFalse((p/'bad').exists())
+            data['demo-app']['requested']=False;data['demo-app']['extras']=[]
+            c.write_text(json.dumps(data));pin=hashlib.sha256(c.read_bytes()).hexdigest()
+            with self.assertRaises(ValueError):compile_intent(c,p/'no-roots',pin)
+            self.assertFalse((p/'no-roots').exists())
 if __name__=='__main__':unittest.main()

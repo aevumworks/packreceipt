@@ -201,6 +201,7 @@ examples/padded-token-capture-example.json
 examples/padded-token-capture-wrong-mask.json
 examples/padded-token-wrong-mask.json
 examples/pdf_attachment_handoff.py
+examples/pip-intent-lock-observed.json
 examples/pip-intent-observed.json
 examples/pip-lock-observed.json
 examples/pip-origin-observed.json
@@ -209,6 +210,7 @@ examples/pip-plan-observed.json
 examples/pip-plan-order-263.json
 examples/pip-plan-order-2631.json
 examples/pip-wheelhouse-observed.json
+examples/pip_intent_lock_replay.py
 examples/pip_intent_replay.py
 examples/pip_lock_replay.py
 examples/pip_origin_replay.py

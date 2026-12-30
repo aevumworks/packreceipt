@@ -1,0 +1,84 @@
+{
+  "candidate_code_executed": false,
+  "cases": [
+    {
+      "dependency_specifier": "",
+      "identity_matches": true,
+      "intent_matches": true,
+      "mode": "compiled",
+      "pip_exit": 0,
+      "requested_root_changed": []
+    },
+    {
+      "dependency_specifier": "",
+      "identity_matches": true,
+      "intent_matches": false,
+      "mode": "flat",
+      "pip_exit": 0,
+      "requested_root_changed": [
+        "receipt-extra-dep"
+      ]
+    },
+    {
+      "dependency_specifier": "",
+      "identity_matches": null,
+      "intent_matches": null,
+      "mode": "root_only",
+      "pip_exit": 1,
+      "requested_root_changed": null
+    },
+    {
+      "dependency_specifier": ">=1.0",
+      "identity_matches": true,
+      "intent_matches": true,
+      "mode": "compiled",
+      "pip_exit": 0,
+      "requested_root_changed": []
+    },
+    {
+      "dependency_specifier": ">=1.0",
+      "identity_matches": true,
+      "intent_matches": false,
+      "mode": "flat",
+      "pip_exit": 0,
+      "requested_root_changed": [
+        "receipt-extra-dep"
+      ]
+    },
+    {
+      "dependency_specifier": ">=1.0",
+      "identity_matches": null,
+      "intent_matches": null,
+      "mode": "root_only",
+      "pip_exit": 1,
+      "requested_root_changed": null
+    },
+    {
+      "dependency_specifier": "==1.0",
+      "identity_matches": true,
+      "intent_matches": true,
+      "mode": "compiled",
+      "pip_exit": 0,
+      "requested_root_changed": []
+    },
+    {
+      "dependency_specifier": "==1.0",
+      "identity_matches": true,
+      "intent_matches": false,
+      "mode": "flat",
+      "pip_exit": 0,
+      "requested_root_changed": [
+        "receipt-extra-dep"
+      ]
+    },
+    {
+      "dependency_specifier": "==1.0",
+      "identity_matches": null,
+      "intent_matches": null,
+      "mode": "root_only",
+      "pip_exit": 1,
+      "requested_root_changed": null
+    }
+  ],
+  "network_index_used": false
+}

@@ -1,4 +1,6 @@
 """Review selected wheel identity and explicit root/extra intent in a pip report."""
+import hashlib, re
+from pathlib import Path
 from .pip_plan_review import canonical, approved_contract, observed_plan, read, HEX
 
 def extras(value, *, approved=False):
@@ -11,7 +13,7 @@ def extras(value, *, approved=False):
         out.append(n)
     return sorted(out)
 
-def compare(contract,report):
+def approved_intent(contract):
     if not isinstance(contract,dict) or not 1<=len(contract)<=4096:raise ValueError('nonempty approved roster required')
     identities={};intent={}
     for name,row in contract.items():
@@ -20,7 +22,10 @@ def compare(contract,report):
         if x and not row['requested']:raise ValueError('only explicit root extras supported')
         identities[name]={k:row[k] for k in ('version','sha256')}
         intent[name]=(row['requested'],x)
-    expected=approved_contract(identities);observed=observed_plan(report)
+    return approved_contract(identities),intent
+
+def compare(contract,report):
+    expected,intent=approved_intent(contract);observed=observed_plan(report)
     actual={};undeclared=[]
     for row in report['install']:
         n=canonical(row['metadata']['name'])
@@ -46,3 +51,37 @@ def review(contract_path,report_path,pin):
     if not isinstance(pin,str) or not HEX.fullmatch(pin) or pin!=actual_pin:raise ValueError('approved contract digest mismatch')
     report,report_pin=read(report_path)
     return {**compare(contract,report),'contract_sha256':actual_pin,'report_sha256':report_pin}
+
+
+def compile_intent(contract_path,out_dir,pin):
+    """Write roots and constraints separately; never run the resolver."""
+    contract,digest=read(contract_path)
+    if not isinstance(pin,str) or not HEX.fullmatch(pin) or pin!=digest:raise ValueError("approved contract digest mismatch")
+    identities,intent=approved_intent(contract)
+    version=re.compile(r"(?:[0-9]+!)?[0-9]+(?:\.[0-9]+)*(?:(?:a|b|rc)[0-9]+)?(?:\.post[0-9]+)?(?:\.dev[0-9]+)?(?:\+[a-z0-9]+(?:\.[a-z0-9]+)*)?\Z")
+    roots=[];constraints=[]
+    for n in sorted(identities):
+        row=identities[n];root,ex=intent[n]
+        if not version.fullmatch(row["version"]):raise ValueError("unsupported pinned requirement version")
+        suffix="["+",".join(ex)+"]" if ex else ""
+        line=n+suffix+"=="+row["version"]+" --hash=sha256:"+row["sha256"]
+        (roots if root else constraints).append(line)
+    if not roots:raise ValueError("at least one explicit root required")
+    encode=lambda lines: ("\n".join(lines)+("\n" if lines else "")).encode("ascii")
+    payloads={"roots.txt":encode(roots),"constraints.txt":encode(constraints)}
+    out=Path(out_dir)
+    out.mkdir()  # exclusive new directory; never replace existing artifacts
+    created=[]
+    try:
+        for name,raw in payloads.items():
+            path=out/name
+            with path.open("xb") as f:
+                created.append(path)
+                f.write(raw)
+    except OSError:
+        for path in created:path.unlink()
+        out.rmdir()
+        raise
+    return {"scope":"explicit_pip_roots_and_transitive_hash_constraints_not_resolver_proof",
+            "contract_sha256":digest,"root_count":len(roots),"constraint_count":len(constraints),
+            "files":{name:hashlib.sha256(raw).hexdigest() for name,raw in payloads.items()}}
