@@ -265,10 +265,16 @@ examples/subtitle_delivery_handoff.py
 examples/supplement_receipt.py
 examples/svg_image_manifest_review.py
 examples/tar_manifest_review.py
+examples/tokenizer-roundtrip-0.23.2-capture.json
 examples/tokenizer-roundtrip-0.23.2-observed.json
+examples/tokenizer-roundtrip-0.23.2-plan.json
 examples/tokenizer-roundtrip-0.23.2-processes.json
+examples/tokenizer-roundtrip-1.0.1-capture.json
 examples/tokenizer-roundtrip-1.0.1-observed.json
+examples/tokenizer-roundtrip-1.0.1-plan.json
 examples/tokenizer-roundtrip-1.0.1-processes.json
+examples/tokenizer-roundtrip-cli-observed.json
+examples/tokenizer_roundtrip_cli_replay.py
 examples/tokenizer_roundtrip_replay.py
 examples/try-elf-machine-observed.json
 examples/try-import-origin-observed.json

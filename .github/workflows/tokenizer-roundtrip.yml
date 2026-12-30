@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'packreceipt/tokenizer_roundtrip.py'
+      - 'packreceipt/__main__.py'
+      - 'examples/tokenizer_roundtrip_cli_replay.py'
+      - 'RELEASE-FILES.txt'
       - 'tests/test_tokenizer_roundtrip.py'
       - 'examples/tokenizer_roundtrip_replay.py'
       - 'examples/tokenizer-roundtrip-*.json'
@@ -29,3 +32,17 @@ jobs:
       - run: |
           python -m pip install "tokenizers==${{ matrix.version }}"
           python -B -m examples.tokenizer_roundtrip_replay --repeat
+  entrypoints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install setuptools wheel
+      - run: |
+          python -B -m examples.tokenizer_roundtrip_cli_replay > /tmp/observed.json
+          cmp /tmp/observed.json examples/tokenizer-roundtrip-cli-observed.json

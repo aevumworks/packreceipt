@@ -1,0 +1,42 @@
+"""Exercise pinned token-ID acceptance through source, zipapp and installed wheel."""
+import copy,hashlib,json,os,subprocess,sys,tempfile
+from collections import Counter
+from pathlib import Path
+from packreceipt import __version__
+ROOT=Path(__file__).resolve().parents[1]
+def encode(x):return (json.dumps(x,sort_keys=True,separators=(",",":"),ensure_ascii=True)+"\n").encode()
+def run():
+    with tempfile.TemporaryDirectory(prefix="token-roundtrip-cli-") as tmp:
+        base=Path(tmp);dist=base/"dist";wheels=base/"wheels";wheels.mkdir()
+        env={k:v for k,v in os.environ.items() if not k.startswith("PIP_")};env.update(PIP_CONFIG_FILE=os.devnull,PIP_NO_INDEX="1",PIP_DISABLE_PIP_VERSION_CHECK="1",PYTHONNOUSERSITE="1")
+        for script,out in (("build_release.py",dist),("build_wheel.py",wheels)):
+            subprocess.run([sys.executable,str(ROOT/"scripts"/script),"--out-dir",str(out)],cwd=ROOT,env=env,check=True,capture_output=True,timeout=120)
+        wheel,=wheels.glob("*.whl");installed=base/"installed"
+        subprocess.run([sys.executable,"-m","pip","install","--no-index","--no-deps","--target",str(installed),str(wheel)],cwd=base,env=env,check=True,capture_output=True,timeout=60)
+        prefixes=[([sys.executable,"-S","-B","-m","packreceipt"],ROOT),([sys.executable,"-I",str(dist/f"packreceipt-{__version__}.pyz")],base),([sys.executable,"-I","-B","-c","import sys;sys.path.insert(0,sys.argv.pop(1));from packreceipt.__main__ import main;raise SystemExit(main())",str(installed)],base)]
+        approved=base/"批准.json";candidate=base/"结果.json";count=Counter()
+        def trial(p,c,code,diff=None,pin=None):
+            approved.write_bytes(p);candidate.write_bytes(c);pin=pin or hashlib.sha256(p).hexdigest();reports=[]
+            for prefix,cwd in prefixes:
+                r=subprocess.run(prefix+["tokenizer-roundtrip-review",str(approved),str(candidate),"--require-approved-sha256",pin],cwd=cwd,env=env,capture_output=True,timeout=30)
+                if r.returncode!=code or approved.read_bytes()!=p or candidate.read_bytes()!=c:raise ValueError(str((r.returncode,r.stderr)))
+                result=json.loads(r.stdout) if code!=2 else None
+                if result is not None and result["different_probes"]!=diff:raise ValueError("different count")
+                reports.append(result)
+            if reports[0]!=reports[1] or reports[0]!=reports[2]:raise ValueError("entrypoint mismatch")
+            count[f"exit{code}"]+=3
+        for version in ("0.23.2","1.0.1"):
+            p=(ROOT/"examples"/f"tokenizer-roundtrip-{version}-plan.json").read_bytes()
+            c=(ROOT/"examples"/f"tokenizer-roundtrip-{version}-capture.json").read_bytes()
+            native=json.loads((ROOT/"examples"/f"tokenizer-roundtrip-{version}-observed.json").read_bytes())
+            diff=native["changed_probes"];trial(p,c,int(bool(diff)),diff)
+        # New binding sample is a passing baseline. Alter only the ID, then
+        # independently invalidate the roster or its provenance.
+        obj=json.loads(c)
+        changed=copy.deepcopy(obj);changed["cases"][0]["ids"][0][0]+=1;trial(p,encode(changed),1,1)
+        changed=copy.deepcopy(obj);changed["cases"][0]["probe_sha256"]="0"*64;trial(p,encode(changed),2)
+        changed=copy.deepcopy(obj);changed["cases"].pop();trial(p,encode(changed),2)
+        changed=copy.deepcopy(obj);changed["cases"].append(changed["cases"][0]);trial(p,encode(changed),2)
+        trial(p,c,2,pin="0"*64)
+        return {"decisions":dict(count),"entrypoints":["source","zipapp","installed_wheel"],"total":sum(count.values())}
+if __name__=="__main__":print(json.dumps(run(),sort_keys=True,indent=2))

@@ -166,6 +166,10 @@ def main(argv: list[str] | None = None) -> int:
     uv_suffix=sub.add_parser("uv-version-suffix-review",help="Preflight a pinned roster of supported numeric-suffix versions against the observed uv limit.")
     uv_suffix.add_argument("contract",type=Path)
     uv_suffix.add_argument("--require-contract-sha256",required=True)
+    tokenizer_roundtrip=sub.add_parser("tokenizer-roundtrip-review",help="Compare pinned ordered tokenizer probe IDs without loading a tokenizer.")
+    tokenizer_roundtrip.add_argument("approved",type=Path)
+    tokenizer_roundtrip.add_argument("candidate",type=Path)
+    tokenizer_roundtrip.add_argument("--require-approved-sha256",required=True)
     lock_parser=sub.add_parser("pip-lock",help="Create a new conventional hash-pinned pip requirements file from an approved contract.")
     lock_parser.add_argument("contract",type=Path)
     lock_parser.add_argument("--require-contract-sha256",required=True)
@@ -314,6 +318,11 @@ def main(argv: list[str] | None = None) -> int:
             from .uv_version_profile import review_path
             try:result=review_path(args.contract,args.require_contract_sha256)
             except (OSError,ValueError,TypeError,RecursionError,OverflowError) as error:raise ReceiptError("uv suffix evidence unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return int(not result["matched"])
+        if args.command == "tokenizer-roundtrip-review":
+            from .tokenizer_roundtrip import review_path
+            try:result=review_path(args.approved,args.candidate,args.require_approved_sha256)
+            except (OSError,ValueError,TypeError,RecursionError,OverflowError) as error:raise ReceiptError("tokenizer roundtrip evidence unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True));return int(not result["matched"])
         if args.command == "pip-lock":
             from .pip_plan_review import compile_requirements

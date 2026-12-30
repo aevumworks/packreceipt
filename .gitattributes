@@ -2,3 +2,6 @@ examples/padded-token-approved.json text eol=lf
 
 # Retain exact named-version approval digest across checkouts.
 examples/uv-version-suffix-approved.json -text
+
+/examples/tokenizer-roundtrip-*-plan.json -text
+/examples/tokenizer-roundtrip-*-capture.json -text
