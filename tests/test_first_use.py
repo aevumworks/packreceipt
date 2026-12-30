@@ -29,6 +29,19 @@ class FirstUse(unittest.TestCase):
             pins.append(match.group(1))
         self.assertEqual(pins[0],pins[1])
 
+    def test_landing_references_and_local_links_survive(self):
+        declared = set((ROOT/"RELEASE-FILES.txt").read_text(encoding="utf-8").splitlines())
+        for landing, reference in (("README.md", "REFERENCE.md"), ("README.zh-CN.md", "REFERENCE.zh-CN.md")):
+            body = (ROOT/landing).read_text(encoding="utf-8")
+            self.assertIn(f"]({reference})", body)
+            self.assertIn(reference, declared)
+            self.assertLess(len(body.splitlines()), 120)
+            for name in (landing, reference):
+                for target in re.findall(r"\]\(([^)\s]+)\)", (ROOT/name).read_text(encoding="utf-8")):
+                    if target.startswith(("http://", "https://", "#", "mailto:")):
+                        continue
+                    self.assertTrue((ROOT/target.split("#")[0]).is_file(), (name, target))
+
     def test_grouped_help_preserves_every_registered_command(self):
         from packreceipt.__main__ import command_guide, main
         tree=ast.parse((ROOT/"packreceipt"/"__main__.py").read_text(encoding="utf-8"))

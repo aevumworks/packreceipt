@@ -17,7 +17,7 @@ class ReproBuildTest(unittest.TestCase):
     @unittest.skipUnless((ROOT / ".git").exists() and shutil.which("git"),
                          "requires a Git checkout; extracted source bundle has no Git index")
     def test_release_manifest_tracks_intended_source_scope(self):
-        root_files = {"README.md", "README.zh-CN.md", "LICENSE", "CHANGELOG.md",
+        root_files = {"README.md", "README.zh-CN.md", "REFERENCE.md", "REFERENCE.zh-CN.md", "LICENSE", "CHANGELOG.md",
                       "pyproject.toml", "RELEASE-FILES.txt"}
         roots = {"packreceipt", "scripts", "tests", "examples", "docs"}
         tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)

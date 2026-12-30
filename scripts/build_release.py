@@ -68,7 +68,7 @@ def release_files():
     names = manifest.read_text(encoding="utf-8").splitlines()
     if not names or len(names) != len(set(names)) or names != sorted(names):
         raise ValueError("expected sorted unique release paths")
-    required = {"RELEASE-FILES.txt", "README.md", "README.zh-CN.md", "LICENSE",
+    required = {"RELEASE-FILES.txt", "README.md", "README.zh-CN.md", "REFERENCE.md", "REFERENCE.zh-CN.md", "LICENSE",
                 "CHANGELOG.md", "pyproject.toml", "packreceipt/__init__.py",
                 "packreceipt/__main__.py", "packreceipt/core.py", "packreceipt/gguf_header_review.py", "packreceipt/gguf_shard_review.py", "packreceipt/generation_stop_review.py", "packreceipt/gltf_triangle_review.py", "packreceipt/npm_export_review.py", "packreceipt/npm_bin_review.py", "packreceipt/npm_bin_lock_review.py",
                 "packreceipt/pip_plan_review.py", "packreceipt/local_lock_review.py", "packreceipt/portability.py", "packreceipt/report.py", "packreceipt/sqlite_fk_review.py",

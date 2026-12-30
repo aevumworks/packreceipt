@@ -2,6 +2,8 @@ CHANGELOG.md
 LICENSE
 README.md
 README.zh-CN.md
+REFERENCE.md
+REFERENCE.zh-CN.md
 RELEASE-FILES.txt
 docs/VALIDATION.md
 docs/preview.png
