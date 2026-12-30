@@ -1,0 +1,150 @@
+{
+  "cases": [
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/audio-transcriptions",
+      "path": "examples/audio-transcriptions",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/azure",
+      "path": "examples/azure",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/azure-identity",
+      "path": "examples/azure-identity",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/bedrock",
+      "path": "examples/bedrock",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/bedrock-runtime",
+      "path": "examples/bedrock-runtime",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/beta-agents",
+      "path": "examples/beta-agents",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/deferred-tools",
+      "path": "examples/deferred-tools",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/image-generation",
+      "path": "examples/image-generation",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/image-streaming",
+      "path": "examples/image-streaming",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/mutual-tls",
+      "path": "examples/mutual-tls",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/responses",
+      "path": "examples/responses",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/responses-streaming",
+      "path": "examples/responses-streaming",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/responses-websocket",
+      "path": "examples/responses-websocket",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/retries",
+      "path": "examples/retries",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/structured-outputs",
+      "path": "examples/structured-outputs",
+      "root_exit": 1,
+      "root_module_path_error": true
+    },
+    {
+      "module": "github.com/openai/openai-go/examples",
+      "name": "main",
+      "nested_exit": 0,
+      "nested_package": "github.com/openai/openai-go/examples/vectorstorefilebatch",
+      "path": "examples/vectorstorefilebatch",
+      "root_exit": 1,
+      "root_module_path_error": true
+    }
+  ],
+  "go": "go version go1.26.0 linux/amd64",
+  "source": "3300ba5d054f6dab3fd856746756fb85c34a3e77"
+}

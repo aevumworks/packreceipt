@@ -1068,3 +1068,9 @@ layer transport digest and DiffID is correct; no extraction or image execution.
 distinguishes a correct single-platform copy from incomplete all-platform delivery.
 
 [Native npm bin-link acceptance](examples/NPM-BIN-REVIEW.md): actual local npm installs can select a transitive executable even when the direct package and its contents are present. On POSIX, check the approved link, declared target and SHA before running a CLI.
+
+## Go module entry lookup
+
+[Real Go SDK source verification](examples/GO-MODULE-ENTRY-REPLAY.md):
+16/16 examples discovered from their own module, 0/16 from the root
+command's module. Package lookup only; no example execution.
