@@ -63,3 +63,7 @@ separate; an IDs-only consumer need not require these additional outputs.
 
 Source, portable zipapp and installed development wheel parity can also be
 replayed with `python -B -m examples.tokenizer_capability_cli_replay`.
+
+For fixed prefix/suffix special-token masks and total-length budgets, see the
+[separate v2 profile](TOKENIZER-TEMPLATE-WINDOW-REVIEW.md). The original v1
+plan and captures retain their exact semantics.

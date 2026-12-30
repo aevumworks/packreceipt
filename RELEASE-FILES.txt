@@ -62,6 +62,7 @@ examples/SVG-IMAGE-MANIFEST-REVIEW.md
 examples/TAR-TRANSPORT-REPLAY.md
 examples/TOKENIZER-CAPABILITY-REVIEW.md
 examples/TOKENIZER-ROUNDTRIP-REPLAY.md
+examples/TOKENIZER-TEMPLATE-WINDOW-REVIEW.md
 examples/UV-PLAN-POLICY.md
 examples/UV-VERSION-SUFFIX.md
 examples/WHEEL-COMMAND-REVIEW.md
@@ -283,6 +284,20 @@ examples/tokenizer-roundtrip-1.0.1-observed.json
 examples/tokenizer-roundtrip-1.0.1-plan.json
 examples/tokenizer-roundtrip-1.0.1-processes.json
 examples/tokenizer-roundtrip-cli-observed.json
+examples/tokenizer-template-0222-configured-capture.json
+examples/tokenizer-template-0222-configured-observed.json
+examples/tokenizer-template-0222-matrix.json
+examples/tokenizer-template-0232-configured-capture.json
+examples/tokenizer-template-0232-configured-observed.json
+examples/tokenizer-template-0232-manual-capture.json
+examples/tokenizer-template-0232-manual-observed.json
+examples/tokenizer-template-0232-matrix.json
+examples/tokenizer-template-0232-naive-capture.json
+examples/tokenizer-template-0232-naive-observed.json
+examples/tokenizer-template-101-configured-capture.json
+examples/tokenizer-template-101-configured-observed.json
+examples/tokenizer-template-fixture.json
+examples/tokenizer-template-plan.json
 examples/tokenizer-window-0222-matrix.json
 examples/tokenizer-window-0232-matrix.json
 examples/tokenizer-window-101-matrix.json
@@ -291,6 +306,8 @@ examples/tokenizer_capability_cli_replay.py
 examples/tokenizer_capability_replay.py
 examples/tokenizer_roundtrip_cli_replay.py
 examples/tokenizer_roundtrip_replay.py
+examples/tokenizer_template_capture.py
+examples/tokenizer_template_matrix.py
 examples/tokenizer_window_matrix.py
 examples/try-elf-machine-observed.json
 examples/try-import-origin-observed.json
@@ -475,6 +492,7 @@ tests/test_svg_image_manifest_review.py
 tests/test_tar_manifest_review.py
 tests/test_tokenizer_capability.py
 tests/test_tokenizer_roundtrip.py
+tests/test_tokenizer_template_capability.py
 tests/test_try_elf_machine.py
 tests/test_try_import_origin.py
 tests/test_try_wheel_ownership.py

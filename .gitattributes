@@ -10,3 +10,5 @@ examples/uv-version-suffix-approved.json -text
 /examples/tokenizer-capability-*-capture.json -text
 /examples/tokenizer-capability-*-observed.json -text
 /examples/tokenizer-window-*-matrix.json -text
+
+/examples/tokenizer-template-*.json -text

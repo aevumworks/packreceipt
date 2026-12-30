@@ -37,5 +37,13 @@ def run():
         changed=copy.deepcopy(obj);changed["pairs"].pop();trial(p,encode(changed),2)
         changed=copy.deepcopy(obj);changed["pairs"].append(changed["pairs"][0]);trial(p,encode(changed),2)
         trial(p,c,2,pin="0"*64)
+        p=(ROOT/"examples"/"tokenizer-template-plan.json").read_bytes()
+        for version,mode,code in (("0222","configured",0),("0232","configured",1),("0232","manual",0),("0232","naive",1),("101","configured",1)):
+            c=(ROOT/"examples"/f"tokenizer-template-{version}-{mode}-capture.json").read_bytes()
+            trial(p,c,code)
+        c=(ROOT/"examples"/"tokenizer-template-0222-configured-capture.json").read_bytes();obj=json.loads(c)
+        changed=copy.deepcopy(obj);changed["windows"][0]["windows"][1]["special_mask"][0]=0;trial(p,encode(changed),1)
+        changed=copy.deepcopy(obj);changed["windows"][0]["leading"]["special_mask"]=None;changed["windows"][0]["windows"][0]["special_mask"]=None;trial(p,encode(changed),1)
+        changed=copy.deepcopy(obj);changed["schema"]="token-capability-capture-v1";trial(p,encode(changed),2)
         return {"decisions":dict(count),"entrypoints":["source","zipapp","installed_wheel"],"total":sum(count.values())}
 if __name__=="__main__":print(json.dumps(run(),sort_keys=True,indent=2))
