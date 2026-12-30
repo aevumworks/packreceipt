@@ -36,7 +36,7 @@ configuration-dependent package assembly, not a pip vulnerability.
 
 ## Check an independent resource contract
 
-The source-only read-only checker accepts an explicit small JSON object
+The read-only checker accepts an explicit small JSON object
 mapping archive-relative resource names to independently approved
 lowercase SHA-256 hashes, or null for a nonempty-resource requirement.
 For the fictional fixture:
@@ -46,8 +46,10 @@ For the fictional fixture:
 ```
 
 ```sh
-python examples/wheel_resource_review.py package.whl resources.json
+python -S -B -m packreceipt wheel-resource-review package.whl resources.json --require-contract-sha256 APPROVED_SHA256
 ```
+
+Replace APPROVED_SHA256 with the independently recorded SHA-256 of the exact contract bytes. The current development command is available in source, locally built zipapps and wheels. The original source example remains compatible.
 
 Exit 0: every declared resource check matched. Exit 1: missing,
 ambiguous, nonregular, empty, or different hash. Exit 2: comparison

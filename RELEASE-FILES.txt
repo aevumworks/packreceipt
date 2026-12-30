@@ -418,6 +418,7 @@ packreceipt/wheel_elf_review.py
 packreceipt/wheel_entrypoint_review.py
 packreceipt/wheel_plugin_review.py
 packreceipt/wheel_record.py
+packreceipt/wheel_resource_review.py
 packreceipt/wheel_review.py
 packreceipt/wheel_script_case_review.py
 packreceipt/wheel_set_spread_review.py

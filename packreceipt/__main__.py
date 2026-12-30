@@ -175,6 +175,10 @@ def main(argv: list[str] | None = None) -> int:
     wheel_parser.add_argument("--console-contract", type=Path, help="independently approved JSON console-script bindings")
     wheel_parser.add_argument("--dependency-contract", type=Path, help="independently approved exact dependency declarations")
     wheel_parser.add_argument("--require-dependency-contract-sha256", help="independently approved exact dependency contract bytes")
+    wheel_resources = add_command("wheel-resource-review", help="Compare required data files in a trusted local wheel against a pinned contract.")
+    wheel_resources.add_argument("wheel", type=Path)
+    wheel_resources.add_argument("contract", type=Path)
+    wheel_resources.add_argument("--require-contract-sha256", required=True)
     wheel_set=add_command("wheel-set-review",help="Review explicitly selected wheels for exact shared library destinations; assumes coinstalled purelib and platlib.")
     wheel_set.add_argument("wheels",nargs="+",type=Path)
     wheel_set.add_argument("--max-member-mib",type=int,default=32,choices=range(32,129),metavar="[32-128]",help="explicitly raise per-member expanded budget; combined 128 MiB limit remains")
@@ -337,6 +341,9 @@ def main(argv: list[str] | None = None) -> int:
                 raise ReceiptError(str(error)) from error
             print(json.dumps(result,sort_keys=True))
             return int(not result["matched"])
+        if args.command == "wheel-resource-review":
+            from .wheel_resource_review import main as resource_main
+            return resource_main([str(args.wheel), str(args.contract), "--require-contract-sha256", args.require_contract_sha256], require_pin=True)
         if args.command == "wheel-set-review":
             from .wheel_set_spread_review import inspect
             try:result=inspect(args.wheels,max_member=args.max_member_mib*1024*1024)

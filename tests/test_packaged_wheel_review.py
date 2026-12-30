@@ -66,6 +66,19 @@ class PackagedWheelReview(unittest.TestCase):
                       ([sys.executable,"-I","-B","-c",
                         "import sys; sys.path.insert(0,sys.argv.pop(1)); from packreceipt.__main__ import main; raise SystemExit(main())",
                         str(installed)],root)]
+            # Required data files are independent of the wheel's own metadata.
+            resource_contract=root/"required resources 中文.json"
+            resource_payload=source["fixture/__init__.py"]
+            resource_contract.write_text(json.dumps({"fixture/__init__.py":hashlib.sha256(resource_payload).hexdigest()}),encoding="utf-8")
+            resource_pin=hashlib.sha256(resource_contract.read_bytes()).hexdigest()
+            for path,expected,pin in ((approved,0,resource_pin),(corrupt,1,resource_pin),(approved,2,"0"*64)):
+                outputs=[]
+                for prefix,cwd in prefixes:
+                    proc=subprocess.run(prefix+["wheel-resource-review",str(path),str(resource_contract),"--require-contract-sha256",pin],cwd=cwd,capture_output=True,timeout=60)
+                    self.assertEqual(proc.returncode,expected,proc.stderr)
+                    outputs.append(proc.stdout)
+                self.assertEqual(outputs[0],outputs[1]);self.assertEqual(outputs[0],outputs[2])
+            print("wheel-resource-review: 9 source/zipapp/installed commands agree")
             # Explicit wheel launcher declarations must survive all delivery forms.
             for path,kind,expected,pin in ((approved,"console",0,hashlib.sha256(approved.read_bytes()).hexdigest()),
                                            (approved,"python-module",1,hashlib.sha256(approved.read_bytes()).hexdigest()),
