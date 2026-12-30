@@ -108,3 +108,37 @@ class TriangleTests(unittest.TestCase):
             self.assertEqual(got["ordered_position_sha256"],expected)
             self.assertEqual(got["triangles"],count//3)
             self.assertEqual(got["bounds"],[list(map(min,zip(*want))),list(map(max,zip(*want)))])
+
+    def test_chunked_raw_position_bytes_match_independent_float_oracle(self):
+        import hashlib,random
+        rng=random.Random(41)
+        # Float32 signed zero, positive/negative subnormal, and max finite.
+        words=(0,0x80000000,1,0x80000001,0x7f7fffff,0xff7fffff,0x3f800000)
+        packed=[struct.pack("<3I",*[rng.choice(words) for _ in range(3)]) for _ in range(17)]
+        points=[struct.unpack("<3f",p) for p in packed]
+        for stride in (12,24):
+            for component,fmt in ((5121,"B"),(5123,"H"),(5125,"I")):
+                ids=[rng.randrange(len(points)) for _ in range(5463)]
+                vertices=b"".join(p+b"\x99"*(stride-12) for p in packed)
+                indices=struct.pack("<"+fmt*len(ids),*ids)
+                data=vertices+indices
+                length=len(data);data+=b"\0"*((-length)%4)
+                views=[dict(buffer=0,byteLength=len(vertices),**({"byteStride":stride} if stride!=12 else {})),
+                       dict(buffer=0,byteOffset=len(vertices),byteLength=len(indices))]
+                bounds=[list(map(min,zip(*points))),list(map(max,zip(*points)))]
+                doc=dict(asset={"version":"2.0"},buffers=[dict(byteLength=length)],bufferViews=views,
+                         accessors=[dict(bufferView=0,componentType=5126,count=len(points),type="VEC3",min=bounds[0],max=bounds[1]),
+                                    dict(bufferView=1,componentType=component,count=len(ids),type="SCALAR")],
+                         meshes=[{"primitives":[{"attributes":{"POSITION":0},"indices":1}]}],
+                         nodes=[{"mesh":0}],scenes=[{"nodes":[0]}],scene=0)
+                expected=hashlib.sha256(b"".join(struct.pack("<3f",*points[i]) for i in ids)).hexdigest()
+                with tempfile.TemporaryDirectory() as td:
+                    p=Path(td)/"fixture.glb";p.write_bytes(make(doc,data))
+                    got=inspect(p)
+                    self.assertEqual(got["ordered_position_sha256"],expected)
+                    self.assertEqual(got["bounds"],bounds)
+                    self.assertEqual(got["triangles"],len(ids)//3)
+                    # Last index invalid after a complete hash chunk.
+                    invalid=vertices+struct.pack("<"+fmt*len(ids),*ids[:-1],len(points))
+                    p.write_bytes(make(doc,invalid+b"\0"*((-len(invalid))%4)))
+                    with self.assertRaises(ValueError):inspect(p)

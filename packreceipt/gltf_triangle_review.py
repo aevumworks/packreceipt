@@ -170,9 +170,20 @@ def inspect(path, expected_sha256=None, *, default_morph_pose=False):
                 struct.pack_into("<3f",posed,i*12,*point)
             pos=_Accessor(posed,0,12,"<3f",len(pos));bounds=_bounds(pos)
     h=hashlib.sha256()
+    # Positions have already been validated as finite little-endian
+    # float32 triples (or explicitly rounded to float32 for morph poses).
+    # Their twelve raw bytes are exactly the former unpack/repack result,
+    # including signed zero and subnormal values. Ignore stride padding.
+    view=memoryview(pos.data)
+    chunk=bytearray()
     for (idx,) in ids:
         if idx>=len(pos):raise ValueError("index outside position inventory")
-        h.update(struct.pack("<3f",*pos[idx]))
+        start=pos.start+idx*pos.stride
+        chunk.extend(view[start:start+12])
+        if len(chunk)>=65532:
+            h.update(chunk)
+            chunk.clear()
+    h.update(chunk)
     return {"vertices":len(pos),"triangles":len(ids)//3,"bounds":bounds,
             "ordered_position_sha256":h.hexdigest(),"bin_sha256":hashlib.sha256(data).hexdigest(),"glb_sha256":digest}
 

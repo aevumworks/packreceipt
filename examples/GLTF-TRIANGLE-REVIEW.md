@@ -36,3 +36,21 @@ default node weights overriding mesh weights, absent weights zero. This compares
 the default CPU local position projection quantized to float32, not animation, skinning,
 normals, shader rounding, other morph states, materials or rendering. Unsupported
 declarations are unavailable, not silently accepted.
+
+### Ordered position hashing performance
+
+Once the finite FLOAT VEC3 positions have been validated, the exact
+little-endian 12-byte position is sampled directly for each index. The
+digest consumes bounded chunks instead of unpacking/repacking each
+position. Stride padding is excluded; signed zeros and subnormal bits
+are preserved. Explicit morph poses still undergo the existing float32
+evaluation and validation before hashing.
+
+Local CPython 3.12 control, 100,000 vertices and 300,000 (repeated and
+shuffled) indices: complete receipts equal to 8a43aac. Median of three
+full inspection runs was 306→183 ms for packed positions and 349→228 ms
+for stride 24. This measures local GLB receipt inspection, not rendering
+or a change to the geometry contract. A separate float unpack/repack
+oracle covers finite extreme values, signed zero, subnormals, all
+three supported index widths, stride 12/24, chunk boundaries and late
+out-of-range indices.
