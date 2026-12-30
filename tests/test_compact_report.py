@@ -5,9 +5,11 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unicodedata
+from unittest.mock import patch
 
 from packreceipt.core import SCHEMA, compare
-from packreceipt.report import render
+from packreceipt.report import render, path_text
 
 
 def manifest(entries):
@@ -45,6 +47,32 @@ class CompactReportTests(unittest.TestCase):
         self.assertIn("Unchanged files omitted from this HTML report: 1.", compact)
         self.assertNotIn("Both folders contain no regular files.", compact)
         self.assertIn('data-total="0"', compact)
+
+    def test_printable_fast_path_and_report_bytes(self):
+        bidi={0x061c,0x200e,0x200f,*range(0x202a,0x202f),*range(0x2066,0x206a)}
+        def reference(value):
+            chars=[]
+            for ch in value:
+                if ch in "\r\n\t":chars.append({"\r":r"\r","\n":r"\n","\t":r"\t"}[ch])
+                elif unicodedata.category(ch) in {"Cc","Zl","Zp"} or ord(ch) in bidi:chars.append(f"\\u{ord(ch):04x}")
+                else:chars.append(ch)
+            return "".join(chars)
+        # Prove the fast-path implication across the runtime's Unicode scalars.
+        for code in range(0x110000):
+            ch=chr(code)
+            if ch.isprintable() and (unicodedata.category(ch) in {"Cc","Zl","Zp"} or code in bidi):
+                self.fail(f"printable escaped scalar U+{code:04X}")
+        controls="".join(chr(i) for i in range(160))+"".join(map(chr,sorted(bidi)))+"\u2028\u2029"
+        self.assertEqual(path_text(controls),reference(controls))
+        self.assertEqual(path_text("中文 Straße & report"),reference("中文 Straße & report"))
+        data=manifest([("中文 report.txt",b"a"),("old report.txt",b"b"),("separator\rname.txt",b"c")])
+        other=manifest([("中文 report.txt",b"x"),("new report.txt",b"b"),("separator\rname.txt",b"c")])
+        result=compare(data,other)
+        for lang in ("en","zh"):
+            for compact in (True,False):
+                with patch("packreceipt.report.path_text",reference):
+                    expected=render(result,lang,changes_only=compact)
+                self.assertEqual(render(result,lang,changes_only=compact),expected)
 
     def test_cli_json_result_is_complete_and_exit_unchanged(self):
         with tempfile.TemporaryDirectory() as tmp:

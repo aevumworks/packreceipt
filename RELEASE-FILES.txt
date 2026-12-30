@@ -278,6 +278,7 @@ examples/qwen_public_header_replay.py
 examples/recovery-handoff-observed.json
 examples/recovery_handoff_replay.py
 examples/report_browser_replay.py
+examples/report_path_benchmark.py
 examples/safetensors_shard_review.py
 examples/sqlite_fk_review.py
 examples/sqlite_rowid_review.py

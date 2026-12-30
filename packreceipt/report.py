@@ -55,6 +55,11 @@ def integrity(text: str) -> str:
 
 def path_text(value: str) -> str:
     """Preserve control-character distinctions through the HTML parser."""
+    # Printable text cannot contain the escaped control, line/paragraph
+    # separator or bidi-format characters. Keep the exact slow path for
+    # all other input, including non-printable characters passed through.
+    if value.isprintable():
+        return value
     escapes = {"\r": r"\r", "\n": r"\n", "\t": r"\t"}
     bidi = {0x061c, 0x200e, 0x200f, *range(0x202a, 0x202f), *range(0x2066, 0x206a)}
     return "".join(escapes[ch] if ch in escapes else f"\\u{ord(ch):04x}"

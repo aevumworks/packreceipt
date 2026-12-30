@@ -1076,3 +1076,24 @@ distinguishes a correct single-platform copy from incomplete all-platform delive
 command's module. Package lookup only; no example execution.
 
 [Opt-in cubic translation retiming receipt](examples/GLTF-CUBIC-TRANSLATION-REVIEW.md) checks corresponding Bézier controls for a minimal animated GLB; two pinned native Three.js versions show changes despite identical key poses and duration.
+
+### Printable-path report generation
+
+The current renderer takes a fast path when every character in a path
+is printable. No escaped control, line/paragraph separator or listed
+bidi-format character can qualify; all other paths retain the original
+scalar formatting. The test checks that implication over the runtime's
+Unicode code points and compares full and compact HTML byte-for-byte
+in both languages, including paths with control characters.
+
+```sh
+python -S -B -m examples.report_path_benchmark
+```
+
+This optional local benchmark creates invented receipt manifests with
+one changed file, without reading an actual folder. Direct previous
+and current source renders on Python 3.12.16 were byte-identical.
+For 100,000 files, compact HTML rendering took 1.575→0.134 seconds;
+for 30,000 files, full HTML rendering took 2.651→0.544 seconds in
+one observed run. The timings cover report generation only, not
+folder scans, browser rendering or general platform performance.
