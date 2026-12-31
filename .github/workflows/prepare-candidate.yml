@@ -1,0 +1,33 @@
+name: Prepare independently verified local candidate
+on:
+  push:
+    paths: ['scripts/prepare_candidate.py','tests/test_prepare_candidate.py','examples/CANDIDATE-PREPARATION.md','.github/workflows/prepare-candidate.yml']
+  pull_request:
+    paths: ['scripts/prepare_candidate.py','tests/test_prepare_candidate.py','examples/CANDIDATE-PREPARATION.md','.github/workflows/prepare-candidate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -m pip install setuptools wheel
+      - run: python -B -m unittest discover -s tests -p test_prepare_candidate.py -v
+      - run: |
+          python -B scripts/prepare_candidate.py --out-dir "$RUNNER_TEMP/packreceipt-candidate" --source-date-epoch 1700000001
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'packreceipt-candidate'/'candidate-receipt.json'
+          r=json.loads(p.read_text())
+          assert r['status']=='verified_local_candidate' and r['published'] is False
+          assert r['attempts']['a']==r['attempts']['b'] and len(r['attempts']['a']['artifacts'])==4
+          assert len(r['attempts']['a']['checks'])==8 and r['portable_demo_sha256']==r['installed_demo_sha256']
+          PY

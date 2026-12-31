@@ -30,6 +30,8 @@ python -S -B -m examples.try_receipts
 ```
 
 For the current development CLI, `python -S -B -m packreceipt --help` groups all commands by task, starting with folder deliveries. Command-specific help is unchanged in option coverage.
+[Prepare an independently verified local candidate](examples/CANDIDATE-PREPARATION.md): two builds, eight artifact checks and actual offline installation, without publishing.
+
 [Documentation path delivery review](examples/MARKDOWN-DELIVERY-REVIEW.md): verify local links in an explicit documentation roster without extracting or fetching anything.
 
 [Numeric-release comparison gate](examples/TORCH-VERSION-GATE.md): independently check conflicting runtime version decisions before trusting a compatibility result.
