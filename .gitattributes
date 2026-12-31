@@ -12,3 +12,6 @@ examples/uv-version-suffix-approved.json -text
 /examples/tokenizer-window-*-matrix.json -text
 
 /examples/tokenizer-template-*.json -text
+
+# Preserve the exact pinned PE native replay bytes across Windows checkouts.
+/examples/pe-version-resource-observed.json -text
