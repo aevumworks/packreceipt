@@ -186,32 +186,42 @@ def compare(before: dict, after: dict, mode: str = "compare") -> dict:
     """Input manifests have been validated by load_manifest or created by scan."""
     old = {item["path"]: item for item in before["files"]}
     new = {item["path"]: item for item in after["files"]}
-    rows = []
-    for path in sorted(old.keys() & new.keys()):
-        status = "unchanged" if (
-            old[path]["sha256"] == new[path]["sha256"]
-            and old[path]["size"] == new[path]["size"]
-        ) else "modified"
-        rows.append({"status": status, "before": old[path], "after": new[path]})
-    removed = {path: old[path] for path in old.keys() - new.keys()}
-    added = {path: new[path] for path in new.keys() - old.keys()}
+    buckets = {status: [] for status in STATUSES}
+    removed = {}
+    added = {}
     groups_old = defaultdict(list)
     groups_new = defaultdict(list)
-    for path, item in removed.items():
-        groups_old[(item["sha256"], item["size"])].append(path)
-    for path, item in added.items():
-        groups_new[(item["sha256"], item["size"])].append(path)
+    for path, item in old.items():
+        other = new.get(path)
+        if other is None:
+            removed[path] = item
+            groups_old[(item["sha256"], item["size"])].append(path)
+        else:
+            status = "unchanged" if (
+                item["sha256"] == other["sha256"] and item["size"] == other["size"]
+            ) else "modified"
+            buckets[status].append({"status": status, "before": item, "after": other})
+    for path, item in new.items():
+        if path not in old:
+            added[path] = item
+            groups_new[(item["sha256"], item["size"])].append(path)
     ambiguous = []
     for digest in sorted(groups_old.keys() & groups_new.keys()):
         left, right = sorted(groups_old[digest]), sorted(groups_new[digest])
         if len(left) == len(right) == 1:
-            rows.append({"status": "moved", "before": removed.pop(left[0]), "after": added.pop(right[0])})
+            buckets["moved"].append({"status": "moved", "before": removed.pop(left[0]), "after": added.pop(right[0])})
         else:
             ambiguous.append({"sha256": digest[0], "removed": left, "added": right})
-    rows.extend({"status": "removed", "before": removed[path], "after": None} for path in sorted(removed))
-    rows.extend({"status": "added", "before": None, "after": added[path]} for path in sorted(added))
-    rows.sort(key=lambda row: (STATUSES.index(row["status"]), (row["after"] or row["before"])["path"]))
-    counts = {status: sum(row["status"] == status for row in rows) for status in STATUSES}
+    buckets["removed"].extend({"status": "removed", "before": item, "after": None} for item in removed.values())
+    buckets["added"].extend({"status": "added", "before": None, "after": item} for item in added.values())
+    # Each bucket needs one path sort, and final concatenation preserves the
+    # original public status order without building per-row tuple sort keys.
+    counts = {status: len(bucket) for status, bucket in buckets.items()}
+    rows = []
+    for status in STATUSES:
+        bucket = buckets.pop(status)
+        bucket.sort(key=lambda row: (row["after"] or row["before"])["path"])
+        rows.extend(bucket)
     return {
         "schema": "packreceipt.comparison.v1",
         "tool_version": __version__,

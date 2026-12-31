@@ -4,6 +4,8 @@ Check what changed in a delivery folder, then verify what arrived.
 
 PackReceipt reads ordinary folders and creates SHA-256 manifests. Compare two versions or check a received folder against the sender's receipt. The result is a self-contained HTML report with path search, status filters, expandable hashes and a print view. Nothing is uploaded; source files are read, never rewritten.
 
+Large manifest comparison uses status buckets and one path sort per bucket. The [synthetic comparison benchmark](examples/manifest_compare_benchmark.py) checks complete report digests across identical, mixed and ambiguous deliveries, including reordered inputs. It records comparison-only CPU time and extra Python allocation peak; file hashing and input validation are not timed.
+
 The current development report shows literal escapes for filename control characters (for example `\r` versus `\n`), so distinct paths stay distinct after HTML parsing. [Search replay](examples/SEARCH-REPLAY.md); the JSON receipt preserves the original exact paths.
 
 **[Start here: download the tested development trial (ZIP)](https://github.com/aevumworks/packreceipt/archive/369622d8e7e48cf8b57bb6914da1acf786f7a1de.zip)** · [中文说明](README.zh-CN.md) · [Latest development source](https://github.com/aevumworks/packreceipt/archive/refs/heads/main.zip)

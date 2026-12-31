@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import os
+import random
 from pathlib import Path
 import subprocess
 import tempfile
@@ -122,6 +123,51 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(result["counts"]["modified"], 1)
         self.assertEqual(result["counts"]["added"], 1)
         self.assertEqual(result["counts"]["moved"], 0)
+
+    def test_compare_exact_order_against_independent_small_oracle(self):
+        order = ("modified", "moved", "added", "removed", "unchanged")
+        for seed in range(96):
+            rng = random.Random(seed)
+            paths = [f"目录 {i%3}/file-{i:02d}" for i in range(24)]
+            def source():
+                entries = [(p, bytes([rng.randrange(7)]) * rng.randrange(1, 4))
+                           for p in paths if rng.randrange(3)]
+                rng.shuffle(entries)
+                return manifest(entries)
+            left, right = source(), source()
+            def rows(m):
+                return {item["path"]: item for item in m["files"]}
+            a, b = rows(left), rows(right)
+            def content(item):
+                return item["sha256"], item["size"]
+            expected = []
+            def add(status, old=None, new=None):
+                expected.append({"status": status, "before": old, "after": new})
+            only_a = [item for p,item in a.items() if p not in b]
+            only_b = [item for p,item in b.items() if p not in a]
+            for p in a.keys() & b.keys():
+                add("unchanged" if content(a[p]) == content(b[p]) else "modified", a[p], b[p])
+            paired_a, paired_b, ambiguity = set(), set(), []
+            for payload in sorted({content(item) for item in only_a+only_b}):
+                x = sorted((item for item in only_a if content(item)==payload), key=lambda i:i["path"])
+                y = sorted((item for item in only_b if content(item)==payload), key=lambda i:i["path"])
+                if len(x)==len(y)==1:
+                    add("moved",x[0],y[0]);paired_a.add(x[0]["path"]);paired_b.add(y[0]["path"])
+                elif x and y:
+                    ambiguity.append({"sha256":payload[0],"removed":[i["path"] for i in x],"added":[i["path"] for i in y]})
+            for item in only_a:
+                if item["path"] not in paired_a:add("removed",item)
+            for item in only_b:
+                if item["path"] not in paired_b:add("added",new=item)
+            expected.sort(key=lambda r:(order.index(r["status"]),(r["after"] or r["before"])["path"]))
+            snapshot=json.dumps((left,right),sort_keys=True)
+            report=compare(left,right)
+            with self.subTest(seed=seed):
+                self.assertEqual(report["files"],expected)
+                self.assertEqual(report["ambiguous_content_groups"],ambiguity)
+                self.assertEqual(report["counts"],{s:sum(r["status"]==s for r in expected) for s in order})
+                self.assertEqual(report["matches"],all(r["status"]=="unchanged" for r in expected))
+                self.assertEqual(json.dumps((left,right),sort_keys=True),snapshot)
 
     def test_changed_bytes_with_same_size_and_mtime_are_detected(self):
         path = self.root / "same-size"
