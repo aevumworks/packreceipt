@@ -1,0 +1,37 @@
+{
+  "all_matched": true,
+  "documents": 144,
+  "local": 433,
+  "missing": 0,
+  "repositories": 2,
+  "rows": [
+    {
+      "archive_sha256": "14b3546f600c6c2c5bae8a593bacca2be1ab9ba32ce9a14ec623d150055f3130",
+      "commit": "f8348d577a424b71dbe509475594d4f5d1e11543",
+      "documents": 61,
+      "external_unchecked": 109,
+      "findings": [],
+      "fragments_unchecked": 14,
+      "local": 155,
+      "matched": true,
+      "repo": "CueTax",
+      "result_sha256": "2a1e22518ac8506ed6639b132e19b16af5945be0688ef2f4dbbdeea6da9ef825",
+      "unselected": [
+        "fixture/README.md"
+      ]
+    },
+    {
+      "archive_sha256": "8829b1fa29c169c35c5d94df506d6e78b55458d58e3abd63d29618391b7cfcb5",
+      "commit": "68b605156e0face30f47a471f29d1ad19f434227",
+      "documents": 83,
+      "external_unchecked": 189,
+      "findings": [],
+      "fragments_unchecked": 24,
+      "local": 278,
+      "matched": true,
+      "repo": "PackReceipt",
+      "result_sha256": "37cddeb8154854d609f9c4f91992066703d2648c2277fa3a4baa5fc3b2291e5f",
+      "unselected": []
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+name: Native Markdown delivery path roster
+on:
+  push:
+    paths: ['packreceipt/markdown_delivery_review.py','tests/test_markdown_delivery_review.py','examples/markdown-delivery-*.json','examples/markdown_delivery_corpus.py','examples/MARKDOWN-DELIVERY-REVIEW.md','.github/workflows/markdown-delivery.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -m pip install markdown-it-py==4.0.0
+      - run: python -B -m unittest discover -s tests -p test_markdown_delivery_review.py -q
+      - run: |
+          mkdir pinned
+          curl -fsSL --retry 2 --max-time 30 https://codeload.github.com/aevumworks/CueTax/zip/f8348d577a424b71dbe509475594d4f5d1e11543 -o pinned/CueTax.zip
+          curl -fsSL --retry 2 --max-time 30 https://codeload.github.com/aevumworks/PackReceipt/zip/68b605156e0face30f47a471f29d1ad19f434227 -o pinned/PackReceipt.zip
+          python -B -m examples.markdown_delivery_corpus pinned CueTax PackReceipt > actual.json
+          cmp actual.json examples/markdown-delivery-pair-observed.json
+      - name: Confirm frozen fixture is reported when explicitly included
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          from packreceipt.markdown_delivery_review import review
+          spec=json.loads(Path('examples/markdown-delivery-corpus.json').read_text())['CueTax']
+          raw=Path('pinned/CueTax.zip').read_bytes()
+          plan={**spec['plan'],'documents':spec['plan']['documents']+['fixture/README.md']}
+          result=review(plan,raw)
+          assert not result['matched'] and len(result['findings'])==7
+          assert all(row['document']=='fixture/README.md' for row in result['findings'])
+          PY

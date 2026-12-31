@@ -37,6 +37,7 @@ examples/LFS-PAYLOAD-REVIEW.md
 examples/LINE-ENDING-REVIEW.md
 examples/LOCAL-LOCK-SOURCE-REVIEW.md
 examples/MACOS-MIC-ENTITLEMENT-REVIEW.md
+examples/MARKDOWN-DELIVERY-REVIEW.md
 examples/MEDIA-HANDOFF-REPLAY.md
 examples/NODE-IMPORT-REVIEW.md
 examples/NPM-BIN-REVIEW.md
@@ -159,6 +160,10 @@ examples/local_lock_rebase_replay.py
 examples/local_lock_source_replay.py
 examples/macos_mic_entitlement_review.py
 examples/manifest_compare_benchmark.py
+examples/markdown-delivery-corpus-observed.json
+examples/markdown-delivery-corpus.json
+examples/markdown-delivery-pair-observed.json
+examples/markdown_delivery_corpus.py
 examples/media_handoff_replay.py
 examples/node-import-cli-observed.json
 examples/node-import-observed.json
@@ -402,6 +407,7 @@ packreceipt/gltf_triangle_review.py
 packreceipt/import_origin_review.py
 packreceipt/local_lock_rebase.py
 packreceipt/local_lock_review.py
+packreceipt/markdown_delivery_review.py
 packreceipt/node_import_review.mjs
 packreceipt/node_import_review.py
 packreceipt/npm_bin_lock_review.py
@@ -492,6 +498,7 @@ tests/test_local_lock_rebase.py
 tests/test_local_lock_review.py
 tests/test_macos_mic_entitlement_review.py
 tests/test_manifest_pin.py
+tests/test_markdown_delivery_review.py
 tests/test_npm_bin_lock_review.py
 tests/test_npm_bin_review.py
 tests/test_npm_browser_export_review.py
