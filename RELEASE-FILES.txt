@@ -520,6 +520,7 @@ tests/test_safetensors_shard_review.py
 tests/test_sqlite_fk_review.py
 tests/test_sqlite_rowid_review.py
 tests/test_sqlite_wal_replay.py
+tests/test_status_encoding.py
 tests/test_supplement_receipt.py
 tests/test_svg_image_manifest_review.py
 tests/test_tar_manifest_review.py
