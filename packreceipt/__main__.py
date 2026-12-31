@@ -17,6 +17,16 @@ from .report import render
 from .portability import portability, windows_names
 
 
+def print_status(message: str, *, file=None) -> None:
+    """Keep human-readable status writable without changing artifact bytes."""
+    stream = sys.stdout if file is None else file
+    encoding = getattr(stream, "encoding", None)
+    if encoding:
+        # Only characters unavailable in this output encoding are escaped.
+        message = message.encode(encoding, errors="backslashreplace").decode(encoding)
+    print(message, file=stream)
+
+
 def require_one_link(info: os.stat_result) -> None:
     if info.st_nlink != 1:
         raise ReceiptError("An existing output must have exactly one hard link. Choose a new output path.")
@@ -504,7 +514,7 @@ def main(argv: list[str] | None = None) -> int:
             manifest = scan(args.folder, args.label)
             data = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
             write_bytes(args.out, data, args.force)
-            print(f"Scanned {len(manifest['files'])} files -> {args.out}")
+            print_status(f"Scanned {len(manifest['files'])} files -> {args.out}")
             return 0
         if args.command == "windows-names":
             result = windows_names(load_manifest(args.manifest))
@@ -532,10 +542,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.json_out:
             write_bytes(args.json_out, data, args.force)
         print(" | ".join(f"{key}: {value}" for key, value in result["counts"].items()))
-        print(f"HTML report -> {args.html}")
+        print_status(f"HTML report -> {args.html}")
         return 0 if result["matches"] else 1
     except (ReceiptError, OSError, UnicodeError) as error:
-        print(f"PackReceipt: {error}", file=sys.stderr)
+        print_status(f"PackReceipt: {error}", file=sys.stderr)
         return 2
 
 
