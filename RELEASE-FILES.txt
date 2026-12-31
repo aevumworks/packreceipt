@@ -70,6 +70,7 @@ examples/TAR-TRANSPORT-REPLAY.md
 examples/TOKENIZER-CAPABILITY-REVIEW.md
 examples/TOKENIZER-ROUNDTRIP-REPLAY.md
 examples/TOKENIZER-TEMPLATE-WINDOW-REVIEW.md
+examples/TORCH-VERSION-GATE.md
 examples/UV-PLAN-POLICY.md
 examples/UV-VERSION-SUFFIX.md
 examples/WHEEL-COMMAND-REVIEW.md
@@ -337,6 +338,9 @@ examples/tokenizer_roundtrip_replay.py
 examples/tokenizer_template_capture.py
 examples/tokenizer_template_matrix.py
 examples/tokenizer_window_matrix.py
+examples/torch-version-gate-main.json
+examples/torch-version-gate-release.json
+examples/torch_version_gate_replay.py
 examples/try-elf-machine-observed.json
 examples/try-import-origin-observed.json
 examples/try-wheel-ownership-observed.json
@@ -423,6 +427,7 @@ packreceipt/tokenizer_capability.py
 packreceipt/tokenizer_roundtrip.py
 packreceipt/uv_lock_review.py
 packreceipt/uv_version_profile.py
+packreceipt/version_gate_receipt.py
 packreceipt/wheel_command_review.py
 packreceipt/wheel_dependency_review.py
 packreceipt/wheel_elf_review.py
@@ -538,6 +543,7 @@ tests/test_try_import_origin.py
 tests/test_try_wheel_ownership.py
 tests/test_uv_lock_review.py
 tests/test_uv_version_profile.py
+tests/test_version_gate_receipt.py
 tests/test_wheel_command_review.py
 tests/test_wheel_dependency_review.py
 tests/test_wheel_elf_review.py

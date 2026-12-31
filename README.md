@@ -30,6 +30,7 @@ python -S -B -m examples.try_receipts
 ```
 
 For the current development CLI, `python -S -B -m packreceipt --help` groups all commands by task, starting with folder deliveries. Command-specific help is unchanged in option coverage.
+[Numeric-release comparison gate](examples/TORCH-VERSION-GATE.md): independently check conflicting runtime version decisions before trusting a compatibility result.
 
 Look for `"trial_ok": true`, `"all_receipts_exercised": true` and `"verdict_count": 17`.
 Six receipt groups use invented files only, with no network or third-party dependencies.

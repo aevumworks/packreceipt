@@ -1,0 +1,18 @@
+{
+  "by_representation": {
+    "string": 10,
+    "tuple": 12,
+    "version": 12
+  },
+  "comparisons": 72,
+  "contradictions": 34,
+  "control_matches": true,
+  "mismatches": 34,
+  "profile": "release",
+  "rows_sha256": "050c019be64d1c104c905c6499f3d57b6308a6901e2850eeeb1ce4f5eab0b476",
+  "source_sha256": {
+    "_structures.py": "ab77953666d62461bf4b40e2b7f4b7028f2a42acffe4f6135c500a0597b9cabe",
+    "torch_version.py": "321797843af8af43b49833bf11ac73eef60b9741d15abf219d07223e0c7842e2",
+    "version.py": "5e34412cd2b5ed430380b78ff141e7ab0898dd37528b4df1150511b5e736d750"
+  }
+}
