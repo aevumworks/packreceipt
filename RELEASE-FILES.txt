@@ -130,6 +130,7 @@ examples/gltf-resource-observed.json
 examples/gltf-triangle-observed.json
 examples/gltf-variant-observed.json
 examples/gltf_cubic_translation_replay.mjs
+examples/gltf_cubic_translation_retime.py
 examples/gltf_cubic_translation_review.py
 examples/gltf_default_scene_replay.mjs
 examples/gltf_morph_pose_replay.mjs

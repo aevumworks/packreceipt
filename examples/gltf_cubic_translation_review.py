@@ -6,6 +6,10 @@ from packreceipt.gltf_triangle_review import unique,reject_constant,integer,keys
 
 def load(path,pin=None):
     with Path(path).open('rb') as f:raw=f.read(LIMIT+1)
+    return parse(raw,pin)
+
+
+def parse(raw,pin=None):
     if not 28<=len(raw)<=LIMIT or struct.unpack_from('<4sII',raw)!=(b'glTF',2,len(raw)):raise ValueError('bounded GLB2 required')
     if pin is not None and hashlib.sha256(raw).hexdigest()!=pin:raise ValueError('approved source digest mismatch')
     n,t=struct.unpack_from('<II',raw,12)
