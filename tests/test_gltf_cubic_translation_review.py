@@ -42,6 +42,47 @@ class CubicControls(unittest.TestCase):
             received.write_bytes(exact.stdout)
             self.assertTrue(review(source,received,pin,[0,2,3],1e-6)["matches"])
             self.assertEqual(source.read_bytes(),raw)
+
+            published=Path(td)/"new-candidate.glb"
+            report=subprocess.run(cmd+["--out",str(published)],capture_output=True)
+            self.assertEqual(report.returncode,0,report.stderr)
+            self.assertEqual(published.read_bytes(),exact.stdout)
+            self.assertEqual(json.loads(report.stdout)["sha256"],hashlib.sha256(exact.stdout).hexdigest())
+            for existing in (source,published,received):
+                before=existing.read_bytes()
+                refused=subprocess.run(cmd+["--out",str(existing)],capture_output=True)
+                self.assertEqual((refused.returncode,refused.stdout),(2,b""))
+                self.assertEqual(existing.read_bytes(),before)
+            self.assertFalse(list(Path(td).glob(".retime-*")))
             cmd[-3]="[0,0,3]"
+
             bad=subprocess.run(cmd,capture_output=True)
             self.assertEqual((bad.returncode,bad.stdout),(2,b""))
+            absent=Path(td)/"absent.glb"
+            bad_out=subprocess.run(cmd+["--out",str(absent)],capture_output=True)
+            self.assertEqual((bad_out.returncode,bad_out.stdout),(2,b""))
+            self.assertFalse(absent.exists())
+            self.assertFalse(list(Path(td).glob(".retime-*")))
+
+    def test_new_output_race_and_unsupported_link(self):
+        import os,tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from examples.gltf_cubic_translation_retime import publish_new
+        with tempfile.TemporaryDirectory() as td:
+            dest=Path(td)/"candidate.glb"
+            original_link=os.link
+            def competing_link(staged, path):
+                Path(path).write_bytes(b"competing output")
+                return original_link(staged,path)
+            with patch("examples.gltf_cubic_translation_retime.os.link",side_effect=competing_link):
+                with self.assertRaises(FileExistsError):
+                    publish_new(dest,b"proposed")
+            self.assertEqual(dest.read_bytes(),b"competing output")
+            self.assertFalse(list(Path(td).glob(".retime-*")))
+            absent=Path(td)/"unsupported.glb"
+            with patch("examples.gltf_cubic_translation_retime.os.link",side_effect=OSError("not supported")):
+                with self.assertRaises(OSError):
+                    publish_new(absent,b"proposed")
+            self.assertFalse(absent.exists())
+            self.assertFalse(list(Path(td).glob(".retime-*")))

@@ -24,15 +24,20 @@ Before emitting any bytes it re-parses the result and checks all Bézier
 control points against the original. An overly small interval, unrepresentable
 time, wrong source digest or rounding beyond the tolerance is refused.
 
-In a binary-preserving shell, choose a **new** output filename:
+Choose a **new** output filename (no shell redirection needed):
 
 ```sh
-python -B -m examples.gltf_cubic_translation_retime approved.glb --require-approved-sha256 HEX --expected-times '[0,2,3]' --tolerance 0.000001 > candidate.glb
+python -B -m examples.gltf_cubic_translation_retime approved.glb --require-approved-sha256 HEX --expected-times '[0,2,3]' --tolerance 0.000001 --out candidate.glb
 python -B -m examples.gltf_cubic_translation_review approved.glb candidate.glb --require-approved-sha256 HEX --expected-times '[0,2,3]' --tolerance 0.000001
 ```
 
-The converter writes only stdout after successful validation; never
-redirect it to an existing or approved input file. Its supported scope is
+With `--out`, the converter stages complete validated bytes in the same
+local directory, then installs a new name using a no-clobber hard link.
+An existing destination or unsupported filesystem is refused; no existing
+source or candidate is replaced. It reports the output digest, and removes
+its temporary name. Without `--out`, it emits only binary stdout; never
+redirect that stream to an existing or approved input file. This is not a
+guarantee of crash durability or preservation of external filesystem state. Its supported scope is
 the same single translation-only node and packed cubic track as above.
 It is not a general scene editor and does not preserve velocity continuity
 under nonuniform retiming. Source-tree native replay now requires the

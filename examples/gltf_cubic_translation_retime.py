@@ -3,9 +3,11 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import struct
 import sys
+import tempfile
 from examples.gltf_cubic_translation_review import controls, parse, LIMIT
 
 
@@ -53,12 +55,30 @@ def retime(raw, pin, target_times, tolerance):
     return result
 
 
+
+def publish_new(destination, data):
+    """Stage complete local bytes then install a new name without clobbering."""
+    path = Path(destination)
+    fd, staged = tempfile.mkstemp(prefix=".retime-", dir=path.parent)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        # A hard-link installation refuses an existing destination, including
+        # a concurrent creator; temporary and final names share one filesystem.
+        os.link(staged, path)
+    finally:
+        os.unlink(staged)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("approved",type=Path)
     p.add_argument("--require-approved-sha256",required=True)
     p.add_argument("--expected-times",required=True)
     p.add_argument("--tolerance",type=float,required=True)
+    p.add_argument("--out",type=Path,help="publish a new local file without replacing any existing path")
     a=p.parse_args()
     try:
         with a.approved.open("rb") as inp:
@@ -66,9 +86,14 @@ def main():
         if hashlib.sha256(raw).hexdigest()!=a.require_approved_sha256:
             raise ValueError("approved pin")
         result=retime(raw,a.require_approved_sha256,json.loads(a.expected_times),a.tolerance)
+        if a.out is not None:
+            publish_new(a.out,result)
     except (OSError,ValueError,KeyError,TypeError,IndexError,OverflowError,struct.error,RecursionError):
         p.exit(2,"retime evidence unavailable\n")
-    sys.stdout.buffer.write(result)
+    if a.out is None:
+        sys.stdout.buffer.write(result)
+    else:
+        print(json.dumps({"published":True,"sha256":hashlib.sha256(result).hexdigest(),"bytes":len(result)},sort_keys=True))
     return 0
 
 
