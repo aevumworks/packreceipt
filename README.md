@@ -81,3 +81,7 @@ Open the generated HTML locally. Exit 0 means agreement, 1 means differences, 2 
 **[Full research reference, examples and limitations](REFERENCE.md)** · [中文完整参考](REFERENCE.zh-CN.md) · [Validation](docs/VALIDATION.md) · [License](LICENSE)
 
 This is the development source. The old published v0.1.0 does not include all newer commands. See the full reference for exact version, scope, and native replay evidence.
+
+## Windows executable version declarations
+
+[Read-only version resource review](examples/PE-VERSION-RESOURCE-REVIEW.md) distinguishes absence from declared version strings and fixed tuples on trusted, pinned PE files without executing them. Optional pefile dependency.

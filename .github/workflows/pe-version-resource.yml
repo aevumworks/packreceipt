@@ -1,0 +1,28 @@
+name: Native PE version declarations
+on:
+  push:
+    paths: ['.github/workflows/pe-version-resource.yml','examples/pe_version*.py','examples/pe-version-resource-observed.json','examples/PE-VERSION-RESOURCE-REVIEW.md','tests/test_pe_version_resource_replay.py','RELEASE-FILES.txt']
+  pull_request:
+    paths: ['.github/workflows/pe-version-resource.yml','examples/pe_version*.py','examples/pe-version-resource-observed.json','examples/PE-VERSION-RESOURCE-REVIEW.md','tests/test_pe_version_resource_replay.py','RELEASE-FILES.txt']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest tests.test_pe_version_resource_replay
+      - run: python -m pip install pefile==2024.8.26
+      - run: |
+          mkdir -p trusted-artifacts
+          python -m pip download --no-deps --only-binary=:all: --platform win_amd64 --dest trusted-artifacts uv==0.13.15
+          python -m pip download --no-deps --only-binary=:all: --platform win_amd64 --dest trusted-artifacts uv==0.14.0
+          curl -fsSL --max-time 60 https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip -o trusted-artifacts/python-3.12.10-embed-amd64.zip
+          python -B -m examples.pe_version_resource_replay trusted-artifacts > actual.json
+          python -c "import json; assert json.load(open('actual.json'))==json.load(open('examples/pe-version-resource-observed.json'))"

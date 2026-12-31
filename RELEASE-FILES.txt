@@ -50,6 +50,7 @@ examples/ONNX-INTERFACE-REVIEW.md
 examples/ONNX-KERNEL-DTYPE-REVIEW.md
 examples/PADDED-TOKEN-REVIEW.md
 examples/PDF-ATTACHMENT-HANDOFF.md
+examples/PE-VERSION-RESOURCE-REVIEW.md
 examples/PIP-INTENT-REVIEW.md
 examples/PIP-ORIGIN-REVIEW.md
 examples/PIP-PLAN-REVIEW.md
@@ -213,6 +214,9 @@ examples/padded-token-capture-example.json
 examples/padded-token-capture-wrong-mask.json
 examples/padded-token-wrong-mask.json
 examples/pdf_attachment_handoff.py
+examples/pe-version-resource-observed.json
+examples/pe_version_resource_replay.py
+examples/pe_version_review.py
 examples/pip-intent-lock-observed.json
 examples/pip-intent-observed.json
 examples/pip-lock-observed.json
@@ -496,6 +500,7 @@ tests/test_packaged_chat_token_review.py
 tests/test_packaged_wheel_review.py
 tests/test_packreceipt.py
 tests/test_padded_token_receipt.py
+tests/test_pe_version_resource_replay.py
 tests/test_pip_intent_review.py
 tests/test_pip_origin_review.py
 tests/test_pip_plan_library_replay.py
