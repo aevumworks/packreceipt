@@ -3,6 +3,7 @@ import ast
 import contextlib
 import io
 import json
+import os
 import re
 import sqlite3
 from pathlib import Path
@@ -64,6 +65,29 @@ class FirstUse(unittest.TestCase):
         self.assertIn("future-check",command_guide({"future-check":"New registered command."}))
         for name in names:
             self.assertIn("--help",help_text([name,"--help"]))
+
+    def test_grouped_help_respects_narrow_terminal(self):
+        tree=ast.parse((ROOT/"packreceipt"/"__main__.py").read_text(encoding="utf-8"))
+        expected={node.args[0].value for node in ast.walk(tree)
+                  if isinstance(node,ast.Call) and isinstance(node.func,ast.Name)
+                  and node.func.id=="add_command" and node.args and isinstance(node.args[0],ast.Constant)}
+        previous=None
+        for width in (40, 48, 60, 80, 100, 120):
+            with self.subTest(width=width):
+                env={**os.environ,"COLUMNS":str(width)}
+                result=subprocess.run([sys.executable,"-S","-B","-m","packreceipt","--help"],
+                                      cwd=ROOT,env=env,capture_output=True,check=True,text=True,timeout=20)
+                body=result.stdout
+                self.assertTrue(all(len(line)<=width for line in body.splitlines()))
+                guide=body[body.index("Folder deliveries:"):]
+                rows=re.findall(r"(?m)^  ([a-z][a-z0-9-]+)(?:  |$)",guide)
+                self.assertEqual(set(rows),expected)
+                self.assertEqual(len(rows),len(expected))
+                self.assertIn("  python -m packreceipt demo\n",body)
+                self.assertIn("  python -m packreceipt COMMAND --help\n",body)
+                words=guide.split()
+                if previous is not None:self.assertEqual(words,previous)
+                previous=words
 
     def test_all_supported_receipts_without_site_packages(self):
         result=subprocess.run([sys.executable,"-S","-B","-m","examples.try_receipts"],

@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 from pathlib import Path
 import sys
 import tempfile
@@ -123,7 +124,11 @@ def demo() -> int:
         return 0 if demo_ok else 1
 
 
-def command_guide(entries: dict[str, str]) -> str:
+def help_width() -> int:
+    return max(24, min(88, shutil.get_terminal_size().columns - 2))
+
+
+def command_guide(entries: dict[str, str], *, width: int | None = None) -> str:
     """Group the actual registered commands without duplicating their names."""
     groups = {
         "Folder deliveries": [],
@@ -147,21 +152,26 @@ def command_guide(entries: dict[str, str]) -> str:
         else:
             group = "Other artifact checks"
         groups[group].append((name, description))
-    lines = ["First run (invented files, no installation): python -m packreceipt demo",
-             "For a command's arguments: python -m packreceipt COMMAND --help"]
+    # Match argparse's terminal margin, with a readable cap for wide displays.
+    width = help_width() if width is None else max(24, min(88, width))
+    lines = textwrap.wrap("First run (invented files, no installation):", width=width)
+    # Keep example commands intact so they remain directly copyable.
+    lines.extend(("  python -m packreceipt demo", "For a command's arguments:",
+                  "  python -m packreceipt COMMAND --help"))
     for group, choices in groups.items():
         if not choices:
             continue
         lines.extend(("", group + ":"))
         for name, description in choices:
-            lines.extend(textwrap.wrap(name + "  " + description, width=88,
+            lines.extend(textwrap.wrap(name + "  " + description, width=width,
                                       initial_indent="  ", subsequent_indent="    ",
                                       break_long_words=False, break_on_hyphens=False))
     return "\n".join(lines)
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Local delivery-folder receipts and readable comparison reports.",
+    parser = argparse.ArgumentParser(description=textwrap.fill(
+        "Local delivery-folder receipts and readable comparison reports.", width=help_width()),
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--version", action="version", version=f"PackReceipt {__version__}")
     sub = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
