@@ -1,0 +1,28 @@
+name: Native wheel header profile
+on:
+  push:
+    paths: ['packreceipt/wheel_header_profile.py','examples/wheel_header_profile_replay.py','examples/wheel-header-*-summary.json','tests/test_wheel_header_profile.py','.github/workflows/wheel-header-profile.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '26.3'
+            capture: '263'
+          - version: '26.4'
+            capture: '264'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install packaging==${{ matrix.version }}
+      - run: python -S -B -m unittest discover -s tests -p test_wheel_header_profile.py
+      - run: python -B -m examples.wheel_header_profile_replay --summary > actual.json && cmp actual.json examples/wheel-header-${{ matrix.capture }}-summary.json

@@ -1,0 +1,13 @@
+{
+  "cases": 72,
+  "native_rejected": 16,
+  "native_rejected_by_field": {
+    "Dynamic": 4,
+    "Metadata-Version": 4,
+    "Name": 4,
+    "Provides-Extra": 4
+  },
+  "packaging": "26.4",
+  "profile_rejected": 48,
+  "rows_sha256": "0c8cf32525f5b97a99df7fba57b3fc82d67423b74d4a9001983da439b666edaa"
+}

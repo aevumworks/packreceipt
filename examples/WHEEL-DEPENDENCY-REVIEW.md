@@ -73,3 +73,5 @@ python -B -m examples.public_wheel_dependency_replay /path/to/pinned-wheels
 
 [Observed calibration](public-wheel-dependency-observed.json). No wheel
 code execution or download is performed by this command.
+
+[Wheel header profile](WHEEL-HEADER-PROFILE.md) separates raw metadata house style from the packaging parser result.
