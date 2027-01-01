@@ -1,9 +1,9 @@
 name: Research delivery integration
 on:
   push:
-    paths: ['examples/research_delivery*.py','examples/research_sources/**','examples/research-delivery-observed.json','examples/RESEARCH-DELIVERY-GATE.md','packreceipt/core.py','.github/workflows/research-delivery.yml']
+    paths: ['examples/research_delivery*.py','examples/research_sources/**','tests/test_research_delivery_report.py','examples/research-delivery-observed.json','examples/RESEARCH-DELIVERY-GATE.md','packreceipt/core.py','.github/workflows/research-delivery.yml']
   pull_request:
-    paths: ['examples/research_delivery*.py','examples/research_sources/**','examples/research-delivery-observed.json','examples/RESEARCH-DELIVERY-GATE.md','packreceipt/core.py','.github/workflows/research-delivery.yml']
+    paths: ['examples/research_delivery*.py','examples/research_sources/**','tests/test_research_delivery_report.py','examples/research-delivery-observed.json','examples/RESEARCH-DELIVERY-GATE.md','packreceipt/core.py','.github/workflows/research-delivery.yml']
 permissions:
   contents: read
 jobs:
@@ -24,3 +24,4 @@ jobs:
           cmp "$RUNNER_TEMP/resample_block_receipt.py" examples/research_sources/resample_block_receipt.py
           python -S -B -m examples.research_delivery_trial > actual.json
           cmp actual.json examples/research-delivery-observed.json
+          python -S -B -m unittest discover -s tests -p test_research_delivery_report.py -v

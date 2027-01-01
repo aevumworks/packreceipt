@@ -1,6 +1,7 @@
 """Read-only combined research-delivery check with independently pinned inputs."""
 import argparse
 import hashlib
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -72,18 +73,60 @@ def verify(contract_bytes,pin,root,cue,rank):
     return {"schema":"research-delivery-gate-v1","accepted":all(gates.values()),"gates":gates,
             "notebook":nb_result,"draw_blocks":draw_result}
 
+GATE_LABELS={
+    "approved_roster":"Approved artifact roster",
+    "received_roster":"Received artifact roster",
+    "delivery_matches":"Exact delivery bytes",
+    "notebook_evidence_matches":"Notebook output provenance",
+    "draw_blocks_distinct":"Distinct resampling blocks",
+}
+STATUS_LABELS={"match":"Match","missing":"Missing","input_changed":"Input changed",
+               "output_changed":"Output changed","upstream_unverified":"Upstream unverified"}
+
+def render_html(result):
+    """Self-contained, printable view of the same bounded JSON verdict."""
+    count=sum(result["gates"].values())
+    esc=lambda value:escape(str(value),quote=True)
+    def tag(ok):
+        return '<span class="tag '+("pass" if ok else "fail")+'">'+("Match" if ok else "Review")+'</span>'
+    gates="".join('<li><span>'+esc(GATE_LABELS[key])+'</span>'+tag(result["gates"][key])+'</li>' for key in GATE_LABELS)
+    n=result["notebook"]
+    notebook=('<p class="muted">Notebook evidence unavailable.</p>' if n is None else
+        '<ul class="rows">'+''.join('<li><code>'+esc(row["id"])+'</code><span>'+esc(STATUS_LABELS.get(row["status"],"Unknown"))+'</span></li>' for row in n["cells"])+'</ul>')
+    d=result["draw_blocks"]
+    if d is None:
+        draws='<p class="muted">Resampling evidence unavailable.</p>'
+    else:
+        draws='<p class="stat">'+esc(d["distinct_verified_block_count"])+' / '+esc(d["expected_worker_count"])+'<span>distinct verified worker blocks</span></p>'
+        for title,items in (("Missing workers",d["missing_workers"]),("Mismatched workers",d["mismatched_workers"]),("Repeated full blocks",[" · ".join(group) for group in d["duplicate_full_blocks"]])):
+            if items:draws+='<h3>'+title+'</h3><ul class="rows">'+''.join('<li><code>'+esc(item)+'</code></li>' for item in items)+'</ul>'
+    state="Accepted" if result["accepted"] else "Review required"
+    palette="pass" if result["accepted"] else "fail"
+    return """<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research delivery receipt</title><style>
+:root{color-scheme:light;--ink:#192a35;--muted:#566b78;--line:#dce5e8;--paper:#fff;--pass:#12634b;--fail:#9a4826}
+*{box-sizing:border-box}body{margin:0;background:#edf2f4;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:930px;margin:0 auto;padding:40px 22px 60px}
+header{padding:30px 32px;background:#172e3c;color:white;border-radius:14px}header p{color:#c7dbe2;margin:4px 0}h1{font-size:clamp(24px,4vw,36px);line-height:1.2;letter-spacing:-.03em;margin:6px 0 18px}h2{font-size:19px;margin:0 0 12px}h3{font-size:14px;margin:14px 0 4px}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase}.tag{display:inline-block;border-radius:7px;font-weight:650;font-size:13px;padding:4px 10px;white-space:nowrap}.pass{color:var(--pass);background:#e3f4eb}.fail{color:var(--fail);background:#fff0e6}.card{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:22px;margin-top:16px;min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rows{list-style:none;padding:0;margin:0}.rows li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.rows li:last-child{border:0}.rows code{overflow-wrap:anywhere;font-size:13px}.muted,footer{color:var(--muted)}.stat{font-size:34px;letter-spacing:-.04em;line-height:1.3;margin:4px 0 12px}.stat span{display:block;font-size:13px;letter-spacing:0;color:var(--muted)}footer{font-size:13px;margin:20px 4px}@media(max-width:640px){main{padding:16px 12px 30px}.grid{grid-template-columns:1fr}header{padding:24px}.card{padding:16px}.rows li{align-items:flex-start}}@media print{body{background:white}main{padding:0}header{background:white;color:var(--ink);border:1px solid var(--line)}header p{color:var(--muted)}.card{break-inside:avoid}.grid{display:block}}
+</style><main><header><p class="eyebrow">PackReceipt · CueTax · RankLineage</p><h1>Research delivery receipt</h1>"""+'<span class="tag '+palette+'">'+state+'</span><p>'+str(count)+''' of 5 declared gates match</p></header>
+<section class="card"><h2>Acceptance gates</h2><ul class="rows">'''+gates+'''</ul></section>
+<div class="grid"><section class="card"><h2>Notebook evidence</h2>'''+notebook+'''</section>
+<section class="card"><h2>Resampling evidence</h2>'''+draws+'''</section></div>
+<footer>Declared evidence only. This report does not establish statistical independence, scientific correctness, authenticity or model quality. A failed gate requires review; it never authorizes a retry or overwrite.</footer></main></html>'''
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("contract",type=Path);p.add_argument("candidate",type=Path)
     p.add_argument("--require-contract-sha256",required=True)
     p.add_argument("--cue-source",type=Path,default=CUE_SOURCE)
     p.add_argument("--rank-source",type=Path,default=RANK_SOURCE)
+    p.add_argument("--format",choices=("json","html"),default="json")
     a=p.parse_args()
     try:
         cue=pinned_module(a.cue_source,CUE_SHA,"pinned_notebook_receipt")
         rank=pinned_module(a.rank_source,RANK_SHA,"pinned_resample_receipt")
         result=verify(bounded(a.contract,32*1024*1024),a.require_contract_sha256,a.candidate,cue,rank)
     except (ValueError,TypeError,AttributeError,OSError,RecursionError,KeyError) as e:p.error(str(e))
-    print(json.dumps(result,ensure_ascii=False,indent=2))
+    print(render_html(result) if a.format=="html" else json.dumps(result,ensure_ascii=False,indent=2))
     return 0 if result["accepted"] else 1
 if __name__=="__main__":raise SystemExit(main())

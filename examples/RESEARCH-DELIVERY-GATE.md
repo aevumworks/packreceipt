@@ -52,3 +52,7 @@ research files. It never uploads or modifies a candidate.
 
 To supply separately downloaded copies instead of the bundled snapshots, use
 `--cue-source PATH --rank-source PATH`. The same exact hash checks apply.
+
+## Printable receipt
+
+Append `--format html` to the same gate command and redirect stdout to a **new file outside the candidate directory**, for example `> review.html`. Open that file locally to see the five acceptance gates and notebook/worker evidence. JSON remains the default; both formats return the same exit code. The report contains only bounded verdict information, not cell source, output text or sample arrays. No external scripts, fonts or network resources.

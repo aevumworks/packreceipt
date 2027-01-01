@@ -547,6 +547,7 @@ tests/test_release_set_review.py
 tests/test_report_browser_observation.py
 tests/test_report_search.py
 tests/test_repro_build.py
+tests/test_research_delivery_report.py
 tests/test_safetensors_shard_review.py
 tests/test_sqlite_fk_review.py
 tests/test_sqlite_rowid_review.py
