@@ -1,0 +1,30 @@
+name: Native Poetry optional-extra roster
+on:
+  push:
+    paths: ['examples/poetry_extra_roster*.py','examples/test_poetry_extra_roster.py','examples/poetry-extra-*-observed.json','examples/POETRY-EXTRA-ROSTER.md','.github/workflows/poetry-extra-roster.yml']
+  pull_request:
+    paths: ['examples/poetry_extra_roster*.py','examples/test_poetry_extra_roster.py','examples/poetry-extra-*-observed.json','examples/POETRY-EXTRA-ROSTER.md','.github/workflows/poetry-extra-roster.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '2.4.3', capture: '243'}
+          - {version: '2.5.4', capture: '254'}
+    defaults:
+      run:
+        working-directory: examples
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_poetry_extra_roster
+      - run: python -m pip install poetry==${{ matrix.version }}
+      - run: python -B poetry_extra_roster_native.py > actual.json && cmp actual.json poetry-extra-${{ matrix.capture }}-observed.json

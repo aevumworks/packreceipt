@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "after_add": {
+        "locked_members": {
+          "dev-tools": [
+            "fixturefirst",
+            "fixturelater"
+          ]
+        },
+        "matched": true,
+        "rows": [
+          {
+            "declared_spellings": [
+              "dev_tools"
+            ],
+            "extra": "dev-tools",
+            "locked_spellings": [
+              "dev-tools"
+            ],
+            "matched": true,
+            "missing": [],
+            "unexpected": []
+          }
+        ]
+      },
+      "after_lock": {
+        "locked_members": {
+          "dev-tools": [
+            "fixturefirst",
+            "fixturelater"
+          ]
+        },
+        "matched": true,
+        "rows": [
+          {
+            "declared_spellings": [
+              "dev_tools"
+            ],
+            "extra": "dev-tools",
+            "locked_spellings": [
+              "dev-tools"
+            ],
+            "matched": true,
+            "missing": [],
+            "unexpected": []
+          }
+        ]
+      },
+      "requested": "dev_tools"
+    },
+    {
+      "after_add": {
+        "locked_members": {
+          "dev-tools": [
+            "fixturefirst",
+            "fixturelater"
+          ]
+        },
+        "matched": false,
+        "rows": [
+          {
+            "declared_spellings": [
+              "dev-tools",
+              "dev_tools"
+            ],
+            "extra": "dev-tools",
+            "locked_spellings": [
+              "dev-tools"
+            ],
+            "matched": false,
+            "missing": [],
+            "unexpected": []
+          }
+        ]
+      },
+      "after_lock": {
+        "locked_members": {
+          "dev-tools": [
+            "fixturelater"
+          ]
+        },
+        "matched": false,
+        "rows": [
+          {
+            "declared_spellings": [
+              "dev-tools",
+              "dev_tools"
+            ],
+            "extra": "dev-tools",
+            "locked_spellings": [
+              "dev-tools"
+            ],
+            "matched": false,
+            "missing": [
+              "fixturefirst"
+            ],
+            "unexpected": []
+          }
+        ]
+      },
+      "requested": "dev-tools"
+    },
+    {
+      "after_add": {
+        "locked_members": {
+          "dev-tools": [
+            "fixturefirst",
+            "fixturelater"
+          ]
+        },
+        "matched": false,
+        "rows": [
+          {
+            "declared_spellings": [
+              "DEV_TOOLS",
+              "dev_tools"
+            ],
+            "extra": "dev-tools",
+            "locked_spellings": [
+              "dev-tools"
+            ],
+            "matched": false,
+            "missing": [],
+            "unexpected": []
+          }
+        ]
+      },
+      "after_lock": {
+        "locked_members": {
+          "dev-tools": [
+            "fixturelater"
+          ]
+        },
+        "matched": false,
+        "rows": [
+          {
+            "declared_spellings": [
+              "DEV_TOOLS",
+              "dev_tools"
+            ],
+            "extra": "dev-tools",
+            "locked_spellings": [
+              "dev-tools"
+            ],
+            "matched": false,
+            "missing": [
+              "fixturefirst"
+            ],
+            "unexpected": []
+          }
+        ]
+      },
+      "requested": "DEV_TOOLS"
+    },
+    {
+      "after_add": {
+        "locked_members": {
+          "dev-tools": [
+            "fixturefirst",
+            "fixturelater"
+          ]
+        },
+        "matched": false,
+        "rows": [
+          {
+            "declared_spellings": [
+              "dev.tools",
+              "dev_tools"
+            ],
+            "extra": "dev-tools",
+            "locked_spellings": [
+              "dev-tools"
+            ],
+            "matched": false,
+            "missing": [],
+            "unexpected": []
+          }
+        ]
+      },
+      "after_lock": {
+        "locked_members": {
+          "dev-tools": [
+            "fixturelater"
+          ]
+        },
+        "matched": false,
+        "rows": [
+          {
+            "declared_spellings": [
+              "dev.tools",
+              "dev_tools"
+            ],
+            "extra": "dev-tools",
+            "locked_spellings": [
+              "dev-tools"
+            ],
+            "matched": false,
+            "missing": [
+              "fixturefirst"
+            ],
+            "unexpected": []
+          }
+        ]
+      },
+      "requested": "dev.tools"
+    }
+  ],
+  "poetry": "2.4.3"
+}

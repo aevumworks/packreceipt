@@ -59,6 +59,7 @@ examples/PE-VERSION-RESOURCE-REVIEW.md
 examples/PIP-INTENT-REVIEW.md
 examples/PIP-ORIGIN-REVIEW.md
 examples/PIP-PLAN-REVIEW.md
+examples/POETRY-EXTRA-ROSTER.md
 examples/PREVIEW-CAPABILITIES.md
 examples/PROMPT-CONTRACT-REPLAY.md
 examples/PUBLIC-SAFETENSORS-HEADER-REVIEW.md
@@ -263,6 +264,10 @@ examples/pip_plan_library_replay.py
 examples/pip_plan_order_replay.py
 examples/pip_plan_replay.py
 examples/pip_wheelhouse_replay.py
+examples/poetry-extra-243-observed.json
+examples/poetry-extra-254-observed.json
+examples/poetry_extra_roster.py
+examples/poetry_extra_roster_native.py
 examples/preview_capability_replay.py
 examples/project_recovery_roster.py
 examples/public-box-resource-observed.json
@@ -339,6 +344,7 @@ examples/supplement_receipt.py
 examples/svg_image_manifest_review.py
 examples/tar_manifest_review.py
 examples/test_git_object_lock_review.py
+examples/test_poetry_extra_roster.py
 examples/test_script_metadata_lock_review.py
 examples/tokenizer-capability-0222-capture.json
 examples/tokenizer-capability-0222-observed.json
