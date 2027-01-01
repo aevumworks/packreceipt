@@ -313,6 +313,8 @@ def main(argv: list[str] | None = None) -> int:
     add_shards_arguments(add_command("gguf-shard-review",help="Review numbered GGUF shards and optional approved hashes."))
     from .model_input_review import add_arguments as model_input_args
     model_input_args(add_command("model-input-review",help="Check pinned local shard ownership and saved runtime evidence together."))
+    from .compose_storage_review import add_arguments as compose_storage_args
+    compose_storage_args(add_command("compose-storage-review",help="Compare pinned saved Compose storage declarations."))
     st_index=add_command("safetensors-index-review",help="Verify exact tensor-to-shard ownership from local headers and a pinned index.")
     st_index.add_argument("index",type=Path)
     st_index.add_argument("--shard",type=Path,action="append",required=True)
@@ -491,6 +493,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "gltf-triangle-review":
             from .gltf_triangle_review import run
             return run(args.approved,args.received,args.require_approved_sha256,default_morph_pose=args.default_morph_pose)
+        if args.command == "compose-storage-review":
+            from .compose_storage_review import run
+            return run(args)
         if args.command == "model-input-review":
             from .model_input_review import run
             return run(args)

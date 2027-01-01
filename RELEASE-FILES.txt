@@ -13,6 +13,7 @@ examples/BROWSER-FOLDER-REVIEW.md
 examples/CANDIDATE-PREPARATION.md
 examples/CHAT-TOKEN-REVIEW.md
 examples/CHECKPOINT-DELIVERY-REPLAY.md
+examples/COMPOSE-STORAGE-REVIEW.md
 examples/CONTRACT-PIN-HANDOFF.md
 examples/DIRECTORY-REVIEW.md
 examples/EPUB-MIMETYPE-REPLAY.md
@@ -101,6 +102,8 @@ examples/browser_folder_replay.py
 examples/browser_folder_scope_replay.py
 examples/chat_token_review.py
 examples/checkpoint_delivery_replay.py
+examples/compose-storage-observed.json
+examples/compose_storage_native_replay.py
 examples/contract_pin_handoff.py
 examples/create_demo.py
 examples/directory_review.py
@@ -426,6 +429,7 @@ examples/zip_unicode_name_replay.py
 packreceipt/__init__.py
 packreceipt/__main__.py
 packreceipt/chat_token_review.py
+packreceipt/compose_storage_review.py
 packreceipt/core.py
 packreceipt/generation_stop_review.py
 packreceipt/gguf_header_review.py
@@ -499,6 +503,7 @@ tests/test_archive_executable_receipt.py
 tests/test_bagit_scope_replay.py
 tests/test_chat_token_review.py
 tests/test_compact_report.py
+tests/test_compose_storage_review.py
 tests/test_directory_review.py
 tests/test_epub_mimetype_review.py
 tests/test_epub_navigation_review.py

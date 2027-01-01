@@ -1,0 +1,26 @@
+name: Native Compose storage declaration receipt
+on:
+  push:
+    paths: ['.github/workflows/compose-storage-review.yml','packreceipt/compose_storage_review.py','packreceipt/__main__.py','tests/test_compose_storage_review.py','examples/compose_storage_native_replay.py','examples/compose-storage-observed.json','examples/COMPOSE-STORAGE-REVIEW.md']
+  pull_request:
+    paths: ['.github/workflows/compose-storage-review.yml','packreceipt/compose_storage_review.py','packreceipt/__main__.py','tests/test_compose_storage_review.py','examples/compose_storage_native_replay.py','examples/compose-storage-observed.json','examples/COMPOSE-STORAGE-REVIEW.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest discover -s tests -p test_compose_storage_review.py
+      - run: |
+          curl -fsSL --retry 2 --max-time 60 --max-filesize 134217728 https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64 -o "$RUNNER_TEMP/docker-compose"
+          echo "cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359  $RUNNER_TEMP/docker-compose" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/docker-compose"
+          python -S -B -m examples.compose_storage_native_replay "$RUNNER_TEMP/docker-compose" > actual.json
+          cmp actual.json examples/compose-storage-observed.json
