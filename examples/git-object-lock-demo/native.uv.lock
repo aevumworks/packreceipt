@@ -1,0 +1,19 @@
+version = 1
+revision = 5
+requires-python = ">=3.10"
+
+[[package]]
+name = "format-client"
+version = "1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "local-format-probe" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "local-format-probe", git = "file:///tmp/gitfmt1120/source-sha1" }]
+
+[[package]]
+name = "local-format-probe"
+version = "1.0"
+source = { git = "file:///tmp/gitfmt1120/source-sha1#2ac98b6d31c24dde4bb8efca0d56c03e1c64af9d" }

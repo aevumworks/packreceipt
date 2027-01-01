@@ -26,6 +26,7 @@ examples/GEMINI-EXTENSION-IDENTITY-REVIEW.md
 examples/GENERATION-STOP-REVIEW.md
 examples/GGUF-HEADER-REVIEW.md
 examples/GGUF-SHARD-REVIEW.md
+examples/GIT-OBJECT-LOCK-REVIEW.md
 examples/GITLINK-ARCHIVE-REPLAY.md
 examples/GLTF-CUBIC-TRANSLATION-REVIEW.md
 examples/GLTF-DEFAULT-SCENE-REPLAY.md
@@ -131,6 +132,12 @@ examples/generation_stop_review.py
 examples/gguf_header_review.py
 examples/gguf_shards_native.py
 examples/gguf_token_binding_review.py
+examples/git-object-lock-01315-observed.json
+examples/git-object-lock-0140-observed.json
+examples/git-object-lock-demo/approved.json
+examples/git-object-lock-demo/native.uv.lock
+examples/git_object_lock_native.py
+examples/git_object_lock_review.py
 examples/git_tree_zip_review.py
 examples/glb-resource-observed.json
 examples/gltf-cubic-0.182.0-observed.json
@@ -330,6 +337,7 @@ examples/subtitle_delivery_handoff.py
 examples/supplement_receipt.py
 examples/svg_image_manifest_review.py
 examples/tar_manifest_review.py
+examples/test_git_object_lock_review.py
 examples/test_script_metadata_lock_review.py
 examples/tokenizer-capability-0222-capture.json
 examples/tokenizer-capability-0222-observed.json

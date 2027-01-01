@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "algorithm_mismatch": false,
+      "format": "sha1",
+      "lock_exists": true,
+      "lock_matches": true,
+      "mode": "head",
+      "native_git_clone_matches": true,
+      "revision_length": 40,
+      "uv_exit": 0
+    },
+    {
+      "algorithm_mismatch": false,
+      "format": "sha1",
+      "lock_exists": true,
+      "lock_matches": true,
+      "mode": "revision",
+      "native_git_clone_matches": true,
+      "revision_length": 40,
+      "uv_exit": 0
+    },
+    {
+      "algorithm_mismatch": true,
+      "format": "sha256",
+      "lock_exists": false,
+      "lock_matches": false,
+      "mode": "head",
+      "native_git_clone_matches": true,
+      "revision_length": 64,
+      "uv_exit": 1
+    },
+    {
+      "algorithm_mismatch": true,
+      "format": "sha256",
+      "lock_exists": false,
+      "lock_matches": false,
+      "mode": "revision",
+      "native_git_clone_matches": true,
+      "revision_length": 64,
+      "uv_exit": 1
+    }
+  ],
+  "uv": "0.13.15"
+}

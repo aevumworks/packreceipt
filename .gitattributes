@@ -34,3 +34,6 @@ examples/uv-version-suffix-approved.json -text
 
 # Companion Python sources and license notices are immutable byte-pinned snapshots.
 /examples/research_sources/* -text
+
+/examples/git-object-lock-demo/* -text
+/examples/git-object-lock-*-observed.json -text
