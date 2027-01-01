@@ -61,6 +61,7 @@ examples/PROMPT-CONTRACT-REPLAY.md
 examples/PUBLIC-SAFETENSORS-HEADER-REVIEW.md
 examples/RECOVERY-HANDOFF.md
 examples/RESEARCH-DELIVERY-GATE.md
+examples/SAFETENSORS-INDEX-REVIEW.md
 examples/SAFETENSORS-SHARD-REVIEW.md
 examples/SEARCH-REPLAY.md
 examples/SQLITE-FK-REVIEW.md
@@ -306,6 +307,8 @@ examples/research_sources/LICENSE-RankLineage
 examples/research_sources/README.md
 examples/research_sources/notebook_receipt.py
 examples/research_sources/resample_block_receipt.py
+examples/safetensors-index-observed.json
+examples/safetensors_native_replay.py
 examples/safetensors_shard_review.py
 examples/sqlite_fk_review.py
 examples/sqlite_rowid_review.py
@@ -445,6 +448,7 @@ packreceipt/portability.py
 packreceipt/report.css
 packreceipt/report.js
 packreceipt/report.py
+packreceipt/safetensors_index_review.py
 packreceipt/sqlite_fk_review.py
 packreceipt/tokenizer_capability.py
 packreceipt/tokenizer_roundtrip.py
@@ -556,6 +560,7 @@ tests/test_report_search.py
 tests/test_repro_build.py
 tests/test_research_delivery_report.py
 tests/test_research_result_binding.py
+tests/test_safetensors_index_review.py
 tests/test_safetensors_shard_review.py
 tests/test_sqlite_fk_review.py
 tests/test_sqlite_rowid_review.py

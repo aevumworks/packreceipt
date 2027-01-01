@@ -1,0 +1,296 @@
+{
+  "cases": [
+    {
+      "case": "correct",
+      "exit": 0,
+      "native_files_opened": [
+        {
+          "keys": [
+            "empty",
+            "first"
+          ],
+          "shard": "model-00001-of-00002.safetensors"
+        },
+        {
+          "keys": [
+            "scalar",
+            "second"
+          ],
+          "shard": "model-00002-of-00002.safetensors"
+        }
+      ],
+      "receipt": {
+        "declared_payload_bytes": 40,
+        "duplicate_tensor_keys": [],
+        "extra_shards": [],
+        "extra_tensor_keys": [],
+        "header_bytes_read": 256,
+        "index_payload_bytes": 40,
+        "matches": true,
+        "missing_shards": [],
+        "missing_tensor_keys": [],
+        "payload_bytes_read": 0,
+        "tensor_keys": 4,
+        "wrong_owner_keys": []
+      }
+    },
+    {
+      "case": "equal_size_swapped",
+      "exit": 1,
+      "native_files_opened": [
+        {
+          "keys": [
+            "empty",
+            "first"
+          ],
+          "shard": "model-00001-of-00002.safetensors"
+        },
+        {
+          "keys": [
+            "scalar",
+            "second"
+          ],
+          "shard": "model-00002-of-00002.safetensors"
+        }
+      ],
+      "receipt": {
+        "declared_payload_bytes": 40,
+        "duplicate_tensor_keys": [],
+        "extra_shards": [],
+        "extra_tensor_keys": [],
+        "header_bytes_read": 256,
+        "index_payload_bytes": 40,
+        "matches": false,
+        "missing_shards": [],
+        "missing_tensor_keys": [],
+        "payload_bytes_read": 0,
+        "tensor_keys": 4,
+        "wrong_owner_keys": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    {
+      "case": "missing_index_tensor",
+      "exit": 1,
+      "native_files_opened": [
+        {
+          "keys": [
+            "empty",
+            "first"
+          ],
+          "shard": "model-00001-of-00002.safetensors"
+        },
+        {
+          "keys": [
+            "scalar",
+            "second"
+          ],
+          "shard": "model-00002-of-00002.safetensors"
+        }
+      ],
+      "receipt": {
+        "declared_payload_bytes": 40,
+        "duplicate_tensor_keys": [],
+        "extra_shards": [],
+        "extra_tensor_keys": [],
+        "header_bytes_read": 256,
+        "index_payload_bytes": 40,
+        "matches": false,
+        "missing_shards": [],
+        "missing_tensor_keys": [
+          "ghost"
+        ],
+        "payload_bytes_read": 0,
+        "tensor_keys": 4,
+        "wrong_owner_keys": []
+      }
+    },
+    {
+      "case": "omitted_tensor",
+      "exit": 1,
+      "native_files_opened": [
+        {
+          "keys": [
+            "empty",
+            "first"
+          ],
+          "shard": "model-00001-of-00002.safetensors"
+        },
+        {
+          "keys": [
+            "scalar",
+            "second"
+          ],
+          "shard": "model-00002-of-00002.safetensors"
+        }
+      ],
+      "receipt": {
+        "declared_payload_bytes": 40,
+        "duplicate_tensor_keys": [],
+        "extra_shards": [],
+        "extra_tensor_keys": [
+          "scalar"
+        ],
+        "header_bytes_read": 256,
+        "index_payload_bytes": 40,
+        "matches": false,
+        "missing_shards": [],
+        "missing_tensor_keys": [],
+        "payload_bytes_read": 0,
+        "tensor_keys": 4,
+        "wrong_owner_keys": []
+      }
+    },
+    {
+      "case": "extra_shard",
+      "exit": 1,
+      "native_files_opened": [
+        {
+          "keys": [
+            "empty",
+            "first"
+          ],
+          "shard": "model-00001-of-00002.safetensors"
+        },
+        {
+          "keys": [
+            "scalar",
+            "second"
+          ],
+          "shard": "model-00002-of-00002.safetensors"
+        },
+        {
+          "keys": [
+            "spare"
+          ],
+          "shard": "unindexed.safetensors"
+        }
+      ],
+      "receipt": {
+        "declared_payload_bytes": 44,
+        "duplicate_tensor_keys": [],
+        "extra_shards": [
+          "unindexed.safetensors"
+        ],
+        "extra_tensor_keys": [
+          "spare"
+        ],
+        "header_bytes_read": 328,
+        "index_payload_bytes": 40,
+        "matches": false,
+        "missing_shards": [],
+        "missing_tensor_keys": [],
+        "payload_bytes_read": 0,
+        "tensor_keys": 5,
+        "wrong_owner_keys": []
+      }
+    },
+    {
+      "case": "missing_shard",
+      "exit": 1,
+      "native_files_opened": [
+        {
+          "keys": [
+            "empty",
+            "first"
+          ],
+          "shard": "model-00001-of-00002.safetensors"
+        }
+      ],
+      "receipt": {
+        "declared_payload_bytes": 16,
+        "duplicate_tensor_keys": [],
+        "extra_shards": [],
+        "extra_tensor_keys": [],
+        "header_bytes_read": 128,
+        "index_payload_bytes": 40,
+        "matches": false,
+        "missing_shards": [
+          "model-00002-of-00002.safetensors"
+        ],
+        "missing_tensor_keys": [
+          "scalar",
+          "second"
+        ],
+        "payload_bytes_read": 0,
+        "tensor_keys": 2,
+        "wrong_owner_keys": []
+      }
+    },
+    {
+      "case": "wrong_total",
+      "exit": 1,
+      "native_files_opened": [
+        {
+          "keys": [
+            "empty",
+            "first"
+          ],
+          "shard": "model-00001-of-00002.safetensors"
+        },
+        {
+          "keys": [
+            "scalar",
+            "second"
+          ],
+          "shard": "model-00002-of-00002.safetensors"
+        }
+      ],
+      "receipt": {
+        "declared_payload_bytes": 40,
+        "duplicate_tensor_keys": [],
+        "extra_shards": [],
+        "extra_tensor_keys": [],
+        "header_bytes_read": 256,
+        "index_payload_bytes": 41,
+        "matches": false,
+        "missing_shards": [],
+        "missing_tensor_keys": [],
+        "payload_bytes_read": 0,
+        "tensor_keys": 4,
+        "wrong_owner_keys": []
+      }
+    },
+    {
+      "case": "duplicate_tensor",
+      "exit": 1,
+      "native_files_opened": [
+        {
+          "keys": [
+            "empty",
+            "first"
+          ],
+          "shard": "model-00001-of-00002.safetensors"
+        },
+        {
+          "keys": [
+            "first",
+            "scalar",
+            "second"
+          ],
+          "shard": "model-00002-of-00002.safetensors"
+        }
+      ],
+      "receipt": {
+        "declared_payload_bytes": 56,
+        "duplicate_tensor_keys": [
+          "first"
+        ],
+        "extra_shards": [],
+        "extra_tensor_keys": [],
+        "header_bytes_read": 312,
+        "index_payload_bytes": 56,
+        "matches": false,
+        "missing_shards": [],
+        "missing_tensor_keys": [],
+        "payload_bytes_read": 0,
+        "tensor_keys": 4,
+        "wrong_owner_keys": []
+      }
+    }
+  ],
+  "numpy": "2.3.5",
+  "safetensors": "0.8.0"
+}
