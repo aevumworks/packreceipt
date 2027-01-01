@@ -50,3 +50,42 @@ Native replay:
 `python -S -B -m examples.zipapp_name_native`.
 Source originals and generated examples are invented; the default
 behavior is observed only on the two specified runtime versions.
+
+## Produce a new versioned archive after checking the full source
+
+For a trusted quiet source directory with an existing `__main__.py`,
+use the existing full PackReceipt source manifest and its approved
+SHA-256. This opt-in builder stages exactly those source bytes and
+creates a new destination with the complete source basename:
+
+```sh
+python -S -B -m packreceipt scan ./app.v1 --out ./approved.json
+# Retain the approved manifest SHA-256 independently before building.
+python -S -B -m packreceipt.zipapp_stage ./app.v1 ./delivered ./approved.json --require-manifest-sha256 SHA256
+```
+
+The output directory must already exist, must be outside the source,
+and both directories must be ordinary/unlinked. The builder compares
+the exact source file roster to the approved manifest, reads approved
+payloads into a private same-filesystem stage, runs native zipapp
+with an explicit output path, then verifies exact archive file path,
+size and hash for every approved member before checking the source
+again. It does not execute the archive or include unapproved files.
+A hard link publishes the staged ZIP as `app.v1.pyz` without replacing
+an existing file. On a filesystem without that operation, it refuses.
+Existing files and a competing writer's output remain unchanged.
+No empty-directory, executable-mode, interpreter, or metadata parity
+is claimed; the manifest is file bytes. This is a quiet local directory
+contract, not an atomic snapshot under arbitrary concurrent mutation.
+
+Bounds: 1,000 approved files, 32 MiB approved source bytes, existing
+`__main__.py`, manifest path portability review, 64 MiB archive size.
+Exit 0 published a new verified archive, 2 unavailable/not published.
+The tool creates only its own temporary stage and a new output file.
+
+Native stage tests actually build all 12 versioned names on both pinned
+Python runtimes with a second nested payload; all 24 new archive
+deliveries pass full file and entrypoint identity. Other tests refuse a
+changed payload, an unexpected source file, invalid manifest pin,
+existing destination, a destination nested inside the source, and a
+deterministically simulated competing destination writer.

@@ -501,6 +501,7 @@ packreceipt/wheel_spread_review.py
 packreceipt/wheel_tag_review.py
 packreceipt/wheel_target_review.py
 packreceipt/zipapp_name_receipt.py
+packreceipt/zipapp_stage.py
 pyproject.toml
 scripts/action_verify.py
 scripts/build_release.py
@@ -632,3 +633,4 @@ tests/test_windows_name_review.py
 tests/test_zip_manifest_review.py
 tests/test_zip_unicode_policy.py
 tests/test_zipapp_name_receipt.py
+tests/test_zipapp_stage.py
