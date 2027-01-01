@@ -149,7 +149,7 @@ def command_guide(entries: dict[str, str], *, width: int | None = None) -> str:
             group = "Python packages and environments"
         elif name.startswith(("node-", "npm-")):
             group = "Node and npm"
-        elif name.startswith(("gguf-", "tokenizer-", "padded-", "overflow-", "chat-", "generation-")):
+        elif name.startswith(("gguf-", "safetensors-", "tokenizer-", "padded-", "overflow-", "chat-", "generation-")):
             group = "Model files and tokenizers"
         elif name.startswith("oci-"):
             group = "Container images"
@@ -311,6 +311,10 @@ def main(argv: list[str] | None = None) -> int:
     add_gguf_arguments(gguf_parser)
     from .gguf_shard_review import add_arguments as add_shards_arguments
     add_shards_arguments(add_command("gguf-shard-review",help="Review numbered GGUF shards and optional approved hashes."))
+    st_index=add_command("safetensors-index-review",help="Verify exact tensor-to-shard ownership from local headers and a pinned index.")
+    st_index.add_argument("index",type=Path)
+    st_index.add_argument("--shard",type=Path,action="append",required=True)
+    st_index.add_argument("--require-index-sha256",required=True)
     from .generation_stop_review import add_arguments as add_stop_arguments
     add_stop_arguments(add_command("generation-stop-review",help="Compare explicitly pinned EOS token declarations."))
     from .oci_platform_review import add_arguments as add_oci_arguments
@@ -485,6 +489,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "gltf-triangle-review":
             from .gltf_triangle_review import run
             return run(args.approved,args.received,args.require_approved_sha256,default_morph_pose=args.default_morph_pose)
+        if args.command == "safetensors-index-review":
+            from .safetensors_index_review import review_path
+            try:result=review_path(args.index,args.shard,args.require_index_sha256)
+            except (OSError,ValueError,TypeError,KeyError,RecursionError,OverflowError) as error:raise ReceiptError("Safetensors index evidence unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return int(not result["matches"])
         if args.command == "gguf-shard-review":
             from .gguf_shard_review import run_args
             return run_args(args)

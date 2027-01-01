@@ -2,7 +2,7 @@
 
 A successful open of every individual weight file is not enough to
 establish that a model's tensor keys remain in their indexed shards.
-This is a header-only check for trusted local, already-downloaded
+This packages the existing [native local membership check](SAFETENSORS-SHARD-REVIEW.md) and the public-header study’s core ideas into a dependency-free local CLI, adding exact file extent, explicit roster and index pin evidence. This is a header-only check for trusted local, already-downloaded
 shards. It does not download a model, read weight values, initialize
 a model or reserve GPU memory.
 
@@ -22,7 +22,7 @@ python -S -B -m packreceipt.safetensors_index_review model.safetensors.index.jso
 Supply the complete actual shard file roster, not merely the names one
 chooses to trust from the candidate index. Pin an independently
 approved index before delivery. Basenames must match the literal
-index filename; only exact top-level shard names are covered.
+index filename; only exact top-level shard names are covered. Case-folded filename collisions are refused.
 The checker compares every tensor key and its actual shard owner,
 duplicates, missing/extra keys and shards, declared total size when
 present, and exact header shape/byte extents against file length.
@@ -60,3 +60,20 @@ the change. No model weights from a third party were downloaded.
 The [capture](safetensors-index-observed.json) records eight actual CLI
 decisions and native key rosters. This is local header evidence, not
 a complete model acceptance guarantee.
+
+
+## No-install trial and packaged command
+
+Run `python -S -B -m examples.try_safetensors_index` from the source
+or source bundle. It constructs two invented four-byte weight tensors
+using only the standard library, preserves the approved index, and
+checks five actual CLI outcomes: exact match, equal-sized shard swap,
+duplicate tensor, truncated shard and wrong approval pin. [Recorded
+trial](try-safetensors-index-observed.json).
+
+In a built development zipapp use
+`python packreceipt-0.1.1.dev0.pyz safetensors-index-review ...`;
+the installed development wheel exposes the same subcommand as
+`packreceipt safetensors-index-review ...`. These are development-source
+features, not a claim about a previously published release. No tensor
+library is needed to run the checker.

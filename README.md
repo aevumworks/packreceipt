@@ -46,7 +46,7 @@ exit 1 inside the trial; the trial itself exits 0 when all executed outcomes agr
 | --- | --- | --- |
 | Did the delivered folder change? | `scan` / `verify` | same-size changed file, missing file |
 | Does a wheel match compatibility, RECORD and independently approved dependencies? | `wheel-review` / `wheel-dependency-contract` | RECORD passes but platform tag differs or required dependency disappears |
-| Do local Safetensors weights match the approved shard index? | `python -m packreceipt.safetensors_index_review` | [Header-only shard ownership receipt](examples/SAFETENSORS-INDEX-REVIEW.md) |
+| Do local Safetensors weights match the approved shard index? | `safetensors-index-review` | [Header-only shard ownership receipt](examples/SAFETENSORS-INDEX-REVIEW.md) |
 | Does a saved uv environment contain undeclared installed module owners? | `python -m packreceipt uv-runtime-review` | [Runtime ownership receipt](examples/UV-RUNTIME-OWNERSHIP.md) |
 | Could a pinned npm lockfile contain root bin-name collisions? | `npm-bin-lock-review` | potential collision before installation |
 | Does an installed npm bin link select the approved direct dependency? | `npm-bin-review` | successful install, wrong executable |

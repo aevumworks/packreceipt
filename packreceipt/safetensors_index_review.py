@@ -6,6 +6,7 @@ import math
 import os
 from pathlib import Path
 import struct
+import stat
 
 LIMIT=16*1024*1024
 MAX_TENSORS=200000
@@ -30,7 +31,9 @@ def filename(v):
 
 def header(path):
     with Path(path).open("rb") as f:
-        size=os.fstat(f.fileno()).st_size
+        info=os.fstat(f.fileno())
+        if not stat.S_ISREG(info.st_mode):raise ValueError("ordinary shard file required")
+        size=info.st_size
         prefix=f.read(8)
         if len(prefix)!=8:raise ValueError("header prefix unavailable")
         n=struct.unpack("<Q",prefix)[0]
@@ -74,6 +77,8 @@ def review(index,paths,pin):
     roster={filename(Path(p).name):Path(p) for p in paths}
     if len(roster)!=len(paths):raise ValueError("duplicate shard path names")
     wanted=set(m.values());actual=set(roster)
+    if len({n.casefold() for n in wanted})!=len(wanted) or len({n.casefold() for n in actual})!=len(actual):
+        raise ValueError("ambiguous case-folded shard names")
     owners={};total=0;read=0;entries=0
     for name,path in sorted(roster.items()):
         tensors,bytes_,length=header(path)
@@ -94,13 +99,16 @@ def review(index,paths,pin):
     r["matches"]=not any(r[k] for k in ("missing_shards","extra_shards","missing_tensor_keys","extra_tensor_keys","duplicate_tensor_keys","wrong_owner_keys")) and (expected_total is None or total==expected_total)
     return r
 
+def review_path(index,shards,pin):
+    with Path(index).open("rb") as f:raw=f.read(LIMIT+1)
+    return review(raw,shards,pin)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("index",type=Path)
     p.add_argument("--shard",type=Path,action="append",required=True)
     p.add_argument("--require-index-sha256",required=True);a=p.parse_args()
     try:
-        with a.index.open("rb") as f:raw=f.read(LIMIT+1)
-        r=review(raw,a.shard,a.require_index_sha256)
+        r=review_path(a.index,a.shard,a.require_index_sha256)
     except (OSError,ValueError,KeyError,TypeError,RecursionError,OverflowError):
         print(json.dumps({"status":"unavailable"}));return 2
     print(json.dumps(r,sort_keys=True));return int(not r["matches"])

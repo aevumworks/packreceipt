@@ -365,11 +365,13 @@ examples/torch-version-gate-release.json
 examples/torch_version_gate_replay.py
 examples/try-elf-machine-observed.json
 examples/try-import-origin-observed.json
+examples/try-safetensors-index-observed.json
 examples/try-wheel-ownership-observed.json
 examples/try_elf_machine.py
 examples/try_import_origin.py
 examples/try_local_lock.py
 examples/try_receipts.py
+examples/try_safetensors_index.py
 examples/try_wheel_ownership.py
 examples/uv-lock-cli-01315-observed.json
 examples/uv-lock-cli-0140-observed.json
@@ -574,6 +576,7 @@ tests/test_tokenizer_roundtrip.py
 tests/test_tokenizer_template_capability.py
 tests/test_try_elf_machine.py
 tests/test_try_import_origin.py
+tests/test_try_safetensors_index.py
 tests/test_try_wheel_ownership.py
 tests/test_uv_lock_review.py
 tests/test_uv_runtime_review.py

@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "case": "match",
+      "exit": 0,
+      "receipt": {
+        "declared_payload_bytes": 8,
+        "duplicate_tensor_keys": [],
+        "extra_shards": [],
+        "extra_tensor_keys": [],
+        "header_bytes_read": 128,
+        "index_payload_bytes": 8,
+        "matches": true,
+        "missing_shards": [],
+        "missing_tensor_keys": [],
+        "payload_bytes_read": 0,
+        "tensor_keys": 2,
+        "wrong_owner_keys": []
+      }
+    },
+    {
+      "case": "swap_equal_bytes",
+      "exit": 1,
+      "receipt": {
+        "declared_payload_bytes": 8,
+        "duplicate_tensor_keys": [],
+        "extra_shards": [],
+        "extra_tensor_keys": [],
+        "header_bytes_read": 128,
+        "index_payload_bytes": 8,
+        "matches": false,
+        "missing_shards": [],
+        "missing_tensor_keys": [],
+        "payload_bytes_read": 0,
+        "tensor_keys": 2,
+        "wrong_owner_keys": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "case": "duplicate",
+      "exit": 1,
+      "receipt": {
+        "declared_payload_bytes": 8,
+        "duplicate_tensor_keys": [
+          "x"
+        ],
+        "extra_shards": [],
+        "extra_tensor_keys": [],
+        "header_bytes_read": 128,
+        "index_payload_bytes": 8,
+        "matches": false,
+        "missing_shards": [],
+        "missing_tensor_keys": [
+          "y"
+        ],
+        "payload_bytes_read": 0,
+        "tensor_keys": 1,
+        "wrong_owner_keys": []
+      }
+    },
+    {
+      "case": "truncated",
+      "exit": 2,
+      "receipt": null
+    },
+    {
+      "case": "wrong_pin",
+      "exit": 2,
+      "receipt": null
+    }
+  ],
+  "trial_ok": true,
+  "verdict_count": 5
+}

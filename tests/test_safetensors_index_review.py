@@ -26,3 +26,6 @@ class ShardReceipt(unittest.TestCase):
             raw=b'{"weight_map":{"x":"a.safetensors"}}'
             with self.assertRaises(ValueError):review(raw,[a],"0"*64)
             with self.assertRaises(ValueError):review(raw,[a,a],hashlib.sha256(raw).hexdigest())
+    def test_ambiguous_casefold(self):
+        raw=b'{"weight_map":{"x":"a.safetensors","y":"A.safetensors"}}'
+        with self.assertRaises(ValueError):review(raw,[],hashlib.sha256(raw).hexdigest())
