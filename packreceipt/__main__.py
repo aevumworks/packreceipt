@@ -247,6 +247,10 @@ def main(argv: list[str] | None = None) -> int:
     uv_lock.add_argument("contract",type=Path)
     uv_lock.add_argument("lock",type=Path)
     uv_lock.add_argument("--require-contract-sha256",required=True)
+    uv_runtime=add_command("uv-runtime-review",help="Compare approved import owners against saved uv preview workspace metadata.")
+    uv_runtime.add_argument("approved",type=Path)
+    uv_runtime.add_argument("metadata",type=Path)
+    uv_runtime.add_argument("--require-contract-sha256",required=True)
     uv_suffix=add_command("uv-version-suffix-review",help="Preflight a pinned roster of supported numeric-suffix versions against the observed uv limit.")
     uv_suffix.add_argument("contract",type=Path)
     uv_suffix.add_argument("--require-contract-sha256",required=True)
@@ -421,6 +425,11 @@ def main(argv: list[str] | None = None) -> int:
             try:result=review_path(args.contract,args.lock,args.require_contract_sha256)
             except Exception as error:raise ReceiptError("exact uv lock evidence unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True));return int(not result["matched"])
+        if args.command == "uv-runtime-review":
+            from .uv_runtime_review import review_path
+            try:result=review_path(args.approved,args.metadata,args.require_contract_sha256)
+            except (OSError,ValueError,TypeError,RecursionError,OverflowError) as error:raise ReceiptError("uv runtime evidence unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return int(not result["matches"])
         if args.command == "uv-version-suffix-review":
             from .uv_version_profile import review_path
             try:result=review_path(args.contract,args.require_contract_sha256)

@@ -1,0 +1,163 @@
+{
+  "states": [
+    {
+      "check_exit": 0,
+      "expected": [
+        "alpha",
+        "beta"
+      ],
+      "metadata_receipt": {
+        "matches": true,
+        "modules": [
+          {
+            "module": "fixture_alpha",
+            "observed": [
+              [
+                "dot-fixture-alpha",
+                "1.0"
+              ]
+            ],
+            "status": "match"
+          },
+          {
+            "module": "fixture_beta",
+            "observed": [
+              [
+                "dot-fixture-beta",
+                "1.0"
+              ]
+            ],
+            "status": "match"
+          }
+        ],
+        "scope": "saved metadata only; not actual import resolution or package-byte integrity",
+        "unmanaged_installed": []
+      },
+      "native": {
+        "beta_present": true,
+        "owners": {
+          "fixture_alpha": [
+            "dot-fixture-alpha"
+          ],
+          "fixture_beta": [
+            "dot-fixture-beta"
+          ]
+        }
+      },
+      "state": "both"
+    },
+    {
+      "check_exit": 0,
+      "expected": [
+        "alpha"
+      ],
+      "metadata_receipt": {
+        "matches": false,
+        "modules": [
+          {
+            "module": "fixture_alpha",
+            "observed": [
+              [
+                "dot-fixture-alpha",
+                "1.0"
+              ]
+            ],
+            "status": "match"
+          }
+        ],
+        "scope": "saved metadata only; not actual import resolution or package-byte integrity",
+        "unmanaged_installed": [
+          [
+            "dot-fixture-beta",
+            "1.0"
+          ]
+        ]
+      },
+      "native": {
+        "beta_present": true,
+        "owners": {
+          "fixture_alpha": [
+            "dot-fixture-alpha"
+          ],
+          "fixture_beta": [
+            "dot-fixture-beta"
+          ]
+        }
+      },
+      "state": "retained"
+    },
+    {
+      "check_exit": 0,
+      "expected": [
+        "alpha"
+      ],
+      "metadata_receipt": {
+        "matches": false,
+        "modules": [
+          {
+            "module": "fixture_alpha",
+            "observed": [
+              [
+                "dot-fixture-alpha",
+                "1.0"
+              ]
+            ],
+            "status": "match"
+          }
+        ],
+        "scope": "saved metadata only; not actual import resolution or package-byte integrity",
+        "unmanaged_installed": [
+          [
+            "dot-fixture-beta",
+            "1.0"
+          ]
+        ]
+      },
+      "native": {
+        "beta_present": true,
+        "owners": {
+          "fixture_alpha": [
+            "dot-fixture-alpha"
+          ],
+          "fixture_beta": [
+            "dot-fixture-beta"
+          ]
+        }
+      },
+      "state": "retained_read_only"
+    },
+    {
+      "check_exit": 0,
+      "expected": [
+        "alpha"
+      ],
+      "metadata_receipt": {
+        "matches": true,
+        "modules": [
+          {
+            "module": "fixture_alpha",
+            "observed": [
+              [
+                "dot-fixture-alpha",
+                "1.0"
+              ]
+            ],
+            "status": "match"
+          }
+        ],
+        "scope": "saved metadata only; not actual import resolution or package-byte integrity",
+        "unmanaged_installed": []
+      },
+      "native": {
+        "beta_present": false,
+        "owners": {
+          "fixture_alpha": [
+            "dot-fixture-alpha"
+          ]
+        }
+      },
+      "state": "exact"
+    }
+  ],
+  "uv": "uv 0.13.15 (x86_64-unknown-linux-gnu)"
+}

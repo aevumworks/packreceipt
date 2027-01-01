@@ -46,6 +46,7 @@ exit 1 inside the trial; the trial itself exits 0 when all executed outcomes agr
 | --- | --- | --- |
 | Did the delivered folder change? | `scan` / `verify` | same-size changed file, missing file |
 | Does a wheel match compatibility, RECORD and independently approved dependencies? | `wheel-review` / `wheel-dependency-contract` | RECORD passes but platform tag differs or required dependency disappears |
+| Does a saved uv environment contain undeclared installed module owners? | `python -m packreceipt uv-runtime-review` | [Runtime ownership receipt](examples/UV-RUNTIME-OWNERSHIP.md) |
 | Could a pinned npm lockfile contain root bin-name collisions? | `npm-bin-lock-review` | potential collision before installation |
 | Does an installed npm bin link select the approved direct dependency? | `npm-bin-review` | successful install, wrong executable |
 | Does an npm package select the approved export file? | `npm-export-review` | existing but wrong module target |
