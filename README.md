@@ -96,3 +96,5 @@ This is the development source. The old published v0.1.0 does not include all ne
 ## Windows executable version declarations
 
 [Read-only version resource review](examples/PE-VERSION-RESOURCE-REVIEW.md) distinguishes absence from declared version strings and fixed tuples on trusted, pinned PE files without executing them. Optional pefile dependency.
+
+- [Inline script lock intent](examples/SCRIPT-METADATA-LOCK-REVIEW.md): verify PEP 723 Python constraints and exact direct pins before trusting a generated lock; 96 offline native controls.
