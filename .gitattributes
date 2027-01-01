@@ -15,3 +15,6 @@ examples/uv-version-suffix-approved.json -text
 
 # Preserve the exact pinned PE native replay bytes across Windows checkouts.
 /examples/pe-version-resource-observed.json -text
+
+# Companion Python sources and license notices are immutable byte-pinned snapshots.
+/examples/research_sources/* -text
