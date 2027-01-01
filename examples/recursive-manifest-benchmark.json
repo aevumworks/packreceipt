@@ -1,0 +1,25 @@
+{
+  "median_ms": {
+    "baseline": 1069.0892319998966,
+    "candidate": 246.09971900008532
+  },
+  "receipt": {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 21600,
+      "repeated_occurrences": 18000,
+      "unexpected": [],
+      "unique_members": 3600
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 3600,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 3600
+    },
+    "matched": true
+  }
+}

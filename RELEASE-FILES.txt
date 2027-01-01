@@ -64,6 +64,7 @@ examples/PREVIEW-CAPABILITIES.md
 examples/PROMPT-CONTRACT-REPLAY.md
 examples/PUBLIC-SAFETENSORS-HEADER-REVIEW.md
 examples/RECOVERY-HANDOFF.md
+examples/RECURSIVE-MANIFEST-ROSTER.md
 examples/RESEARCH-DELIVERY-GATE.md
 examples/SAFETENSORS-INDEX-REVIEW.md
 examples/SAFETENSORS-SHARD-REVIEW.md
@@ -315,6 +316,10 @@ examples/pytest_plugin_binding_replay.py
 examples/qwen_public_header_replay.py
 examples/recovery-handoff-observed.json
 examples/recovery_handoff_replay.py
+examples/recursive-manifest-benchmark.json
+examples/recursive-manifest-observed.json
+examples/recursive_manifest_native.py
+examples/recursive_manifest_roster.py
 examples/report_browser_replay.py
 examples/report_path_benchmark.py
 examples/report_stream_benchmark.py
@@ -345,6 +350,7 @@ examples/svg_image_manifest_review.py
 examples/tar_manifest_review.py
 examples/test_git_object_lock_review.py
 examples/test_poetry_extra_roster.py
+examples/test_recursive_manifest_roster.py
 examples/test_script_metadata_lock_review.py
 examples/tokenizer-capability-0222-capture.json
 examples/tokenizer-capability-0222-observed.json

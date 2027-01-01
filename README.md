@@ -103,3 +103,5 @@ This is the development source. The old published v0.1.0 does not include all ne
 - [Poetry optional-extra roster](examples/POETRY-EXTRA-ROSTER.md): detect normalized extra aliases and missing direct lock members before installation.
 
 - [Local Git object-format lock review](examples/GIT-OBJECT-LOCK-REVIEW.md): distinguish SHA-1/SHA-256 source identity from a dependency manager's lock success.
+
+[Recursive MANIFEST roster review](examples/RECURSIVE-MANIFEST-ROSTER.md): independently verify membership before reducing repeated glob traversal. Native Setuptools proof includes actual local file trees and duplicate counts.

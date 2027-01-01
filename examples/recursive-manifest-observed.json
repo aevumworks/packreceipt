@@ -1,0 +1,317 @@
+[
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 24,
+      "repeated_occurrences": 12,
+      "unexpected": [],
+      "unique_members": 12
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 12,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 12
+    },
+    "depth": 0,
+    "matched": true,
+    "original": "**"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 12,
+      "repeated_occurrences": 6,
+      "unexpected": [],
+      "unique_members": 6
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 6,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 6
+    },
+    "depth": 0,
+    "matched": true,
+    "original": "**/*.txt"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 12,
+      "repeated_occurrences": 6,
+      "unexpected": [],
+      "unique_members": 6
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 6,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 6
+    },
+    "depth": 0,
+    "matched": true,
+    "original": "**/*.bin"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 60,
+      "repeated_occurrences": 36,
+      "unexpected": [],
+      "unique_members": 24
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 24,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 24
+    },
+    "depth": 1,
+    "matched": true,
+    "original": "**"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 30,
+      "repeated_occurrences": 18,
+      "unexpected": [],
+      "unique_members": 12
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 12,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 12
+    },
+    "depth": 1,
+    "matched": true,
+    "original": "**/*.txt"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 30,
+      "repeated_occurrences": 18,
+      "unexpected": [],
+      "unique_members": 12
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 12,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 12
+    },
+    "depth": 1,
+    "matched": true,
+    "original": "**/*.bin"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 168,
+      "repeated_occurrences": 120,
+      "unexpected": [],
+      "unique_members": 48
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 48,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 48
+    },
+    "depth": 3,
+    "matched": true,
+    "original": "**"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 84,
+      "repeated_occurrences": 60,
+      "unexpected": [],
+      "unique_members": 24
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 24,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 24
+    },
+    "depth": 3,
+    "matched": true,
+    "original": "**/*.txt"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 84,
+      "repeated_occurrences": 60,
+      "unexpected": [],
+      "unique_members": 24
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 24,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 24
+    },
+    "depth": 3,
+    "matched": true,
+    "original": "**/*.bin"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 420,
+      "repeated_occurrences": 336,
+      "unexpected": [],
+      "unique_members": 84
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 84,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 84
+    },
+    "depth": 6,
+    "matched": true,
+    "original": "**"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 210,
+      "repeated_occurrences": 168,
+      "unexpected": [],
+      "unique_members": 42
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 42,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 42
+    },
+    "depth": 6,
+    "matched": true,
+    "original": "**/*.txt"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 210,
+      "repeated_occurrences": 168,
+      "unexpected": [],
+      "unique_members": 42
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 42,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 42
+    },
+    "depth": 6,
+    "matched": true,
+    "original": "**/*.bin"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 780,
+      "repeated_occurrences": 660,
+      "unexpected": [],
+      "unique_members": 120
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 120,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 120
+    },
+    "depth": 9,
+    "matched": true,
+    "original": "**"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 390,
+      "repeated_occurrences": 330,
+      "unexpected": [],
+      "unique_members": 60
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 60,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 60
+    },
+    "depth": 9,
+    "matched": true,
+    "original": "**/*.txt"
+  },
+  {
+    "baseline": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 390,
+      "repeated_occurrences": 330,
+      "unexpected": [],
+      "unique_members": 60
+    },
+    "candidate": {
+      "matched_membership": true,
+      "missing": [],
+      "occurrences": 60,
+      "repeated_occurrences": 0,
+      "unexpected": [],
+      "unique_members": 60
+    },
+    "depth": 9,
+    "matched": true,
+    "original": "**/*.bin"
+  }
+]
