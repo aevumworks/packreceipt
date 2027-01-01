@@ -573,6 +573,26 @@ identical-content copies differed in all three outputs; after the change
 all three matched on the same Linux/Python toolchain. Cross-toolchain or
 cross-platform binary equality is not claimed.
 
+Git checkout newline conversion is a separate input to reproducibility.
+At source snapshot `45390a91`, actual Git 2.56.1 on Linux with
+`core.autocrlf=true` changed 56 of 57 portable application members and
+577 of 615 source bundle members (including the nested application),
+despite the same Git index and version. Both applications reported
+`0.1.1.dev0`. The original LF ZIP application SHA-256 was
+`5e616aa18b1ee10c4e89e028584f61a146d89a25cd27275eaa6796684b959fa9`;
+the CRLF checkout produced
+`cc9393e002bad2b36d2646bb33f53a6e73a38c50da8d3ba712da40e3169977ba`.
+Repository attributes now pin ordinary text to LF and preserve byte-pinned
+fixtures and PNGs. Real Git checkout tests compare every declared release
+member before building the zipapp, source bundle and checksum file across
+three checkout policies. The actual portable demos must also pass.
+This is tested within each runner with its own compression implementation,
+not a promise of identical compressed bytes across implementations.
+
+`python -B -m unittest discover -s tests -p test_repro_build.py -k test_release_checkout_line_endings`
+requires a Git checkout and Git executable; it is skipped in an extracted
+source bundle, whose already-stored bytes are checked separately.
+
 Local builds from the current source are not the published v0.1.0
 release artifacts, even if the local filenames match. Do not replace
 or redistribute an existing release under the same version.

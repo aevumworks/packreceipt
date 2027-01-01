@@ -205,6 +205,14 @@ python scripts/build_release.py
 再次构建可用 `python scripts/build_release.py --out-dir dist-next`，不会覆盖
 已有成果。若构建失败，保留未完成的目录，另选新目录重试。
 
+同一 Git 提交可能因 checkout 换行设置得到不同便携包。实际 Git 2.56.1
+实验中，启用 CRLF 转换导致 56/57 个 pyz 成员和 577/615 个源码包成员
+不同，虽然两个应用仍报告相同版本。现已通过仓库属性固定普通文本 LF，
+保留已固定字节的夹具及 PNG；三种真实 Git checkout 设置下逐个核对
+声明的源文件，再构建和运行便携版演示。ZIP 压缩实现不同仍可能造成二进制
+差异。具体复现命令见[英文参考](REFERENCE.md#reproducible-source-builds)。
+
+
 
 本版实际验收环境：Windows 11 10.0.26200、CPython 3.14、Ego Lite / Chromium 156。20 项标准库测试通过；浏览器验收包含搜索、筛选、空状态、键盘展开、完整哈希、打印动作以及桌面/窄屏布局。已看过截图，窄屏是浏览器模拟，未冒充手机实机验收；macOS 尚未实测。后续在 Linux x86_64 / CPython 3.12.16 上独立下载公开 v0.1.0 的 .pyz、验证交付，并通过全部 20 项测试（未做 Linux 浏览器验收）。[验证记录](docs/VALIDATION.md)
 

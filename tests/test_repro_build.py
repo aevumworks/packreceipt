@@ -27,6 +27,36 @@ class ReproBuildTest(unittest.TestCase):
         self.assertEqual(len(declared), len(set(declared)))
         self.assertEqual(set(declared), expected)
 
+    @unittest.skipUnless((ROOT / ".git").exists() and shutil.which("git"),
+                         "requires a Git checkout; extracted source bundle has no Git index")
+    def test_release_checkout_line_endings(self):
+        manifest = (ROOT / "RELEASE-FILES.txt").read_text(encoding="utf-8").splitlines()
+        requested = ("\0".join(manifest) + "\0").encode("utf-8")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            builds = []
+            for i, autocrlf in enumerate(("false", "true", "input")):
+                checkout, dist = root / f"checkout-{i}", root / f"dist-{i}"
+                checkout.mkdir()
+                subprocess.run([
+                    "git", "-c", f"core.autocrlf={autocrlf}", "-c", "core.eol=lf",
+                    "checkout-index", f"--prefix={checkout.as_posix()}/", "--stdin", "-z",
+                ], cwd=ROOT, input=requested, capture_output=True, check=True, timeout=120)
+                # Compare every approved member, including binary fixtures and
+                # specifically byte-pinned source snapshots, before executing.
+                for name in manifest:
+                    self.assertEqual((checkout / name).read_bytes(), (ROOT / name).read_bytes(), name)
+                subprocess.run([sys.executable, "-B", "scripts/build_release.py",
+                                "--out-dir", str(dist)], cwd=checkout,
+                               check=True, capture_output=True, timeout=120)
+                app = dist / FILES[0]
+                demo = subprocess.check_output(
+                    [sys.executable, "-I", "-S", str(app), "demo"], cwd=root, timeout=120)
+                self.assertTrue(json.loads(demo)["demo_ok"])
+                builds.append([ (dist / name).read_bytes() for name in FILES ])
+            self.assertEqual(builds[0], builds[1])
+            self.assertEqual(builds[0], builds[2])
+
     def test_staged_wheel_excludes_untracked_module(self):
         import importlib.metadata as metadata
         try:

@@ -1,3 +1,19 @@
+# Release inputs are embedded as bytes; canonical text checkout keeps
+# their member digests stable. More specific immutable fixtures below
+# remain byte-preserving (-text).
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.b64 text eol=lf
+/LICENSE text eol=lf
+*.png binary
+
 examples/padded-token-approved.json text eol=lf
 
 # Retain exact named-version approval digest across checkouts.
