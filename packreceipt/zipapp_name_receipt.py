@@ -52,7 +52,7 @@ def review(rows,directory):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("approved",type=Path);p.add_argument("received",type=Path,nargs="?")
-    p.add_argument("--require-plan-sha256",required=True);a=p.parse_args()
+    p.add_argument("--require-plan-sha256",required=True);a=p.parse_intermixed_args()
     try:
         with a.approved.open("rb") as f:raw=f.read(1024*1024+1)
         if len(raw)>1024*1024 or hashlib.sha256(raw).hexdigest()!=a.require_plan_sha256:raise ValueError("plan digest")

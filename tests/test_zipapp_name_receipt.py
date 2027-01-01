@@ -27,4 +27,6 @@ class ZipAppNameTest(unittest.TestCase):
             pin=digest(a.read_bytes());cmd=[sys.executable,"-S","-B","-m","packreceipt.zipapp_name_receipt",str(a),"--require-plan-sha256"]
             self.assertEqual(subprocess.run(cmd+[pin],capture_output=True).returncode,0)
             self.assertEqual(subprocess.run(cmd+[pin,str(root)],capture_output=True).returncode,1)
+            standard=[sys.executable,"-S","-B","-m","packreceipt.zipapp_name_receipt",str(a),str(root),"--require-plan-sha256",pin]
+            self.assertEqual(subprocess.run(standard,capture_output=True).returncode,1)
             self.assertEqual(subprocess.run(cmd+["0"*64],capture_output=True).returncode,2)
