@@ -40,6 +40,7 @@ examples/LOCAL-LOCK-SOURCE-REVIEW.md
 examples/MACOS-MIC-ENTITLEMENT-REVIEW.md
 examples/MARKDOWN-DELIVERY-REVIEW.md
 examples/MEDIA-HANDOFF-REPLAY.md
+examples/MODEL-INPUT-REVIEW.md
 examples/NODE-IMPORT-REVIEW.md
 examples/NPM-BIN-REVIEW.md
 examples/NPM-EXPORT-REVIEW.md
@@ -169,6 +170,9 @@ examples/markdown-delivery-corpus.json
 examples/markdown-delivery-pair-observed.json
 examples/markdown_delivery_corpus.py
 examples/media_handoff_replay.py
+examples/model-input-native-observed.json
+examples/model-input-observed.json
+examples/model_input_native_replay.py
 examples/node-import-cli-observed.json
 examples/node-import-observed.json
 examples/node-import-sdk-observed.json
@@ -370,6 +374,7 @@ examples/try-wheel-ownership-observed.json
 examples/try_elf_machine.py
 examples/try_import_origin.py
 examples/try_local_lock.py
+examples/try_model_input_review.py
 examples/try_receipts.py
 examples/try_safetensors_index.py
 examples/try_wheel_ownership.py
@@ -430,6 +435,7 @@ packreceipt/import_origin_review.py
 packreceipt/local_lock_rebase.py
 packreceipt/local_lock_review.py
 packreceipt/markdown_delivery_review.py
+packreceipt/model_input_review.py
 packreceipt/node_import_review.mjs
 packreceipt/node_import_review.py
 packreceipt/npm_bin_lock_review.py
@@ -524,6 +530,7 @@ tests/test_local_lock_review.py
 tests/test_macos_mic_entitlement_review.py
 tests/test_manifest_pin.py
 tests/test_markdown_delivery_review.py
+tests/test_model_input_review.py
 tests/test_npm_bin_lock_review.py
 tests/test_npm_bin_review.py
 tests/test_npm_browser_export_review.py

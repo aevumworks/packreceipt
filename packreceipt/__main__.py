@@ -149,7 +149,7 @@ def command_guide(entries: dict[str, str], *, width: int | None = None) -> str:
             group = "Python packages and environments"
         elif name.startswith(("node-", "npm-")):
             group = "Node and npm"
-        elif name.startswith(("gguf-", "safetensors-", "tokenizer-", "padded-", "overflow-", "chat-", "generation-")):
+        elif name.startswith(("gguf-", "safetensors-", "model-input-", "tokenizer-", "padded-", "overflow-", "chat-", "generation-")):
             group = "Model files and tokenizers"
         elif name.startswith("oci-"):
             group = "Container images"
@@ -311,6 +311,8 @@ def main(argv: list[str] | None = None) -> int:
     add_gguf_arguments(gguf_parser)
     from .gguf_shard_review import add_arguments as add_shards_arguments
     add_shards_arguments(add_command("gguf-shard-review",help="Review numbered GGUF shards and optional approved hashes."))
+    from .model_input_review import add_arguments as model_input_args
+    model_input_args(add_command("model-input-review",help="Check pinned local shard ownership and saved runtime evidence together."))
     st_index=add_command("safetensors-index-review",help="Verify exact tensor-to-shard ownership from local headers and a pinned index.")
     st_index.add_argument("index",type=Path)
     st_index.add_argument("--shard",type=Path,action="append",required=True)
@@ -489,6 +491,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "gltf-triangle-review":
             from .gltf_triangle_review import run
             return run(args.approved,args.received,args.require_approved_sha256,default_morph_pose=args.default_morph_pose)
+        if args.command == "model-input-review":
+            from .model_input_review import run
+            return run(args)
         if args.command == "safetensors-index-review":
             from .safetensors_index_review import review_path
             try:result=review_path(args.index,args.shard,args.require_index_sha256)

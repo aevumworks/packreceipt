@@ -1,0 +1,423 @@
+{
+  "cases": [
+    {
+      "exit": 0,
+      "report": {
+        "approved_plan_sha256": "6aba41f033b2a5b5186a1bd2d2bfe3e0aa7a7d8df557c068eb8a70bdf75a0154",
+        "exit_code": 0,
+        "matches": true,
+        "runtime": {
+          "receipt": {
+            "matches": true,
+            "modules": [
+              {
+                "module": "fixture_module",
+                "observed": [
+                  [
+                    "fixture-pkg",
+                    "1"
+                  ]
+                ],
+                "status": "match"
+              }
+            ],
+            "scope": "saved metadata only; not actual import resolution or package-byte integrity",
+            "unmanaged_installed": []
+          },
+          "status": "match"
+        },
+        "scope": "pinned model input metadata only; no weight payload, actual imports, accelerator readiness or launch authorization",
+        "shard_roster": {
+          "missing": [],
+          "status": "match",
+          "unexpected": []
+        },
+        "status": "match",
+        "weights": {
+          "receipt": {
+            "declared_payload_bytes": 8,
+            "duplicate_tensor_keys": [],
+            "extra_shards": [],
+            "extra_tensor_keys": [],
+            "header_bytes_read": 144,
+            "index_payload_bytes": 8,
+            "matches": true,
+            "missing_shards": [],
+            "missing_tensor_keys": [],
+            "payload_bytes_read": 0,
+            "tensor_keys": 2,
+            "wrong_owner_keys": []
+          },
+          "status": "match"
+        }
+      },
+      "runtime": "correct",
+      "weights": "correct"
+    },
+    {
+      "exit": 1,
+      "report": {
+        "approved_plan_sha256": "6aba41f033b2a5b5186a1bd2d2bfe3e0aa7a7d8df557c068eb8a70bdf75a0154",
+        "exit_code": 1,
+        "matches": false,
+        "runtime": {
+          "receipt": {
+            "matches": false,
+            "modules": [
+              {
+                "module": "fixture_module",
+                "observed": [
+                  [
+                    "fixture-pkg",
+                    "1"
+                  ]
+                ],
+                "status": "match"
+              }
+            ],
+            "scope": "saved metadata only; not actual import resolution or package-byte integrity",
+            "unmanaged_installed": [
+              [
+                "leftover",
+                "1"
+              ]
+            ]
+          },
+          "status": "mismatch"
+        },
+        "scope": "pinned model input metadata only; no weight payload, actual imports, accelerator readiness or launch authorization",
+        "shard_roster": {
+          "missing": [],
+          "status": "match",
+          "unexpected": []
+        },
+        "status": "mismatch",
+        "weights": {
+          "receipt": {
+            "declared_payload_bytes": 8,
+            "duplicate_tensor_keys": [],
+            "extra_shards": [],
+            "extra_tensor_keys": [],
+            "header_bytes_read": 144,
+            "index_payload_bytes": 8,
+            "matches": true,
+            "missing_shards": [],
+            "missing_tensor_keys": [],
+            "payload_bytes_read": 0,
+            "tensor_keys": 2,
+            "wrong_owner_keys": []
+          },
+          "status": "match"
+        }
+      },
+      "runtime": "retained",
+      "weights": "correct"
+    },
+    {
+      "exit": 2,
+      "report": {
+        "approved_plan_sha256": "6aba41f033b2a5b5186a1bd2d2bfe3e0aa7a7d8df557c068eb8a70bdf75a0154",
+        "exit_code": 2,
+        "matches": false,
+        "runtime": {
+          "status": "unavailable"
+        },
+        "scope": "pinned model input metadata only; no weight payload, actual imports, accelerator readiness or launch authorization",
+        "shard_roster": {
+          "missing": [],
+          "status": "match",
+          "unexpected": []
+        },
+        "status": "unavailable",
+        "weights": {
+          "receipt": {
+            "declared_payload_bytes": 8,
+            "duplicate_tensor_keys": [],
+            "extra_shards": [],
+            "extra_tensor_keys": [],
+            "header_bytes_read": 144,
+            "index_payload_bytes": 8,
+            "matches": true,
+            "missing_shards": [],
+            "missing_tensor_keys": [],
+            "payload_bytes_read": 0,
+            "tensor_keys": 2,
+            "wrong_owner_keys": []
+          },
+          "status": "match"
+        }
+      },
+      "runtime": "invalid_metadata",
+      "weights": "correct"
+    },
+    {
+      "exit": 1,
+      "report": {
+        "approved_plan_sha256": "6aba41f033b2a5b5186a1bd2d2bfe3e0aa7a7d8df557c068eb8a70bdf75a0154",
+        "exit_code": 1,
+        "matches": false,
+        "runtime": {
+          "receipt": {
+            "matches": true,
+            "modules": [
+              {
+                "module": "fixture_module",
+                "observed": [
+                  [
+                    "fixture-pkg",
+                    "1"
+                  ]
+                ],
+                "status": "match"
+              }
+            ],
+            "scope": "saved metadata only; not actual import resolution or package-byte integrity",
+            "unmanaged_installed": []
+          },
+          "status": "match"
+        },
+        "scope": "pinned model input metadata only; no weight payload, actual imports, accelerator readiness or launch authorization",
+        "shard_roster": {
+          "missing": [],
+          "status": "match",
+          "unexpected": []
+        },
+        "status": "mismatch",
+        "weights": {
+          "receipt": {
+            "declared_payload_bytes": 8,
+            "duplicate_tensor_keys": [],
+            "extra_shards": [],
+            "extra_tensor_keys": [],
+            "header_bytes_read": 144,
+            "index_payload_bytes": 8,
+            "matches": false,
+            "missing_shards": [],
+            "missing_tensor_keys": [],
+            "payload_bytes_read": 0,
+            "tensor_keys": 2,
+            "wrong_owner_keys": [
+              "tensor.x",
+              "tensor.y"
+            ]
+          },
+          "status": "mismatch"
+        }
+      },
+      "runtime": "correct",
+      "weights": "swapped"
+    },
+    {
+      "exit": 1,
+      "report": {
+        "approved_plan_sha256": "6aba41f033b2a5b5186a1bd2d2bfe3e0aa7a7d8df557c068eb8a70bdf75a0154",
+        "exit_code": 1,
+        "matches": false,
+        "runtime": {
+          "receipt": {
+            "matches": false,
+            "modules": [
+              {
+                "module": "fixture_module",
+                "observed": [
+                  [
+                    "fixture-pkg",
+                    "1"
+                  ]
+                ],
+                "status": "match"
+              }
+            ],
+            "scope": "saved metadata only; not actual import resolution or package-byte integrity",
+            "unmanaged_installed": [
+              [
+                "leftover",
+                "1"
+              ]
+            ]
+          },
+          "status": "mismatch"
+        },
+        "scope": "pinned model input metadata only; no weight payload, actual imports, accelerator readiness or launch authorization",
+        "shard_roster": {
+          "missing": [],
+          "status": "match",
+          "unexpected": []
+        },
+        "status": "mismatch",
+        "weights": {
+          "receipt": {
+            "declared_payload_bytes": 8,
+            "duplicate_tensor_keys": [],
+            "extra_shards": [],
+            "extra_tensor_keys": [],
+            "header_bytes_read": 144,
+            "index_payload_bytes": 8,
+            "matches": false,
+            "missing_shards": [],
+            "missing_tensor_keys": [],
+            "payload_bytes_read": 0,
+            "tensor_keys": 2,
+            "wrong_owner_keys": [
+              "tensor.x",
+              "tensor.y"
+            ]
+          },
+          "status": "mismatch"
+        }
+      },
+      "runtime": "retained",
+      "weights": "swapped"
+    },
+    {
+      "exit": 2,
+      "report": {
+        "approved_plan_sha256": "6aba41f033b2a5b5186a1bd2d2bfe3e0aa7a7d8df557c068eb8a70bdf75a0154",
+        "exit_code": 2,
+        "matches": false,
+        "runtime": {
+          "status": "unavailable"
+        },
+        "scope": "pinned model input metadata only; no weight payload, actual imports, accelerator readiness or launch authorization",
+        "shard_roster": {
+          "missing": [],
+          "status": "match",
+          "unexpected": []
+        },
+        "status": "unavailable",
+        "weights": {
+          "receipt": {
+            "declared_payload_bytes": 8,
+            "duplicate_tensor_keys": [],
+            "extra_shards": [],
+            "extra_tensor_keys": [],
+            "header_bytes_read": 144,
+            "index_payload_bytes": 8,
+            "matches": false,
+            "missing_shards": [],
+            "missing_tensor_keys": [],
+            "payload_bytes_read": 0,
+            "tensor_keys": 2,
+            "wrong_owner_keys": [
+              "tensor.x",
+              "tensor.y"
+            ]
+          },
+          "status": "mismatch"
+        }
+      },
+      "runtime": "invalid_metadata",
+      "weights": "swapped"
+    },
+    {
+      "exit": 2,
+      "report": {
+        "approved_plan_sha256": "6aba41f033b2a5b5186a1bd2d2bfe3e0aa7a7d8df557c068eb8a70bdf75a0154",
+        "exit_code": 2,
+        "matches": false,
+        "runtime": {
+          "receipt": {
+            "matches": true,
+            "modules": [
+              {
+                "module": "fixture_module",
+                "observed": [
+                  [
+                    "fixture-pkg",
+                    "1"
+                  ]
+                ],
+                "status": "match"
+              }
+            ],
+            "scope": "saved metadata only; not actual import resolution or package-byte integrity",
+            "unmanaged_installed": []
+          },
+          "status": "match"
+        },
+        "scope": "pinned model input metadata only; no weight payload, actual imports, accelerator readiness or launch authorization",
+        "shard_roster": {
+          "missing": [],
+          "status": "match",
+          "unexpected": []
+        },
+        "status": "unavailable",
+        "weights": {
+          "status": "unavailable"
+        }
+      },
+      "runtime": "correct",
+      "weights": "invalid_pin"
+    },
+    {
+      "exit": 2,
+      "report": {
+        "approved_plan_sha256": "6aba41f033b2a5b5186a1bd2d2bfe3e0aa7a7d8df557c068eb8a70bdf75a0154",
+        "exit_code": 2,
+        "matches": false,
+        "runtime": {
+          "receipt": {
+            "matches": false,
+            "modules": [
+              {
+                "module": "fixture_module",
+                "observed": [
+                  [
+                    "fixture-pkg",
+                    "1"
+                  ]
+                ],
+                "status": "match"
+              }
+            ],
+            "scope": "saved metadata only; not actual import resolution or package-byte integrity",
+            "unmanaged_installed": [
+              [
+                "leftover",
+                "1"
+              ]
+            ]
+          },
+          "status": "mismatch"
+        },
+        "scope": "pinned model input metadata only; no weight payload, actual imports, accelerator readiness or launch authorization",
+        "shard_roster": {
+          "missing": [],
+          "status": "match",
+          "unexpected": []
+        },
+        "status": "unavailable",
+        "weights": {
+          "status": "unavailable"
+        }
+      },
+      "runtime": "retained",
+      "weights": "invalid_pin"
+    },
+    {
+      "exit": 2,
+      "report": {
+        "approved_plan_sha256": "6aba41f033b2a5b5186a1bd2d2bfe3e0aa7a7d8df557c068eb8a70bdf75a0154",
+        "exit_code": 2,
+        "matches": false,
+        "runtime": {
+          "status": "unavailable"
+        },
+        "scope": "pinned model input metadata only; no weight payload, actual imports, accelerator readiness or launch authorization",
+        "shard_roster": {
+          "missing": [],
+          "status": "match",
+          "unexpected": []
+        },
+        "status": "unavailable",
+        "weights": {
+          "status": "unavailable"
+        }
+      },
+      "runtime": "invalid_metadata",
+      "weights": "invalid_pin"
+    }
+  ],
+  "trial_ok": true,
+  "wrong_approval_exit": 2
+}

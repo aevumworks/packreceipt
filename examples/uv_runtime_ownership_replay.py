@@ -7,7 +7,7 @@ from packreceipt.uv_runtime_review import review
 def contract(names):
     return json.dumps({"schema":"uv-runtime-roster-v1","modules":{"fixture_"+n:[{"name":"dot-fixture-"+n,"version":"1.0"}] for n in names}},sort_keys=True).encode()
 
-def run(uv="uv"):
+def run(uv="uv",capture=None):
     rows=[]
     with tempfile.TemporaryDirectory(prefix="runtime-roster-") as td:
         base=Path(td);root=base/"project";root.mkdir()
@@ -35,6 +35,7 @@ dot-fixture-beta = { path = "dot_fixture_beta-1.0-py3-none-any.whl" }
             if label=="retained":invoke("remove","dot-fixture-beta","--no-sync")
             raw=invoke("workspace","metadata","--locked",*flags)
             c=contract(names);r=review(c,raw,hashlib.sha256(c).hexdigest())
+            if capture is not None:capture(label,c,raw)
             approved=base/"approved.json";metadata=base/"metadata.json"
             approved.write_bytes(c);metadata.write_bytes(raw)
             cli=subprocess.run([sys.executable,"-S","-B","-m","packreceipt","uv-runtime-review",str(approved),str(metadata),"--require-contract-sha256",hashlib.sha256(c).hexdigest()],cwd=Path(__file__).resolve().parents[1],capture_output=True,timeout=30)

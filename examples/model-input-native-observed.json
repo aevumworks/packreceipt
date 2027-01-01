@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "exit": 0,
+      "payload_bytes_read": 0,
+      "runtime_state": "both",
+      "runtime_status": "match",
+      "shards": "correct",
+      "weight_status": "match"
+    },
+    {
+      "exit": 1,
+      "payload_bytes_read": 0,
+      "runtime_state": "both",
+      "runtime_status": "match",
+      "shards": "swapped",
+      "weight_status": "mismatch"
+    },
+    {
+      "exit": 1,
+      "payload_bytes_read": 0,
+      "runtime_state": "retained",
+      "runtime_status": "mismatch",
+      "shards": "correct",
+      "weight_status": "match"
+    },
+    {
+      "exit": 1,
+      "payload_bytes_read": 0,
+      "runtime_state": "retained",
+      "runtime_status": "mismatch",
+      "shards": "swapped",
+      "weight_status": "mismatch"
+    },
+    {
+      "exit": 1,
+      "payload_bytes_read": 0,
+      "runtime_state": "retained_read_only",
+      "runtime_status": "mismatch",
+      "shards": "correct",
+      "weight_status": "match"
+    },
+    {
+      "exit": 1,
+      "payload_bytes_read": 0,
+      "runtime_state": "retained_read_only",
+      "runtime_status": "mismatch",
+      "shards": "swapped",
+      "weight_status": "mismatch"
+    },
+    {
+      "exit": 0,
+      "payload_bytes_read": 0,
+      "runtime_state": "exact",
+      "runtime_status": "match",
+      "shards": "correct",
+      "weight_status": "match"
+    },
+    {
+      "exit": 1,
+      "payload_bytes_read": 0,
+      "runtime_state": "exact",
+      "runtime_status": "match",
+      "shards": "swapped",
+      "weight_status": "mismatch"
+    }
+  ],
+  "numpy": "2.3.5",
+  "safetensors": "0.8.0",
+  "uv": "uv 0.13.15 (x86_64-unknown-linux-gnu)"
+}
