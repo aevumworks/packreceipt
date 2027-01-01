@@ -92,3 +92,53 @@ class CompactReportTests(unittest.TestCase):
                 reports.append(report)
             self.assertEqual(*reports)
             self.assertEqual(len(reports[1]["files"]), 2)
+
+    def test_streaming_report_matches_complete_api_and_cli(self):
+        from packreceipt.report import iter_render
+        from packreceipt.__main__ import main
+        from contextlib import redirect_stdout
+        import io
+        old = manifest([("中文\r.txt", b"x"), ("keep.txt", b"z"),
+                        ("old.txt", b"m"), ("old2.txt", b"m"),
+                        ("move-old.txt", b"q"), ("mod.txt", b"a")])
+        new = manifest([("中文\r.txt", b"x"), ("keep.txt", b"z"),
+                        ("new.txt", b"m"), ("move-new.txt", b"q"),
+                        ("mod.txt", b"b")])
+        with tempfile.TemporaryDirectory() as tmp, patch("packreceipt.core.now",return_value="2027-01-01T00:00:00Z"):
+            folder=Path(tmp)
+            a,b=folder/"a.json",folder/"b.json"
+            a.write_text(json.dumps(old),encoding="utf-8");b.write_text(json.dumps(new),encoding="utf-8")
+            result=compare(old,new)
+            for lang in ("en","zh"):
+                for compact in (False,True):
+                    chunks=list(iter_render(result,lang,changes_only=compact))
+                    expected=render(result,lang,changes_only=compact).encode("utf-8")
+                    self.assertEqual(b"".join(x.encode("utf-8") for x in chunks),expected)
+                    count=sum(1 for row in result["files"] if not compact or row["status"]!="unchanged")
+                    self.assertEqual(len(chunks),count+2)
+                    h,j=folder/f"{lang}-{compact}.html",folder/f"{lang}-{compact}.json"
+                    with redirect_stdout(io.StringIO()):
+                        status=main(["compare",str(a),str(b),"--html",str(h),"--json",str(j),"--lang",lang]
+                                    +(["--changes-only"] if compact else []))
+                    self.assertEqual(status,1)
+                    self.assertEqual(h.read_bytes(),expected)
+                    self.assertEqual(json.loads(j.read_text(encoding="utf-8")),result)
+
+    def test_late_render_failure_does_not_publish_either_output(self):
+        from packreceipt.__main__ import main
+        from contextlib import redirect_stderr
+        import io
+        def late_failure(*args,**kwargs):
+            yield "already spooled"
+            yield "\udcff"
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp);source=folder/"manifest.json"
+            source.write_text(json.dumps(manifest([("file",b"x")])),encoding="utf-8")
+            h,j=folder/"out.html",folder/"out.json"
+            with patch("packreceipt.__main__.iter_render",late_failure),redirect_stderr(io.StringIO()):
+                command=["compare",str(source),str(source),"--html",str(h),"--json",str(j)]
+                self.assertEqual(main(command),2)
+                self.assertFalse(h.exists());self.assertFalse(j.exists())
+                h.write_bytes(b"old html");j.write_bytes(b"old json")
+                self.assertEqual(main(command+["--force"]),2)
+                self.assertEqual(h.read_bytes(),b"old html");self.assertEqual(j.read_bytes(),b"old json")

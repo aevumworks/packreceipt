@@ -208,6 +208,31 @@ The [LFS payload review](examples/LFS-PAYLOAD-REVIEW.md) compares a
 trusted canonical Git LFS pointer against one received binary, without
 fetching objects or relying on a filename.
 
+Large full HTML reports in development source are now rendered into a
+temporary binary spool, one file row at a time. The compatibility
+`render(...)` API still returns the complete string, while the CLI copies
+the completed UTF-8 spool only after HTML and any requested JSON have
+been encoded successfully. Existing exclusive-output and replacement
+checks remain in force. A late encoding failure leaves both destination
+files untouched; actual output I/O can still fail. The spool requires
+temporary disk capacity roughly equal to the HTML file; comparison rows,
+ambiguity panels and optional JSON still use memory.
+
+A local Python 3.12.16 benchmark with 50,000 invented mixed unchanged/
+modified Unicode paths produced 47,338,898 identical HTML bytes (a fixed report timestamp).
+Additional traced Python allocations during rendering (result already
+allocated, excludes OS buffers and total RSS) fell from 269,232,985 to
+140,123 bytes (about 99.95% lower); one measured elapsed time fell from
+11.39 to 5.46 seconds including spool hashing. It is not a general end-to-end
+throughput or memory claim. Repeat it by obtaining the trusted baseline
+`packreceipt/report.py` at development commit
+`d47943789deabce710cdb4e8170583ece1282cf1` in a separate directory,
+then from this checkout run:
+
+```sh
+python examples/report_stream_benchmark.py /path/to/baseline/report.py 50000
+```
+
 For large deliveries, the current source also supports a compact HTML view:
 
 ```sh

@@ -5,6 +5,7 @@ import hashlib
 from html import escape
 from importlib.resources import files
 import unicodedata
+from collections.abc import Iterator
 
 from . import __version__
 from .core import STATUSES
@@ -79,7 +80,8 @@ def size_text(size: int) -> str:
     raise AssertionError("unreachable")
 
 
-def render(result: dict, lang: str = "en", *, changes_only: bool = False) -> str:
+def iter_render(result: dict, lang: str = "en", *, changes_only: bool = False) -> Iterator[str]:
+    """Yield the same report in bounded row chunks; callers can spool it."""
     w = WORDS[lang]
     css = files("packreceipt").joinpath("report.css").read_text(encoding="utf-8")
     js = files("packreceipt").joinpath("report.js").read_text(encoding="utf-8")
@@ -105,31 +107,31 @@ def render(result: dict, lang: str = "en", *, changes_only: bool = False) -> str
     for kind in STATUSES:
         if counts[kind] and not (changes_only and kind == "unchanged"):
             buttons.append(f'<button class="filter" type="button" data-filter="{kind}" aria-pressed="false">{w[kind]} <span>{counts[kind]}</span></button>')
-    rows = []
-    for row in result["files"]:
-        kind = row["status"]
-        if changes_only and kind == "unchanged":
-            continue
-        before, after = row["before"], row["after"]
-        path = (after or before)["path"]
-        path_html = escape(path_text(path))
-        old_path = f'<span class="old-path">{escape(path_text(before["path"]))}</span>' if kind == "moved" else ""
-        delta = (f'{size_text(before["size"])} <span aria-hidden="true">→</span> {size_text(after["size"])}'
-                 if kind == "modified" else size_text((after or before)["size"]))
-        detail = []
-        for index, item in enumerate((before, after)):
-            values = (f'<dl><dt>{w["path"]}</dt><dd>{escape(path_text(item["path"]))}</dd>'
-                      f'<dt>{w["size"]}</dt><dd>{item["size"]:,} {w["bytes"]}</dd>'
-                      f'<dt>SHA-256</dt><dd class="digest">{item["sha256"]}</dd></dl>') if item else f'<p>{w["missing"]}</p>'
-            detail.append(f'<section class="file-side"><h3>{labels[index]}</h3>{values}</section>')
-        original_search = " ".join(path_text(item["path"]) for item in (before, after) if item)
-        search = original_search.casefold()
-        original_attr = (f' data-search-original="{escape(original_search, quote=True)}"'
-                         if original_search != search else "")
-        # File names are untrusted data: escape text and attributes, never interpolate into JS.
-        rows.append(f'''<details class="file-row {kind}" data-kind="{kind}" data-search="{escape(search, quote=True)}"{original_attr}>
+    def row_chunks():
+        for row in result["files"]:
+            kind = row["status"]
+            if changes_only and kind == "unchanged":
+                continue
+            before, after = row["before"], row["after"]
+            path = (after or before)["path"]
+            path_html = escape(path_text(path))
+            old_path = f'<span class="old-path">{escape(path_text(before["path"]))}</span>' if kind == "moved" else ""
+            delta = (f'{size_text(before["size"])} <span aria-hidden="true">→</span> {size_text(after["size"])}'
+                     if kind == "modified" else size_text((after or before)["size"]))
+            detail = []
+            for index, item in enumerate((before, after)):
+                values = (f'<dl><dt>{w["path"]}</dt><dd>{escape(path_text(item["path"]))}</dd>'
+                          f'<dt>{w["size"]}</dt><dd>{item["size"]:,} {w["bytes"]}</dd>'
+                          f'<dt>SHA-256</dt><dd class="digest">{item["sha256"]}</dd></dl>') if item else f'<p>{w["missing"]}</p>'
+                detail.append(f'<section class="file-side"><h3>{labels[index]}</h3>{values}</section>')
+            original_search = " ".join(path_text(item["path"]) for item in (before, after) if item)
+            search = original_search.casefold()
+            original_attr = (f' data-search-original="{escape(original_search, quote=True)}"'
+                             if original_search != search else "")
+            # File names are untrusted data: escape text and attributes, never interpolate into JS.
+            yield f'''<details class="file-row {kind}" data-kind="{kind}" data-search="{escape(search, quote=True)}"{original_attr}>
 <summary><span class="status">{w[kind]}</span><span class="file-path">{old_path}<span>{path_html}</span></span><span class="file-size">{delta}</span><span class="chevron" aria-hidden="true">+</span></summary>
-<div class="file-details">{"".join(detail)}</div></details>''')
+<div class="file-details">{"".join(detail)}</div></details>'''
     sides = []
     for index, key in enumerate(("before", "after")):
         part = result[key]
@@ -163,7 +165,7 @@ def render(result: dict, lang: str = "en", *, changes_only: bool = False) -> str
                    f'<p>{w["group_scope"]}</p>{"".join(groups)}</section>') if groups else ""
     # Exact CSP hashes allow only the shipped inline code and styling.
     policy = f"default-src 'none'; style-src 'sha256-{integrity(css)}'; script-src 'sha256-{integrity(js)}'; base-uri 'none'; form-action 'none'"
-    return f'''<!doctype html>
+    yield f'''<!doctype html>
 <html lang="{w["html_lang"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="{escape(policy, quote=True)}">
 <title>PackReceipt · {w["title"]}</title><style>{css}</style></head>
@@ -173,6 +175,13 @@ def render(result: dict, lang: str = "en", *, changes_only: bool = False) -> str
 {group_panel}<section class="file-list">{compact_note}<div class="toolbar"><label class="search"><span>{w["search"]}</span><input id="search" type="search" placeholder="{w["placeholder"]}" autocomplete="off"></label><p id="visible-count" aria-live="polite" data-prefix="{w["shown"]}" data-of="{w["of"]}" data-total="{total}"></p></div>
 <nav class="filters" aria-label="{w["title"]}">{"".join(buttons)}</nav>
 <noscript><p>{noscript}</p></noscript>
-<div id="rows">{"".join(rows)}</div><p id="empty" hidden>{w["none"]}</p></section>
+<div id="rows">'''
+    yield from row_chunks()
+    yield f'''</div><p id="empty" hidden>{w["none"]}</p></section>
 <footer><div class="notes">{"".join(f"<p>{escape(note)}</p>" for note in notes)}</div><p class="stamp">PackReceipt {__version__} <span aria-hidden="true">·</span> {w["created"]} {escape(result["created_at"])}</p></footer>
 </main><script>{js}</script></body></html>'''
+
+
+def render(result: dict, lang: str = "en", *, changes_only: bool = False) -> str:
+    """Compatibility API returning the complete report as a string."""
+    return "".join(iter_render(result, lang, changes_only=changes_only))

@@ -14,7 +14,7 @@ import textwrap
 
 from . import __version__
 from .core import ReceiptError, compare, load_manifest, scan
-from .report import render
+from .report import iter_render
 from .portability import portability, windows_names
 
 
@@ -33,7 +33,7 @@ def require_one_link(info: os.stat_result) -> None:
         raise ReceiptError("An existing output must have exactly one hard link. Choose a new output path.")
 
 
-def write_bytes(path: Path, content: bytes, force: bool) -> None:
+def _write_output(path: Path, emit, force: bool) -> None:
     # Exclusive create for new files. Check the opened file before any
     # truncation when replacing a stable existing output.
     if force:
@@ -45,10 +45,14 @@ def write_bytes(path: Path, content: bytes, force: bool) -> None:
             with stream:
                 require_one_link(os.fstat(stream.fileno()))
                 stream.truncate(0)
-                stream.write(content)
+                emit(stream)
             return
     with path.open("xb") as stream:
-        stream.write(content)
+        emit(stream)
+
+
+def write_bytes(path: Path, content: bytes, force: bool) -> None:
+    _write_output(path, lambda stream: stream.write(content), force)
 
 
 def check_outputs(paths: list[Path], inputs: list[Path], root: Path | None, force: bool) -> None:
@@ -545,12 +549,16 @@ def main(argv: list[str] | None = None) -> int:
             result["verified_manifest_sha256"] = pin
         # Render AND encode every requested output before opening either file.
         # I/O errors are still possible; this prevents partial writes on encoding errors.
-        html = render(result, args.lang, changes_only=args.changes_only).encode("utf-8")
-        if args.json_out:
-            data = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-        write_bytes(args.html, html, args.force)
-        if args.json_out:
-            write_bytes(args.json_out, data, args.force)
+        with tempfile.TemporaryFile(mode="w+b") as html:
+            for chunk in iter_render(result, args.lang, changes_only=args.changes_only):
+                html.write(chunk.encode("utf-8"))
+            html.flush()
+            html.seek(0)
+            if args.json_out:
+                data = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+            _write_output(args.html, lambda stream: shutil.copyfileobj(html, stream), args.force)
+            if args.json_out:
+                write_bytes(args.json_out, data, args.force)
         print(" | ".join(f"{key}: {value}" for key, value in result["counts"].items()))
         print_status(f"HTML report -> {args.html}")
         return 0 if result["matches"] else 1
