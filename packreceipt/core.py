@@ -84,8 +84,13 @@ def validate_manifest(value: object) -> dict:
             raise ReceiptError(f"Invalid SHA-256 for {path!r}.")
     # A file cannot also be the parent of another file, regardless of host OS.
     for path in seen:
-        if any(str(parent) in seen for parent in PurePosixPath(path).parents if str(parent) != "."):
-            raise ReceiptError(f"Manifest contains a file/directory conflict: {path!r}")
+        # The paths above are already canonical relative POSIX paths. Their
+        # strict ancestors are exactly the prefixes ending at a slash.
+        parent, separator, _ = path.rpartition("/")
+        while separator:
+            if parent in seen:
+                raise ReceiptError(f"Manifest contains a file/directory conflict: {path!r}")
+            parent, separator, _ = parent.rpartition("/")
     return value
 
 

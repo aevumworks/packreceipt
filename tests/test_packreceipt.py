@@ -178,6 +178,26 @@ class ReceiptTests(unittest.TestCase):
         os.utime(path, ns=(timestamp, timestamp))
         self.assertEqual(compare(before, scan(self.root))["counts"]["modified"], 1)
 
+    def test_large_manifest_parent_conflict_matches_component_oracle(self):
+        rng = random.Random(6027)
+        paths = ["资料/图纸", "资料/图纸/一层.pdf", "资料/图纸2/a.pdf",
+                 "资料/a", "a", "ab/c", "a/b", "a/b/c", "α/β/γ",
+                 "α/β", "α/βγ/δ", "a..b", "a..b/c"]
+        for _ in range(180):
+            chosen = rng.sample(paths, rng.randrange(len(paths) + 1))
+            parts = [tuple(path.split("/")) for path in chosen]
+            conflict = any(len(a) < len(b) and b[:len(a)] == a
+                           for a in parts for b in parts)
+            value = manifest([(path, b"x") for path in chosen])
+            if conflict:
+                with self.assertRaisesRegex(ReceiptError, "file/directory conflict"):
+                    validate_manifest(value)
+            else:
+                self.assertIs(validate_manifest(value), value)
+        value = manifest([(f"batch/group-{i // 100}/file-{i}", b"x")
+                          for i in range(6000)])
+        self.assertIs(validate_manifest(value), value)
+
     def test_manifest_order_does_not_change_equality(self):
         first = manifest([("a", b"a"), ("b", b"b")])
         other = manifest([("b", b"b"), ("a", b"a")], label="renamed folder")
