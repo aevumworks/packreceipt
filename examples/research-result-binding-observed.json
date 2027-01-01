@@ -1,0 +1,65 @@
+{
+  "ipython": "9.19.1",
+  "rows": [
+    {
+      "type": "large_integer",
+      "case": "match",
+      "status": "match"
+    },
+    {
+      "type": "large_integer",
+      "case": "changed",
+      "status": "different"
+    },
+    {
+      "type": "large_integer",
+      "case": "extra",
+      "status": "different"
+    },
+    {
+      "type": "decimal",
+      "case": "match",
+      "status": "match"
+    },
+    {
+      "type": "decimal",
+      "case": "changed",
+      "status": "different"
+    },
+    {
+      "type": "decimal",
+      "case": "extra",
+      "status": "different"
+    },
+    {
+      "type": "boolean",
+      "case": "match",
+      "status": "match"
+    },
+    {
+      "type": "boolean",
+      "case": "changed",
+      "status": "different"
+    },
+    {
+      "type": "boolean",
+      "case": "extra",
+      "status": "different"
+    },
+    {
+      "type": "string",
+      "case": "match",
+      "status": "match"
+    },
+    {
+      "type": "string",
+      "case": "changed",
+      "status": "different"
+    },
+    {
+      "type": "string",
+      "case": "extra",
+      "status": "different"
+    }
+  ]
+}

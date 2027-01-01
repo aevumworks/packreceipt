@@ -56,3 +56,31 @@ To supply separately downloaded copies instead of the bundled snapshots, use
 ## Printable receipt
 
 Append `--format html` to the same gate command and redirect stdout to a **new file outside the candidate directory**, for example `> review.html`. Open that file locally to see the five acceptance gates and notebook/worker evidence. JSON remains the default; both formats return the same exit code. The report contains only bounded verdict information, not cell source, output text or sample arrays. No external scripts, fonts or network resources.
+
+
+## Optional sixth gate: result artifact bound to captured output
+
+For an experiment whose declared output is a single JSON object, add
+`"result_binding":{"cell_id":"result"}` to the independently approved
+contract **before** pinning it. The named code cell must have exactly
+one captured stdout stream containing one JSON object. The gate compares
+that complete object to `result.json`, preserving JSON value types,
+arbitrarily large integers, and exact Decimal numeric values. Integer
+and decimal types are distinct; decimal lexical spellings with equal
+values are not a byte-level check. Duplicate members, multiple outputs,
+diagnostic text, or missing evidence are not guessed.
+
+This closes a concrete gap: a wrong result file frozen into a new byte
+manifest could pass the original five gates while notebook provenance
+and draw receipts remain unchanged. The optional v2 report adds the
+result-binding verdict as a sixth gate. Existing v1 contracts and JSON
+reports are unchanged. The new gate verifies the declared binding, not
+scientific correctness or trustworthiness of the captured output.
+
+`python -S -B -m unittest discover -s tests -p test_research_result_binding.py`
+checks exact typed values, ambiguous/missing outputs, and two real
+local artifact assemblies where both byte comparisons match but the
+wrong result fails v2. Optional native IPython 9.19.1 replay:
+`python -B -m examples.research_result_binding_replay` captures invented
+JSON stream output and checks 12 controls (four exact matches, eight
+changed type/value or extra-key failures).
