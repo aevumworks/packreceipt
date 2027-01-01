@@ -81,6 +81,7 @@ examples/TOKENIZER-CAPABILITY-REVIEW.md
 examples/TOKENIZER-ROUNDTRIP-REPLAY.md
 examples/TOKENIZER-TEMPLATE-WINDOW-REVIEW.md
 examples/TORCH-VERSION-GATE.md
+examples/TRANSFORMERS-CONSTRAINT-GATE.md
 examples/UV-PLAN-POLICY.md
 examples/UV-RUNTIME-OWNERSHIP.md
 examples/UV-VERSION-SUFFIX.md
@@ -399,6 +400,8 @@ examples/tokenizer_window_matrix.py
 examples/torch-version-gate-main.json
 examples/torch-version-gate-release.json
 examples/torch_version_gate_replay.py
+examples/transformers-constraint-observed.json
+examples/transformers_constraint_replay.py
 examples/try-elf-machine-observed.json
 examples/try-import-origin-observed.json
 examples/try-safetensors-index-observed.json
@@ -465,6 +468,7 @@ packreceipt/__init__.py
 packreceipt/__main__.py
 packreceipt/chat_token_review.py
 packreceipt/compose_storage_review.py
+packreceipt/constraint_gate_receipt.py
 packreceipt/core.py
 packreceipt/generation_stop_review.py
 packreceipt/gguf_header_review.py
@@ -541,6 +545,7 @@ tests/test_bagit_scope_replay.py
 tests/test_chat_token_review.py
 tests/test_compact_report.py
 tests/test_compose_storage_review.py
+tests/test_constraint_gate_receipt.py
 tests/test_directory_review.py
 tests/test_epub_mimetype_review.py
 tests/test_epub_navigation_review.py

@@ -1,0 +1,25 @@
+name: Native version conjunction review
+on:
+  push:
+    paths: ['packreceipt/constraint_gate_receipt.py','tests/test_constraint_gate_receipt.py','examples/transformers_constraint_replay.py','examples/transformers-constraint-observed.json','examples/TRANSFORMERS-CONSTRAINT-GATE.md','.github/workflows/transformers-constraint-native.yml']
+  pull_request:
+    paths: ['packreceipt/constraint_gate_receipt.py','tests/test_constraint_gate_receipt.py','examples/transformers_constraint_replay.py','examples/transformers-constraint-observed.json','examples/TRANSFORMERS-CONSTRAINT-GATE.md','.github/workflows/transformers-constraint-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install transformers==5.27.1 packaging==26.4
+      - run: python -m examples.transformers_constraint_replay > actual.json && cmp actual.json examples/transformers-constraint-observed.json
+      - run: python -S -B -m unittest discover -s tests -p test_constraint_gate_receipt.py
