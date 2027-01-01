@@ -1,0 +1,379 @@
+{
+  "default": {
+    "expected": [
+      {
+        "main_sha256": "95d342a2663296e64a94fd633c185e07f3d31627ad1d7eb2197e2adc0164b673",
+        "name": "app.pyz"
+      },
+      {
+        "main_sha256": "8aa96216002432ec8f09a3605150a3b1bed0901ce1ed6f9d7aafc609e548657a",
+        "name": "app.v1.pyz"
+      },
+      {
+        "main_sha256": "dc1cf34ec2fac5e9247817484ed6e56d6a230b503ed3d250460db2bed5a97750",
+        "name": "app.v2.pyz"
+      },
+      {
+        "main_sha256": "9b24b6fd70563bb55dbfa9166367722170f5b0f41ea137cf6ea62d37f9150a67",
+        "name": "app.v1.debug.pyz"
+      },
+      {
+        "main_sha256": "ba2e79f62eff90a6a7efe9da5cc368542ee40065eb5ed4fd9037da8213a87096",
+        "name": "tool.one.pyz"
+      },
+      {
+        "main_sha256": "2f4e1aa4914fc484bcbd9c0a7af464d01ea5e15012e0cc0a14aadefb926a2f20",
+        "name": "tool.two.pyz"
+      },
+      {
+        "main_sha256": "840354a1c40815864e73dd326f2ee3844b8c4324f457c9579c100821c1003ca0",
+        "name": "plain name.pyz"
+      },
+      {
+        "main_sha256": "9ea705dfa230fcf97b6cb42809e443ffa3540054301101db2d64fb6da495771e",
+        "name": "\u7248\u672c.v1.pyz"
+      },
+      {
+        "main_sha256": "0b1a14e3ebd22c01cc3707e2c70d91e56f88ae9cd185e17ccf307937c06d8a33",
+        "name": "\u7248\u672c.v2.pyz"
+      },
+      {
+        "main_sha256": "339a978979c22c6a1b8bb3b3baa80a402a1af14178bf5d1fb7781a79e4b1f3c2",
+        "name": ".hidden.pyz"
+      },
+      {
+        "main_sha256": "37283a2b7fb5d97450300a6b7d1ceb13e568d3127913778d1c01940608f7bddc",
+        "name": "a.b.c.pyz"
+      },
+      {
+        "main_sha256": "752bde2d1e0858c5bdc6932164c077c707b7b1e1299b79055aa07e882cb82250",
+        "name": "a.b.d.pyz"
+      }
+    ],
+    "matched": 2,
+    "outputs": [
+      {
+        "main_sha256": "339a978979c22c6a1b8bb3b3baa80a402a1af14178bf5d1fb7781a79e4b1f3c2",
+        "name": ".hidden.pyz"
+      },
+      {
+        "main_sha256": "752bde2d1e0858c5bdc6932164c077c707b7b1e1299b79055aa07e882cb82250",
+        "name": "a.b.pyz"
+      },
+      {
+        "main_sha256": "dc1cf34ec2fac5e9247817484ed6e56d6a230b503ed3d250460db2bed5a97750",
+        "name": "app.pyz"
+      },
+      {
+        "main_sha256": "9b24b6fd70563bb55dbfa9166367722170f5b0f41ea137cf6ea62d37f9150a67",
+        "name": "app.v1.pyz"
+      },
+      {
+        "main_sha256": "840354a1c40815864e73dd326f2ee3844b8c4324f457c9579c100821c1003ca0",
+        "name": "plain name.pyz"
+      },
+      {
+        "main_sha256": "2f4e1aa4914fc484bcbd9c0a7af464d01ea5e15012e0cc0a14aadefb926a2f20",
+        "name": "tool.pyz"
+      },
+      {
+        "main_sha256": "0b1a14e3ebd22c01cc3707e2c70d91e56f88ae9cd185e17ccf307937c06d8a33",
+        "name": "\u7248\u672c.pyz"
+      }
+    ],
+    "receipt": {
+      "expected_targets": [
+        "app.pyz",
+        "app.v1.pyz",
+        "app.v2.pyz",
+        "app.v1.debug.pyz",
+        "tool.one.pyz",
+        "tool.two.pyz",
+        "plain name.pyz",
+        "\u7248\u672c.v1.pyz",
+        "\u7248\u672c.v2.pyz",
+        ".hidden.pyz",
+        "a.b.c.pyz",
+        "a.b.d.pyz"
+      ],
+      "matched": false,
+      "native_default_collisions": {
+        "a.b.pyz": [
+          "a.b.c.pyz",
+          "a.b.d.pyz"
+        ],
+        "app.pyz": [
+          "app.pyz",
+          "app.v1.pyz",
+          "app.v2.pyz"
+        ],
+        "tool.pyz": [
+          "tool.one.pyz",
+          "tool.two.pyz"
+        ],
+        "\u7248\u672c.pyz": [
+          "\u7248\u672c.v1.pyz",
+          "\u7248\u672c.v2.pyz"
+        ]
+      },
+      "native_default_name_changes": 9,
+      "results": [
+        {
+          "actual_main_sha256": "dc1cf34ec2fac5e9247817484ed6e56d6a230b503ed3d250460db2bed5a97750",
+          "status": "differs",
+          "target": "app.pyz"
+        },
+        {
+          "actual_main_sha256": "9b24b6fd70563bb55dbfa9166367722170f5b0f41ea137cf6ea62d37f9150a67",
+          "status": "differs",
+          "target": "app.v1.pyz"
+        },
+        {
+          "status": "missing",
+          "target": "app.v2.pyz"
+        },
+        {
+          "status": "missing",
+          "target": "app.v1.debug.pyz"
+        },
+        {
+          "status": "missing",
+          "target": "tool.one.pyz"
+        },
+        {
+          "status": "missing",
+          "target": "tool.two.pyz"
+        },
+        {
+          "actual_main_sha256": "840354a1c40815864e73dd326f2ee3844b8c4324f457c9579c100821c1003ca0",
+          "status": "match",
+          "target": "plain name.pyz"
+        },
+        {
+          "status": "missing",
+          "target": "\u7248\u672c.v1.pyz"
+        },
+        {
+          "status": "missing",
+          "target": "\u7248\u672c.v2.pyz"
+        },
+        {
+          "actual_main_sha256": "339a978979c22c6a1b8bb3b3baa80a402a1af14178bf5d1fb7781a79e4b1f3c2",
+          "status": "match",
+          "target": ".hidden.pyz"
+        },
+        {
+          "status": "missing",
+          "target": "a.b.c.pyz"
+        },
+        {
+          "status": "missing",
+          "target": "a.b.d.pyz"
+        }
+      ]
+    }
+  },
+  "explicit": {
+    "expected": [
+      {
+        "main_sha256": "95d342a2663296e64a94fd633c185e07f3d31627ad1d7eb2197e2adc0164b673",
+        "name": "app.pyz"
+      },
+      {
+        "main_sha256": "8aa96216002432ec8f09a3605150a3b1bed0901ce1ed6f9d7aafc609e548657a",
+        "name": "app.v1.pyz"
+      },
+      {
+        "main_sha256": "dc1cf34ec2fac5e9247817484ed6e56d6a230b503ed3d250460db2bed5a97750",
+        "name": "app.v2.pyz"
+      },
+      {
+        "main_sha256": "9b24b6fd70563bb55dbfa9166367722170f5b0f41ea137cf6ea62d37f9150a67",
+        "name": "app.v1.debug.pyz"
+      },
+      {
+        "main_sha256": "ba2e79f62eff90a6a7efe9da5cc368542ee40065eb5ed4fd9037da8213a87096",
+        "name": "tool.one.pyz"
+      },
+      {
+        "main_sha256": "2f4e1aa4914fc484bcbd9c0a7af464d01ea5e15012e0cc0a14aadefb926a2f20",
+        "name": "tool.two.pyz"
+      },
+      {
+        "main_sha256": "840354a1c40815864e73dd326f2ee3844b8c4324f457c9579c100821c1003ca0",
+        "name": "plain name.pyz"
+      },
+      {
+        "main_sha256": "9ea705dfa230fcf97b6cb42809e443ffa3540054301101db2d64fb6da495771e",
+        "name": "\u7248\u672c.v1.pyz"
+      },
+      {
+        "main_sha256": "0b1a14e3ebd22c01cc3707e2c70d91e56f88ae9cd185e17ccf307937c06d8a33",
+        "name": "\u7248\u672c.v2.pyz"
+      },
+      {
+        "main_sha256": "339a978979c22c6a1b8bb3b3baa80a402a1af14178bf5d1fb7781a79e4b1f3c2",
+        "name": ".hidden.pyz"
+      },
+      {
+        "main_sha256": "37283a2b7fb5d97450300a6b7d1ceb13e568d3127913778d1c01940608f7bddc",
+        "name": "a.b.c.pyz"
+      },
+      {
+        "main_sha256": "752bde2d1e0858c5bdc6932164c077c707b7b1e1299b79055aa07e882cb82250",
+        "name": "a.b.d.pyz"
+      }
+    ],
+    "matched": 12,
+    "outputs": [
+      {
+        "main_sha256": "339a978979c22c6a1b8bb3b3baa80a402a1af14178bf5d1fb7781a79e4b1f3c2",
+        "name": ".hidden.pyz"
+      },
+      {
+        "main_sha256": "37283a2b7fb5d97450300a6b7d1ceb13e568d3127913778d1c01940608f7bddc",
+        "name": "a.b.c.pyz"
+      },
+      {
+        "main_sha256": "752bde2d1e0858c5bdc6932164c077c707b7b1e1299b79055aa07e882cb82250",
+        "name": "a.b.d.pyz"
+      },
+      {
+        "main_sha256": "95d342a2663296e64a94fd633c185e07f3d31627ad1d7eb2197e2adc0164b673",
+        "name": "app.pyz"
+      },
+      {
+        "main_sha256": "9b24b6fd70563bb55dbfa9166367722170f5b0f41ea137cf6ea62d37f9150a67",
+        "name": "app.v1.debug.pyz"
+      },
+      {
+        "main_sha256": "8aa96216002432ec8f09a3605150a3b1bed0901ce1ed6f9d7aafc609e548657a",
+        "name": "app.v1.pyz"
+      },
+      {
+        "main_sha256": "dc1cf34ec2fac5e9247817484ed6e56d6a230b503ed3d250460db2bed5a97750",
+        "name": "app.v2.pyz"
+      },
+      {
+        "main_sha256": "840354a1c40815864e73dd326f2ee3844b8c4324f457c9579c100821c1003ca0",
+        "name": "plain name.pyz"
+      },
+      {
+        "main_sha256": "ba2e79f62eff90a6a7efe9da5cc368542ee40065eb5ed4fd9037da8213a87096",
+        "name": "tool.one.pyz"
+      },
+      {
+        "main_sha256": "2f4e1aa4914fc484bcbd9c0a7af464d01ea5e15012e0cc0a14aadefb926a2f20",
+        "name": "tool.two.pyz"
+      },
+      {
+        "main_sha256": "9ea705dfa230fcf97b6cb42809e443ffa3540054301101db2d64fb6da495771e",
+        "name": "\u7248\u672c.v1.pyz"
+      },
+      {
+        "main_sha256": "0b1a14e3ebd22c01cc3707e2c70d91e56f88ae9cd185e17ccf307937c06d8a33",
+        "name": "\u7248\u672c.v2.pyz"
+      }
+    ],
+    "receipt": {
+      "expected_targets": [
+        "app.pyz",
+        "app.v1.pyz",
+        "app.v2.pyz",
+        "app.v1.debug.pyz",
+        "tool.one.pyz",
+        "tool.two.pyz",
+        "plain name.pyz",
+        "\u7248\u672c.v1.pyz",
+        "\u7248\u672c.v2.pyz",
+        ".hidden.pyz",
+        "a.b.c.pyz",
+        "a.b.d.pyz"
+      ],
+      "matched": true,
+      "native_default_collisions": {
+        "a.b.pyz": [
+          "a.b.c.pyz",
+          "a.b.d.pyz"
+        ],
+        "app.pyz": [
+          "app.pyz",
+          "app.v1.pyz",
+          "app.v2.pyz"
+        ],
+        "tool.pyz": [
+          "tool.one.pyz",
+          "tool.two.pyz"
+        ],
+        "\u7248\u672c.pyz": [
+          "\u7248\u672c.v1.pyz",
+          "\u7248\u672c.v2.pyz"
+        ]
+      },
+      "native_default_name_changes": 9,
+      "results": [
+        {
+          "actual_main_sha256": "95d342a2663296e64a94fd633c185e07f3d31627ad1d7eb2197e2adc0164b673",
+          "status": "match",
+          "target": "app.pyz"
+        },
+        {
+          "actual_main_sha256": "8aa96216002432ec8f09a3605150a3b1bed0901ce1ed6f9d7aafc609e548657a",
+          "status": "match",
+          "target": "app.v1.pyz"
+        },
+        {
+          "actual_main_sha256": "dc1cf34ec2fac5e9247817484ed6e56d6a230b503ed3d250460db2bed5a97750",
+          "status": "match",
+          "target": "app.v2.pyz"
+        },
+        {
+          "actual_main_sha256": "9b24b6fd70563bb55dbfa9166367722170f5b0f41ea137cf6ea62d37f9150a67",
+          "status": "match",
+          "target": "app.v1.debug.pyz"
+        },
+        {
+          "actual_main_sha256": "ba2e79f62eff90a6a7efe9da5cc368542ee40065eb5ed4fd9037da8213a87096",
+          "status": "match",
+          "target": "tool.one.pyz"
+        },
+        {
+          "actual_main_sha256": "2f4e1aa4914fc484bcbd9c0a7af464d01ea5e15012e0cc0a14aadefb926a2f20",
+          "status": "match",
+          "target": "tool.two.pyz"
+        },
+        {
+          "actual_main_sha256": "840354a1c40815864e73dd326f2ee3844b8c4324f457c9579c100821c1003ca0",
+          "status": "match",
+          "target": "plain name.pyz"
+        },
+        {
+          "actual_main_sha256": "9ea705dfa230fcf97b6cb42809e443ffa3540054301101db2d64fb6da495771e",
+          "status": "match",
+          "target": "\u7248\u672c.v1.pyz"
+        },
+        {
+          "actual_main_sha256": "0b1a14e3ebd22c01cc3707e2c70d91e56f88ae9cd185e17ccf307937c06d8a33",
+          "status": "match",
+          "target": "\u7248\u672c.v2.pyz"
+        },
+        {
+          "actual_main_sha256": "339a978979c22c6a1b8bb3b3baa80a402a1af14178bf5d1fb7781a79e4b1f3c2",
+          "status": "match",
+          "target": ".hidden.pyz"
+        },
+        {
+          "actual_main_sha256": "37283a2b7fb5d97450300a6b7d1ceb13e568d3127913778d1c01940608f7bddc",
+          "status": "match",
+          "target": "a.b.c.pyz"
+        },
+        {
+          "actual_main_sha256": "752bde2d1e0858c5bdc6932164c077c707b7b1e1299b79055aa07e882cb82250",
+          "status": "match",
+          "target": "a.b.d.pyz"
+        }
+      ]
+    }
+  },
+  "version": "3.13.5"
+}

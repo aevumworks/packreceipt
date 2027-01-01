@@ -1,5 +1,7 @@
 # PackReceipt
 
+[Versioned zipapp name receipt](examples/ZIPAPP-NAME-RECEIPT.md): distinct source versions can collapse into one default archive name.
+
 Check what changed in a delivery folder, then verify what arrived.
 
 PackReceipt reads ordinary folders and creates SHA-256 manifests. Compare two versions or check a received folder against the sender's receipt. The result is a self-contained HTML report with path search, status filters, expandable hashes and a print view. Nothing is uploaded; source files are read, never rewritten.

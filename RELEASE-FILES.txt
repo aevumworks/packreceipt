@@ -93,6 +93,7 @@ examples/WHEEL-TARGET-REVIEW.md
 examples/WINDOWS-NAME-REVIEW.md
 examples/XLSX-DECLARATION-HANDOFF.md
 examples/ZIP-MANIFEST-REVIEW.md
+examples/ZIPAPP-NAME-RECEIPT.md
 examples/actions_handoff.py
 examples/actions_merge_handoff.py
 examples/allocation_review.py
@@ -440,6 +441,9 @@ examples/windows_name_review.py
 examples/xlsx_declaration_handoff.py
 examples/zip_manifest_review.py
 examples/zip_unicode_name_replay.py
+examples/zipapp-name-312-observed.json
+examples/zipapp-name-313-observed.json
+examples/zipapp_name_native.py
 packreceipt/__init__.py
 packreceipt/__main__.py
 packreceipt/chat_token_review.py
@@ -496,6 +500,7 @@ packreceipt/wheel_set_spread_review.py
 packreceipt/wheel_spread_review.py
 packreceipt/wheel_tag_review.py
 packreceipt/wheel_target_review.py
+packreceipt/zipapp_name_receipt.py
 pyproject.toml
 scripts/action_verify.py
 scripts/build_release.py
@@ -626,3 +631,4 @@ tests/test_wheel_windows_launcher_review.py
 tests/test_windows_name_review.py
 tests/test_zip_manifest_review.py
 tests/test_zip_unicode_policy.py
+tests/test_zipapp_name_receipt.py

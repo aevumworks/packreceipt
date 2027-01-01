@@ -1,0 +1,28 @@
+name: Native zipapp versioned name receipt
+on:
+  push:
+    paths: ['packreceipt/zipapp_name_receipt.py','examples/zipapp_name_native.py','tests/test_zipapp_name_receipt.py','examples/zipapp-name-*-observed.json','.github/workflows/zipapp-name-native.yml']
+  pull_request:
+    paths: ['packreceipt/zipapp_name_receipt.py','examples/zipapp_name_native.py','tests/test_zipapp_name_receipt.py','examples/zipapp-name-*-observed.json','.github/workflows/zipapp-name-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '3.12.16',tag: '312'}
+          - {version: '3.13.5',tag: '313'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.version }}
+      - run: python -S -B -m unittest tests.test_zipapp_name_receipt
+      - run: |
+          python -S -B -m examples.zipapp_name_native > actual.json
+          cmp actual.json examples/zipapp-name-${{ matrix.tag }}-observed.json

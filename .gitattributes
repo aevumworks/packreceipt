@@ -37,3 +37,5 @@ examples/uv-version-suffix-approved.json -text
 
 /examples/git-object-lock-demo/* -text
 /examples/git-object-lock-*-observed.json -text
+
+/examples/zipapp-name-*-observed.json -text
