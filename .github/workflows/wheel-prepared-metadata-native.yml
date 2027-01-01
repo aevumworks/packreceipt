@@ -1,0 +1,28 @@
+name: Native prepared wheel metadata delivery
+on:
+  push:
+    paths: ['examples/wheel_prepared_metadata*.py','examples/test_wheel_prepared_metadata_receipt.py','examples/wheel-prepared-metadata-*.json','examples/WHEEL-PREPARED-METADATA.md','.github/workflows/wheel-prepared-metadata-native.yml']
+  pull_request:
+    paths: ['examples/wheel_prepared_metadata*.py','examples/test_wheel_prepared_metadata_receipt.py','examples/wheel-prepared-metadata-*.json','examples/WHEEL-PREPARED-METADATA.md','.github/workflows/wheel-prepared-metadata-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        version: ['84.2.0','84.2.1']
+    defaults:
+      run:
+        working-directory: examples
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_wheel_prepared_metadata_receipt
+      - run: python -m pip install setuptools==${{ matrix.version }}
+      - run: python -B wheel_prepared_metadata_native.py > actual.json && cmp actual.json wheel-prepared-metadata-observed.json
