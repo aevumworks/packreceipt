@@ -1,0 +1,120 @@
+[
+  {
+    "scenario": "valid",
+    "exit": 0,
+    "gates": {
+      "approved_roster": true,
+      "received_roster": true,
+      "delivery_matches": true,
+      "notebook_evidence_matches": true,
+      "draw_blocks_distinct": true
+    }
+  },
+  {
+    "scenario": "wrong_contract_pin",
+    "exit": 2
+  },
+  {
+    "scenario": "wrong_companion_source",
+    "exit": 2
+  },
+  {
+    "scenario": "stale_notebook",
+    "exit": 1,
+    "gates": {
+      "approved_roster": true,
+      "received_roster": true,
+      "delivery_matches": false,
+      "notebook_evidence_matches": false,
+      "draw_blocks_distinct": true
+    }
+  },
+  {
+    "scenario": "repeated_draws",
+    "exit": 1,
+    "gates": {
+      "approved_roster": true,
+      "received_roster": true,
+      "delivery_matches": false,
+      "notebook_evidence_matches": true,
+      "draw_blocks_distinct": false
+    }
+  },
+  {
+    "scenario": "changed_attachment",
+    "exit": 1,
+    "gates": {
+      "approved_roster": true,
+      "received_roster": true,
+      "delivery_matches": false,
+      "notebook_evidence_matches": true,
+      "draw_blocks_distinct": true
+    }
+  },
+  {
+    "scenario": "missing_result",
+    "exit": 1,
+    "gates": {
+      "approved_roster": true,
+      "received_roster": false,
+      "delivery_matches": false,
+      "notebook_evidence_matches": true,
+      "draw_blocks_distinct": true
+    }
+  },
+  {
+    "scenario": "missing_notebook",
+    "exit": 1,
+    "gates": {
+      "approved_roster": true,
+      "received_roster": false,
+      "delivery_matches": false,
+      "notebook_evidence_matches": false,
+      "draw_blocks_distinct": true
+    }
+  },
+  {
+    "scenario": "missing_samples",
+    "exit": 1,
+    "gates": {
+      "approved_roster": true,
+      "received_roster": false,
+      "delivery_matches": false,
+      "notebook_evidence_matches": true,
+      "draw_blocks_distinct": false
+    }
+  },
+  {
+    "scenario": "stale_before_freeze",
+    "exit": 1,
+    "gates": {
+      "approved_roster": true,
+      "received_roster": true,
+      "delivery_matches": true,
+      "notebook_evidence_matches": false,
+      "draw_blocks_distinct": true
+    }
+  },
+  {
+    "scenario": "repeated_before_freeze",
+    "exit": 1,
+    "gates": {
+      "approved_roster": true,
+      "received_roster": true,
+      "delivery_matches": true,
+      "notebook_evidence_matches": true,
+      "draw_blocks_distinct": false
+    }
+  },
+  {
+    "scenario": "missing_before_freeze",
+    "exit": 1,
+    "gates": {
+      "approved_roster": false,
+      "received_roster": false,
+      "delivery_matches": true,
+      "notebook_evidence_matches": true,
+      "draw_blocks_distinct": true
+    }
+  }
+]

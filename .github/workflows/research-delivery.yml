@@ -1,0 +1,24 @@
+name: Research delivery integration
+on:
+  push:
+    paths: ['examples/research_delivery*.py','examples/research-delivery-observed.json','examples/RESEARCH-DELIVERY-GATE.md','packreceipt/core.py','.github/workflows/research-delivery.yml']
+  pull_request:
+    paths: ['examples/research_delivery*.py','examples/research-delivery-observed.json','examples/RESEARCH-DELIVERY-GATE.md','packreceipt/core.py','.github/workflows/research-delivery.yml']
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/aevumworks/CueTax/195e7a2b4b8f23e904bd78710ba3089cdbd18b8c/pilots/notebook-output-provenance/notebook_receipt.py -o "$RUNNER_TEMP/notebook_receipt.py"
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/aevumworks/RankLineage/4d38d13aba90ab2802586ea71ce6914e808da8af/resample_block_receipt.py -o "$RUNNER_TEMP/resample_block_receipt.py"
+          python -S -B -m examples.research_delivery_trial --cue-source "$RUNNER_TEMP/notebook_receipt.py" --rank-source "$RUNNER_TEMP/resample_block_receipt.py" > actual.json
+          cmp actual.json examples/research-delivery-observed.json
