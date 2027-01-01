@@ -58,7 +58,7 @@ exit 1 inside the trial; the trial itself exits 0 when all executed outcomes agr
 The trial is a source-only introduction; it creates and deletes its own temporary fixtures and does not install or execute package contents. These specific receipt commands are included in *current development* source and locally built zipapps/wheels, not the published v0.1.0. See the individual guides for exact scopes and real native calibration.
 
 
-[Research delivery gate](examples/RESEARCH-DELIVERY-GATE.md): a cross-project no-install trial checks notebook evidence, distinct resampling blocks, and independently approved delivery.
+[Research delivery gate](examples/RESEARCH-DELIVERY-GATE.md): one source ZIP, one offline command checks notebook evidence, distinct resampling blocks, and independently approved delivery.
 
 ## Check your own delivery
 

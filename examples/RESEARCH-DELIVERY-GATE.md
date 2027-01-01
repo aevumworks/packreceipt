@@ -5,15 +5,17 @@ no-install development trial combines a fixed research artifact roster
 with **CueTax** notebook dependency/output receipts, **RankLineage**
 distinct resampling block receipts, and **PackReceipt** byte delivery.
 
-Download the exact independently pinned companion source files:
-[notebook_receipt.py](https://raw.githubusercontent.com/aevumworks/CueTax/195e7a2b4b8f23e904bd78710ba3089cdbd18b8c/pilots/notebook-output-provenance/notebook_receipt.py)
-and [resample_block_receipt.py](https://raw.githubusercontent.com/aevumworks/RankLineage/4d38d13aba90ab2802586ea71ce6914e808da8af/resample_block_receipt.py).
-Save them outside the candidate folder. Both exact SHA-256 values are
-checked before their reviewed Python source executes. No notebook code,
-model or external service executes; no third-party dependency is needed.
+The source ZIP includes the exact pinned, unmodified MIT companion
+files and their original license notices in [research_sources](research_sources/).
+No separate downloads, install or network access are needed. For independent
+source review, compare against
+[CueTax notebook receipt](https://raw.githubusercontent.com/aevumworks/CueTax/195e7a2b4b8f23e904bd78710ba3089cdbd18b8c/pilots/notebook-output-provenance/notebook_receipt.py)
+and [RankLineage resampling receipt](https://raw.githubusercontent.com/aevumworks/RankLineage/4d38d13aba90ab2802586ea71ce6914e808da8af/resample_block_receipt.py).
+Both exact SHA-256 values are checked before their reviewed Python source
+executes. No notebook code, model or external service is invoked.
 
 ```sh
-python -S -B -m examples.research_delivery_trial --cue-source notebook_receipt.py --rank-source resample_block_receipt.py
+python -S -B -m examples.research_delivery_trial
 ```
 
 The [recorded trial](research-delivery-observed.json) exercises 12 actual
@@ -36,7 +38,7 @@ observations) and `result.json`. Retain the independently approved
 contract byte SHA-256 before accepting the delivered files.
 
 ```sh
-python -S -B -m examples.research_delivery_gate contract.json ./received --require-contract-sha256 APPROVED_SHA256 --cue-source notebook_receipt.py --rank-source resample_block_receipt.py
+python -S -B -m examples.research_delivery_gate contract.json ./received --require-contract-sha256 APPROVED_SHA256
 ```
 
 Exit 0: all five bounded gates match. Exit 1: missing or mismatching
@@ -47,3 +49,6 @@ score. Equal block hashes identify identical blocks, distinct hashes do
 not establish independence. Undeclared notebook state and dependencies
 remain outside scope. The example uses invented data, not any private
 research files. It never uploads or modifies a candidate.
+
+To supply separately downloaded copies instead of the bundled snapshots, use
+`--cue-source PATH --rank-source PATH`. The same exact hash checks apply.

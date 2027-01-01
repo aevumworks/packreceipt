@@ -298,6 +298,11 @@ examples/report_stream_benchmark.py
 examples/research-delivery-observed.json
 examples/research_delivery_gate.py
 examples/research_delivery_trial.py
+examples/research_sources/LICENSE-CueTax
+examples/research_sources/LICENSE-RankLineage
+examples/research_sources/README.md
+examples/research_sources/notebook_receipt.py
+examples/research_sources/resample_block_receipt.py
 examples/safetensors_shard_review.py
 examples/sqlite_fk_review.py
 examples/sqlite_rowid_review.py

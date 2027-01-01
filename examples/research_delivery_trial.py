@@ -2,12 +2,12 @@
 import argparse,copy,hashlib,json,random,subprocess,sys,tempfile
 from pathlib import Path
 from packreceipt.core import scan
-from examples.research_delivery_gate import pinned_module,CUE_SHA,RANK_SHA
+from examples.research_delivery_gate import pinned_module,CUE_SHA,RANK_SHA,CUE_SOURCE,RANK_SOURCE
 
 def dump(p,x):p.write_text(json.dumps(x,sort_keys=True),encoding="utf-8")
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--cue-source",type=Path,required=True);p.add_argument("--rank-source",type=Path,required=True);a=p.parse_args()
+    p.add_argument("--cue-source",type=Path,default=CUE_SOURCE);p.add_argument("--rank-source",type=Path,default=RANK_SOURCE);a=p.parse_args()
     cue=pinned_module(a.cue_source,CUE_SHA,"pinned_notebook_receipt")
     context=hashlib.sha256(b"invented lab data / fixed seed recipe").hexdigest()
     nb={"nbformat":4,"cells":[{"id":"params","cell_type":"code","source":"rate=2","outputs":[]},{"id":"result","cell_type":"code","source":"print(rate*3)","outputs":[{"output_type":"stream","name":"stdout","text":"6\n"}]}]}

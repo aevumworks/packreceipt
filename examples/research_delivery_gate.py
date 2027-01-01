@@ -10,6 +10,8 @@ from packreceipt.core import scan, compare, validate_manifest
 
 CUE_SHA="b36ff0fc9b408e99dc01d130d687f2a54c59a77f826ca07b03bd69f0c02889b3"
 RANK_SHA="f93880934067ba2226a14d7a99a9ef00e922899843a2bf0aefe805753da5db16"
+CUE_SOURCE=Path(__file__).resolve().parent/"research_sources"/"notebook_receipt.py"
+RANK_SOURCE=Path(__file__).resolve().parent/"research_sources"/"resample_block_receipt.py"
 REQUIRED={"notebook.ipynb","samples.json","result.json"}
 
 def sha(raw): return hashlib.sha256(raw).hexdigest()
@@ -74,8 +76,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("contract",type=Path);p.add_argument("candidate",type=Path)
     p.add_argument("--require-contract-sha256",required=True)
-    p.add_argument("--cue-source",type=Path,required=True)
-    p.add_argument("--rank-source",type=Path,required=True)
+    p.add_argument("--cue-source",type=Path,default=CUE_SOURCE)
+    p.add_argument("--rank-source",type=Path,default=RANK_SOURCE)
     a=p.parse_args()
     try:
         cue=pinned_module(a.cue_source,CUE_SHA,"pinned_notebook_receipt")
