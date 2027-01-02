@@ -9,6 +9,7 @@ docs/VALIDATION.md
 docs/preview.png
 examples/ALLOCATION-REVIEW.md
 examples/BAGIT-SCOPE-REPLAY.md
+examples/BLENDER-GLB-VISIBILITY.md
 examples/BROWSER-FOLDER-REVIEW.md
 examples/CANDIDATE-PREPARATION.md
 examples/CHAT-TOKEN-REVIEW.md
@@ -110,6 +111,8 @@ examples/actions_merge_handoff.py
 examples/allocation_review.py
 examples/atwater_supplement_replay.py
 examples/bagit_scope_replay.py
+examples/blender-glb-visibility-observed.json
+examples/blender_glb_visibility_replay.py
 examples/browser-folder-observed.json
 examples/browser-folder-scope-observed.json
 examples/browser_folder_replay.py
@@ -160,6 +163,7 @@ examples/git_object_lock_native.py
 examples/git_object_lock_review.py
 examples/git_tree_zip_review.py
 examples/glb-resource-observed.json
+examples/glb_mesh_roster_review.py
 examples/gltf-cubic-0.182.0-observed.json
 examples/gltf-cubic-0.187.0-observed.json
 examples/gltf-default-scene-observed.json
@@ -616,6 +620,7 @@ tests/test_gguf_shard_review.py
 tests/test_gguf_token_binding_review.py
 tests/test_git_tar_transport_replay.py
 tests/test_gitlink_archive_replay.py
+tests/test_glb_mesh_roster_review.py
 tests/test_glb_resource_manifest_review.py
 tests/test_gltf_cubic_translation_review.py
 tests/test_gltf_default_scene_observation.py

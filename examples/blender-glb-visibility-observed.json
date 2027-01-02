@@ -1,0 +1,116 @@
+{
+  "blender": "4.3.2",
+  "cases": [
+    {
+      "policy": "default",
+      "status": [
+        "FINISHED"
+      ],
+      "actual": [
+        "both",
+        "collection_render_only",
+        "collection_viewport_only",
+        "neither",
+        "render_only",
+        "viewport_only"
+      ],
+      "expected": [
+        "both",
+        "collection_render_only",
+        "collection_viewport_only",
+        "neither",
+        "render_only",
+        "viewport_only"
+      ],
+      "exact": true,
+      "render_contract": {
+        "accepted": false,
+        "actual_count": 6,
+        "expected_count": 3,
+        "missing": [],
+        "extra": [
+          "collection_viewport_only",
+          "neither",
+          "viewport_only"
+        ]
+      }
+    },
+    {
+      "policy": "visible",
+      "status": [
+        "FINISHED"
+      ],
+      "actual": [
+        "both",
+        "collection_viewport_only",
+        "viewport_only"
+      ],
+      "expected": [
+        "both",
+        "collection_viewport_only",
+        "viewport_only"
+      ],
+      "exact": true,
+      "render_contract": {
+        "accepted": false,
+        "actual_count": 3,
+        "expected_count": 3,
+        "missing": [
+          "collection_render_only",
+          "render_only"
+        ],
+        "extra": [
+          "collection_viewport_only",
+          "viewport_only"
+        ]
+      }
+    },
+    {
+      "policy": "renderable",
+      "status": [
+        "FINISHED"
+      ],
+      "actual": [
+        "both",
+        "collection_render_only",
+        "render_only"
+      ],
+      "expected": [
+        "both",
+        "collection_render_only",
+        "render_only"
+      ],
+      "exact": true,
+      "render_contract": {
+        "accepted": true,
+        "actual_count": 3,
+        "expected_count": 3,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "policy": "both",
+      "status": [
+        "FINISHED"
+      ],
+      "actual": [
+        "both"
+      ],
+      "expected": [
+        "both"
+      ],
+      "exact": true,
+      "render_contract": {
+        "accepted": false,
+        "actual_count": 1,
+        "expected_count": 3,
+        "missing": [
+          "collection_render_only",
+          "render_only"
+        ],
+        "extra": []
+      }
+    }
+  ]
+}
