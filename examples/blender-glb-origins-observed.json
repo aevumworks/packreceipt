@@ -1,0 +1,82 @@
+{
+  "blender": "4.3.2",
+  "cases": [
+    {
+      "case": "baseline",
+      "mesh_names": [
+        "left",
+        "right"
+      ],
+      "code": 0,
+      "receipt": {
+        "accepted": true,
+        "changed": [],
+        "count": 2,
+        "extra": [],
+        "missing": []
+      }
+    },
+    {
+      "case": "shifted",
+      "mesh_names": [
+        "left",
+        "right"
+      ],
+      "code": 1,
+      "receipt": {
+        "accepted": false,
+        "changed": [
+          "right"
+        ],
+        "count": 2,
+        "extra": [],
+        "missing": []
+      }
+    },
+    {
+      "case": "compensated",
+      "mesh_names": [
+        "left",
+        "right"
+      ],
+      "code": 0,
+      "receipt": {
+        "accepted": true,
+        "changed": [],
+        "count": 2,
+        "extra": [],
+        "missing": []
+      }
+    },
+    {
+      "case": "parent_shifted",
+      "mesh_names": [
+        "left",
+        "right"
+      ],
+      "code": 1,
+      "receipt": {
+        "accepted": false,
+        "changed": [
+          "left",
+          "right"
+        ],
+        "count": 2,
+        "extra": [],
+        "missing": []
+      }
+    },
+    {
+      "case": "rotated",
+      "mesh_names": [
+        "left",
+        "right"
+      ],
+      "code": 2,
+      "receipt": {
+        "accepted": false,
+        "error": "invalid or unavailable evidence"
+      }
+    }
+  ]
+}
