@@ -120,6 +120,7 @@ examples/browser-folder-observed.json
 examples/browser-folder-scope-observed.json
 examples/browser_folder_replay.py
 examples/browser_folder_scope_replay.py
+examples/build_glb_delivery_kit.py
 examples/chat_token_review.py
 examples/checkpoint_delivery_replay.py
 examples/compose-storage-observed.json
@@ -165,7 +166,9 @@ examples/git_export_stage_native.py
 examples/git_object_lock_native.py
 examples/git_object_lock_review.py
 examples/git_tree_zip_review.py
+examples/glb-delivery-kit.zip
 examples/glb-resource-observed.json
+examples/glb_delivery_demo.py
 examples/glb_mesh_roster_review.py
 examples/glb_origin_review.py
 examples/gltf-cubic-0.182.0-observed.json
@@ -624,6 +627,7 @@ tests/test_gguf_shard_review.py
 tests/test_gguf_token_binding_review.py
 tests/test_git_tar_transport_replay.py
 tests/test_gitlink_archive_replay.py
+tests/test_glb_delivery_kit.py
 tests/test_glb_mesh_roster_review.py
 tests/test_glb_origin_review.py
 tests/test_glb_resource_manifest_review.py

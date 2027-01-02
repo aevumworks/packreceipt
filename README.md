@@ -86,7 +86,7 @@ Open the generated HTML locally. Exit 0 means agreement, 1 means differences, 2 
 | Folder delivery or revision | [Complete workflow](REFERENCE.md#use-the-tested-development-source) |
 | Python installation | [Wheel target](examples/WHEEL-TARGET-REVIEW.md), [pip target](examples/PIP-PLAN-REVIEW.md) |
 | JavaScript package | [npm export binding](examples/NPM-EXPORT-REVIEW.md) |
-| 3D asset | [Ordered triangles](examples/GLTF-TRIANGLE-REVIEW.md) |
+| 3D asset | [Ordered triangles](examples/GLTF-TRIANGLE-REVIEW.md), [GLB delivery kit](examples/GLB-ORIGIN-REVIEW.md#replay-the-actual-files-without-blender) |
 | Database artifact | [SQLite foreign keys](examples/SQLITE-FK-REVIEW.md) |
 | Model packaging | [GGUF](examples/GGUF-HEADER-REVIEW.md), [prompt token contract](examples/PROMPT-CONTRACT-REPLAY.md) |
 | CI artifact handoff | [Artifact digest versus declared delivery](REFERENCE.md#why-use-a-receipt-if-ci-already-checks-artifact-digests) |

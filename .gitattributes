@@ -46,3 +46,8 @@ examples/uv-version-suffix-approved.json -text
 /examples/npy-receipt-demo/*.npy binary
 /examples/npy-receipt-demo/*.safetensors binary
 /examples/npy-safetensors-receipt.zip binary
+
+/examples/glb-delivery-kit.zip binary
+/examples/glb_mesh_roster_review.py text eol=lf
+/examples/glb_origin_review.py text eol=lf
+/examples/glb_delivery_demo.py text eol=lf
