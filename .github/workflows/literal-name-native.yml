@@ -1,0 +1,27 @@
+name: Native literal filename delivery review
+on:
+  push:
+    paths: ['examples/literal_name*.py','examples/literal-name*.json','examples/LITERAL-NAME-DELIVERY.md','tests/test_literal_name_delivery.py','.github/workflows/literal-name-native.yml']
+  pull_request:
+    paths: ['examples/literal_name*.py','examples/literal-name*.json','examples/LITERAL-NAME-DELIVERY.md','tests/test_literal_name_delivery.py','.github/workflows/literal-name-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          root="$(mktemp -d)"
+          curl -fsSL --max-time 60 https://downloads.rclone.org/v1.76.1/rclone-v1.76.1-linux-amd64.zip -o "$root/rclone.zip"
+          echo "76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31  $root/rclone.zip" | sha256sum -c -
+          unzip -q "$root/rclone.zip" -d "$root"
+          python -S -B -m examples.literal_name_native "$root/rclone-v1.76.1-linux-amd64/rclone" > actual.json
+          cmp actual.json examples/literal-name-observed.json
+      - run: python -S -B -m unittest discover -s tests -p test_literal_name_delivery.py

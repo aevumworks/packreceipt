@@ -38,6 +38,7 @@ examples/IMAGEMAGICK-RECOVERY.md
 examples/IMPORT-ORIGIN-REVIEW.md
 examples/LFS-PAYLOAD-REVIEW.md
 examples/LINE-ENDING-REVIEW.md
+examples/LITERAL-NAME-DELIVERY.md
 examples/LOCAL-LOCK-SOURCE-REVIEW.md
 examples/MACOS-MIC-ENTITLEMENT-REVIEW.md
 examples/MARKDOWN-DELIVERY-REVIEW.md
@@ -175,6 +176,9 @@ examples/line_ending_review.py
 examples/linger-macos-dmg-observed.json
 examples/linger-macos-mic-observed.json
 examples/linger_macos_dmg_replay.py
+examples/literal-name-observed.json
+examples/literal_name_delivery.py
+examples/literal_name_native.py
 examples/local-lock-rebase-observed.json
 examples/local-lock-source-observed.json
 examples/local_lock_rebase_replay.py
@@ -572,6 +576,7 @@ tests/test_import_origin_review.py
 tests/test_lfs_payload_review.py
 tests/test_line_ending_review.py
 tests/test_linger_macos_dmg_replay.py
+tests/test_literal_name_delivery.py
 tests/test_local_lock_rebase.py
 tests/test_local_lock_review.py
 tests/test_macos_mic_entitlement_review.py

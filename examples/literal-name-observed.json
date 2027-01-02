@@ -1,0 +1,271 @@
+{
+  "rclone": "rclone v1.76.1",
+  "rows": [
+    {
+      "rules": [
+        "prefix=pre-"
+      ],
+      "native_exit": 0,
+      "parse_rejection": false,
+      "actual_names": [
+        "pre-a.txt",
+        "pre-x=y.dat",
+        "pre-中 文.txt"
+      ],
+      "matches": true,
+      "expected_count": 3,
+      "actual_count": 3,
+      "missing": [],
+      "unexpected": [],
+      "content_differs": []
+    },
+    {
+      "rules": [
+        "suffix=-v2"
+      ],
+      "native_exit": 0,
+      "parse_rejection": false,
+      "actual_names": [
+        "a.txt-v2",
+        "x=y.dat-v2",
+        "中 文.txt-v2"
+      ],
+      "matches": true,
+      "expected_count": 3,
+      "actual_count": 3,
+      "missing": [],
+      "unexpected": [],
+      "content_differs": []
+    },
+    {
+      "rules": [
+        "prefix="
+      ],
+      "native_exit": 0,
+      "parse_rejection": false,
+      "actual_names": [
+        "a.txt",
+        "x=y.dat",
+        "中 文.txt"
+      ],
+      "matches": true,
+      "expected_count": 3,
+      "actual_count": 3,
+      "missing": [],
+      "unexpected": [],
+      "content_differs": []
+    },
+    {
+      "rules": [
+        "suffix="
+      ],
+      "native_exit": 0,
+      "parse_rejection": false,
+      "actual_names": [
+        "a.txt",
+        "x=y.dat",
+        "中 文.txt"
+      ],
+      "matches": true,
+      "expected_count": 3,
+      "actual_count": 3,
+      "missing": [],
+      "unexpected": [],
+      "content_differs": []
+    },
+    {
+      "rules": [
+        "prefix=中 "
+      ],
+      "native_exit": 0,
+      "parse_rejection": false,
+      "actual_names": [
+        "中a.txt",
+        "中x=y.dat",
+        "中中 文.txt"
+      ],
+      "matches": false,
+      "expected_count": 3,
+      "actual_count": 3,
+      "missing": [
+        "中 a.txt",
+        "中 x=y.dat",
+        "中 中 文.txt"
+      ],
+      "unexpected": [
+        "中a.txt",
+        "中x=y.dat",
+        "中中 文.txt"
+      ],
+      "content_differs": []
+    },
+    {
+      "rules": [
+        "suffix=β"
+      ],
+      "native_exit": 0,
+      "parse_rejection": false,
+      "actual_names": [
+        "a.txtβ",
+        "x=y.datβ",
+        "中 文.txtβ"
+      ],
+      "matches": true,
+      "expected_count": 3,
+      "actual_count": 3,
+      "missing": [],
+      "unexpected": [],
+      "content_differs": []
+    },
+    {
+      "rules": [
+        "prefix=a=b"
+      ],
+      "native_exit": 1,
+      "parse_rejection": true,
+      "actual_names": [
+        "a.txt",
+        "x=y.dat",
+        "中 文.txt"
+      ],
+      "matches": false,
+      "expected_count": 3,
+      "actual_count": 3,
+      "missing": [
+        "a=ba.txt",
+        "a=bx=y.dat",
+        "a=b中 文.txt"
+      ],
+      "unexpected": [
+        "a.txt",
+        "x=y.dat",
+        "中 文.txt"
+      ],
+      "content_differs": []
+    },
+    {
+      "rules": [
+        "suffix==v2"
+      ],
+      "native_exit": 1,
+      "parse_rejection": true,
+      "actual_names": [
+        "a.txt",
+        "x=y.dat",
+        "中 文.txt"
+      ],
+      "matches": false,
+      "expected_count": 3,
+      "actual_count": 3,
+      "missing": [
+        "a.txt=v2",
+        "x=y.dat=v2",
+        "中 文.txt=v2"
+      ],
+      "unexpected": [
+        "a.txt",
+        "x=y.dat",
+        "中 文.txt"
+      ],
+      "content_differs": []
+    },
+    {
+      "rules": [
+        "prefix=left=right="
+      ],
+      "native_exit": 1,
+      "parse_rejection": true,
+      "actual_names": [
+        "a.txt",
+        "x=y.dat",
+        "中 文.txt"
+      ],
+      "matches": false,
+      "expected_count": 3,
+      "actual_count": 3,
+      "missing": [
+        "left=right=a.txt",
+        "left=right=x=y.dat",
+        "left=right=中 文.txt"
+      ],
+      "unexpected": [
+        "a.txt",
+        "x=y.dat",
+        "中 文.txt"
+      ],
+      "content_differs": []
+    },
+    {
+      "rules": [
+        "suffix=.=."
+      ],
+      "native_exit": 1,
+      "parse_rejection": true,
+      "actual_names": [
+        "a.txt",
+        "x=y.dat",
+        "中 文.txt"
+      ],
+      "matches": false,
+      "expected_count": 3,
+      "actual_count": 3,
+      "missing": [
+        "a.txt.=.",
+        "x=y.dat.=.",
+        "中 文.txt.=."
+      ],
+      "unexpected": [
+        "a.txt",
+        "x=y.dat",
+        "中 文.txt"
+      ],
+      "content_differs": []
+    },
+    {
+      "rules": [
+        "prefix=x",
+        "suffix=y"
+      ],
+      "native_exit": 0,
+      "parse_rejection": false,
+      "actual_names": [
+        "xa.txty",
+        "xx=y.daty",
+        "x中 文.txty"
+      ],
+      "matches": true,
+      "expected_count": 3,
+      "actual_count": 3,
+      "missing": [],
+      "unexpected": [],
+      "content_differs": []
+    },
+    {
+      "rules": [
+        "prefix=a=b",
+        "suffix=-v2"
+      ],
+      "native_exit": 1,
+      "parse_rejection": true,
+      "actual_names": [
+        "a.txt",
+        "x=y.dat",
+        "中 文.txt"
+      ],
+      "matches": false,
+      "expected_count": 3,
+      "actual_count": 3,
+      "missing": [
+        "a=ba.txt-v2",
+        "a=bx=y.dat-v2",
+        "a=b中 文.txt-v2"
+      ],
+      "unexpected": [
+        "a.txt",
+        "x=y.dat",
+        "中 文.txt"
+      ],
+      "content_differs": []
+    }
+  ]
+}
