@@ -1,0 +1,19 @@
+name: Native Git export contract replay
+on:
+  push:
+    paths: ['examples/git_export_contract_replay.py','examples/git-export-contract-observed.json','examples/GIT-EXPORT-CONTRACT.md','.github/workflows/git-export-contract.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m examples.git_export_contract_replay > fresh.json
+      - run: cmp fresh.json examples/git-export-contract-observed.json
