@@ -107,3 +107,5 @@ This is the development source. The old published v0.1.0 does not include all ne
 [Recursive MANIFEST roster review](examples/RECURSIVE-MANIFEST-ROSTER.md): independently verify membership before reducing repeated glob traversal. Native Setuptools proof includes actual local file trees and duplicate counts.
 
 [Git export contract replay](examples/GIT-EXPORT-CONTRACT.md) distinguishes the raw tree from explicitly transformed source archive payloads.
+
+[Explicit Git export plan verifier](examples/GIT-EXPORT-PLAN-REVIEW.md) checks deliberate copy, omit and exact full-commit substitution actions against a pinned tree.
