@@ -28,6 +28,7 @@ examples/GGUF-HEADER-REVIEW.md
 examples/GGUF-SHARD-REVIEW.md
 examples/GIT-EXPORT-CONTRACT.md
 examples/GIT-EXPORT-PLAN-REVIEW.md
+examples/GIT-EXPORT-STAGE.md
 examples/GIT-OBJECT-LOCK-REVIEW.md
 examples/GITLINK-ARCHIVE-REPLAY.md
 examples/GLTF-CUBIC-TRANSLATION-REVIEW.md
@@ -143,6 +144,7 @@ examples/gguf_shards_native.py
 examples/gguf_token_binding_review.py
 examples/git-export-contract-observed.json
 examples/git-export-plan-observed.json
+examples/git-export-stage-observed.json
 examples/git-object-lock-01315-observed.json
 examples/git-object-lock-0140-observed.json
 examples/git-object-lock-demo/approved.json
@@ -150,6 +152,8 @@ examples/git-object-lock-demo/native.uv.lock
 examples/git_export_contract_replay.py
 examples/git_export_plan_native.py
 examples/git_export_plan_review.py
+examples/git_export_stage.py
+examples/git_export_stage_native.py
 examples/git_object_lock_native.py
 examples/git_object_lock_review.py
 examples/git_tree_zip_review.py
@@ -367,6 +371,7 @@ examples/supplement_receipt.py
 examples/svg_image_manifest_review.py
 examples/tar_manifest_review.py
 examples/test_git_export_plan_review.py
+examples/test_git_export_stage.py
 examples/test_git_object_lock_review.py
 examples/test_poetry_extra_roster.py
 examples/test_recursive_manifest_roster.py

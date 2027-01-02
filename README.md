@@ -109,3 +109,5 @@ This is the development source. The old published v0.1.0 does not include all ne
 [Git export contract replay](examples/GIT-EXPORT-CONTRACT.md) distinguishes the raw tree from explicitly transformed source archive payloads.
 
 [Explicit Git export plan verifier](examples/GIT-EXPORT-PLAN-REVIEW.md) checks deliberate copy, omit and exact full-commit substitution actions against a pinned tree.
+
+[Staged explicit Git source archive](examples/GIT-EXPORT-STAGE.md) produces a deterministic new ZIP from a pinned transformed export contract.
