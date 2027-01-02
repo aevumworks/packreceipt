@@ -58,3 +58,53 @@ python -S -B -m packreceipt uv-python-candidate examples/uv-python-candidate/cat
 Both choose `cpython-3.12.16-linux-x86_64-gnu`, but the exact URL embeds a
 different build revision. The test runs both CLI calls with the first
 URL as prior approval: first exits 0, second exits 1.
+
+## Bind the selected URL to the official release checksum declaration
+
+The official Python-build-standalone release checksum lists for
+[20261211](https://github.com/astral-sh/python-build-standalone/releases/download/20261211/SHA256SUMS)
+and [20261215](https://github.com/astral-sh/python-build-standalone/releases/download/20261215/SHA256SUMS)
+were downloaded (142,210 bytes each; no interpreter archives).
+All seven previously observed same-version, changed-URL pairs have
+exact matching filename declarations in both lists, and **all seven
+declared SHA-256 values differ**. This is independently reproduced in
+[the recorded manifest binding](python-build-manifest-observed.json).
+It is not a payload readback or cryptographic signature verification.
+
+Use the saved selection receipt from the prior command, its separately
+approved SHA-256, an independently pinned official release list and the
+release tag:
+
+```sh
+python -S -B -m packreceipt python-build-manifest selection.json SHA256SUMS --manifest-tag 20261211 --require-manifest-sha256 MANIFEST_HASH --require-selection-sha256 SELECTION_HASH
+```
+
+The release tag must agree with the stable CPython filename and the
+known upstream URL shape. The receipt uses the complete manifest with
+literal filenames, not a prefix match, and rejects duplicate declarations.
+If you have already obtained a trusted ordinary local archive, add
+`--archive path/to/archive.tar.gz` to compare its actual streaming
+SHA-256 with the declared digest without extracting or executing it.
+Exit 0 matches; 1 means missing declaration or wrong payload; 2 invalid
+or unavailable. The local archive branch was tested on invented bytes,
+not on the seven actual interpreter payloads. The independent pins
+must be established outside the receipt; this is not a downloader,
+installer, or release signature verifier.
+
+For reproducing the published metadata experiment, the full manifest
+SHA-256 values are:
+
+- 20261211: `e05f56ba039170d4c6353b8afa5511f4edda3be7bea13c8650676c52c6854133`
+- 20261215: `2184efafbdad3ec0622faf787de467509246f7c03f583a72ba7ffcd8cb461d76`
+
+Download both official lists and run
+`python -S -B -m examples.python_build_manifest_replay old.txt new.txt`.
+The local 3.12 selected output and manifest result pairs are also stored
+under [uv-python-candidate](uv-python-candidate/), with the full file
+pins in the actual result.
+
+The 20261211 real declaration receipt was independently reproduced in the
+source command, locally built zipapp and offline-installed wheel; all
+three emitted identical JSON. The wheel was installed only into a
+disposable local directory, without an index or dependencies. No Python
+interpreter from any selected build URL was downloaded.

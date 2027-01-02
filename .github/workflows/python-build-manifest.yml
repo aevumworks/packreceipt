@@ -1,0 +1,27 @@
+name: Pinned Python build checksum declaration
+on:
+  push:
+    paths: ['.github/workflows/python-build-manifest.yml','packreceipt/python_build_manifest.py','packreceipt/uv_python_candidate.py','packreceipt/__main__.py','examples/python_build_manifest_replay.py','examples/python-build-manifest-observed.json','examples/uv-python-candidate/**','examples/UV-PYTHON-CANDIDATE.md','tests/test_python_build_manifest.py','RELEASE-FILES.txt']
+  pull_request:
+    paths: ['.github/workflows/python-build-manifest.yml','packreceipt/python_build_manifest.py','packreceipt/uv_python_candidate.py','packreceipt/__main__.py','examples/python_build_manifest_replay.py','examples/python-build-manifest-observed.json','examples/uv-python-candidate/**','examples/UV-PYTHON-CANDIDATE.md','tests/test_python_build_manifest.py','RELEASE-FILES.txt']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest tests.test_python_build_manifest tests.test_uv_python_candidate -v
+      - run: |
+          curl -fsSL --retry 2 --max-time 30 --max-filesize 2097152 https://github.com/astral-sh/python-build-standalone/releases/download/20261211/SHA256SUMS -o old.txt
+          curl -fsSL --retry 2 --max-time 30 --max-filesize 2097152 https://github.com/astral-sh/python-build-standalone/releases/download/20261215/SHA256SUMS -o new.txt
+          python -S -B -m examples.python_build_manifest_replay old.txt new.txt > actual.json
+          cmp actual.json examples/python-build-manifest-observed.json
+          python -S -B -m packreceipt python-build-manifest examples/uv-python-candidate/selection-01315.json old.txt --manifest-tag 20261211 --require-manifest-sha256 e05f56ba039170d4c6353b8afa5511f4edda3be7bea13c8650676c52c6854133 --require-selection-sha256 2f805206a6539d3f74f9cc139c8cbb6b3d3687a38e81127c1695e3d122a4b01a > receipt.json
+          cmp receipt.json examples/uv-python-candidate/manifest-receipt-01315.json

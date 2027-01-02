@@ -255,6 +255,13 @@ def main(argv: list[str] | None = None) -> int:
     uv_runtime.add_argument("approved",type=Path)
     uv_runtime.add_argument("metadata",type=Path)
     uv_runtime.add_argument("--require-contract-sha256",required=True)
+    python_manifest=add_command("python-build-manifest",help="Bind an approved Python build URL to a pinned release checksum list.")
+    python_manifest.add_argument("selection",type=Path)
+    python_manifest.add_argument("manifest",type=Path)
+    python_manifest.add_argument("--manifest-tag",required=True)
+    python_manifest.add_argument("--require-manifest-sha256",required=True)
+    python_manifest.add_argument("--require-selection-sha256",required=True)
+    python_manifest.add_argument("--archive",type=Path)
     uv_candidate=add_command("uv-python-candidate",help="Select an explicit stable Python candidate from an approved offline uv catalog.")
     uv_candidate.add_argument("catalog",type=Path)
     uv_candidate.add_argument("policy",type=Path)
@@ -454,6 +461,11 @@ def main(argv: list[str] | None = None) -> int:
             try:result=review_path(args.approved,args.metadata,args.require_contract_sha256)
             except (OSError,ValueError,TypeError,RecursionError,OverflowError) as error:raise ReceiptError("uv runtime evidence unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True));return int(not result["matches"])
+        if args.command == "python-build-manifest":
+            from .python_build_manifest import review_path,exit_code
+            try:result=review_path(args.selection,args.manifest,args.manifest_tag,args.require_manifest_sha256,args.require_selection_sha256,args.archive)
+            except (OSError,ValueError,TypeError,KeyError,RecursionError) as error:raise ReceiptError("Python build manifest unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return exit_code(result)
         if args.command == "uv-python-candidate":
             from .uv_python_candidate import review_path,exit_code
             try:result=review_path(args.catalog,args.policy,args.require_catalog_sha256,args.expect_key,args.expect_url)

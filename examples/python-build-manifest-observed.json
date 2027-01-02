@@ -1,0 +1,146 @@
+{
+  "artifact_downloaded": false,
+  "payload_verified": false,
+  "records": [
+    {
+      "declared_digest_changed": true,
+      "key": "cpython-3.15.3-linux-x86_64-gnu",
+      "new": {
+        "declared_sha256": "8b24d2ebd7326059c68fabc9101526523421fc54b3a56e89e77b113111677da5",
+        "filename": "cpython-3.15.3+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+        "manifest_sha256": "2184efafbdad3ec0622faf787de467509246f7c03f583a72ba7ffcd8cb461d76",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261215"
+      },
+      "old": {
+        "declared_sha256": "9df18f1211e53504f276e17c4f5a4d833ab1a7d18dc33ca61d26cdfeb8d1ded1",
+        "filename": "cpython-3.15.3+20261211-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+        "manifest_sha256": "e05f56ba039170d4c6353b8afa5511f4edda3be7bea13c8650676c52c6854133",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261211"
+      }
+    },
+    {
+      "declared_digest_changed": true,
+      "key": "cpython-3.12.16-linux-x86_64-gnu",
+      "new": {
+        "declared_sha256": "482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad",
+        "filename": "cpython-3.12.16+20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+        "manifest_sha256": "2184efafbdad3ec0622faf787de467509246f7c03f583a72ba7ffcd8cb461d76",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261215"
+      },
+      "old": {
+        "declared_sha256": "cd332a11067f6b347839bc5f88a350b0bc00437a1e1db7629d66e03a7d4fba56",
+        "filename": "cpython-3.12.16+20261211-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+        "manifest_sha256": "e05f56ba039170d4c6353b8afa5511f4edda3be7bea13c8650676c52c6854133",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261211"
+      }
+    },
+    {
+      "declared_digest_changed": true,
+      "key": "cpython-3.15.3+freethreaded-linux-x86_64-gnu",
+      "new": {
+        "declared_sha256": "37d40bf70e7834aa3fa3478b0d803b527f3aa976744e37d6147efcfdd824ce30",
+        "filename": "cpython-3.15.3+20261215-x86_64-unknown-linux-gnu-freethreaded-install_only_stripped.tar.gz",
+        "manifest_sha256": "2184efafbdad3ec0622faf787de467509246f7c03f583a72ba7ffcd8cb461d76",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261215"
+      },
+      "old": {
+        "declared_sha256": "67c436c4c55b57004f529a3ba23297745399a5c2e13e82da8cfeda8305ba40df",
+        "filename": "cpython-3.15.3+20261211-x86_64-unknown-linux-gnu-freethreaded-install_only_stripped.tar.gz",
+        "manifest_sha256": "e05f56ba039170d4c6353b8afa5511f4edda3be7bea13c8650676c52c6854133",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261211"
+      }
+    },
+    {
+      "declared_digest_changed": true,
+      "key": "cpython-3.15.3-windows-x86_64-none",
+      "new": {
+        "declared_sha256": "54093039080d089b12c3f769ce81cbe7f5b1508de1b228acd9f336d5d41d01ae",
+        "filename": "cpython-3.15.3+20261215-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "manifest_sha256": "2184efafbdad3ec0622faf787de467509246f7c03f583a72ba7ffcd8cb461d76",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261215"
+      },
+      "old": {
+        "declared_sha256": "d6205403f8dff62c5351d99dc6dbd799e5a12032d8e7c93ab25f9e1b267f93c4",
+        "filename": "cpython-3.15.3+20261211-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "manifest_sha256": "e05f56ba039170d4c6353b8afa5511f4edda3be7bea13c8650676c52c6854133",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261211"
+      }
+    },
+    {
+      "declared_digest_changed": true,
+      "key": "cpython-3.15.3-macos-aarch64-none",
+      "new": {
+        "declared_sha256": "84b278fa787bc1df60ca98b94e717170ac663718e63e0babaa5777d152578646",
+        "filename": "cpython-3.15.3+20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+        "manifest_sha256": "2184efafbdad3ec0622faf787de467509246f7c03f583a72ba7ffcd8cb461d76",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261215"
+      },
+      "old": {
+        "declared_sha256": "de308fcaed7217c60ca3c0c4cf8afc1f77c07fc929432100beb77b28b33d0a1b",
+        "filename": "cpython-3.15.3+20261211-aarch64-apple-darwin-install_only_stripped.tar.gz",
+        "manifest_sha256": "e05f56ba039170d4c6353b8afa5511f4edda3be7bea13c8650676c52c6854133",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261211"
+      }
+    },
+    {
+      "declared_digest_changed": true,
+      "key": "cpython-3.15.3-linux-aarch64-musl",
+      "new": {
+        "declared_sha256": "2ca6e2a02ce0f06589fc91051ab65773478adbb2c56965a56bf0c497cdf1fb86",
+        "filename": "cpython-3.15.3+20261215-aarch64-unknown-linux-musl-install_only_stripped.tar.gz",
+        "manifest_sha256": "2184efafbdad3ec0622faf787de467509246f7c03f583a72ba7ffcd8cb461d76",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261215"
+      },
+      "old": {
+        "declared_sha256": "189b8569abffb287df75abf6b64c35858491274d72eb8e01978bc961bf5f88c4",
+        "filename": "cpython-3.15.3+20261211-aarch64-unknown-linux-musl-install_only_stripped.tar.gz",
+        "manifest_sha256": "e05f56ba039170d4c6353b8afa5511f4edda3be7bea13c8650676c52c6854133",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261211"
+      }
+    },
+    {
+      "declared_digest_changed": true,
+      "key": "cpython-3.15.3-windows-aarch64-none",
+      "new": {
+        "declared_sha256": "a42d463c7183f29fcdcacae8ffec343afd54d2479e0e756e60dae9b54e223254",
+        "filename": "cpython-3.15.3+20261215-aarch64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "manifest_sha256": "2184efafbdad3ec0622faf787de467509246f7c03f583a72ba7ffcd8cb461d76",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261215"
+      },
+      "old": {
+        "declared_sha256": "00dfc3d570cf7c724b712650af0bb6285ae9c5c8b887dc3101c66c4b06ce51f0",
+        "filename": "cpython-3.15.3+20261211-aarch64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "manifest_sha256": "e05f56ba039170d4c6353b8afa5511f4edda3be7bea13c8650676c52c6854133",
+        "matched": true,
+        "scope": "release checksum declaration; payload bytes not verified",
+        "tag": "20261211"
+      }
+    }
+  ]
+}
