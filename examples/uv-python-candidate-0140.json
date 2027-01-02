@@ -1,0 +1,249 @@
+{
+  "network_used": false,
+  "python_installed": false,
+  "records": [
+    {
+      "catalog_rows": 227,
+      "eligible_stable": 8,
+      "excluded_prerelease": 1,
+      "first_key": "cpython-3.16.0a3-linux-x86_64-gnu",
+      "policy": {
+        "arch": "x86_64",
+        "implementation": "cpython",
+        "libc": "gnu",
+        "os": "linux",
+        "variant": "default",
+        "version_prefix": [
+          3
+        ]
+      },
+      "request": "3",
+      "scope": "explicit policy on captured catalog; not installer prediction or installation",
+      "selected": {
+        "key": "cpython-3.15.3-linux-x86_64-gnu",
+        "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+        "version": "3.15.3"
+      },
+      "status": "selected"
+    },
+    {
+      "catalog_rows": 32,
+      "eligible_stable": 1,
+      "excluded_prerelease": 0,
+      "first_key": "cpython-3.12.16-linux-x86_64-gnu",
+      "policy": {
+        "arch": "x86_64",
+        "implementation": "cpython",
+        "libc": "gnu",
+        "os": "linux",
+        "variant": "default",
+        "version_prefix": [
+          3,
+          12
+        ]
+      },
+      "request": "3.12",
+      "scope": "explicit policy on captured catalog; not installer prediction or installation",
+      "selected": {
+        "key": "cpython-3.12.16-linux-x86_64-gnu",
+        "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+        "version": "3.12.16"
+      },
+      "status": "selected"
+    },
+    {
+      "catalog_rows": 20,
+      "eligible_stable": 0,
+      "excluded_prerelease": 1,
+      "first_key": "cpython-3.16.0a3-linux-x86_64-gnu",
+      "policy": {
+        "arch": "x86_64",
+        "implementation": "cpython",
+        "libc": "gnu",
+        "os": "linux",
+        "variant": "default",
+        "version_prefix": [
+          3,
+          16
+        ]
+      },
+      "request": "3.16",
+      "scope": "explicit policy on captured catalog; not installer prediction or installation",
+      "selected": null,
+      "status": "no_stable_match"
+    },
+    {
+      "catalog_rows": 20,
+      "eligible_stable": 1,
+      "excluded_prerelease": 0,
+      "first_key": "cpython-3.15.2-linux-x86_64-gnu",
+      "policy": {
+        "arch": "x86_64",
+        "implementation": "cpython",
+        "libc": "gnu",
+        "os": "linux",
+        "variant": "default",
+        "version_prefix": [
+          3,
+          15,
+          2
+        ]
+      },
+      "request": "3.15.2",
+      "scope": "explicit policy on captured catalog; not installer prediction or installation",
+      "selected": {
+        "key": "cpython-3.15.2-linux-x86_64-gnu",
+        "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261201/cpython-3.15.2%2B20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+        "version": "3.15.2"
+      },
+      "status": "selected"
+    },
+    {
+      "catalog_rows": 20,
+      "eligible_stable": 1,
+      "excluded_prerelease": 0,
+      "first_key": "cpython-3.15.3+freethreaded-linux-x86_64-gnu",
+      "policy": {
+        "arch": "x86_64",
+        "implementation": "cpython",
+        "libc": "gnu",
+        "os": "linux",
+        "variant": "freethreaded",
+        "version_prefix": [
+          3,
+          15
+        ]
+      },
+      "request": "cpython@3.15t",
+      "scope": "explicit policy on captured catalog; not installer prediction or installation",
+      "selected": {
+        "key": "cpython-3.15.3+freethreaded-linux-x86_64-gnu",
+        "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-unknown-linux-gnu-freethreaded-install_only_stripped.tar.gz",
+        "version": "3.15.3"
+      },
+      "status": "selected"
+    },
+    {
+      "catalog_rows": 6,
+      "eligible_stable": 1,
+      "excluded_prerelease": 0,
+      "first_key": "pypy-3.12.15-linux-x86_64-gnu",
+      "policy": {
+        "arch": "x86_64",
+        "implementation": "pypy",
+        "libc": "gnu",
+        "os": "linux",
+        "variant": "default",
+        "version_prefix": [
+          3,
+          12
+        ]
+      },
+      "request": "pypy@3.12",
+      "scope": "explicit policy on captured catalog; not installer prediction or installation",
+      "selected": {
+        "key": "pypy-3.12.15-linux-x86_64-gnu",
+        "url": "https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz",
+        "version": "3.12.15"
+      },
+      "status": "selected"
+    },
+    {
+      "catalog_rows": 227,
+      "eligible_stable": 8,
+      "excluded_prerelease": 1,
+      "first_key": "cpython-3.16.0a3-linux-x86_64-gnu",
+      "policy": {
+        "arch": "x86_64",
+        "implementation": "cpython",
+        "libc": "none",
+        "os": "windows",
+        "variant": "default",
+        "version_prefix": [
+          3
+        ]
+      },
+      "request": "3",
+      "scope": "explicit policy on captured catalog; not installer prediction or installation",
+      "selected": {
+        "key": "cpython-3.15.3-windows-x86_64-none",
+        "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "version": "3.15.3"
+      },
+      "status": "selected"
+    },
+    {
+      "catalog_rows": 227,
+      "eligible_stable": 8,
+      "excluded_prerelease": 1,
+      "first_key": "cpython-3.16.0a3-linux-x86_64-gnu",
+      "policy": {
+        "arch": "aarch64",
+        "implementation": "cpython",
+        "libc": "none",
+        "os": "macos",
+        "variant": "default",
+        "version_prefix": [
+          3
+        ]
+      },
+      "request": "3",
+      "scope": "explicit policy on captured catalog; not installer prediction or installation",
+      "selected": {
+        "key": "cpython-3.15.3-macos-aarch64-none",
+        "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+        "version": "3.15.3"
+      },
+      "status": "selected"
+    },
+    {
+      "catalog_rows": 227,
+      "eligible_stable": 7,
+      "excluded_prerelease": 1,
+      "first_key": "cpython-3.16.0a3-linux-x86_64-gnu",
+      "policy": {
+        "arch": "aarch64",
+        "implementation": "cpython",
+        "libc": "musl",
+        "os": "linux",
+        "variant": "default",
+        "version_prefix": [
+          3
+        ]
+      },
+      "request": "3",
+      "scope": "explicit policy on captured catalog; not installer prediction or installation",
+      "selected": {
+        "key": "cpython-3.15.3-linux-aarch64-musl",
+        "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-unknown-linux-musl-install_only_stripped.tar.gz",
+        "version": "3.15.3"
+      },
+      "status": "selected"
+    },
+    {
+      "catalog_rows": 227,
+      "eligible_stable": 5,
+      "excluded_prerelease": 1,
+      "first_key": "cpython-3.16.0a3-linux-x86_64-gnu",
+      "policy": {
+        "arch": "aarch64",
+        "implementation": "cpython",
+        "libc": "none",
+        "os": "windows",
+        "variant": "default",
+        "version_prefix": [
+          3
+        ]
+      },
+      "request": "3",
+      "scope": "explicit policy on captured catalog; not installer prediction or installation",
+      "selected": {
+        "key": "cpython-3.15.3-windows-aarch64-none",
+        "url": "https://releases.astral.sh/github/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-pc-windows-msvc-install_only_stripped.tar.gz",
+        "version": "3.15.3"
+      },
+      "status": "selected"
+    }
+  ],
+  "uv_version": "uv 0.14.0"
+}

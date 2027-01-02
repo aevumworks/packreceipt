@@ -84,6 +84,7 @@ examples/TOKENIZER-TEMPLATE-WINDOW-REVIEW.md
 examples/TORCH-VERSION-GATE.md
 examples/TRANSFORMERS-CONSTRAINT-GATE.md
 examples/UV-PLAN-POLICY.md
+examples/UV-PYTHON-CANDIDATE.md
 examples/UV-RUNTIME-OWNERSHIP.md
 examples/UV-VERSION-SUFFIX.md
 examples/WHEEL-COMMAND-REVIEW.md
@@ -423,6 +424,11 @@ examples/uv-lock-cli-01315-observed.json
 examples/uv-lock-cli-0140-observed.json
 examples/uv-plan-01315-observed.json
 examples/uv-plan-0140-observed.json
+examples/uv-python-candidate-01315.json
+examples/uv-python-candidate-0140.json
+examples/uv-python-candidate/catalog-01315.json
+examples/uv-python-candidate/catalog-0140.json
+examples/uv-python-candidate/policy.json
 examples/uv-runtime-ownership-observed.json
 examples/uv-version-suffix-01315.json
 examples/uv-version-suffix-0140.json
@@ -431,6 +437,7 @@ examples/uv-version-suffix-cli-01315.json
 examples/uv-version-suffix-cli-0140.json
 examples/uv_lock_cli_replay.py
 examples/uv_plan_policy_replay.py
+examples/uv_python_candidate_replay.py
 examples/uv_runtime_fixture_wheels.py
 examples/uv_runtime_ownership_replay.py
 examples/uv_version_suffix_cli_replay.py
@@ -511,6 +518,7 @@ packreceipt/sqlite_fk_review.py
 packreceipt/tokenizer_capability.py
 packreceipt/tokenizer_roundtrip.py
 packreceipt/uv_lock_review.py
+packreceipt/uv_python_candidate.py
 packreceipt/uv_runtime_review.py
 packreceipt/uv_version_profile.py
 packreceipt/version_gate_receipt.py
@@ -641,6 +649,7 @@ tests/test_try_import_origin.py
 tests/test_try_safetensors_index.py
 tests/test_try_wheel_ownership.py
 tests/test_uv_lock_review.py
+tests/test_uv_python_candidate.py
 tests/test_uv_runtime_review.py
 tests/test_uv_version_profile.py
 tests/test_version_gate_receipt.py

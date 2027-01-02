@@ -255,6 +255,12 @@ def main(argv: list[str] | None = None) -> int:
     uv_runtime.add_argument("approved",type=Path)
     uv_runtime.add_argument("metadata",type=Path)
     uv_runtime.add_argument("--require-contract-sha256",required=True)
+    uv_candidate=add_command("uv-python-candidate",help="Select an explicit stable Python candidate from an approved offline uv catalog.")
+    uv_candidate.add_argument("catalog",type=Path)
+    uv_candidate.add_argument("policy",type=Path)
+    uv_candidate.add_argument("--require-catalog-sha256",required=True)
+    uv_candidate.add_argument("--expect-key")
+    uv_candidate.add_argument("--expect-url")
     uv_suffix=add_command("uv-version-suffix-review",help="Preflight a pinned roster of supported numeric-suffix versions against the observed uv limit.")
     uv_suffix.add_argument("contract",type=Path)
     uv_suffix.add_argument("--require-contract-sha256",required=True)
@@ -448,6 +454,11 @@ def main(argv: list[str] | None = None) -> int:
             try:result=review_path(args.approved,args.metadata,args.require_contract_sha256)
             except (OSError,ValueError,TypeError,RecursionError,OverflowError) as error:raise ReceiptError("uv runtime evidence unavailable: "+type(error).__name__) from error
             print(json.dumps(result,sort_keys=True));return int(not result["matches"])
+        if args.command == "uv-python-candidate":
+            from .uv_python_candidate import review_path,exit_code
+            try:result=review_path(args.catalog,args.policy,args.require_catalog_sha256,args.expect_key,args.expect_url)
+            except (OSError,ValueError,TypeError,RecursionError,OverflowError) as error:raise ReceiptError("uv Python candidate unavailable: "+type(error).__name__) from error
+            print(json.dumps(result,sort_keys=True));return exit_code(result)
         if args.command == "uv-version-suffix-review":
             from .uv_version_profile import review_path
             try:result=review_path(args.contract,args.require_contract_sha256)
