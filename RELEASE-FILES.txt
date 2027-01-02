@@ -50,6 +50,7 @@ examples/MODEL-INPUT-REVIEW.md
 examples/NODE-IMPORT-REVIEW.md
 examples/NPM-BIN-REVIEW.md
 examples/NPM-EXPORT-REVIEW.md
+examples/NPY-SAFETENSORS-STAGE.md
 examples/NPZ-NAMESPACE-REVIEW.md
 examples/OCI-PLATFORM-REVIEW.md
 examples/ONNX-CACHE-BUDGET.md
@@ -228,6 +229,7 @@ examples/npm_cmd_template_replay.py
 examples/npm_export_review.py
 examples/npm_launcher_bytes_replay.py
 examples/npm_public_replay.py
+examples/npy_safetensors_stage.py
 examples/npz_namespace_review.py
 examples/observed-checkpoint-delivery.json
 examples/observed-media-handoff.json
@@ -381,6 +383,7 @@ examples/tar_manifest_review.py
 examples/test_git_export_plan_review.py
 examples/test_git_export_stage.py
 examples/test_git_object_lock_review.py
+examples/test_npy_safetensors_stage.py
 examples/test_poetry_extra_roster.py
 examples/test_recursive_manifest_roster.py
 examples/test_safetensors_payload_receipt.py

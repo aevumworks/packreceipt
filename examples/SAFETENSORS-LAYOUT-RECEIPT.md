@@ -16,3 +16,5 @@ python -S -B -m examples.safetensors_payload_receipt examples/safetensors-layout
 Exit 0 matches, 1 differs, 2 unsupported or unavailable evidence. Independently retain the approved logical little-endian tensor hashes, dtype, and shape before serialization. Receiver checks complete tensor roster, exact contiguous declared payload extents and SHA-256 per tensor, not metadata semantics, model correctness, arbitrary bit-packed types, or numerical tolerance. Trusted local stable file, 64 MiB bound, not a sandbox for untrusted tensor inputs.
 
 Replay using isolated installations of safetensors 0.7.0 or 0.8.0 and NumPy 2.3.5, then python -m examples.safetensors_layout_native. Recorded outcomes distinguish the library versions; this repo does not modify safetensors itself.
+
+To produce a new checked tensor from one trusted numeric NPY source, see [NPY staging](NPY-SAFETENSORS-STAGE.md).
