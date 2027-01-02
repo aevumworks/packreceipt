@@ -1,7 +1,7 @@
 name: Native Safetensors NumPy layout qualification
 on:
   push:
-    paths: ['examples/safetensors_layout_native.py','examples/safetensors_payload_receipt.py','examples/safetensors-layout-*-observed.json','examples/safetensors-layout-demo/**','examples/test_safetensors_payload_receipt.py','examples/npy_safetensors_stage.py','examples/test_npy_safetensors_stage.py','.github/workflows/safetensors-layout-native.yml']
+    paths: ['examples/safetensors_layout_native.py','examples/safetensors_payload_receipt.py','examples/safetensors-layout-*-observed.json','examples/safetensors-layout-demo/**','examples/test_safetensors_payload_receipt.py','examples/npy_safetensors_stage.py','examples/test_npy_safetensors_stage.py','examples/npy_safetensors_verify.py','examples/test_npy_safetensors_verify.py','examples/npy-receipt-demo/**','examples/npy-safetensors-receipt.zip','.github/workflows/safetensors-layout-native.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,3 +25,4 @@ jobs:
       - run: cmp fresh.json examples/safetensors-layout-${{ matrix.tag }}-observed.json
       - run: python -S -B -m unittest examples.test_safetensors_payload_receipt
       - run: python -B -m unittest examples.test_npy_safetensors_stage
+      - run: python -B -m unittest examples.test_npy_safetensors_verify

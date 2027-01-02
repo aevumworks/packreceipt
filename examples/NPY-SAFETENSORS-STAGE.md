@@ -36,3 +36,14 @@ invented. Run:
 ```sh
 python -m unittest examples.test_npy_safetensors_stage
 ```
+
+## Independently verify without NumPy or Safetensors
+
+[Download the small receipt kit](npy-safetensors-receipt.zip) and unzip it.
+It includes a Python standard-library script, actual source and two actual
+delivered tensors. Run the two commands in its README. This verifier
+decodes the bounded NPY header and independently maps logical coordinates
+to stored offsets; it does not rely on NumPy to compare the conversion.
+Across NumPy 2.3.5 and Safetensors 0.7.0 / 0.8.0, 160 correctly converted
+files passed and 160 wrong files failed the exact payload check. It also
+rejects a mismatched source pin and trailing payload; signed zero is preserved.

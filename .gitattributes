@@ -43,3 +43,6 @@ examples/uv-version-suffix-approved.json -text
 /examples/safetensors-layout-demo/*.safetensors binary
 /examples/safetensors-layout-demo/plan.json -text
 /examples/safetensors-layout-*-observed.json -text
+/examples/npy-receipt-demo/*.npy binary
+/examples/npy-receipt-demo/*.safetensors binary
+/examples/npy-safetensors-receipt.zip binary
