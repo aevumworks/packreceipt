@@ -71,6 +71,7 @@ examples/RECOVERY-HANDOFF.md
 examples/RECURSIVE-MANIFEST-ROSTER.md
 examples/RESEARCH-DELIVERY-GATE.md
 examples/SAFETENSORS-INDEX-REVIEW.md
+examples/SAFETENSORS-LAYOUT-RECEIPT.md
 examples/SAFETENSORS-SHARD-REVIEW.md
 examples/SCRIPT-METADATA-LOCK-REVIEW.md
 examples/SEARCH-REPLAY.md
@@ -356,7 +357,14 @@ examples/research_sources/README.md
 examples/research_sources/notebook_receipt.py
 examples/research_sources/resample_block_receipt.py
 examples/safetensors-index-observed.json
+examples/safetensors-layout-07-observed.json
+examples/safetensors-layout-08-observed.json
+examples/safetensors-layout-demo/good.safetensors
+examples/safetensors-layout-demo/plan.json
+examples/safetensors-layout-demo/wrong.safetensors
+examples/safetensors_layout_native.py
 examples/safetensors_native_replay.py
+examples/safetensors_payload_receipt.py
 examples/safetensors_shard_review.py
 examples/script-metadata-01315-observed.json
 examples/script-metadata-0140-observed.json
@@ -375,6 +383,7 @@ examples/test_git_export_stage.py
 examples/test_git_object_lock_review.py
 examples/test_poetry_extra_roster.py
 examples/test_recursive_manifest_roster.py
+examples/test_safetensors_payload_receipt.py
 examples/test_script_metadata_lock_review.py
 examples/test_wheel_prepared_metadata_receipt.py
 examples/tokenizer-capability-0222-capture.json

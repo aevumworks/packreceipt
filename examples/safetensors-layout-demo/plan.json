@@ -1,0 +1,10 @@
+{
+  "weight": {
+    "dtype": "I32",
+    "shape": [
+      3,
+      4
+    ],
+    "sha256": "a4886fc88eadb553f0300776411b64c557a02e7a09f9df7da871fb2f9f4c8278"
+  }
+}

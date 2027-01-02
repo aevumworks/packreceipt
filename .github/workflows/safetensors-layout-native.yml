@@ -1,0 +1,26 @@
+name: Native Safetensors NumPy layout qualification
+on:
+  push:
+    paths: ['examples/safetensors_layout_native.py','examples/safetensors_payload_receipt.py','examples/safetensors-layout-*-observed.json','examples/safetensors-layout-demo/**','examples/test_safetensors_payload_receipt.py','.github/workflows/safetensors-layout-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {version: '0.7.0', tag: '07'}
+          - {version: '0.8.0', tag: '08'}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: pip install safetensors==${{ matrix.version }} numpy==2.3.5
+      - run: python -B -m examples.safetensors_layout_native > fresh.json
+      - run: cmp fresh.json examples/safetensors-layout-${{ matrix.tag }}-observed.json
+      - run: python -S -B -m unittest examples.test_safetensors_payload_receipt

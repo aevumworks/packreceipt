@@ -39,3 +39,7 @@ examples/uv-version-suffix-approved.json -text
 /examples/git-object-lock-*-observed.json -text
 
 /examples/zipapp-name-*-observed.json -text
+
+/examples/safetensors-layout-demo/*.safetensors binary
+/examples/safetensors-layout-demo/plan.json -text
+/examples/safetensors-layout-*-observed.json -text
