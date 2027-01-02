@@ -304,3 +304,9 @@ python -S -B -m examples.try_wheel_ownership
 ```
 
 应有 `"trial_ok": true` 和 18 项验收。试验只使用虚构 wheel / 计划，不调用 pip、联网或安装。与[真实 pip 及 OpenCV 复现](examples/WHEEL-SPREAD-REVIEW.md)分开。
+
+### 文件名转换验收（开发版）
+
+`python -m packreceipt literal-name-review original delivered --rule 'prefix=a=b'`
+按明确的字面前缀、后缀及 SHA-256 校验两个平面文件夹，不修改源文件。
+[原生复现实验](examples/LITERAL-NAME-DELIVERY.md)。

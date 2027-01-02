@@ -1,0 +1,57 @@
+{
+  "modes": [
+    "source",
+    "zipapp",
+    "installed"
+  ],
+  "cases": [
+    {
+      "case": "correct",
+      "exit": 0,
+      "receipt": {
+        "matches": true,
+        "expected_count": 2,
+        "actual_count": 2,
+        "missing": [],
+        "unexpected": [],
+        "content_differs": []
+      }
+    },
+    {
+      "case": "wrong-payload",
+      "exit": 1,
+      "receipt": {
+        "matches": false,
+        "expected_count": 2,
+        "actual_count": 2,
+        "missing": [],
+        "unexpected": [],
+        "content_differs": [
+          "tag=\u4e2d \u6587.txt"
+        ]
+      }
+    },
+    {
+      "case": "missing",
+      "exit": 1,
+      "receipt": {
+        "matches": false,
+        "expected_count": 2,
+        "actual_count": 1,
+        "missing": [
+          "tag=a=b.txt"
+        ],
+        "unexpected": [],
+        "content_differs": [
+          "tag=\u4e2d \u6587.txt"
+        ]
+      }
+    },
+    {
+      "case": "invalid-rule",
+      "exit": 2,
+      "receipt": null
+    }
+  ],
+  "inputs_unchanged": true
+}

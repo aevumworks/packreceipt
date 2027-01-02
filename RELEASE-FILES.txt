@@ -176,7 +176,9 @@ examples/line_ending_review.py
 examples/linger-macos-dmg-observed.json
 examples/linger-macos-mic-observed.json
 examples/linger_macos_dmg_replay.py
+examples/literal-name-cli-observed.json
 examples/literal-name-observed.json
+examples/literal_name_cli_replay.py
 examples/literal_name_delivery.py
 examples/literal_name_native.py
 examples/local-lock-rebase-observed.json
@@ -479,6 +481,7 @@ packreceipt/gguf_header_review.py
 packreceipt/gguf_shard_review.py
 packreceipt/gltf_triangle_review.py
 packreceipt/import_origin_review.py
+packreceipt/literal_name_delivery.py
 packreceipt/local_lock_rebase.py
 packreceipt/local_lock_review.py
 packreceipt/markdown_delivery_review.py

@@ -1144,3 +1144,10 @@ For 100,000 files, compact HTML rendering took 1.575→0.134 seconds;
 for 30,000 files, full HTML rendering took 2.651→0.544 seconds in
 one observed run. The timings cover report generation only, not
 folder scans, browser rendering or general platform performance.
+
+### Literal filename delivery review (development)
+
+`python -m packreceipt literal-name-review original delivered --rule 'prefix=a=b'`
+checks flat regular-file folders against explicit literal prefix/suffix rules
+and SHA-256 payloads, without modifying files. See
+[the native acceptance study](examples/LITERAL-NAME-DELIVERY.md).

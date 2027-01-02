@@ -143,7 +143,7 @@ def command_guide(entries: dict[str, str], *, width: int | None = None) -> str:
         "Other artifact checks": [],
     }
     for name, description in entries.items():
-        if name in {"demo", "scan", "verify", "compare", "portability", "windows-names"}:
+        if name in {"demo", "scan", "verify", "compare", "portability", "windows-names", "literal-name-review"}:
             group = "Folder deliveries"
         elif name.startswith(("wheel-", "pip-", "uv-", "import-")) or name == "pip-lock":
             group = "Python packages and environments"
@@ -185,6 +185,10 @@ def main(argv: list[str] | None = None) -> int:
         return sub.add_parser(name, description=help)
 
     add_command("demo", help="Run a self-contained delivery experiment without user files.")
+    literal_names=add_command("literal-name-review",help="Compare literal prefix/suffix filenames and their file contents.")
+    literal_names.add_argument("source",type=Path)
+    literal_names.add_argument("delivered",type=Path)
+    literal_names.add_argument("--rule",action="append",default=[],help="literal prefix=VALUE or suffix=VALUE; repeat in order")
     from .wheel_plugin_review import add_arguments as add_plugin_arguments
     add_plugin_arguments(add_command("wheel-plugin-review",help="Check exact entry-point group ownership across pinned wheels."))
     from .wheel_command_review import add_arguments as add_command_arguments
@@ -369,6 +373,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "demo":
             return demo()
+        if args.command == "literal-name-review":
+            from .literal_name_delivery import review
+            try:result=review(args.source,args.delivered,args.rule)
+            except (OSError,ValueError,TypeError) as error:raise ReceiptError(str(error)) from error
+            print(json.dumps(result,ensure_ascii=True,indent=2))
+            return int(not result["matches"])
         if args.command == "wheel-review":
             from .wheel_review import inspect, ReviewUnavailable
             try:

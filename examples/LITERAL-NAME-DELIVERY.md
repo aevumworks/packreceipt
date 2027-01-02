@@ -35,3 +35,17 @@ cloud-provider or filesystem normalization equivalence.
 
 [Native evidence](literal-name-observed.json). Replay:
 `python -S -B -m examples.literal_name_native /path/to/rclone`.
+
+Current development source, local portable zipapp and installed
+wheel expose the same read-only command:
+
+```sh
+python -m packreceipt literal-name-review original delivered --rule 'prefix=a=b'
+```
+
+The example module remains compatible. The command is not part
+of the previously published v0.1.0 release.
+
+[Source/portable/installed command comparison](literal-name-cli-observed.json):
+four cases and 12 actual CLI invocations agree (correct, altered
+payload, missing member, invalid rule), with both folders unchanged.

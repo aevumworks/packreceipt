@@ -25,3 +25,12 @@ jobs:
           python -S -B -m examples.literal_name_native "$root/rclone-v1.76.1-linux-amd64/rclone" > actual.json
           cmp actual.json examples/literal-name-observed.json
       - run: python -S -B -m unittest discover -s tests -p test_literal_name_delivery.py
+      - run: python -m pip install setuptools==84.2.1 wheel==0.48.0
+      - run: |
+          mkdir "$RUNNER_TEMP/literal-wheel"
+          python -B scripts/build_release.py --out-dir "$RUNNER_TEMP/literal-portable"
+          python -B scripts/build_wheel.py --out-dir "$RUNNER_TEMP/literal-wheel" --source-date-epoch 1767225600
+          python -m venv "$RUNNER_TEMP/literal-venv"
+          "$RUNNER_TEMP/literal-venv/bin/pip" install --no-index --no-deps "$RUNNER_TEMP/literal-wheel/"*.whl
+          python -S -B -m examples.literal_name_cli_replay --zipapp "$RUNNER_TEMP/literal-portable/packreceipt-0.1.1.dev0.pyz" --installed-python "$RUNNER_TEMP/literal-venv/bin/python" > actual-cli.json
+          cmp actual-cli.json examples/literal-name-cli-observed.json
